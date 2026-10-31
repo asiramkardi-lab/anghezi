@@ -1,0 +1,1 @@
+{"id": "e979e1c7b572", "kind": "paper_bench", "params": {"n_items": 10, "m": 16, "max_tokens": 256, "seed": 11, "category": "synth_kv", "model_id": "google/gemma-3-4b-pt"}, "status": "queued", "progress": 0.0, "error": null, "result": {}, "created": 1793457100.6328328, "finished": null}

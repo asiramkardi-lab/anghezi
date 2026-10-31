@@ -1,0 +1,1 @@
+These artifacts were built under the OLD block-average label semantics (block units + /(e-s) averaging). They do NOT match the corrected Idea6 definition (per-single-token units, strict sum over m). Rebuild via /api/learned/dataset.

@@ -1,0 +1,13 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+numpy
+scipy
+torch>=2.4
+transformers>=4.46
+accelerate>=0.35
+datasets>=3.0
+safetensors
+sentencepiece
+protobuf
+httpx
