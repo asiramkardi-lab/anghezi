@@ -92,6 +92,13 @@ def compare_methods(params: dict) -> dict:
         if t in eos:
             m_eff = j + 1
             break
+    if m_eff < 2:
+        # The greedy reference is (almost) empty -> no continuation to score -> every
+        # ΔNLL would be undefined (NaN).  Fail loudly with an actionable message.
+        raise ValueError(
+            "Reference generation stopped at EOS immediately, so there is no "
+            "continuation to score the KV methods on. Use a longer/different prompt "
+            "or another model (e.g. an instruct variant) for STEP 4.")
 
     resm = kv_bridge.score_kv_methods(model, ids, y, m, m_eff, list(names), N, frac,
                                    overrides=overrides)

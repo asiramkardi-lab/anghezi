@@ -329,16 +329,26 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
             mask = np.asarray(sel.keep_mask, dtype=bool)
             if mask.shape[0] > N:
                 mask = mask[:N]
-            per_layer_kept.append(int(mask.sum()))
-            votes += mask.astype(np.float64)
+            k_li = int(mask.sum())
+            per_layer_kept.append(k_li)
+            # Budget-weighted vote: with UNIFORM per-layer budgets k_li is a
+            # constant and this equals the plain vote count, but it lets
+            # per-layer-schedule methods (PyramidKV/AdaKV) differ from the
+            # flat-budget method they share scoring with — lower layers that
+            # keep more tokens vote (and score) proportionally stronger.
+            votes += mask.astype(np.float64) * float(k_li)
             if sel.scores is not None:
                 s = np.asarray(sel.scores, dtype=np.float64).ravel()
                 if s.shape[0] > N:
                     s = s[:N]
                 elif s.shape[0] < N:
                     s = np.pad(s, (0, N - s.shape[0]))
-                score_sum += np.where(np.isfinite(s), s, 0.0)
-                score_cnt += 1
+                # NOTE: deliberately NO per-layer renormalization here — with a
+                # constant k_li the weighted mean below reduces exactly to the
+                # previous plain mean, so uniform-budget methods reproduce the
+                # committed matrix numbers bit-for-bit.
+                score_sum += np.where(np.isfinite(s), s, 0.0) * float(k_li)
+                score_cnt += k_li
             if sel.info.get("warning"):
                 layer_warn = sel.info["warning"]
 

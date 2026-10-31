@@ -18,6 +18,7 @@ def _decode_nll_masked(model, ids, y, keep, m, batch_tokens=24000, logits_only=T
     rows predicting y_0..y_{m-1}."""
     N = ids.shape[1]
     dev = ids.device
+    m = min(m, y.shape[1])    # y can be shorter than m (generation stopped at EOS early)
     S = torch.cat([ids, y], 1)                                   # [1, N+m]
     pos = torch.arange(N + m, device=dev)[None]
     keep = torch.as_tensor(np.asarray(keep), device=dev)
@@ -36,11 +37,18 @@ def nll_for_policy(model, ids, y, keep, m, m_eff):
     keep: 1D array of prompt positions retained. Returns (nll_scalar, per_step_nll [m-1]).
     """
     lp = _decode_nll_masked(model, ids, y, np.asarray(keep), m)[0]
-    steps = torch.arange(m - 1, device=y.device)
-    per_step = -lp[steps, y[0, : m - 1]]
+    mm = lp.shape[0]                       # actual scored continuation length (may be < m)
+    if mm < 2:
+        # No scorable transition exists (generation stopped at EOS before the first
+        # step): NLL is undefined.  Report 0 with no steps instead of averaging an
+        # empty slice (which yielded NaN and poisoned every method row).
+        return 0.0, np.zeros(0, dtype=np.float32)
+    m_eff = min(int(m_eff), mm)
+    steps = torch.arange(mm - 1, device=y.device)
+    per_step = -lp[steps, y[0, : mm - 1]]
     # zero steps after m_eff (they come after reference EOS)
     per_step = per_step.clone()
-    if m_eff < m:
+    if m_eff < mm:
         per_step[m_eff - 1:] = 0.0
     n_valid = max(1, int(m_eff))
     return float(per_step[: n_valid - 1].mean()) if n_valid > 1 else float(per_step.mean()), \

@@ -229,6 +229,8 @@ def run_evict(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: s
     """
     N = ids.shape[1]
     dev = ids.device
+    m = min(m, y.shape[1])      # generation may stop at EOS before m tokens
+    m_eff = min(m_eff, m)
     S = torch.cat([ids, y], 1)                                  # [1, N+m]
     all_pos = torch.arange(N + m, device=dev)[None]             # [1, N+m]
     U = len(units)
@@ -269,6 +271,8 @@ def run_zero(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: st
     eviction's attention-masking). Reference protocol identical to the other schemes."""
     N = ids.shape[1]
     dev = ids.device
+    m = min(m, y.shape[1])      # generation may stop at EOS before m tokens
+    m_eff = min(m_eff, m)
     S = torch.cat([ids, y], 1)
     pos_all = torch.arange(N + m, device=dev)[None]
     emb = model.get_input_embeddings()(S)                       # [1, L, D]
@@ -301,6 +305,8 @@ def run_zero(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: st
 def run_remove(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: str = "kl"):
     N = ids.shape[1]
     dev = ids.device
+    m = min(m, y.shape[1])      # generation may stop at EOS before m tokens
+    m_eff = min(m_eff, m)
     S = torch.cat([ids, y], 1)
     pos_all = torch.arange(N + m, device=dev)
 
