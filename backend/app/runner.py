@@ -25,8 +25,18 @@ class ModelManager:
     _models: dict = {}
 
     @classmethod
+    def unload_all(cls):
+        cls._models.clear()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        return True
+
+    @classmethod
     def get(cls, model_id: str):
         if model_id not in cls._models:
+            # single-slot cache: loading a second 4B model alongside the first
+            # OOMs a 24 GB card alongside other users' vLLM processes
+            cls.unload_all()
             from transformers import AutoModelForCausalLM, AutoTokenizer
             tok = AutoTokenizer.from_pretrained(model_id)
             model = AutoModelForCausalLM.from_pretrained(

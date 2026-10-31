@@ -55,6 +55,13 @@ def status():
 def models(): return {"models": list_models()}
 
 
+@app.post("/api/models/unload")
+def unload_models():
+    from .runner import ModelManager
+    ModelManager.unload_all()
+    return {"ok": True, "unloaded": True}
+
+
 @app.get("/api/models/{model_id:path}/architecture")
 def architecture(model_id: str):
     return model_architecture(model_id)
