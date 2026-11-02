@@ -74,7 +74,7 @@ async function doEval() {
   </div>
 
   <div class="card">
-    <h3>ارزیابی واقعی روش‌ها روی مجموعهٔ محک</h3>
+    <h3>ارزیابی واقعی روش‌ها روی مجموعهٔ دادهٔ آزمون</h3>
     <div class="grid4">
       <label>مدل <select v-model="evalForm.model_id"><option v-for="m in models" :key="m.id" :value="m.id">{{ m.id }}</option></select></label>
       <label>تعداد نمونه <input type="number" v-model.number="evalForm.limit" /></label>
