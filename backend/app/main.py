@@ -568,14 +568,15 @@ def kv_method_meta():
     return {"meta": meta}
 
 
-# --- suite ---------------------------------------------------------------
+# --- test set (مجموعهٔ دادهٔ آزمون; formerly "suite") -----------------------
 class SuiteBuildBody(BaseModel):
     n: int = 100
     lengths: Optional[List[int]] = None
     include_real: bool = True
 
 
-@app.post("/api/suite/build")
+@app.post("/api/test-set/build")
+@app.post("/api/suite/build", include_in_schema=False)   # legacy alias
 def suite_build(body: SuiteBuildBody):
     try:
         return suite_mod.build_suite(max(10, min(int(body.n), 2000)),
@@ -584,7 +585,8 @@ def suite_build(body: SuiteBuildBody):
         raise HTTPException(500, f"suite build failed: {exc}")
 
 
-@app.get("/api/suite")
+@app.get("/api/test-set")
+@app.get("/api/suite", include_in_schema=False)   # legacy alias
 def suite_list(limit: int = 12):
     return suite_mod.list_suite(limit)
 
@@ -599,7 +601,8 @@ class SuiteRunBody(BaseModel):
     batch: int = 8
 
 
-@app.post("/api/suite/run")
+@app.post("/api/test-set/run")
+@app.post("/api/suite/run", include_in_schema=False)   # legacy alias
 def suite_run(body: SuiteRunBody):
     params = body.model_dump(exclude_none=True)
     if params.get("model_id") is None:

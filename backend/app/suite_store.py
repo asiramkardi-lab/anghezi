@@ -20,7 +20,11 @@ from . import config
 from .oracle import SINK, config_max_len, generate_ref, make_units, run_remove
 from .policies import attention_h2o_importance, nll_for_policy, policy_name_and_keep
 
-SUITE_PATH = config.RESULTS_DIR.parent / "data" / "suite.jsonl"
+_DATA_DIR = config.RESULTS_DIR.parent / "data"
+SUITE_PATH = _DATA_DIR / "test_set.jsonl"
+_LEGACY_SUITE_PATH = _DATA_DIR / "suite.jsonl"   # pre-rename fallback (2026-11-02)
+if not SUITE_PATH.exists() and _LEGACY_SUITE_PATH.exists():
+    SUITE_PATH = _LEGACY_SUITE_PATH
 SUITE_MAX_TOKENS = 4096          # oracle safety cap for suite records
 
 CITIES = ["Paris", "Lima", "Oslo", "Cairo", "Seoul", "Quito",

@@ -62,7 +62,7 @@ onMounted(async () => {
           <li><NuxtLink to="/oracle"><b>ایده ۶ (معیار مرجع بهینه + مقایسه)</b></NuxtLink> — همهٔ پارامترهای معیار مرجع بهینه، هر سه روش مداخله، و مقایسهٔ ΔNLL واقعی با روش‌های دیگر.</li>
           <li><NuxtLink to="/features"><b>وضعیت State (۵بُعدی)</b></NuxtLink> — بردار x_i = (α, ‖v‖₂, σ, H, pos) هر توکن + همبستگی‌ها با اهمیتِ معیار مرجع بهینه.</li>
           <li><NuxtLink to="/layers"><b>لایه‌ها و هدها</b></NuxtLink> — توجه دریافتی هر لایه/هد و گرم‌مپ ماتریس توجه واقعی.</li>
-          <li><NuxtLink to="/suite"><b>مجموعهٔ دادهٔ آزمون (Suite)</b></NuxtLink> — ساخت مجموعهٔ دادهٔ آزمون پیوست (synthetic + HF) و ارزیابی روش‌ها + نرخ بازیابی معیار.</li>
+          <li><NuxtLink to="/test-set"><b>مجموعهٔ دادهٔ آزمون (Benchmark Test Set)</b></NuxtLink> — ساخت مجموعهٔ دادهٔ آزمون پیوست (synthetic + HF) و ارزیابی روش‌ها + نرخ بازیابی معیار.</li>
           <li><NuxtLink to="/verify"><b>تأیید</b></NuxtLink> — sanity / multi-Y stability / cross-model با معیارهای واقعی.</li>
         </ol>
       </div>

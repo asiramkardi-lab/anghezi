@@ -14,7 +14,7 @@ const evalBusy = ref(false); const evalErr = ref(''); const evalRes = ref<any>(n
 async function doBuild() {
   buildBusy.value = true; buildErr.value = ''
   try {
-    buildRes.value = await post('/api/suite/build', {
+    buildRes.value = await post('/api/test-set/build', {
       n: build.n, include_real: build.include_real,
       lengths: build.lengths.split(',').map((s) => Number(s.trim())).filter(Boolean),
     })
@@ -22,14 +22,14 @@ async function doBuild() {
   } catch (e: any) { buildErr.value = e.message || String(e) } finally { buildBusy.value = false }
 }
 async function refresh() {
-  try { suiteInfo.value = await get('/api/suite') } catch {}
+  try { suiteInfo.value = await get('/api/test-set') } catch {}
 }
 onMounted(refresh)
 
 async function doEval() {
   evalBusy.value = true; evalErr.value = ''
   try {
-    const { result } = await run<any>('/api/suite/run', { ...evalForm })
+    const { result } = await run<any>('/api/test-set/run', { ...evalForm })
     evalRes.value = result
   } catch (e: any) { evalErr.value = e.message || String(e) } finally { evalBusy.value = false }
 }
@@ -60,7 +60,7 @@ async function doEval() {
       <h3>وضعیت مجموعهٔ دادهٔ آزمون</h3>
       <div v-if="!suiteInfo?.exists" class="muted">هنوز ساخته نشده است.</div>
       <template v-else>
-        <p><b>{{ suiteInfo.records }}</b> رکورد در <span class="mono">data/suite.jsonl</span></p>
+        <p><b>{{ suiteInfo.records }}</b> رکورد در <span class="mono">data/test_set.jsonl</span></p>
         <div class="cats">
           <span v-for="(c, k) in suiteInfo.categories" :key="k" class="pill">{{ k }}: {{ c }}</span>
         </div>
