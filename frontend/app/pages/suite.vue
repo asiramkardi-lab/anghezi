@@ -36,20 +36,20 @@ async function doEval() {
 </script>
 
 <template>
-  <h1 class="tip" title="مجموعهٔ محک (Benchmark Suite): مجموعهٔ استانداردِ ترکیبی از سناریوهای سنجش (synthetic NIAH / بازیابی-دقیق + دیتاست‌های واقعی HF) که سیاست‌های نگهداشت KV روی آن به‌صورت کمی ارزیابی می‌شوند; بر پایهٔ پیوست ۱-suite_build.py.">تب ۵ — ساخت مجموعهٔ محک (Suite) و ارزیابی روش‌ها روی آن</h1>
-  <p class="muted">ساخت مجموعهٔ محک ترکیبی: <b>synthetic NIAH / KV-retrieval</b> با
+  <h1 class="tip" title="مجموعهٔ دادهٔ آزمون (Benchmark Suite): مجموعهٔ استانداردِ ترکیبی از سناریوهای سنجش (synthetic NIAH / بازیابی-دقیق + دیتاست‌های واقعی HF) که سیاست‌های نگهداشت KV روی آن به‌صورت کمی ارزیابی می‌شوند; بر پایهٔ پیوست ۱-suite_build.py.">تب ۵ — ساخت مجموعهٔ دادهٔ آزمون (Suite) و ارزیابی روش‌ها روی آن</h1>
+  <p class="muted">ساخت مجموعهٔ دادهٔ آزمون ترکیبی: <b>synthetic NIAH / KV-retrieval</b> با
     <span class="tip" title="بازهٔ معیار (Evidence Span): پارهٔ دقیقِ شناخته‌شده‌ای که در متن ورودی جاسازی می‌شود؛ توکن‌هایِ هم‌پوشان با آن، مبنایِ سنجشِ «نرخ بازیابی معیار (Evidence Recall)» هستند — شاخصِ اعتبارِ معیار مرجع بهینه/سیاست‌ها.">بازهٔ معیارِ دقیقِ شناخته‌شده</span> (شواهدِ واقعی برای سنجشِ نرخ بازیابی معیار) +
     بارگذارهای واقعی HF (پرسش کوتاه، CoT ریاضی، MCQ، کد، چندنفره، چندسندی) — سپس معیار مرجع بهینه و همهٔ سیاست‌ها روی رکوردها اجرا می‌شوند.</p>
 
   <div class="grid2">
     <div class="card">
-      <h3>ساخت سوییت</h3>
+      <h3>ساخت مجموعهٔ دادهٔ آزمون</h3>
       <div class="row2">
         <label>تعداد کل <input type="number" v-model.number="build.n" /></label>
         <label>طول‌های synthetic <input v-model="build.lengths" /></label>
       </div>
       <label class="chk"><input type="checkbox" v-model="build.include_real" /> شامل دیتاست‌های واقعی HF (دانلود ممکن است طول بکشد)</label><br />
-      <button class="btn" :disabled="buildBusy" @click="doBuild">{{ buildBusy ? 'در حال ساخت…' : '⚙ ساخت سوییت' }}</button>
+      <button class="btn" :disabled="buildBusy" @click="doBuild">{{ buildBusy ? 'در حال ساخت…' : '⚙ ساخت مجموعهٔ دادهٔ آزمون' }}</button>
       <div v-if="buildRes" class="small">
         <p class="good">محل: <span class="mono">{{ buildRes.out }}</span> — <b>{{ buildRes.records }}</b> رکورد</p>
         <p class="muted">توزیع: <span class="mono">{{ JSON.stringify(buildRes.counts) }}</span></p>
@@ -57,7 +57,7 @@ async function doEval() {
       </div>
     </div>
     <div class="card">
-      <h3>وضعیت سوییت</h3>
+      <h3>وضعیت مجموعهٔ دادهٔ آزمون</h3>
       <div v-if="!suiteInfo?.exists" class="muted">هنوز ساخته نشده است.</div>
       <template v-else>
         <p><b>{{ suiteInfo.records }}</b> رکورد در <span class="mono">data/suite.jsonl</span></p>

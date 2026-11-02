@@ -21,7 +21,7 @@ const groups: Group[] = [
       { to: '/oracle', label: '۲ · ایده ۶ (معیار مرجع بهینه + مقایسه)', icon: '◎', short: '۲ · ایده ۶' },
       { to: '/features', label: '۳ · وضعیت State (۵بُعدی)', icon: '◐', short: '۳ · وضعیت State' },
       { to: '/layers', label: '۴ · لایه‌ها و هدها', icon: '▤', short: '۴ · لایه‌ها و هدها' },
-      { to: '/suite', label: '۵ · مجموعهٔ محک (Suite)', icon: '☰', short: '۵ · Suite' },
+      { to: '/suite', label: '۵ · مجموعهٔ دادهٔ آزمون', icon: '☰', short: '۵ · آزمون' },
       { to: '/verify', label: '۶ · تأیید (Verification)', icon: '✔', short: '۶ · تأیید' },
     ],
   },
