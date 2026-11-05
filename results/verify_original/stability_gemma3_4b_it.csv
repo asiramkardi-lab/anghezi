@@ -1,5 +1,7 @@
 idx,N,category,m_eff_greedy,m_eff_sampled,m_eff_gold,spearman_greedy_sampled,jaccard_greedy_sampled,spearman_greedy_gold,jaccard_greedy_gold,spearman_sampled_gold,jaccard_sampled_gold
 318,3885,synth_niah,9,9,9,1.0,1.0,1.0,1.0,1.0,1.0
+323,9246,synth_kv,13,13,13,0.9999999999999998,1.0,0.9999999999999998,1.0,0.9999999999999998,1.0
 336,1025,synth_niah,9,9,9,1.0,1.0,1.0,1.0,1.0,1.0
 304,1030,synth_niah,9,9,9,1.0,1.0,1.0,1.0,1.0,1.0
 302,3903,synth_niah,9,9,9,1.0,1.0,1.0,1.0,1.0,1.0
+303,9234,synth_kv,11,11,11,0.9999999999999998,1.0,0.6019855964636088,0.43623639191290825,0.6019855964636088,0.43623639191290825
