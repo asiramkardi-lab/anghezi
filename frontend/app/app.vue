@@ -48,6 +48,7 @@ const groups: Group[] = [
   {
     title: 'مستندات',
     items: [
+      { to: '/report', label: 'گزارشِ یکپارچۀ آزمایش‌ها', icon: '📑', short: 'گزارشِ آزمایش‌ها' },
       { to: '/findings', label: 'یافته‌ها و پروپوزال', icon: '✚', short: 'یافته‌ها' },
       { to: '/proposal', label: 'استودیوی پروپوزال', icon: '🎓', short: 'پروپوزال' },
       { to: '/imozuru', label: 'Imozuru (منابع)', icon: '❋', short: 'Imozuru' },

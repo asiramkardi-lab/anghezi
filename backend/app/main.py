@@ -414,6 +414,14 @@ def learned_model_delete(model_id: str):
     except ValueError as e:
         raise HTTPException(404, str(e))
 
+@app.get("/api/experiments-report")
+def experiments_report():
+    md = report.experiments_report_md()
+    if md is None:
+        raise HTTPException(404, "EXPERIMENTS_REPORT.md not found")
+    return PlainTextResponse(md, media_type="text/markdown; charset=utf-8")
+
+
 @app.get("/api/proposal")
 def proposal():
     return PlainTextResponse(report.proposal_draft({}), media_type="text/markdown")

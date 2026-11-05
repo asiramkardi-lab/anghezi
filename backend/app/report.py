@@ -20,6 +20,16 @@ POLICY_LABELS = {
     "random": "تصادفی",
 }
 
+EXPERIMENTS_REPORT_PATH = config.RESULTS_DIR.parent / "EXPERIMENTS_REPORT.md"
+
+
+def experiments_report_md() -> Optional[str]:
+    """Return the consolidated experiment report (Markdown) from the repo root, or None."""
+    try:
+        return EXPERIMENTS_REPORT_PATH.read_text(encoding="utf-8")
+    except OSError:
+        return None
+
 
 def load_done_oracle_results() -> List[dict]:
     out = []
