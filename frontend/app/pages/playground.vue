@@ -78,7 +78,7 @@ function maxImp() { return Math.max(1, ...(res.value?.imp_raw?.slice(0, 80) || [
       <div class="row2">
         <label>متریک
         <select v-model="form.metric"><option value="kl">KL</option><option value="reverse_kl">Reverse-KL</option><option value="jsd">JSD</option></select></label>
-        <label class="tip" title="روش مداخله (Intervention scheme): نحوهٔ اعمالِ بردارِ اهمیت روی حافظهٔ KV — حذف (evict)، صفرکردن (remove) یا حذفِ مشارکت (zero).">روش مداخله
+        <label class="tip" title="روش مداخله (Intervention scheme): معیارِ مرجع و پیش‌فرضِ ایده remove است — حذفِ فیزیکیِ توکن از ورودی با حفظِ جایگاه‌ها. دو گزینهٔ دیگر فقط تغییرِ کنترل‌شده (ablation)‌اند: evict = ماسک‌کردنِ توکن در حافظۀ KV (توکن در حافظه می‌ماند ولی توجه آن را نمی‌بیند؛ معادلِ سرویسِ واقعی) و zero = صفرکردنِ بردارِ ورودی (توکن و جایگاه می‌مانند، معنا پاک می‌شود).">روش مداخله
         <select v-model="form.scheme"><option value="both">evict + remove</option><option value="evict">evict</option><option value="remove">remove</option><option value="zero">zero-out</option><option value="all3">هر سه</option></select></label>
       </div>
       <div class="row2">

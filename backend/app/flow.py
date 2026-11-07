@@ -5,7 +5,7 @@ Every number is measured on the real model:
                       forward to capture the REAL top-k candidate distribution at
                       every generation step.
   Step 2 (ablate):    run_remove with per-token units (canonical leave-one-out) -> the real
-                      D[i,k] matrix; imp_i = sum_k KL[ref || evict_i] (Future-KL).
+                      D[i,k] matrix; imp_i = sum_k KL[p_ref,k || p_(-i),k] (Future-KL).
   Step 3 (important): top-K by imp (+ sinks), on the user-text tokens.
 """
 from __future__ import annotations
