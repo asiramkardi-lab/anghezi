@@ -134,6 +134,19 @@ def keep_mask_arr(N: int, keep) -> np.ndarray:
 
 
 # --------------------------------------------------------------------------- per-layer ctx
+def _head_dim_of(model) -> int:
+    """Head dim from config; needed for the zero-filled proxy K/Q so key-based
+    methods (palu/kivi/quest/...) see the real geometry instead of D=0."""
+    cfg = getattr(model, "config", None)
+    hd = getattr(cfg, "head_dim", None) if cfg is not None else None
+    if not hd and cfg is not None:
+        hs = getattr(cfg, "hidden_size", None)
+        nh = getattr(cfg, "num_attention_heads", None)
+        if hs and nh:
+            hd = int(hs) // int(nh)
+    return int(hd or 64)
+
+
 def _build_ctx(seq_len, num_heads, head_dim, attn, q, k, budget, li, num_layers,
                sink_tokens, observation_window, aux=None):
     from .kv_methods.base import LayerContext
@@ -192,11 +205,12 @@ def global_importance_map(model, ids, attentions, method: str, N: int,
 
     logN = float(np.log(max(2, N)))
     layers_out = []
+    proxy_hd = _head_dim_of(model)
     for li in range(n_layers):
         attn = _attn_to_numpy(attentions[li])           # (H, S, S)
         Hh, Sq, _Sk = attn.shape
         q, k = qk[li] if qk[li] is not None else (None, None)
-        ctx = _build_ctx(Sq, Hh, 0, attn, q, k,
+        ctx = _build_ctx(Sq, Hh, proxy_hd, attn, q, k,
                          budget, li, n_layers, sink_tokens, observation_window)
         sel = meth.select_keep_mask(ctx)
 
@@ -290,6 +304,7 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
 
     dev = ids.device
     attentions, qk, kq_source = capture_model_state(model, ids)
+    proxy_hd = _head_dim_of(model)
     n_layers = len(attentions)
     if max_layers:
         n_layers = min(n_layers, int(max_layers))
@@ -326,7 +341,7 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
                 # SpecAttn's draft-model surrogate: a shallower layer's attention
                 # (the paper maps draft->verifier layers by KL similarity).
                 aux = {"attn_draft": _attn_to_numpy(attentions[max(0, li // 2)])}
-            ctx = _build_ctx(N, attn.shape[0], 0, attn, q, k,
+            ctx = _build_ctx(N, attn.shape[0], proxy_hd, attn, q, k,
                              budget_m, li, n_layers, sink_m, window_m, aux=aux)
             sel = meth.select_keep_mask(ctx)
             mask = np.asarray(sel.keep_mask, dtype=bool)
