@@ -1,0 +1,6577 @@
+{
+  "generated_utc": "auto",
+  "suite_new": {
+    "path": "/home/arahnema/sources/dr/futurekl/data/test_set_wide.jsonl",
+    "n_items": 396,
+    "categories": [
+      "math_cot",
+      "mcq",
+      "multi_turn",
+      "qa_multidoc",
+      "qa_short",
+      "synth_kv",
+      "synth_niah"
+    ]
+  },
+  "suite_old": {
+    "path": "/home/arahnema/sources/dr/old/newSunnet/newSunnet_verify/suite.jsonl",
+    "n_items": 350,
+    "categories": [
+      "chat_multiturn",
+      "code",
+      "math_hard_think",
+      "mcq_hard",
+      "qa_multidoc",
+      "qa_short",
+      "synth_kv",
+      "synth_niah"
+    ]
+  },
+  "citations": {
+    "trivia_qa": "Joshi et al., TriviaQA: A Large Scale Distantly Supervised Challenge Dataset, EMNLP 2017. HF: mandarjoshi/trivia_qa (rc/validation)",
+    "gsm8k": "Cobbe et al., Training Verifiers to Solve Math Word Problems, arXiv:2110.14168. HF: openai/gsm8k (main/test)",
+    "mmlu_pro": "Wang et al., MMLU-Pro: A More Robust and Multi-Domain Benchmark for LLM Evaluation, NeurIPS 2024 D&B. HF: TIGER-Lab/MMLU-Pro (test)",
+    "hotpot_qa": "Yang et al., HotpotQA: A Dataset for Diverse, Explainable Multi-hop QA, EMNLP 2018. HF: hotpotqa/hotpot_qa (distractor/validation)",
+    "ultrachat": "Ding et al., UltraChat: The Automatic Data Pipeline for Large-scale Chat-Based Language Models, EMNLP 2023. HF: HuggingFaceH4/ultrachat_200k (test_sft)",
+    "openbookqa": "Mihaylov et al., SUITE: A Socratic Style Reading Comprehension Dataset with Answers, EMNLP 2018. HF: allenai/openbookqa (main/test) — job C/E raw row",
+    "synth_niah": "Needle-in-a-Haystack protocol (Kamradt needle benchmark; cf. RULER, NVIDIA arXiv:2404.06654): synthetic long context with embedded fact; ground truth = planted needle, fully controlled.",
+    "synth_kv": "Synthetic key-value recall set (cf. 'LLM needs context learning' KV-retrieval tasks): planted key->value pairs in filler text; ground truth = planted values."
+  },
+  "extra_sources": {
+    "job_C_mismatch": "allenai/openbookqa main/test row_idx=7 (raw dataset row, cited by split+index)",
+    "job_E_insights": "allenai/openbookqa main/test row_idx=7",
+    "job_E1_flow": "handcrafted repeated-sentence prompt with planted needle 'Canberra' (documented verbatim in driver.py)"
+  },
+  "items_new": [
+    {
+      "idx": 0,
+      "category": "synth_niah",
+      "prompt_sha16": "1a8ac6b0be63b450",
+      "gold": "9876272",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.237
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 1,
+      "category": "synth_kv",
+      "prompt_sha16": "e393def4b4cb7187",
+      "gold": "ee9938bbb09b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 2,
+      "category": "synth_niah",
+      "prompt_sha16": "2258f4a23d8be901",
+      "gold": "6787737",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.744
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 3,
+      "category": "synth_kv",
+      "prompt_sha16": "04bfa1c21847cc8f",
+      "gold": "f24fabc754f3",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 4,
+      "category": "synth_niah",
+      "prompt_sha16": "37b492385247075d",
+      "gold": "1194623",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.228
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 5,
+      "category": "synth_kv",
+      "prompt_sha16": "63bd25da7afeb1b0",
+      "gold": "49a92811dfdd",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 6,
+      "category": "synth_niah",
+      "prompt_sha16": "631831c0dc6e05f4",
+      "gold": "7790735",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.388
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 7,
+      "category": "synth_kv",
+      "prompt_sha16": "ec5e2ab690ae4b83",
+      "gold": "4d5e70622450",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 8,
+      "category": "synth_niah",
+      "prompt_sha16": "458b7569716961f4",
+      "gold": "3675234",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.588
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 9,
+      "category": "synth_kv",
+      "prompt_sha16": "469795b928beef4c",
+      "gold": "72d6498cbd40",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 10,
+      "category": "synth_niah",
+      "prompt_sha16": "2748f05d4d993038",
+      "gold": "2368617",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.032
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 11,
+      "category": "synth_kv",
+      "prompt_sha16": "0f2d64445eee13a4",
+      "gold": "0df8eb0a8f67",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 12,
+      "category": "synth_niah",
+      "prompt_sha16": "f173fa0e1c4dc33e",
+      "gold": "4769489",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.25
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 13,
+      "category": "synth_kv",
+      "prompt_sha16": "f567f16f9a6b091a",
+      "gold": "2b3a8bcd5653",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 14,
+      "category": "synth_niah",
+      "prompt_sha16": "0e1541c12d9ef26d",
+      "gold": "7440746",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.421
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 15,
+      "category": "synth_kv",
+      "prompt_sha16": "a41816ece365b09a",
+      "gold": "4df383208c54",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 16,
+      "category": "synth_niah",
+      "prompt_sha16": "bb6beca73de2870c",
+      "gold": "8864682",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.847
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 17,
+      "category": "synth_kv",
+      "prompt_sha16": "1a473a32a86d63f4",
+      "gold": "e9bcf879689b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 18,
+      "category": "synth_niah",
+      "prompt_sha16": "8347e02002319854",
+      "gold": "4841559",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.906
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 19,
+      "category": "synth_kv",
+      "prompt_sha16": "16fcb416483f322a",
+      "gold": "b66269473290",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 20,
+      "category": "synth_niah",
+      "prompt_sha16": "26f326250887b05c",
+      "gold": "2829049",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.603
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 21,
+      "category": "synth_kv",
+      "prompt_sha16": "e708a0b1bc791eca",
+      "gold": "c6af9e63e7b6",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 22,
+      "category": "synth_niah",
+      "prompt_sha16": "804ddcc31b321f72",
+      "gold": "4078091",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.07
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 23,
+      "category": "synth_kv",
+      "prompt_sha16": "f35b6ce12d36e8cc",
+      "gold": "119ff795ec3a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 24,
+      "category": "synth_niah",
+      "prompt_sha16": "9d0b9c38cd42f788",
+      "gold": "6071591",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.684
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 25,
+      "category": "synth_kv",
+      "prompt_sha16": "631bb42e5896cc33",
+      "gold": "1fa439c23182",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 26,
+      "category": "synth_niah",
+      "prompt_sha16": "35b81a7e02ece846",
+      "gold": "5325254",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.239
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 27,
+      "category": "synth_kv",
+      "prompt_sha16": "bf2ef29e85a0e84f",
+      "gold": "3a22e7c9b581",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 28,
+      "category": "synth_niah",
+      "prompt_sha16": "740bab3b2e5d66d6",
+      "gold": "9089484",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.552
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 29,
+      "category": "synth_kv",
+      "prompt_sha16": "864fb6794d25a16d",
+      "gold": "800905bf9268",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 30,
+      "category": "synth_niah",
+      "prompt_sha16": "f4f2cbb3c77a7e3e",
+      "gold": "4191924",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.035
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 31,
+      "category": "synth_kv",
+      "prompt_sha16": "2d4e8bab79c26ec3",
+      "gold": "2e7e9a59ca06",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 32,
+      "category": "synth_niah",
+      "prompt_sha16": "734730c0794b7c6c",
+      "gold": "8140262",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.614
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 33,
+      "category": "synth_kv",
+      "prompt_sha16": "9686380fdb5ad366",
+      "gold": "33fa816f2c8a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 34,
+      "category": "synth_niah",
+      "prompt_sha16": "df105fc8ad7d098f",
+      "gold": "5175827",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.295
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 35,
+      "category": "synth_kv",
+      "prompt_sha16": "eb905235807e6645",
+      "gold": "d6851f3d0b83",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 36,
+      "category": "synth_niah",
+      "prompt_sha16": "e97f0b9c6d42a6f3",
+      "gold": "1407273",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.441
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 37,
+      "category": "synth_kv",
+      "prompt_sha16": "b1db5d1aa754dd50",
+      "gold": "8f9288e94a87",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 38,
+      "category": "synth_niah",
+      "prompt_sha16": "c3106d53e70e2dad",
+      "gold": "9611318",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.225
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 39,
+      "category": "synth_kv",
+      "prompt_sha16": "43c7ce1611af6341",
+      "gold": "ffaefa81fb40",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 40,
+      "category": "synth_niah",
+      "prompt_sha16": "56473b1eaadaec6b",
+      "gold": "9628380",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.104
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 41,
+      "category": "synth_kv",
+      "prompt_sha16": "c5381c31cda30e4b",
+      "gold": "f930f884479a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 42,
+      "category": "synth_niah",
+      "prompt_sha16": "471027dedf95d95b",
+      "gold": "5269767",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.918
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 43,
+      "category": "synth_kv",
+      "prompt_sha16": "eddf6ad7ab276bea",
+      "gold": "d69756f20bb1",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 44,
+      "category": "synth_niah",
+      "prompt_sha16": "b7c6741de96a08e1",
+      "gold": "3066523",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.087
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 45,
+      "category": "synth_kv",
+      "prompt_sha16": "84cf278a9e0dcb7d",
+      "gold": "75889cd67d8d",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 46,
+      "category": "synth_niah",
+      "prompt_sha16": "8cd14abe71a1b618",
+      "gold": "7704807",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.37
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 47,
+      "category": "synth_kv",
+      "prompt_sha16": "654cd95349f5f3d0",
+      "gold": "44bed35762e8",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 48,
+      "category": "synth_niah",
+      "prompt_sha16": "b3eb8b45c5496711",
+      "gold": "6689254",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.871
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 49,
+      "category": "synth_kv",
+      "prompt_sha16": "1bae7854d8d3a5d5",
+      "gold": "fb6668371542",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 50,
+      "category": "synth_niah",
+      "prompt_sha16": "084d3779d2581d07",
+      "gold": "1105222",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.998
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 51,
+      "category": "synth_kv",
+      "prompt_sha16": "1df9c482acfdcca7",
+      "gold": "9be7995d7ffe",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 52,
+      "category": "synth_niah",
+      "prompt_sha16": "bcc5e5bf0509d83c",
+      "gold": "9287327",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.757
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 53,
+      "category": "synth_kv",
+      "prompt_sha16": "7afbe04ac9887320",
+      "gold": "9f79619c8b25",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 54,
+      "category": "synth_niah",
+      "prompt_sha16": "055e8945c084e7ac",
+      "gold": "1370456",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.859
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 55,
+      "category": "synth_kv",
+      "prompt_sha16": "31617b9f86c284e6",
+      "gold": "21babb756ead",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 56,
+      "category": "synth_niah",
+      "prompt_sha16": "9cfa62af8e563d84",
+      "gold": "1960092",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.345
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 57,
+      "category": "synth_kv",
+      "prompt_sha16": "9c78544b331a878b",
+      "gold": "e2dfcc88fbad",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 58,
+      "category": "synth_niah",
+      "prompt_sha16": "03a1bba6d3e645dd",
+      "gold": "8600119",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.717
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 59,
+      "category": "synth_kv",
+      "prompt_sha16": "48d418bb849dcc15",
+      "gold": "773971e1341c",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 60,
+      "category": "synth_niah",
+      "prompt_sha16": "a15ced027aac4b43",
+      "gold": "1348267",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.697
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 61,
+      "category": "synth_kv",
+      "prompt_sha16": "d4c0346bc9481d87",
+      "gold": "dd618a3b5aea",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 62,
+      "category": "synth_niah",
+      "prompt_sha16": "f3905b61cd6a318c",
+      "gold": "5370531",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.346
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 63,
+      "category": "synth_kv",
+      "prompt_sha16": "628dc20d3e14fd57",
+      "gold": "73952fd0649f",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 64,
+      "category": "synth_niah",
+      "prompt_sha16": "7436d840ea6da4e3",
+      "gold": "7683659",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.314
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 65,
+      "category": "synth_kv",
+      "prompt_sha16": "02e62ed9290bb384",
+      "gold": "4a29d5e620bc",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 66,
+      "category": "synth_niah",
+      "prompt_sha16": "185a3a671386b750",
+      "gold": "4901252",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.618
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 67,
+      "category": "synth_kv",
+      "prompt_sha16": "aa6ba97549e57170",
+      "gold": "5b1a037dbfaa",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 68,
+      "category": "synth_niah",
+      "prompt_sha16": "e36cfcb6db04e98c",
+      "gold": "3564996",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.855
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 69,
+      "category": "synth_kv",
+      "prompt_sha16": "8b48e7f272b2d8fd",
+      "gold": "64daa15405ea",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 70,
+      "category": "synth_niah",
+      "prompt_sha16": "fbf62d77d71487a0",
+      "gold": "8802075",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.406
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 71,
+      "category": "synth_kv",
+      "prompt_sha16": "615702fff7ef3575",
+      "gold": "1e71a65d95ec",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 72,
+      "category": "synth_niah",
+      "prompt_sha16": "b0019b09fc48ba04",
+      "gold": "9231778",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.87
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 73,
+      "category": "synth_kv",
+      "prompt_sha16": "b448c36de9c2e027",
+      "gold": "e2ec4ae9664f",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 74,
+      "category": "synth_niah",
+      "prompt_sha16": "71eae75f0aa3eb9c",
+      "gold": "2229060",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.037
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 75,
+      "category": "synth_kv",
+      "prompt_sha16": "acbccff90fbda86c",
+      "gold": "81a6bee775a5",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 76,
+      "category": "synth_niah",
+      "prompt_sha16": "7603757259582f4c",
+      "gold": "6737804",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.046
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 77,
+      "category": "synth_kv",
+      "prompt_sha16": "335d926fde76e4c6",
+      "gold": "b46dbb92bc71",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 78,
+      "category": "synth_niah",
+      "prompt_sha16": "1a5a818195d18ca2",
+      "gold": "5822321",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.301
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 79,
+      "category": "synth_kv",
+      "prompt_sha16": "03cc7da9ea1440cc",
+      "gold": "926704ba3f26",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 80,
+      "category": "synth_niah",
+      "prompt_sha16": "cd5e6a24edb2b161",
+      "gold": "2823191",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.39
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 81,
+      "category": "synth_kv",
+      "prompt_sha16": "6d05bf693e45d4f6",
+      "gold": "973d9522722a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 82,
+      "category": "synth_niah",
+      "prompt_sha16": "6bbaa3874bc0a2b7",
+      "gold": "3669639",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.135
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 83,
+      "category": "synth_kv",
+      "prompt_sha16": "8cc06894eed68cf0",
+      "gold": "6c9003f4923a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 84,
+      "category": "synth_niah",
+      "prompt_sha16": "31d14fa288beaee1",
+      "gold": "6149220",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.514
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 85,
+      "category": "synth_kv",
+      "prompt_sha16": "810be49db7bdcead",
+      "gold": "e48ceea707d0",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 86,
+      "category": "synth_niah",
+      "prompt_sha16": "f251c986a32e0183",
+      "gold": "7131320",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.44
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 87,
+      "category": "synth_kv",
+      "prompt_sha16": "122da023fde68650",
+      "gold": "240edea3df12",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 88,
+      "category": "synth_niah",
+      "prompt_sha16": "738f4e2798fa698f",
+      "gold": "5584543",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.957
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 89,
+      "category": "synth_kv",
+      "prompt_sha16": "6b983a696982a6ea",
+      "gold": "3bc2a5cce8cf",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 90,
+      "category": "synth_niah",
+      "prompt_sha16": "1d41e84d45b63f3a",
+      "gold": "7820707",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.697
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 91,
+      "category": "synth_kv",
+      "prompt_sha16": "aff441f87c54df78",
+      "gold": "3ff5349dd86f",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 92,
+      "category": "synth_niah",
+      "prompt_sha16": "ee2fbc539189ab7e",
+      "gold": "4767628",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.205
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 93,
+      "category": "synth_kv",
+      "prompt_sha16": "b856e8313eea2f6c",
+      "gold": "72e71241e449",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 94,
+      "category": "synth_niah",
+      "prompt_sha16": "138857f95470f0db",
+      "gold": "5090448",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.927
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 95,
+      "category": "synth_kv",
+      "prompt_sha16": "107596137876a21f",
+      "gold": "b5df9ac7d20b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 96,
+      "category": "synth_niah",
+      "prompt_sha16": "9444808a1d9a6e4b",
+      "gold": "2670360",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.828
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 97,
+      "category": "synth_kv",
+      "prompt_sha16": "e82c266ae6fb8679",
+      "gold": "5272597735e5",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 98,
+      "category": "synth_niah",
+      "prompt_sha16": "a3c63814cc49c097",
+      "gold": "2577379",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.448
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 99,
+      "category": "synth_kv",
+      "prompt_sha16": "d46e4e1e4bcf7748",
+      "gold": "ccf3618bcb69",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 100,
+      "category": "synth_niah",
+      "prompt_sha16": "67144d39ba9bb004",
+      "gold": "7746314",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.59
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 101,
+      "category": "synth_kv",
+      "prompt_sha16": "05a7213cd9b9925f",
+      "gold": "f23770a1d25f",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 102,
+      "category": "synth_niah",
+      "prompt_sha16": "15e355ed5538342e",
+      "gold": "3526945",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.038
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 103,
+      "category": "synth_kv",
+      "prompt_sha16": "babc92f958d8f0e4",
+      "gold": "969d0537c82e",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 104,
+      "category": "synth_niah",
+      "prompt_sha16": "3324908091a417e1",
+      "gold": "9283618",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.026
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 105,
+      "category": "synth_kv",
+      "prompt_sha16": "bf88a2d3925af988",
+      "gold": "586d078255e9",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 106,
+      "category": "synth_niah",
+      "prompt_sha16": "4ddacbafc97abb7a",
+      "gold": "1128001",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.328
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 107,
+      "category": "synth_kv",
+      "prompt_sha16": "8ac5e94a7924bb17",
+      "gold": "d37b5b6003da",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 108,
+      "category": "synth_niah",
+      "prompt_sha16": "153eded50f73e974",
+      "gold": "3604760",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.223
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 109,
+      "category": "synth_kv",
+      "prompt_sha16": "62f661fa7cf2e5b3",
+      "gold": "dcf654a29d1e",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 110,
+      "category": "synth_niah",
+      "prompt_sha16": "08c9bb5c5198a500",
+      "gold": "5473478",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.469
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 111,
+      "category": "synth_kv",
+      "prompt_sha16": "5c640f4cd8ffce0c",
+      "gold": "0d52190346a0",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 112,
+      "category": "synth_niah",
+      "prompt_sha16": "1f2c872d2fa87981",
+      "gold": "4125671",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.661
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 113,
+      "category": "synth_kv",
+      "prompt_sha16": "e3e8edd7373a1fad",
+      "gold": "7a5c5ebc32cb",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 114,
+      "category": "synth_niah",
+      "prompt_sha16": "cf140835923883ee",
+      "gold": "6022471",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.664
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 115,
+      "category": "synth_kv",
+      "prompt_sha16": "8f079489fd404e47",
+      "gold": "dbe473f94ee3",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 116,
+      "category": "synth_niah",
+      "prompt_sha16": "979ef9f077ba073b",
+      "gold": "7144299",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.123
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 117,
+      "category": "synth_kv",
+      "prompt_sha16": "f1ff13a71e5056ea",
+      "gold": "86d8b2018a49",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 118,
+      "category": "synth_niah",
+      "prompt_sha16": "5e9768e23d86e716",
+      "gold": "9341356",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.613
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 119,
+      "category": "synth_kv",
+      "prompt_sha16": "3e2b8b16c7f14f12",
+      "gold": "2ac3bd3a404c",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 120,
+      "category": "synth_niah",
+      "prompt_sha16": "03bad5db9afcba55",
+      "gold": "7875819",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.314
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 121,
+      "category": "synth_kv",
+      "prompt_sha16": "2a75852b88b6eca6",
+      "gold": "20d6522400b4",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 122,
+      "category": "synth_niah",
+      "prompt_sha16": "978192f2a483244a",
+      "gold": "9208207",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.66
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 123,
+      "category": "synth_kv",
+      "prompt_sha16": "9ba87aad12a674c4",
+      "gold": "e3477642bf52",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 124,
+      "category": "synth_niah",
+      "prompt_sha16": "3f222adc29d4c310",
+      "gold": "4288256",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.002
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 125,
+      "category": "synth_kv",
+      "prompt_sha16": "ba5a46bfe048f9e2",
+      "gold": "b977d2c86875",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 126,
+      "category": "synth_niah",
+      "prompt_sha16": "a6b4510c1271b327",
+      "gold": "8531986",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.053
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 127,
+      "category": "synth_kv",
+      "prompt_sha16": "08c6509526677d67",
+      "gold": "8948d8d10db0",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 128,
+      "category": "synth_niah",
+      "prompt_sha16": "20524c3478a41296",
+      "gold": "9473587",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.208
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 129,
+      "category": "synth_kv",
+      "prompt_sha16": "cdfa69fc08af07e2",
+      "gold": "d549310faca1",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 130,
+      "category": "synth_niah",
+      "prompt_sha16": "e64d10a6e58f3c1b",
+      "gold": "7541569",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.535
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 131,
+      "category": "synth_kv",
+      "prompt_sha16": "185db6fcc1ad88c7",
+      "gold": "57323e5cbf72",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 132,
+      "category": "synth_niah",
+      "prompt_sha16": "2fd4f113998f15da",
+      "gold": "3460895",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.29
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 133,
+      "category": "synth_kv",
+      "prompt_sha16": "f46352ae662e8f38",
+      "gold": "58ea8d6bc9e4",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 134,
+      "category": "synth_niah",
+      "prompt_sha16": "8592b5d3563481b7",
+      "gold": "9415611",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.682
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 135,
+      "category": "synth_kv",
+      "prompt_sha16": "12c6c081d389cfde",
+      "gold": "7e974a28c295",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 136,
+      "category": "synth_niah",
+      "prompt_sha16": "376dea615b58f564",
+      "gold": "6568075",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.245
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 137,
+      "category": "synth_kv",
+      "prompt_sha16": "8bdcede8872d9cce",
+      "gold": "54e65ddb26b7",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 138,
+      "category": "synth_niah",
+      "prompt_sha16": "610a6e55054f4765",
+      "gold": "9959783",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.423
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 139,
+      "category": "synth_kv",
+      "prompt_sha16": "4d69cc23f529c72e",
+      "gold": "a7e3d251395d",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 140,
+      "category": "synth_niah",
+      "prompt_sha16": "9c1212c35e71f4c5",
+      "gold": "8036440",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.352
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 141,
+      "category": "synth_kv",
+      "prompt_sha16": "feec8ea0130e9035",
+      "gold": "824c9a79d395",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 142,
+      "category": "synth_niah",
+      "prompt_sha16": "6cba85cdfcb25e42",
+      "gold": "4966537",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.97
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 143,
+      "category": "synth_kv",
+      "prompt_sha16": "ea5b837b8bab14cc",
+      "gold": "4238d504df8e",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 144,
+      "category": "synth_niah",
+      "prompt_sha16": "4d11e6ba53440f34",
+      "gold": "5281879",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.843
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 145,
+      "category": "synth_kv",
+      "prompt_sha16": "b13a64b2a8c81a18",
+      "gold": "f511dedfde05",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 146,
+      "category": "synth_niah",
+      "prompt_sha16": "b6c8a5f78ffd3859",
+      "gold": "6359626",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.799
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 147,
+      "category": "synth_kv",
+      "prompt_sha16": "75adfc144cd63642",
+      "gold": "adbe36e301cf",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 148,
+      "category": "synth_niah",
+      "prompt_sha16": "41efb40e1aae9580",
+      "gold": "4189450",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.2
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 149,
+      "category": "synth_kv",
+      "prompt_sha16": "f7f9bd1d0e74f246",
+      "gold": "295c418242b3",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 150,
+      "category": "synth_niah",
+      "prompt_sha16": "b23b8501890c8914",
+      "gold": "7618295",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.624
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 151,
+      "category": "synth_kv",
+      "prompt_sha16": "adc5e115ebc6a104",
+      "gold": "0c5be067a73a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 152,
+      "category": "synth_niah",
+      "prompt_sha16": "36c86efb021d7f61",
+      "gold": "2887520",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.264
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 153,
+      "category": "synth_kv",
+      "prompt_sha16": "45bbf412b7fcc750",
+      "gold": "fb0aca9fabe5",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 154,
+      "category": "synth_niah",
+      "prompt_sha16": "6fe365ea5b44c694",
+      "gold": "3613848",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.663
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 155,
+      "category": "synth_kv",
+      "prompt_sha16": "48d172a438c82f9a",
+      "gold": "aafe5a670456",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 156,
+      "category": "synth_niah",
+      "prompt_sha16": "08325a3db9d3715f",
+      "gold": "3188844",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.677
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 157,
+      "category": "synth_kv",
+      "prompt_sha16": "2133c07390f5ec85",
+      "gold": "dd9a7359a01c",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 158,
+      "category": "synth_niah",
+      "prompt_sha16": "a83d34e6a183fdb5",
+      "gold": "6322168",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.48
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 159,
+      "category": "synth_kv",
+      "prompt_sha16": "16eb65fc0f4567f2",
+      "gold": "d3396f09590b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 160,
+      "category": "synth_niah",
+      "prompt_sha16": "08e8bee22ee1dc8a",
+      "gold": "8470494",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.643
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 161,
+      "category": "synth_kv",
+      "prompt_sha16": "4db89b112eefee8d",
+      "gold": "d8ce9913dab8",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 162,
+      "category": "synth_niah",
+      "prompt_sha16": "d67b27d3357ea1ed",
+      "gold": "9384579",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.092
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 163,
+      "category": "synth_kv",
+      "prompt_sha16": "e70e2bd68d8987cb",
+      "gold": "d2027df835c7",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 164,
+      "category": "synth_niah",
+      "prompt_sha16": "90bbe03ffacae1c8",
+      "gold": "6394878",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.276
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 165,
+      "category": "synth_kv",
+      "prompt_sha16": "584f0f4837fdf7ac",
+      "gold": "1336928cb23d",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 166,
+      "category": "synth_niah",
+      "prompt_sha16": "6d25f773f555669f",
+      "gold": "6184947",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.795
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 167,
+      "category": "synth_kv",
+      "prompt_sha16": "8ff352f18d5f5f97",
+      "gold": "9a3b0c0a819a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 168,
+      "category": "synth_niah",
+      "prompt_sha16": "b6ad8eb761c9c244",
+      "gold": "7284967",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.424
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 169,
+      "category": "synth_kv",
+      "prompt_sha16": "d8f7ae65f717444a",
+      "gold": "5efdefe750df",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 170,
+      "category": "synth_niah",
+      "prompt_sha16": "27bdb58ebf7145d9",
+      "gold": "7705215",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.838
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 171,
+      "category": "synth_kv",
+      "prompt_sha16": "1301568ce7ad4a11",
+      "gold": "283ec3b863dd",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 172,
+      "category": "synth_niah",
+      "prompt_sha16": "9df9b199f6a552f0",
+      "gold": "6971636",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.151
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 173,
+      "category": "synth_kv",
+      "prompt_sha16": "c8630fea516b7b7c",
+      "gold": "28bc7bf38aef",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 174,
+      "category": "synth_niah",
+      "prompt_sha16": "b5a50259eaeb0b76",
+      "gold": "5598815",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.062
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 175,
+      "category": "synth_kv",
+      "prompt_sha16": "7fe5f0c4d15aaec8",
+      "gold": "67986ca0d92a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 176,
+      "category": "synth_niah",
+      "prompt_sha16": "7039ba23f5384beb",
+      "gold": "6457237",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.392
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 177,
+      "category": "synth_kv",
+      "prompt_sha16": "1ec96902407b2638",
+      "gold": "a8432d4e8d6f",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 178,
+      "category": "synth_niah",
+      "prompt_sha16": "409f094b4cc57888",
+      "gold": "4180451",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.712
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 179,
+      "category": "synth_kv",
+      "prompt_sha16": "cb9541a5b468c41f",
+      "gold": "b245b3962a2e",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 180,
+      "category": "synth_niah",
+      "prompt_sha16": "202f2573add2222f",
+      "gold": "9251697",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.873
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 181,
+      "category": "synth_kv",
+      "prompt_sha16": "005d4cad0c07b631",
+      "gold": "7d23a71ab640",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 182,
+      "category": "synth_niah",
+      "prompt_sha16": "bed7918c2b1aecce",
+      "gold": "7637018",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.138
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 183,
+      "category": "synth_kv",
+      "prompt_sha16": "f47ff6b7fce9b421",
+      "gold": "89d30b0784b9",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 184,
+      "category": "synth_niah",
+      "prompt_sha16": "2285037bba0292f8",
+      "gold": "5660953",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.768
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 185,
+      "category": "synth_kv",
+      "prompt_sha16": "1495fc67037da0ad",
+      "gold": "e7597d55d76f",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 186,
+      "category": "synth_niah",
+      "prompt_sha16": "dab442b0913d97f3",
+      "gold": "1250384",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.369
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 187,
+      "category": "synth_kv",
+      "prompt_sha16": "48e0af2410e5c4de",
+      "gold": "ae14e163bfa2",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 188,
+      "category": "synth_niah",
+      "prompt_sha16": "8753ff3744b54c7d",
+      "gold": "2606047",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.549
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 189,
+      "category": "synth_kv",
+      "prompt_sha16": "0cc3a98418f86dbf",
+      "gold": "290cb2ca37b0",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 190,
+      "category": "synth_niah",
+      "prompt_sha16": "2dddf7de5eec1c3b",
+      "gold": "3462486",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.512
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 191,
+      "category": "synth_kv",
+      "prompt_sha16": "f34f6518eb00a287",
+      "gold": "cf1cb9720f69",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 192,
+      "category": "synth_niah",
+      "prompt_sha16": "8f2bae9f8b3ea42a",
+      "gold": "7499068",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.028
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 193,
+      "category": "synth_kv",
+      "prompt_sha16": "022e7b0ccb205f8e",
+      "gold": "8d9b858a6f0a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 194,
+      "category": "synth_niah",
+      "prompt_sha16": "b4defdc9387813b9",
+      "gold": "6347550",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.154
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 195,
+      "category": "synth_kv",
+      "prompt_sha16": "77b47279c9aba437",
+      "gold": "07d0a6a5c01a",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 196,
+      "category": "synth_niah",
+      "prompt_sha16": "8f6bab9ece7d5e2d",
+      "gold": "5665465",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.062
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 197,
+      "category": "synth_kv",
+      "prompt_sha16": "67d28bdc327d565c",
+      "gold": "9012de2053cf",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 198,
+      "category": "synth_niah",
+      "prompt_sha16": "21e5e5ec324727fe",
+      "gold": "1791010",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.936
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 199,
+      "category": "synth_kv",
+      "prompt_sha16": "bacb23e5d7f3dd12",
+      "gold": "c0b218945d99",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 200,
+      "category": "synth_niah",
+      "prompt_sha16": "ca33f9fecfa0cba7",
+      "gold": "3392307",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.197
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 201,
+      "category": "synth_kv",
+      "prompt_sha16": "6d22dae21ed21906",
+      "gold": "b901af423841",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 202,
+      "category": "synth_niah",
+      "prompt_sha16": "b176c7346935c5f5",
+      "gold": "1154108",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.441
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 203,
+      "category": "synth_kv",
+      "prompt_sha16": "b3b21316b02a5ea0",
+      "gold": "1245ca1f8036",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 204,
+      "category": "synth_niah",
+      "prompt_sha16": "8c471af8f47b4b22",
+      "gold": "5834044",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.985
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 205,
+      "category": "synth_kv",
+      "prompt_sha16": "8ccc0cdd136cfb9b",
+      "gold": "a1ef03bb3e7b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 206,
+      "category": "synth_niah",
+      "prompt_sha16": "2eb89f26e0b8ccce",
+      "gold": "3088208",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.044
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 207,
+      "category": "synth_kv",
+      "prompt_sha16": "c958a2dc2d93f253",
+      "gold": "dd43135b96c0",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 208,
+      "category": "synth_niah",
+      "prompt_sha16": "eefc695c2fa8148f",
+      "gold": "9248677",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.153
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 209,
+      "category": "synth_kv",
+      "prompt_sha16": "8bc0715f7b317df8",
+      "gold": "4d65cca82345",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 210,
+      "category": "synth_niah",
+      "prompt_sha16": "59d9e975a0891f38",
+      "gold": "5839110",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.768
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 211,
+      "category": "synth_kv",
+      "prompt_sha16": "aec2d98c618e63dc",
+      "gold": "bac0d602066b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 212,
+      "category": "synth_niah",
+      "prompt_sha16": "ecb76740830fa631",
+      "gold": "1707884",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.953
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 213,
+      "category": "synth_kv",
+      "prompt_sha16": "39a024c3a979fe67",
+      "gold": "beed76b647e9",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 214,
+      "category": "synth_niah",
+      "prompt_sha16": "6dbaf5ffdf342b6a",
+      "gold": "3422653",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.24
+      },
+      "used_by": [
+        "W2 sanity cat=synth_niah (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 215,
+      "category": "synth_kv",
+      "prompt_sha16": "f81eb121806a7ab8",
+      "gold": "2d8599408ca4",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "W2 sanity cat=synth_kv (seed7,n=72,cat size 108)"
+      ]
+    },
+    {
+      "idx": 216,
+      "category": "qa_short",
+      "prompt_sha16": "bda66662ac36a783",
+      "gold": "Altamont",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10392
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 217,
+      "category": "qa_short",
+      "prompt_sha16": "b1f3e38114ea86bd",
+      "gold": "GRIFFIN",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 15608
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 218,
+      "category": "qa_short",
+      "prompt_sha16": "8ec25a77e199fcf9",
+      "gold": "1961",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 12636
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 219,
+      "category": "qa_short",
+      "prompt_sha16": "f4ee4b00530bb146",
+      "gold": "Martin Clunes",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 607
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 220,
+      "category": "qa_short",
+      "prompt_sha16": "bd38adb88ff068a8",
+      "gold": "South Korea",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10506
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 221,
+      "category": "qa_short",
+      "prompt_sha16": "ca7542985a30c169",
+      "gold": "Yasser Arafat",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10075
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 222,
+      "category": "qa_short",
+      "prompt_sha16": "034032e56d478137",
+      "gold": "Brazil",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10734
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 223,
+      "category": "qa_short",
+      "prompt_sha16": "f4ff5e97d54f6f92",
+      "gold": "Kansas",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 11222
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 224,
+      "category": "qa_short",
+      "prompt_sha16": "70b0ccd642ad579c",
+      "gold": "Star Trek: The Next Generation",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 13840
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 225,
+      "category": "qa_short",
+      "prompt_sha16": "05af3410c10fef17",
+      "gold": "BELMOPAN",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 16447
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 226,
+      "category": "qa_short",
+      "prompt_sha16": "77f9ea0a8f857610",
+      "gold": "Dick Fosbury",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10722
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 227,
+      "category": "qa_short",
+      "prompt_sha16": "9af78a570928fe38",
+      "gold": "Kato",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 9502
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 228,
+      "category": "qa_short",
+      "prompt_sha16": "81368ab5ec99818d",
+      "gold": "Purple Heart",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 8890
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 229,
+      "category": "qa_short",
+      "prompt_sha16": "80750266b78ba92a",
+      "gold": "Indonesia",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 13993
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 230,
+      "category": "qa_short",
+      "prompt_sha16": "7e80cba2a30959e7",
+      "gold": "7",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 1279
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 231,
+      "category": "qa_short",
+      "prompt_sha16": "9329b4361cfc9bd5",
+      "gold": "Gdansk, Poland",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 120
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 232,
+      "category": "qa_short",
+      "prompt_sha16": "b64151f3b24208b9",
+      "gold": "'BARNABY RUDGE'",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 16809
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 233,
+      "category": "qa_short",
+      "prompt_sha16": "01a638b141d50030",
+      "gold": "Persia",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 17169
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 234,
+      "category": "qa_short",
+      "prompt_sha16": "ed3bfe226672e866",
+      "gold": "DERWENT WATER",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 11992
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 235,
+      "category": "qa_short",
+      "prompt_sha16": "4e248f9227f05860",
+      "gold": "Finland",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10115
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 236,
+      "category": "qa_short",
+      "prompt_sha16": "af7618afb44d6740",
+      "gold": "Holy Grail",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 4792
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 237,
+      "category": "qa_short",
+      "prompt_sha16": "9c61699fba3cd5ae",
+      "gold": "AVOCADO",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 15058
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 238,
+      "category": "qa_short",
+      "prompt_sha16": "95cac61ce4224e56",
+      "gold": "The last lap",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 9349
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 239,
+      "category": "qa_short",
+      "prompt_sha16": "d769361b732cda0c",
+      "gold": "(Robert) Boyle",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 14209
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 240,
+      "category": "qa_short",
+      "prompt_sha16": "4a520b10df5a6bb4",
+      "gold": "Rugby",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 17074
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 241,
+      "category": "qa_short",
+      "prompt_sha16": "cfe9d20d6a667211",
+      "gold": "Georges Bizet",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 12698
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 242,
+      "category": "qa_short",
+      "prompt_sha16": "5fc7810632dbd903",
+      "gold": "RICHARD LESTER",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 15207
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 243,
+      "category": "qa_short",
+      "prompt_sha16": "03aef7c6e2f931f0",
+      "gold": "Geoffrey Chaucer",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10603
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 244,
+      "category": "qa_short",
+      "prompt_sha16": "efb4ec349f3eca4c",
+      "gold": "Roberta Flack",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 14069
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 245,
+      "category": "qa_short",
+      "prompt_sha16": "8e27228533f17cca",
+      "gold": "The Kentuckian",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 9981
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 246,
+      "category": "qa_short",
+      "prompt_sha16": "af729dfd6bf08d0b",
+      "gold": "Seven",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 10964
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 247,
+      "category": "qa_short",
+      "prompt_sha16": "06563b9411ff287e",
+      "gold": "NIGERIA",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 16600
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 248,
+      "category": "qa_short",
+      "prompt_sha16": "3d402878301e7495",
+      "gold": "Andrew Johnson",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 13216
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 249,
+      "category": "qa_short",
+      "prompt_sha16": "051b8398247594cb",
+      "gold": "HEMLOCK",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 11953
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 250,
+      "category": "qa_short",
+      "prompt_sha16": "25fdab09b7f01929",
+      "gold": "King David",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 14033
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 251,
+      "category": "qa_short",
+      "prompt_sha16": "0a7af27be7a945ec",
+      "gold": "Kuwait",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 17799
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_short (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 252,
+      "category": "math_cot",
+      "prompt_sha16": "5f3fce9a3c8d45b6",
+      "gold": "78",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 300
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 253,
+      "category": "math_cot",
+      "prompt_sha16": "58ec0a5922910f99",
+      "gold": "32",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 247
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 254,
+      "category": "math_cot",
+      "prompt_sha16": "8619c48853d9610e",
+      "gold": "130",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 546
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 255,
+      "category": "math_cot",
+      "prompt_sha16": "a399b7ef4e124339",
+      "gold": "195",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 1081
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 256,
+      "category": "math_cot",
+      "prompt_sha16": "7c1ba632402e9dd4",
+      "gold": "30",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 148
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 257,
+      "category": "math_cot",
+      "prompt_sha16": "7716dfeb1725b3fb",
+      "gold": "10",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 235
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 258,
+      "category": "math_cot",
+      "prompt_sha16": "497682f2192aeacd",
+      "gold": "18",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 517
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 259,
+      "category": "math_cot",
+      "prompt_sha16": "671b13da1e704fd7",
+      "gold": "250",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 793
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 260,
+      "category": "math_cot",
+      "prompt_sha16": "be2e53f5d8e20c08",
+      "gold": "20",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 180
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 261,
+      "category": "math_cot",
+      "prompt_sha16": "f5cc8b9f8550f2d6",
+      "gold": "27",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 550
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 262,
+      "category": "math_cot",
+      "prompt_sha16": "0e762e85088891d1",
+      "gold": "110",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 511
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 263,
+      "category": "math_cot",
+      "prompt_sha16": "46ce7073561764ac",
+      "gold": "21",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 285
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 264,
+      "category": "math_cot",
+      "prompt_sha16": "fb3e3670c2db5c7c",
+      "gold": "20",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 1049
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 265,
+      "category": "math_cot",
+      "prompt_sha16": "85653199a0dddf23",
+      "gold": "32",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 518
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 266,
+      "category": "math_cot",
+      "prompt_sha16": "7df75d2b68107df9",
+      "gold": "95200",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 119
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 267,
+      "category": "math_cot",
+      "prompt_sha16": "742a117b0b86f179",
+      "gold": "28",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 741
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 268,
+      "category": "math_cot",
+      "prompt_sha16": "67ab79f900374ccf",
+      "gold": "500",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 298
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 269,
+      "category": "math_cot",
+      "prompt_sha16": "94aeb3ff33b43479",
+      "gold": "975",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 847
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 270,
+      "category": "math_cot",
+      "prompt_sha16": "51522c33248bb7e9",
+      "gold": "15",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 868
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 271,
+      "category": "math_cot",
+      "prompt_sha16": "c26bef6514ff7760",
+      "gold": "50",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 1133
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 272,
+      "category": "math_cot",
+      "prompt_sha16": "617ce0318c9177c5",
+      "gold": "25",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 740
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 273,
+      "category": "math_cot",
+      "prompt_sha16": "a00e3bac19824f24",
+      "gold": "12",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 421
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 274,
+      "category": "math_cot",
+      "prompt_sha16": "8e2693d6c9f71919",
+      "gold": "6",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 241
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 275,
+      "category": "math_cot",
+      "prompt_sha16": "a4102d256fbf77be",
+      "gold": "110",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 851
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 276,
+      "category": "math_cot",
+      "prompt_sha16": "a6271cebc1e2955a",
+      "gold": "41",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 876
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 277,
+      "category": "math_cot",
+      "prompt_sha16": "b13dce67ede5758f",
+      "gold": "18",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 724
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 278,
+      "category": "math_cot",
+      "prompt_sha16": "4568b20a15c96f22",
+      "gold": "17",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 1177
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 279,
+      "category": "math_cot",
+      "prompt_sha16": "790552b4e7d001be",
+      "gold": "280",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 519
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 280,
+      "category": "math_cot",
+      "prompt_sha16": "a9c7ad32e7171aaa",
+      "gold": "2",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 504
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 281,
+      "category": "math_cot",
+      "prompt_sha16": "1aba011a8a41172f",
+      "gold": "76",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 208
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 282,
+      "category": "math_cot",
+      "prompt_sha16": "99d384b14857cc00",
+      "gold": "14",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 823
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 283,
+      "category": "math_cot",
+      "prompt_sha16": "fb18ba5120df46c4",
+      "gold": "8",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 743
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 284,
+      "category": "math_cot",
+      "prompt_sha16": "f5597fe55e0b562e",
+      "gold": "20",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 975
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 285,
+      "category": "math_cot",
+      "prompt_sha16": "a2520553f46e4ae7",
+      "gold": "12",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 808
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 286,
+      "category": "math_cot",
+      "prompt_sha16": "193eb8e07d070e8f",
+      "gold": "1800",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 969
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 287,
+      "category": "math_cot",
+      "prompt_sha16": "bd78679a4c491b79",
+      "gold": "215",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 581
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "W2 sanity cat=math_cot (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 288,
+      "category": "mcq",
+      "prompt_sha16": "824e0c0b1426a327",
+      "gold": "E",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11381
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 289,
+      "category": "mcq",
+      "prompt_sha16": "bde4d151c92342a5",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 4951
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 290,
+      "category": "mcq",
+      "prompt_sha16": "3da06c705aab8412",
+      "gold": "H",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 1795
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 291,
+      "category": "mcq",
+      "prompt_sha16": "2be3c70100db4ebb",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 8410
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 292,
+      "category": "mcq",
+      "prompt_sha16": "917d0cae98e206d3",
+      "gold": "J",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 3182
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 293,
+      "category": "mcq",
+      "prompt_sha16": "f7a3bdf31f4bc0af",
+      "gold": "D",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 8225
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 294,
+      "category": "mcq",
+      "prompt_sha16": "ffa6ee68735d31fe",
+      "gold": "D",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11516
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 295,
+      "category": "mcq",
+      "prompt_sha16": "4002a32e1d60d63c",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 1014
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 296,
+      "category": "mcq",
+      "prompt_sha16": "253bb25809aac852",
+      "gold": "G",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11992
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 297,
+      "category": "mcq",
+      "prompt_sha16": "10a063f5bd32235f",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 3314
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 298,
+      "category": "mcq",
+      "prompt_sha16": "bb994039a329fef0",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 3435
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 299,
+      "category": "mcq",
+      "prompt_sha16": "bcca47c80d207402",
+      "gold": "E",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11664
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 300,
+      "category": "mcq",
+      "prompt_sha16": "fe7d5bfc3012feda",
+      "gold": "G",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11193
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 301,
+      "category": "mcq",
+      "prompt_sha16": "e279db5d061fe761",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 3434
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 302,
+      "category": "mcq",
+      "prompt_sha16": "f3352057ce2f8780",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11346
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 303,
+      "category": "mcq",
+      "prompt_sha16": "ae5da69a1f553773",
+      "gold": "B",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 909
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 304,
+      "category": "mcq",
+      "prompt_sha16": "3127ea18e8d14059",
+      "gold": "E",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 4052
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 305,
+      "category": "mcq",
+      "prompt_sha16": "81fa99251c5f2655",
+      "gold": "D",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 10289
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 306,
+      "category": "mcq",
+      "prompt_sha16": "44d82cec710829b2",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 6612
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 307,
+      "category": "mcq",
+      "prompt_sha16": "1d4869b71c5273cf",
+      "gold": "F",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 7790
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 308,
+      "category": "mcq",
+      "prompt_sha16": "1281dc56124ad326",
+      "gold": "D",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 10813
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 309,
+      "category": "mcq",
+      "prompt_sha16": "646f80fbc73b5481",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 10147
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 310,
+      "category": "mcq",
+      "prompt_sha16": "2c93a4299e5c4e5c",
+      "gold": "G",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 6409
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 311,
+      "category": "mcq",
+      "prompt_sha16": "831dd6d4748099f5",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11471
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 312,
+      "category": "mcq",
+      "prompt_sha16": "0909ecd1e4e24f3e",
+      "gold": "E",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11488
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 313,
+      "category": "mcq",
+      "prompt_sha16": "1965ab601ef32858",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 136
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 314,
+      "category": "mcq",
+      "prompt_sha16": "7144542cfabdb84d",
+      "gold": "H",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 7930
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 315,
+      "category": "mcq",
+      "prompt_sha16": "0a477545978bfa9c",
+      "gold": "F",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 7173
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 316,
+      "category": "mcq",
+      "prompt_sha16": "2570c2a3419651ca",
+      "gold": "B",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 3410
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 317,
+      "category": "mcq",
+      "prompt_sha16": "3d8d0f92cfe4f914",
+      "gold": "J",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 284
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 318,
+      "category": "mcq",
+      "prompt_sha16": "6070827ea67ed593",
+      "gold": "J",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 4503
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 319,
+      "category": "mcq",
+      "prompt_sha16": "293ed87ec33bac01",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 10903
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 320,
+      "category": "mcq",
+      "prompt_sha16": "30f80cddf1a89ff3",
+      "gold": "D",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 6866
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 321,
+      "category": "mcq",
+      "prompt_sha16": "a4a78c39e0431edf",
+      "gold": "H",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 1275
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 322,
+      "category": "mcq",
+      "prompt_sha16": "38663b8ab875fb09",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11220
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 323,
+      "category": "mcq",
+      "prompt_sha16": "d28e0d71beaa4bb9",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 5808
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "W2 sanity cat=mcq (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 324,
+      "category": "qa_multidoc",
+      "prompt_sha16": "28d85fff69e71812",
+      "gold": "November 27, 2002.",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5035
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 325,
+      "category": "qa_multidoc",
+      "prompt_sha16": "62ec0d2c3a94b22a",
+      "gold": "Judge Doom",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4879
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 326,
+      "category": "qa_multidoc",
+      "prompt_sha16": "fafef3b1276e3747",
+      "gold": "Eric Banadinović",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 1464
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 327,
+      "category": "qa_multidoc",
+      "prompt_sha16": "db71be53149b2926",
+      "gold": "Monson, Maine",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 6914
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 328,
+      "category": "qa_multidoc",
+      "prompt_sha16": "db9dc91ee250dc54",
+      "gold": "The Cherokee Nation",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 7184
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 329,
+      "category": "qa_multidoc",
+      "prompt_sha16": "6240f1676c28db99",
+      "gold": "Carl August Nielsen",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 2470
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 330,
+      "category": "qa_multidoc",
+      "prompt_sha16": "5a3daf4d0c2c5ad8",
+      "gold": "Jaleel Ahmad White",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 6230
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 331,
+      "category": "qa_multidoc",
+      "prompt_sha16": "a0bc3311025e8da7",
+      "gold": "Reginald Engelbach",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5343
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 332,
+      "category": "qa_multidoc",
+      "prompt_sha16": "ef6307e8ff30d90f",
+      "gold": "The St Andrews Agreement",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 3951
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 333,
+      "category": "qa_multidoc",
+      "prompt_sha16": "328c68504300ab99",
+      "gold": "The Dragon School in Oxford",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 287
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 334,
+      "category": "qa_multidoc",
+      "prompt_sha16": "821db6b73da4f62a",
+      "gold": "yes",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4830
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 335,
+      "category": "qa_multidoc",
+      "prompt_sha16": "678c4a78a930a707",
+      "gold": "Grand Forks International Airport",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4380
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 336,
+      "category": "qa_multidoc",
+      "prompt_sha16": "37a2a328ddda5786",
+      "gold": "from 1825 to 1854",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5193
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 337,
+      "category": "qa_multidoc",
+      "prompt_sha16": "f496ae813a1bdd3e",
+      "gold": "pop/soft rock stations",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4644
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 338,
+      "category": "qa_multidoc",
+      "prompt_sha16": "01e50b7b0f86d88d",
+      "gold": "Buck Owens",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 6633
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 339,
+      "category": "qa_multidoc",
+      "prompt_sha16": "ba4eb43a96b2df68",
+      "gold": "Genderqueer",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 2771
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 340,
+      "category": "qa_multidoc",
+      "prompt_sha16": "eec3c94d2241b330",
+      "gold": "Firestorm",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4769
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 341,
+      "category": "qa_multidoc",
+      "prompt_sha16": "fef42f39a06e39c7",
+      "gold": "Zaza Pachulia",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5017
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 342,
+      "category": "qa_multidoc",
+      "prompt_sha16": "198b8c565e2627e4",
+      "gold": "yes",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4864
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 343,
+      "category": "qa_multidoc",
+      "prompt_sha16": "aaf0c28489cc5e03",
+      "gold": "Antonio Lucio Vivaldi",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 3457
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 344,
+      "category": "qa_multidoc",
+      "prompt_sha16": "de9517f21d688b03",
+      "gold": "Mollie Elizabeth King",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 2147
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 345,
+      "category": "qa_multidoc",
+      "prompt_sha16": "7c11a7197d2c473d",
+      "gold": "Robert \"Bobby\" Germaine",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5524
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 346,
+      "category": "qa_multidoc",
+      "prompt_sha16": "04196f37a51a92cd",
+      "gold": "Lalit",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 3495
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 347,
+      "category": "qa_multidoc",
+      "prompt_sha16": "aa679b6ed28e195f",
+      "gold": "Illinois",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 7133
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 348,
+      "category": "qa_multidoc",
+      "prompt_sha16": "dd9c459dc406f19f",
+      "gold": "44",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 6080
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 349,
+      "category": "qa_multidoc",
+      "prompt_sha16": "b9089ec2f13cd986",
+      "gold": "Jon Spencer Blues Explosion",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5389
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 350,
+      "category": "qa_multidoc",
+      "prompt_sha16": "c3ab1f45bc4a475d",
+      "gold": "Roc-A-Fella Records and Priority Records",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4638
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 351,
+      "category": "qa_multidoc",
+      "prompt_sha16": "a3341e47926d0c0b",
+      "gold": "Tianhe Stadium",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 7196
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 352,
+      "category": "qa_multidoc",
+      "prompt_sha16": "683f0d17cfcf1eb3",
+      "gold": "Joseph Conrad",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 2733
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 353,
+      "category": "qa_multidoc",
+      "prompt_sha16": "17739aa49d89522c",
+      "gold": "Mississippi University for Women",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 490
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 354,
+      "category": "qa_multidoc",
+      "prompt_sha16": "f0bd1879eb9caf1c",
+      "gold": "half a million acres",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 3331
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 355,
+      "category": "qa_multidoc",
+      "prompt_sha16": "743e5a092098da78",
+      "gold": "best known for translating the work of Erich Maria Remarque",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 6950
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 356,
+      "category": "qa_multidoc",
+      "prompt_sha16": "5a008f1c9b4ffd91",
+      "gold": "the Greater Accra Region",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5812
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 357,
+      "category": "qa_multidoc",
+      "prompt_sha16": "3a601ad1322c2b55",
+      "gold": "\"Dr. Death\" Steve Williams",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 3315
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 358,
+      "category": "qa_multidoc",
+      "prompt_sha16": "fcfdc17617e6a253",
+      "gold": "four",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 684
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 359,
+      "category": "qa_multidoc",
+      "prompt_sha16": "c98d9da0d877feea",
+      "gold": "North West England",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 2395
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "W2 sanity cat=qa_multidoc (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 360,
+      "category": "multi_turn",
+      "prompt_sha16": "31fc344f0c9ea5e6",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 15511
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 361,
+      "category": "multi_turn",
+      "prompt_sha16": "f1127d5ebc886ac2",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 7234
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 362,
+      "category": "multi_turn",
+      "prompt_sha16": "3505234b38ef0a8c",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 3522
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 363,
+      "category": "multi_turn",
+      "prompt_sha16": "97cc2a36fb70ce1e",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 9626
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 364,
+      "category": "multi_turn",
+      "prompt_sha16": "3fb41bfa91270e49",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 9989
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 365,
+      "category": "multi_turn",
+      "prompt_sha16": "668c001ab957f3a4",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 17322
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 366,
+      "category": "multi_turn",
+      "prompt_sha16": "6b0377f7f56e1b43",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 15027
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 367,
+      "category": "multi_turn",
+      "prompt_sha16": "dfa4e1fb6c316562",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 5915
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 368,
+      "category": "multi_turn",
+      "prompt_sha16": "8e0695c647254db0",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 17970
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 369,
+      "category": "multi_turn",
+      "prompt_sha16": "b7f7e8b11a2fead6",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 7187
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 370,
+      "category": "multi_turn",
+      "prompt_sha16": "fff000dee194ce8c",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 16681
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 371,
+      "category": "multi_turn",
+      "prompt_sha16": "8974f04ec50b2703",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 6215
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 372,
+      "category": "multi_turn",
+      "prompt_sha16": "f7aa9a57cc5f4ad8",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 1072
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 373,
+      "category": "multi_turn",
+      "prompt_sha16": "07c247e0abfab7fe",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 16987
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 374,
+      "category": "multi_turn",
+      "prompt_sha16": "54b6b4a6668d909f",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 9755
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 375,
+      "category": "multi_turn",
+      "prompt_sha16": "0b7562b32703a6f8",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 14884
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 376,
+      "category": "multi_turn",
+      "prompt_sha16": "6fb40b3d25405166",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 1616
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 377,
+      "category": "multi_turn",
+      "prompt_sha16": "a5fac9cf423ee0cb",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 13551
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 378,
+      "category": "multi_turn",
+      "prompt_sha16": "8ee4b6038286f9ac",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 17604
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 379,
+      "category": "multi_turn",
+      "prompt_sha16": "fb53dc6b80ce5102",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 2736
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 380,
+      "category": "multi_turn",
+      "prompt_sha16": "45074f428dc6b02c",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 2595
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 381,
+      "category": "multi_turn",
+      "prompt_sha16": "22992b1a8e644674",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 14451
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 382,
+      "category": "multi_turn",
+      "prompt_sha16": "e7fc29e27025aa95",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 4531
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 383,
+      "category": "multi_turn",
+      "prompt_sha16": "137f9808d7d322a3",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 9852
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 384,
+      "category": "multi_turn",
+      "prompt_sha16": "6b796ee11308b8b0",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 7043
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 385,
+      "category": "multi_turn",
+      "prompt_sha16": "e96df58b1fc8d513",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 107
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 386,
+      "category": "multi_turn",
+      "prompt_sha16": "6e22972a455d6223",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 12214
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 387,
+      "category": "multi_turn",
+      "prompt_sha16": "4e24fe1bebe03842",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 17198
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 388,
+      "category": "multi_turn",
+      "prompt_sha16": "3b6fdf697f46f34c",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 12495
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 389,
+      "category": "multi_turn",
+      "prompt_sha16": "421bf2d42b859f03",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 14726
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 390,
+      "category": "multi_turn",
+      "prompt_sha16": "f18ed9861b6b530f",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 18331
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 391,
+      "category": "multi_turn",
+      "prompt_sha16": "d1a80192e1d2ce5a",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 5272
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 392,
+      "category": "multi_turn",
+      "prompt_sha16": "8edb5ec3880731ab",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 17723
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 393,
+      "category": "multi_turn",
+      "prompt_sha16": "54c61ca7e5db9311",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 11262
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 394,
+      "category": "multi_turn",
+      "prompt_sha16": "97f8493ef19d27a3",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 13117
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    },
+    {
+      "idx": 395,
+      "category": "multi_turn",
+      "prompt_sha16": "f7c16912d534f138",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 4701
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "W2 sanity cat=multi_turn (seed7,n=36,cat size 36)"
+      ]
+    }
+  ],
+  "d_lane_items": [
+    {
+      "d_slot": 0,
+      "old_suite_idx": 318,
+      "category": "synth_niah",
+      "prompt_sha16": "ed4093b77521d188",
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.33842342778611856
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 1,
+      "old_suite_idx": 323,
+      "category": "synth_kv",
+      "prompt_sha16": "5dcf9bb819ad55c1",
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 2,
+      "old_suite_idx": 336,
+      "category": "synth_niah",
+      "prompt_sha16": "11b276c693ca348d",
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.6934586903167758
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 3,
+      "old_suite_idx": 304,
+      "category": "synth_niah",
+      "prompt_sha16": "e3f059452d92f1a6",
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.7929006353052933
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 4,
+      "old_suite_idx": 302,
+      "category": "synth_niah",
+      "prompt_sha16": "67f9a4c303200aee",
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.005719170457618827
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 5,
+      "old_suite_idx": 303,
+      "category": "synth_kv",
+      "prompt_sha16": "9bdafbec3455724d",
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    }
+  ]
+}

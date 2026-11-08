@@ -19,10 +19,14 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+
 BASE = Path("/home/arahnema/sources/dr/futurekl")
 SUITE_NEW = BASE / "data" / "test_set.jsonl"
 SUITE_OLD = Path("/home/arahnema/sources/dr/old/newSunnet/newSunnet_verify/suite.jsonl")
 OUT = BASE / "proposal_eval" / "dataset_manifest.json"
+if len(sys.argv) > 2:                       # argv: <suite.jsonl> <out.json>
+    SUITE_NEW, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 
 HF = {
     "trivia_qa": ("mandarjoshi/trivia_qa", "rc", "validation"),
@@ -86,15 +90,26 @@ def index_real(name: str):
 def main() -> None:
     new_rows = load_rows(SUITE_NEW)
     old_rows = load_rows(SUITE_OLD)
+    wide = len(sys.argv) > 2
 
     # --- job sampling replay (mirrors backend code exactly) ---
-    a_items = [new_rows[int(i)] for i in np.random.RandomState(42).choice(len(new_rows), 38, replace=False)]
-    b12 = [new_rows[int(i)] for i in np.random.RandomState(11).choice(len(new_rows), 12, replace=False)]
-    b8 = [new_rows[int(i)] for i in np.random.RandomState(11).choice(len(new_rows), 8, replace=False)]
     used_new = {}
-    for tag, lst in (("A1-A4 sanity (seed42,n38)", a_items), ("B1 paperbench (seed11,n12)", b12), ("B2-B3 paperbench (seed11,n8)", b8)):
-        for it in lst:
-            used_new.setdefault(it["idx"], []).append(tag)
+    if wide:
+        # Wave-2 F-jobs: per-category sanity, n=36 for real cats (category size 36
+        # -> ALL items; RandomState.choice(N,N) is a permutation), n=72 for synth.
+        from collections import Counter
+        cnt = Counter(it["category"] for it in new_rows)
+        for it in new_rows:
+            c = cnt[it["category"]]
+            n = 72 if it["category"].startswith("synth") else 36
+            used_new[it["idx"]] = [f"W2 sanity cat={it['category']} (seed7,n={n},cat size {c})"]
+    else:
+        a_items = [new_rows[int(i)] for i in np.random.RandomState(42).choice(len(new_rows), 38, replace=False)]
+        b12 = [new_rows[int(i)] for i in np.random.RandomState(11).choice(len(new_rows), 12, replace=False)]
+        b8 = [new_rows[int(i)] for i in np.random.RandomState(11).choice(len(new_rows), 8, replace=False)]
+        for tag, lst in (("A1-A4 sanity (seed42,n38)", a_items), ("B1 paperbench (seed11,n12)", b12), ("B2-B3 paperbench (seed11,n8)", b8)):
+            for it in lst:
+                used_new.setdefault(it["idx"], []).append(tag)
 
     # D lane: synth candidates in old-suite order, default_rng(0).permutation[:6]
     synth_old = [r for r in old_rows if r["category"].startswith("synth_")]
