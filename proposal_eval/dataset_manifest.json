@@ -1,0 +1,1517 @@
+{
+  "generated_utc": "auto",
+  "suite_new": {
+    "path": "/home/arahnema/sources/dr/futurekl/data/test_set.jsonl",
+    "n_items": 90,
+    "categories": [
+      "math_cot",
+      "mcq",
+      "multi_turn",
+      "qa_multidoc",
+      "qa_short",
+      "synth_kv",
+      "synth_niah"
+    ]
+  },
+  "suite_old": {
+    "path": "/home/arahnema/sources/dr/old/newSunnet/newSunnet_verify/suite.jsonl",
+    "n_items": 350,
+    "categories": [
+      "chat_multiturn",
+      "code",
+      "math_hard_think",
+      "mcq_hard",
+      "qa_multidoc",
+      "qa_short",
+      "synth_kv",
+      "synth_niah"
+    ]
+  },
+  "citations": {
+    "trivia_qa": "Joshi et al., TriviaQA: A Large Scale Distantly Supervised Challenge Dataset, EMNLP 2017. HF: mandarjoshi/trivia_qa (rc/validation)",
+    "gsm8k": "Cobbe et al., Training Verifiers to Solve Math Word Problems, arXiv:2110.14168. HF: openai/gsm8k (main/test)",
+    "mmlu_pro": "Wang et al., MMLU-Pro: A More Robust and Multi-Domain Benchmark for LLM Evaluation, NeurIPS 2024 D&B. HF: TIGER-Lab/MMLU-Pro (test)",
+    "hotpot_qa": "Yang et al., HotpotQA: A Dataset for Diverse, Explainable Multi-hop QA, EMNLP 2018. HF: hotpotqa/hotpot_qa (distractor/validation)",
+    "ultrachat": "Ding et al., UltraChat: The Automatic Data Pipeline for Large-scale Chat-Based Language Models, EMNLP 2023. HF: HuggingFaceH4/ultrachat_200k (test_sft)",
+    "openbookqa": "Mihaylov et al., SUITE: A Socratic Style Reading Comprehension Dataset with Answers, EMNLP 2018. HF: allenai/openbookqa (main/test) — job C/E raw row",
+    "synth_niah": "Needle-in-a-Haystack protocol (Kamradt needle benchmark; cf. RULER, NVIDIA arXiv:2404.06654): synthetic long context with embedded fact; ground truth = planted needle, fully controlled.",
+    "synth_kv": "Synthetic key-value recall set (cf. 'LLM needs context learning' KV-retrieval tasks): planted key->value pairs in filler text; ground truth = planted values."
+  },
+  "extra_sources": {
+    "job_C_mismatch": "allenai/openbookqa main/test row_idx=7 (raw dataset row, cited by split+index)",
+    "job_E_insights": "allenai/openbookqa main/test row_idx=7",
+    "job_E1_flow": "handcrafted repeated-sentence prompt with planted needle 'Canberra' (documented verbatim in driver.py)"
+  },
+  "items_new": [
+    {
+      "idx": 0,
+      "category": "synth_niah",
+      "prompt_sha16": "1a8ac6b0be63b450",
+      "gold": "9876272",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.237
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 1,
+      "category": "synth_kv",
+      "prompt_sha16": "e393def4b4cb7187",
+      "gold": "ee9938bbb09b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": []
+    },
+    {
+      "idx": 2,
+      "category": "synth_niah",
+      "prompt_sha16": "2258f4a23d8be901",
+      "gold": "6787737",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.744
+      },
+      "used_by": []
+    },
+    {
+      "idx": 3,
+      "category": "synth_kv",
+      "prompt_sha16": "a8bf56f55b81ba17",
+      "gold": "65d3553229ee",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": []
+    },
+    {
+      "idx": 4,
+      "category": "synth_niah",
+      "prompt_sha16": "6aebc90fbe2a77ef",
+      "gold": "8375259",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.971
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 5,
+      "category": "synth_kv",
+      "prompt_sha16": "65be7c1206293d01",
+      "gold": "c712b9d4ccb4",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 6,
+      "category": "synth_niah",
+      "prompt_sha16": "2bbaebe5e554676d",
+      "gold": "6422961",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.787
+      },
+      "used_by": []
+    },
+    {
+      "idx": 7,
+      "category": "synth_kv",
+      "prompt_sha16": "4adacd0a1a279b93",
+      "gold": "5404bff29a70",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": []
+    },
+    {
+      "idx": 8,
+      "category": "synth_niah",
+      "prompt_sha16": "ece1b034aadf39d2",
+      "gold": "6485537",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.918
+      },
+      "used_by": []
+    },
+    {
+      "idx": 9,
+      "category": "synth_kv",
+      "prompt_sha16": "d12452b60fb34c13",
+      "gold": "f7671b4b0c66",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 10,
+      "category": "synth_niah",
+      "prompt_sha16": "5a64b8a0ab17d342",
+      "gold": "5173271",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.095
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 11,
+      "category": "synth_kv",
+      "prompt_sha16": "1e050b7d62265229",
+      "gold": "975558471e74",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 12,
+      "category": "synth_niah",
+      "prompt_sha16": "9ff53b7300178a7a",
+      "gold": "7917024",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.164
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 13,
+      "category": "synth_kv",
+      "prompt_sha16": "5cc68dd17efd7300",
+      "gold": "3a090077a30b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": []
+    },
+    {
+      "idx": 14,
+      "category": "synth_niah",
+      "prompt_sha16": "23eb87f9798fa1b3",
+      "gold": "9036098",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.571
+      },
+      "used_by": []
+    },
+    {
+      "idx": 15,
+      "category": "synth_kv",
+      "prompt_sha16": "620819283ee6a8cf",
+      "gold": "bbafc4049ae9",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": []
+    },
+    {
+      "idx": 16,
+      "category": "synth_niah",
+      "prompt_sha16": "4af9f288be6cc014",
+      "gold": "6044909",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.705
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)",
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 17,
+      "category": "synth_kv",
+      "prompt_sha16": "b49ed8fa2b9faebf",
+      "gold": "40b36b74179c",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": []
+    },
+    {
+      "idx": 18,
+      "category": "synth_niah",
+      "prompt_sha16": "83e4ce75c47666ad",
+      "gold": "5308151",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.809
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 19,
+      "category": "synth_kv",
+      "prompt_sha16": "137ee50d3b9a5d35",
+      "gold": "3a41d747a062",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": []
+    },
+    {
+      "idx": 20,
+      "category": "synth_niah",
+      "prompt_sha16": "5744b0629bbf0c76",
+      "gold": "1056927",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.419
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 21,
+      "category": "synth_kv",
+      "prompt_sha16": "1c2026d3250cad47",
+      "gold": "723e63e76f65",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": []
+    },
+    {
+      "idx": 22,
+      "category": "synth_niah",
+      "prompt_sha16": "5faf872915616f6a",
+      "gold": "2973006",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.488
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 23,
+      "category": "synth_kv",
+      "prompt_sha16": "c9a6994a25721027",
+      "gold": "f1d711be09b5",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": []
+    },
+    {
+      "idx": 24,
+      "category": "synth_niah",
+      "prompt_sha16": "47accdf64c56722d",
+      "gold": "9314422",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.673
+      },
+      "used_by": []
+    },
+    {
+      "idx": 25,
+      "category": "synth_kv",
+      "prompt_sha16": "507649df57de6dfa",
+      "gold": "746d3fbe0480",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": []
+    },
+    {
+      "idx": 26,
+      "category": "synth_niah",
+      "prompt_sha16": "d71694f32e906fc7",
+      "gold": "1917857",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.186
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 27,
+      "category": "synth_kv",
+      "prompt_sha16": "179c4500594d81cb",
+      "gold": "404a134058ae",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": []
+    },
+    {
+      "idx": 28,
+      "category": "synth_niah",
+      "prompt_sha16": "bb9d11abe9807614",
+      "gold": "1771942",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.698
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)",
+        "B1 paperbench (seed11,n12)"
+      ]
+    },
+    {
+      "idx": 29,
+      "category": "synth_kv",
+      "prompt_sha16": "536852a79b173550",
+      "gold": "c1907a8b732c",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": []
+    },
+    {
+      "idx": 30,
+      "category": "synth_niah",
+      "prompt_sha16": "9697dfae3d95492e",
+      "gold": "2722713",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.852
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 31,
+      "category": "synth_kv",
+      "prompt_sha16": "ad8e65b5a2d61d9d",
+      "gold": "96087c228bea",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 32,
+      "category": "synth_niah",
+      "prompt_sha16": "c99c19a701c0e5e5",
+      "gold": "8359614",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.3
+      },
+      "used_by": []
+    },
+    {
+      "idx": 33,
+      "category": "synth_kv",
+      "prompt_sha16": "0f1036ef452db257",
+      "gold": "6349a7b9658f",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 34,
+      "category": "synth_niah",
+      "prompt_sha16": "1a3e36ddeb2e4ce0",
+      "gold": "2555958",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.81
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 35,
+      "category": "synth_kv",
+      "prompt_sha16": "26d0cfb92b00f29e",
+      "gold": "3844bc98a248",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 36,
+      "category": "synth_niah",
+      "prompt_sha16": "0faad7184bd052ce",
+      "gold": "3191806",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.447
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 37,
+      "category": "synth_kv",
+      "prompt_sha16": "19d3ae52e4ad7e28",
+      "gold": "3ffc8c1e6ac2",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": []
+    },
+    {
+      "idx": 38,
+      "category": "synth_niah",
+      "prompt_sha16": "7c723c914e74a1e3",
+      "gold": "8120234",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.61
+      },
+      "used_by": []
+    },
+    {
+      "idx": 39,
+      "category": "synth_kv",
+      "prompt_sha16": "8f445857526a0c7e",
+      "gold": "a1f5b8686bec",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 40,
+      "category": "synth_niah",
+      "prompt_sha16": "6470ae6165d67c82",
+      "gold": "8793585",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.438
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 41,
+      "category": "synth_kv",
+      "prompt_sha16": "0ce6a3131297b2ba",
+      "gold": "1e6cd1ccf4f0",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": []
+    },
+    {
+      "idx": 42,
+      "category": "synth_niah",
+      "prompt_sha16": "5db8e3dca40576bf",
+      "gold": "9927352",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.466
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 43,
+      "category": "synth_kv",
+      "prompt_sha16": "3752c747dc603653",
+      "gold": "6c1b6aa74afb",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": []
+    },
+    {
+      "idx": 44,
+      "category": "synth_niah",
+      "prompt_sha16": "f6837d5d3b085421",
+      "gold": "7464640",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.781
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 45,
+      "category": "synth_kv",
+      "prompt_sha16": "7e27f433aa009b7f",
+      "gold": "03d297c2997b",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "pairs": 45
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 46,
+      "category": "synth_niah",
+      "prompt_sha16": "d4d454983480b829",
+      "gold": "2143078",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "depth": 0.521
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 47,
+      "category": "synth_kv",
+      "prompt_sha16": "72bc365717983f30",
+      "gold": "c3efa911239e",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 4000,
+        "pairs": 181
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 48,
+      "category": "synth_niah",
+      "prompt_sha16": "25a6e38b8c97fcdc",
+      "gold": "7411670",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.296
+      },
+      "used_by": []
+    },
+    {
+      "idx": 49,
+      "category": "synth_kv",
+      "prompt_sha16": "81a3fe8ccda5aaae",
+      "gold": "ab5bf1e875cb",
+      "upstream": null,
+      "meta": {
+        "target_tokens": 2000,
+        "pairs": 90
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 50,
+      "category": "qa_short",
+      "prompt_sha16": "380f812f9f1f86f4",
+      "gold": "Corm",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 16791
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 51,
+      "category": "qa_short",
+      "prompt_sha16": "0efcbd056f3b5ea5",
+      "gold": "KEN PLATT",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 8001
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 52,
+      "category": "qa_short",
+      "prompt_sha16": "d409b69df7f36e8c",
+      "gold": "Kentucky Derby",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 9845
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 53,
+      "category": "qa_short",
+      "prompt_sha16": "bb219435562a66b1",
+      "gold": "GAZPACHO",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 11970
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 54,
+      "category": "qa_short",
+      "prompt_sha16": "b58f5d15cc1628d9",
+      "gold": "Bridget Jones' Diary",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 6867
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 55,
+      "category": "qa_short",
+      "prompt_sha16": "6dca8be743f7753b",
+      "gold": "ALEXEI KOSYGIN",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 14539
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 56,
+      "category": "qa_short",
+      "prompt_sha16": "b826541a775c5489",
+      "gold": "AUDIO",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 15019
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)",
+        "B1 paperbench (seed11,n12)"
+      ]
+    },
+    {
+      "idx": 57,
+      "category": "qa_short",
+      "prompt_sha16": "f465f129ea150bab",
+      "gold": "SARAH VAUGHAN",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "mandarjoshi/trivia_qa",
+        "config": "rc",
+        "split": "validation",
+        "upstream_row": 16669
+      },
+      "meta": {
+        "source": "trivia_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 58,
+      "category": "math_cot",
+      "prompt_sha16": "419f9f70057748dc",
+      "gold": "75",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 292
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 59,
+      "category": "math_cot",
+      "prompt_sha16": "661e0315c71edc41",
+      "gold": "168",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 398
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 60,
+      "category": "math_cot",
+      "prompt_sha16": "5e156993b8efcfcb",
+      "gold": "5",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 212
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 61,
+      "category": "math_cot",
+      "prompt_sha16": "7f7a64497463f6b8",
+      "gold": "78",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 456
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 62,
+      "category": "math_cot",
+      "prompt_sha16": "821ba4d3cdae58d0",
+      "gold": "20",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 393
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 63,
+      "category": "math_cot",
+      "prompt_sha16": "2edf38e74cf29a9b",
+      "gold": "842",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 941
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 64,
+      "category": "math_cot",
+      "prompt_sha16": "793a34c05c5eddf1",
+      "gold": "6",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 445
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 65,
+      "category": "math_cot",
+      "prompt_sha16": "f63234bab7641eca",
+      "gold": "12",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "upstream_row": 195
+      },
+      "meta": {
+        "source": "gsm8k"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 66,
+      "category": "mcq",
+      "prompt_sha16": "e982b55b0fce47a8",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 5435
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 67,
+      "category": "mcq",
+      "prompt_sha16": "cbd3ba9b47f5d776",
+      "gold": "B",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 2727
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 68,
+      "category": "mcq",
+      "prompt_sha16": "6e159b9a84f9afe1",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 8694
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 69,
+      "category": "mcq",
+      "prompt_sha16": "26878249d949d97a",
+      "gold": "H",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 7351
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 70,
+      "category": "mcq",
+      "prompt_sha16": "564fffae54483831",
+      "gold": "G",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 2837
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 71,
+      "category": "mcq",
+      "prompt_sha16": "c4d24b2aee8c6390",
+      "gold": "A",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 2524
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 72,
+      "category": "mcq",
+      "prompt_sha16": "0d06b20be7ca884f",
+      "gold": "C",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 11923
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)",
+        "B2-B3 paperbench (seed11,n8)"
+      ]
+    },
+    {
+      "idx": 73,
+      "category": "mcq",
+      "prompt_sha16": "7b248870300beae0",
+      "gold": "B",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "TIGER-Lab/MMLU-Pro",
+        "config": null,
+        "split": "test",
+        "upstream_row": 10628
+      },
+      "meta": {
+        "source": "mmlu_pro"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 74,
+      "category": "qa_multidoc",
+      "prompt_sha16": "af39c5c0d745dce7",
+      "gold": "Nobel Prize",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 1349
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 75,
+      "category": "qa_multidoc",
+      "prompt_sha16": "c8f0195c2e1ce9c2",
+      "gold": "Dâmbovița River",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 1775
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 76,
+      "category": "qa_multidoc",
+      "prompt_sha16": "e10cea3cb0a66c2c",
+      "gold": "James Bond",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 4113
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 77,
+      "category": "qa_multidoc",
+      "prompt_sha16": "60e237ce6b3dec68",
+      "gold": "Northern Ireland Assembly for Fermanagh and South Tyrone",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 2688
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 78,
+      "category": "qa_multidoc",
+      "prompt_sha16": "e9901347595106e9",
+      "gold": "8",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 5066
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 79,
+      "category": "qa_multidoc",
+      "prompt_sha16": "80b00f41e76839bb",
+      "gold": "TRS-80 Color Computer",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 1556
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 80,
+      "category": "qa_multidoc",
+      "prompt_sha16": "6e01d84672018e88",
+      "gold": "BBC",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 3272
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 81,
+      "category": "qa_multidoc",
+      "prompt_sha16": "3c5b8c4ee82c3c43",
+      "gold": "Hideyoshi",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "split": "validation",
+        "upstream_row": 6278
+      },
+      "meta": {
+        "source": "hotpot_qa"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)"
+      ]
+    },
+    {
+      "idx": 82,
+      "category": "multi_turn",
+      "prompt_sha16": "9711f6cbc288c3fb",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 19321
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "B1 paperbench (seed11,n12)"
+      ]
+    },
+    {
+      "idx": 83,
+      "category": "multi_turn",
+      "prompt_sha16": "fbdb33dc80d74dff",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 9986
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 84,
+      "category": "multi_turn",
+      "prompt_sha16": "7113feaf86c585d3",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 4907
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 85,
+      "category": "multi_turn",
+      "prompt_sha16": "bf4716fe42ab8fb7",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 16983
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 86,
+      "category": "multi_turn",
+      "prompt_sha16": "c9bfc28a65ebf31f",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 11762
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": [
+        "A1-A4 sanity (seed42,n38)",
+        "B1 paperbench (seed11,n12)"
+      ]
+    },
+    {
+      "idx": 87,
+      "category": "multi_turn",
+      "prompt_sha16": "0c6562ff5ecae839",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 19042
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 88,
+      "category": "multi_turn",
+      "prompt_sha16": "562957a30bf3fa98",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 3126
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": []
+    },
+    {
+      "idx": 89,
+      "category": "multi_turn",
+      "prompt_sha16": "2c8f598fdc109654",
+      "gold": "",
+      "upstream": {
+        "matched": true,
+        "hf_dataset": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "test_sft",
+        "upstream_row": 11197
+      },
+      "meta": {
+        "source": "ultrachat"
+      },
+      "used_by": []
+    }
+  ],
+  "d_lane_items": [
+    {
+      "d_slot": 0,
+      "old_suite_idx": 318,
+      "category": "synth_niah",
+      "prompt_sha16": "ed4093b77521d188",
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.33842342778611856
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 1,
+      "old_suite_idx": 323,
+      "category": "synth_kv",
+      "prompt_sha16": "5dcf9bb819ad55c1",
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 2,
+      "old_suite_idx": 336,
+      "category": "synth_niah",
+      "prompt_sha16": "11b276c693ca348d",
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.6934586903167758
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 3,
+      "old_suite_idx": 304,
+      "category": "synth_niah",
+      "prompt_sha16": "e3f059452d92f1a6",
+      "meta": {
+        "target_tokens": 1000,
+        "depth": 0.7929006353052933
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 4,
+      "old_suite_idx": 302,
+      "category": "synth_niah",
+      "prompt_sha16": "67f9a4c303200aee",
+      "meta": {
+        "target_tokens": 4000,
+        "depth": 0.005719170457618827
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    },
+    {
+      "d_slot": 5,
+      "old_suite_idx": 303,
+      "category": "synth_kv",
+      "prompt_sha16": "9bdafbec3455724d",
+      "meta": {
+        "target_tokens": 8000,
+        "pairs": 363
+      },
+      "used_by": [
+        "D1 stability (gemma-it)",
+        "D2 cross-model pt<->it"
+      ]
+    }
+  ]
+}
