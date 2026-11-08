@@ -92,7 +92,10 @@ def capture_model_state(model, ids):
     attentions = out.attentions
     n_layers = len(attentions)
     qk: List[Optional[tuple]] = []
-    if hooked:
+    # The rotary hook only exists for gemma-style models; on other families it
+    # installs (the module imports fine) but never fires, leaving the buffer
+    # empty. Fall back to the documented proxy path whenever capture is short.
+    if hooked and len(state["out"]) >= n_layers:
         for li in range(n_layers):
             q, k = state["out"][li]
             qk.append((q.float().cpu(), k.float().cpu()))

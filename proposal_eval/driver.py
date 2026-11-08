@@ -53,9 +53,18 @@ def api(method: str, path: str, body: dict | None = None) -> dict:
 
 def wait_job(job_id: str, tag: str, poll: int = 30) -> dict:
     t0 = time.time()
+    misses = 0
     while True:
         time.sleep(poll)
-        job = api("GET", f"/api/jobs/{job_id}")
+        try:
+            job = api("GET", f"/api/jobs/{job_id}")
+            misses = 0
+        except Exception as exc:  # noqa: BLE001 — backend busy loading a big model
+            misses += 1
+            log(f"API poll {tag} failed ({exc.__class__.__name__}), miss {misses}/20")
+            if misses >= 20:
+                raise
+            continue
         st = job.get("status")
         el = int(time.time() - t0)
         if st in ("done", "error", "failed"):
