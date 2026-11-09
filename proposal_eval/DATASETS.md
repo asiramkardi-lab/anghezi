@@ -8,10 +8,10 @@
 
 | # | پایگاه داده | پیکربندی / تقسیم | کاربرد | شمار آیتم | شناسۀ ردیف‌های بالادست | ارجاع علمی |
 |---|---|---|---|---|---|---|
-| D1 | `mandarjoshi/trivia_qa` | rc / validation | پرسش‌وپاسار کوتاه (qa_short) | 8 | 16791، 8001، 9845، 11970، 6867، 14539، 15019، 16669 | Joshi et al., *TriviaQA*, EMNLP 2017 |
+| D1 | `mandarjoshi/trivia_qa` | rc / validation | پرسش‌وپاسخ کوتاه (qa_short) | 8 | 16791، 8001، 9845، 11970، 6867، 14539، 15019، 16669 | Joshi et al., *TriviaQA*, EMNLP 2017 |
 | D2 | `openai/gsm8k` | main / test | ریاضی با زنجیرۀ پاسخ (math_cot) | 8 | 292، 398، 212، 456، 393، 941، 445، 195 | Cobbe et al., arXiv:2110.14168 |
 | D3 | `TIGER-Lab/MMLU-Pro` | default / test | چندگزینه‌ای ۱۰گزینه‌ای (mcq) | 8 | 5435، 2727، 8694، 7351، 2837، 2524، 11923، 10628 | Wang et al., *MMLU-Pro*, NeurIPS 2024 D&B |
-| D4 | `hotpotqa/hotpot_qa` | distractor / validation | پرسش‌وپاسار چندسندی (qa_multidoc) | 8 | 1349، 1775، 4113، 2688، 5066، 1556، 3272، 6278 | Yang et al., *HotpotQA*, EMNLP 2018 |
+| D4 | `hotpotqa/hotpot_qa` | distractor / validation | پرسش‌وپاسخ چندسندی (qa_multidoc) | 8 | 1349، 1775، 4113، 2688، 5066، 1556، 3272، 6278 | Yang et al., *HotpotQA*, EMNLP 2018 |
 | D5 | `HuggingFaceH4/ultrachat_200k` | default / test_sft | گفت‌وگوی چندنوبتی (multi_turn) | 8 | 19321، 9986، 4907، 16983، 11762، 19042، 3126، 11197 | Ding et al., *UltraChat*, EMNLP 2023 |
 | D6 | `allenai/openbookqa` | main / test | آیتم خام مشاغل C (ناسازگاری) و E (اکتشافات): **ردیف 7** | 1 | 7 | Mihaylov et al., *OpenBookQA*, EMNLP 2018 |
 
@@ -50,7 +50,7 @@
 - `wang2024mmlupro` — MMLU-Pro: A More Robust and Multi-Domain Benchmark for LLM Evaluation, NeurIPS 2024 Datasets & Benchmarks.
 - `yang2018hotpotqa` — HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering, EMNLP 2018.
 - `ding2023ultrachat` — UltraChat: The Automatic Data Pipeline for Large-scale Chat-Based Language Models, EMNLP 2023.
-- `mihaylov2018openbookqa` — SUITE: A Socratic Style Reading Comprehension Dataset with Answers, EMNLP 2018.
+- `mihaylov2018openbookqa` — OpenBookQA: Frontiers in Text-based Open Book Question Answering, EMNLP 2018.
 - `nvidia2024ruler` — RULER: What's the Real Context Size of Your Long-Context Language Models?, arXiv:2404.06654 (پروتکل میخ در انبار و KV-retrieval).
 
 پروانۀ هر مجموعهداده همان است که در صفحۀ هافینگ‌فیس آن درج شده؛ پیش از انتشار نهایی، پروانه‌ها از همان کارت‌ها بازبینی شوند.
