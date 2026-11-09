@@ -1,75 +1,40 @@
-# Nuxt Minimal Starter
+# Future-KL Lab — رابطِ کاربری (frontend)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+اپلیکیشنِ Nuxt 4 (حالتِ SPA) برای مشاهدهٔ نتایجِ Future-KL و اجرایِ آزمایش‌ها از راهِ بک‌اندِ FastAPI (پورت ۸۰۰۱). مستنداتِ اصلیِ پروژه در پوشهٔ بالایی (`../README.md` و گزارش‌های `PROPOSAL_*.md`) است؛ این فایل فقط راهنمایِ اجرا و ساختِ خودِ فرانت است.
 
-## Setup
+## پیش‌نیاز
 
-Make sure to install dependencies:
+- Node.js نسخهٔ ۲۰ یا بالاتر
+- بک‌اندِ پروژه روی `:8001` در حالِ اجرا باشد (`../start_all.sh`)
+
+## نصبِ وابستگی‌ها
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## اجرایِ محیطِ توسعه
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+آدرسِ پیش‌فرض: `http://localhost:3001` (پورت در `nuxt.config.ts` تنظیم شده است). اگر بک‌اند روی میزبانِ دیگری است، آدرسِ آن را در `nuxt.config.ts` (متغیرِ base API) تنظیم کنید.
 
-Build the application for production:
+## ساختِ نسخهٔ production
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+PORT=3999 node .output/server/index.mjs
 ```
 
-Locally preview production build:
+نکته: پورتِ پیش‌نمایش از راهِ متغیرِ محیطی `PORT` تعیین می‌شود؛ گزینهٔ `--port` نادیده گرفته می‌شود.
 
-```bash
-# npm
-npm run preview
+## ساختارِ پوشه
 
-# pnpm
-pnpm preview
+- `app/pages/` — صفحه‌های برنامه (benchmark suite، oracle، verify، متدولوژی، واژه‌نامه، معماری، و...)
+- `app/data/` — داده‌های ثابتِ نوع‌شده (TypeScript)
+- `composables/` — منطقِ مشترک (از جمله `useGlossary` برای واژه‌نامه)
+- `assets/css/main.css` — استایلِ سراسری (راست‌به‌چپ، بدونِ کتابخانهٔ UI)
 
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+دستورهای استانداردِ دیگر (`nuxt` CLI) مطابق مستند رسمیِ Nuxt در <https://nuxt.com/docs> کار می‌کنند.
