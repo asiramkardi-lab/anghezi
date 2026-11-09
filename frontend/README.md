@@ -1,40 +1,83 @@
-# Future-KL Lab — رابطِ کاربری (frontend)
+# قالبِ Nuxt Minimal Starter
 
-اپلیکیشنِ Nuxt 4 (حالتِ SPA) برای مشاهدهٔ نتایجِ Future-KL و اجرایِ آزمایش‌ها از راهِ بک‌اندِ FastAPI (پورت ۸۰۰۱). مستنداتِ اصلیِ پروژه در پوشهٔ بالایی (`../README.md` و گزارش‌های `PROPOSAL_*.md`) است؛ این فایل فقط راهنمایِ اجرا و ساختِ خودِ فرانت است.
+> **هدفِ سند:** راهنمایِ راه‌اندازی، اجرایِ محیطِ توسعه و ساختِ نسخهٔ production برای فرانت‌اندِ Nuxt 4 پروژهٔ Future-KL (نصبِ وابستگی‌ها، اجرایِ سرورِ توسعه، build و preview).
+> **تأییدِ منشأِ داده:** این سند قالبِ رسمیِ Nuxt Minimal Starter است که در پوشهٔ `frontend/` همین مخزن نصب شده است.
+> **تاریخِ نسخه:** 2026-11-09
 
-## پیش‌نیاز
+## 1. دامنه و کاربرد این سند
 
-- Node.js نسخهٔ ۲۰ یا بالاتر
-- بک‌اندِ پروژه روی `:8001` در حالِ اجرا باشد (`../start_all.sh`)
+این سند تنها فرانت‌اند (Nuxt) را پوشش می‌دهد. معماریِ کلیِ سامانه، بک‌اندِ FastAPI، مسیرهای API و آدرس‌های سرویس‌ها (`:8001` و `:3001`) در `README.md` توضیح داده شده است. مستنداتِ رسمیِ Nuxt برای آگاهیِ بیشتر در دسترس است: [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction).
 
-## نصبِ وابستگی‌ها
+## 2. نصبِ وابستگی‌ها
+
+نصبِ وابستگی‌ها الزامی است:
 
 ```bash
+# npm
 npm install
+
+# pnpm
+pnpm install
+
+# yarn
+yarn install
+
+# bun
+bun install
 ```
 
-## اجرایِ محیطِ توسعه
+## 3. سرورِ توسعه
+
+سرورِ توسعه روی `http://localhost:3000` اجرا می‌شود:
 
 ```bash
+# npm
 npm run dev
+
+# pnpm
+pnpm dev
+
+# yarn
+yarn dev
+
+# bun
+bun run dev
 ```
 
-آدرسِ پیش‌فرض: `http://localhost:3001` (پورت در `nuxt.config.ts` تنظیم شده است). اگر بک‌اند روی میزبانِ دیگری است، آدرسِ آن را در `nuxt.config.ts` (متغیرِ base API) تنظیم کنید.
+## 4. Production
 
-## ساختِ نسخهٔ production
+buildِ اپلیکیشن برای production:
 
 ```bash
+# npm
 npm run build
-PORT=3999 node .output/server/index.mjs
+
+# pnpm
+pnpm build
+
+# yarn
+yarn build
+
+# bun
+bun run build
 ```
 
-نکته: پورتِ پیش‌نمایش از راهِ متغیرِ محیطی `PORT` تعیین می‌شود؛ گزینهٔ `--port` نادیده گرفته می‌شود.
+پیش‌نمایشِ موضعیِ buildِ production:
 
-## ساختارِ پوشه
+```bash
+# npm
+npm run preview
 
-- `app/pages/` — صفحه‌های برنامه (benchmark suite، oracle، verify، متدولوژی، واژه‌نامه، معماری، و...)
-- `app/data/` — داده‌های ثابتِ نوع‌شده (TypeScript)
-- `composables/` — منطقِ مشترک (از جمله `useGlossary` برای واژه‌نامه)
-- `assets/css/main.css` — استایلِ سراسری (راست‌به‌چپ، بدونِ کتابخانهٔ UI)
+# pnpm
+pnpm preview
 
-دستورهای استانداردِ دیگر (`nuxt` CLI) مطابق مستند رسمیِ Nuxt در <https://nuxt.com/docs> کار می‌کنند.
+# yarn
+yarn preview
+
+# bun
+bun run preview
+```
+
+## 5. مستنداتِ تکمیلی
+
+برای اطلاعاتِ بیشتر، مستنداتِ استقرار (deployment) در دسترس است: [deployment documentation](https://nuxt.com/docs/getting-started/deployment).
