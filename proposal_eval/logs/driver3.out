@@ -1,0 +1,129 @@
+[2026-11-08T17:31:36] === BATTERY3 START (fresh full run, two tiers) ===
+[2026-11-08T17:31:36] WAVE2 suite swap: wide(396 items) -> test_set.jsonl (backup: test_set_deep90.backup.jsonl)
+[2026-11-08T17:31:36] SUBMIT verify_sanity_suite tag=F3_gpt_qa_short params={"model_id": "google/gemma-3-4b-pt", "category": "qa_short", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T17:32:06] API job F3_gpt_qa_short [95244a601417] -> done in 30s
+[2026-11-08T17:32:17] SUBMIT verify_sanity_suite tag=F3_gpt_math_cot params={"model_id": "google/gemma-3-4b-pt", "category": "math_cot", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T17:34:17] API job F3_gpt_math_cot [7201c6cff872] -> done in 120s
+[2026-11-08T17:34:27] SUBMIT verify_sanity_suite tag=F3_gpt_mcq params={"model_id": "google/gemma-3-4b-pt", "category": "mcq", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T17:37:57] API job F3_gpt_mcq [9fc79d36dadf] -> done in 210s
+[2026-11-08T17:38:07] SUBMIT verify_sanity_suite tag=F3_gpt_qa_multidoc params={"model_id": "google/gemma-3-4b-pt", "category": "qa_multidoc", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T17:43:07] API job F3_gpt_qa_multidoc [db887cf1b973] still running (300s elapsed)
+[2026-11-08T17:48:07] API job F3_gpt_qa_multidoc [db887cf1b973] still running (600s elapsed)
+[2026-11-08T17:53:07] API job F3_gpt_qa_multidoc [db887cf1b973] still running (900s elapsed)
+[2026-11-08T17:58:08] API job F3_gpt_qa_multidoc [db887cf1b973] still running (1200s elapsed)
+[2026-11-08T18:03:08] API job F3_gpt_qa_multidoc [db887cf1b973] still running (1500s elapsed)
+[2026-11-08T18:08:08] API job F3_gpt_qa_multidoc [db887cf1b973] still running (1800s elapsed)
+[2026-11-08T18:13:08] API job F3_gpt_qa_multidoc [db887cf1b973] still running (2100s elapsed)
+[2026-11-08T18:18:08] API job F3_gpt_qa_multidoc [db887cf1b973] still running (2400s elapsed)
+[2026-11-08T18:23:08] API job F3_gpt_qa_multidoc [db887cf1b973] still running (2700s elapsed)
+[2026-11-08T18:28:08] API job F3_gpt_qa_multidoc [db887cf1b973] -> done in 3000s
+[2026-11-08T18:28:18] SUBMIT verify_sanity_suite tag=F3_gpt_multi_turn params={"model_id": "google/gemma-3-4b-pt", "category": "multi_turn", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T18:33:18] API job F3_gpt_multi_turn [e69a463b8dd7] -> done in 300s
+[2026-11-08T18:33:28] SUBMIT verify_sanity_suite tag=F3_gpt_synth_niah params={"model_id": "google/gemma-3-4b-pt", "category": "synth_niah", "n_items": 72, "seed": 7, "m": 24, "max_tokens": 384, "fraction": 0.2}
+[2026-11-08T18:38:28] API job F3_gpt_synth_niah [1ae34cd98937] still running (300s elapsed)
+[2026-11-08T18:43:28] API job F3_gpt_synth_niah [1ae34cd98937] still running (600s elapsed)
+[2026-11-08T18:47:29] API job F3_gpt_synth_niah [1ae34cd98937] -> done in 840s
+[2026-11-08T18:47:39] SUBMIT verify_sanity_suite tag=F3_gpt_synth_kv params={"model_id": "google/gemma-3-4b-pt", "category": "synth_kv", "n_items": 72, "seed": 7, "m": 24, "max_tokens": 384, "fraction": 0.2}
+[2026-11-08T18:52:39] API job F3_gpt_synth_kv [1cede05ecdc9] still running (300s elapsed)
+[2026-11-08T18:57:39] API job F3_gpt_synth_kv [1cede05ecdc9] still running (600s elapsed)
+[2026-11-08T19:01:39] API job F3_gpt_synth_kv [1cede05ecdc9] -> done in 840s
+[2026-11-08T19:01:49] SUBMIT verify_sanity_suite tag=F3_qwen_qa_short params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "category": "qa_short", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T19:04:19] API job F3_qwen_qa_short [259ffd19c702] -> done in 150s
+[2026-11-08T19:04:30] SUBMIT verify_sanity_suite tag=F3_qwen_math_cot params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "category": "math_cot", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T19:06:00] API job F3_qwen_math_cot [b9de817c7dea] -> done in 90s
+[2026-11-08T19:06:10] SUBMIT verify_sanity_suite tag=F3_qwen_mcq params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "category": "mcq", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T19:09:10] API job F3_qwen_mcq [28257247e9c6] -> done in 180s
+[2026-11-08T19:09:20] SUBMIT verify_sanity_suite tag=F3_qwen_qa_multidoc params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "category": "qa_multidoc", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T19:14:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (300s elapsed)
+[2026-11-08T19:19:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (600s elapsed)
+[2026-11-08T19:24:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (900s elapsed)
+[2026-11-08T19:29:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (1200s elapsed)
+[2026-11-08T19:34:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (1500s elapsed)
+[2026-11-08T19:39:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (1800s elapsed)
+[2026-11-08T19:44:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (2100s elapsed)
+[2026-11-08T19:49:20] API job F3_qwen_qa_multidoc [7d2306a608f7] still running (2400s elapsed)
+[2026-11-08T19:54:20] API job F3_qwen_qa_multidoc [7d2306a608f7] -> done in 2700s
+[2026-11-08T19:54:31] SUBMIT verify_sanity_suite tag=F3_qwen_multi_turn params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "category": "multi_turn", "n_items": 36, "seed": 7, "m": 32, "max_tokens": 1024, "fraction": 0.2}
+[2026-11-08T19:59:31] API job F3_qwen_multi_turn [e7953857afc0] -> done in 300s
+[2026-11-08T19:59:41] SUBMIT verify_sanity_suite tag=F3_qwen_synth_niah params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "category": "synth_niah", "n_items": 72, "seed": 7, "m": 24, "max_tokens": 384, "fraction": 0.2}
+[2026-11-08T20:04:41] API job F3_qwen_synth_niah [893c2cb93dbe] still running (300s elapsed)
+[2026-11-08T20:09:41] API job F3_qwen_synth_niah [893c2cb93dbe] still running (600s elapsed)
+[2026-11-08T20:11:11] API job F3_qwen_synth_niah [893c2cb93dbe] -> done in 690s
+[2026-11-08T20:11:21] SUBMIT verify_sanity_suite tag=F3_qwen_synth_kv params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "category": "synth_kv", "n_items": 72, "seed": 7, "m": 24, "max_tokens": 384, "fraction": 0.2}
+[2026-11-08T20:16:21] API job F3_qwen_synth_kv [68f79d6e86ea] still running (300s elapsed)
+[2026-11-08T20:21:21] API job F3_qwen_synth_kv [68f79d6e86ea] still running (600s elapsed)
+[2026-11-08T20:23:21] API job F3_qwen_synth_kv [68f79d6e86ea] -> done in 720s
+[2026-11-08T20:23:32] SUBMIT paper_bench tag=G3_pbw_gemma-3-4b-pt params={"model_id": "google/gemma-3-4b-pt", "n_items": 48, "m": 24, "max_tokens": 384, "seed": 7}
+[2026-11-08T20:28:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (300s elapsed)
+[2026-11-08T20:33:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (600s elapsed)
+[2026-11-08T20:38:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (900s elapsed)
+[2026-11-08T20:43:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (1200s elapsed)
+[2026-11-08T20:48:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (1500s elapsed)
+[2026-11-08T20:53:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (1800s elapsed)
+[2026-11-08T20:58:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (2100s elapsed)
+[2026-11-08T21:03:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (2400s elapsed)
+[2026-11-08T21:08:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (2700s elapsed)
+[2026-11-08T21:13:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (3000s elapsed)
+[2026-11-08T21:18:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (3300s elapsed)
+[2026-11-08T21:23:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (3600s elapsed)
+[2026-11-08T21:28:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (3900s elapsed)
+[2026-11-08T21:33:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] still running (4200s elapsed)
+[2026-11-08T21:38:32] API job G3_pbw_gemma-3-4b-pt [2a5d01334e0f] -> done in 4500s
+[2026-11-08T21:38:43] SUBMIT paper_bench tag=G3_pbw_Qwen2.5-3B-Instruct params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "n_items": 48, "m": 24, "max_tokens": 384, "seed": 7}
+[2026-11-08T21:43:43] API job G3_pbw_Qwen2.5-3B-Instruct [45b4772839f9] still running (300s elapsed)
+[2026-11-08T21:44:43] API job G3_pbw_Qwen2.5-3B-Instruct [45b4772839f9] -> error in 360s
+[2026-11-08T21:44:43]   error detail: ValueError: every sample failed; see per-item errors
+Traceback (most recent call last):
+  File "/home/arahnema/sources/dr/futurekl/backend/app/jobs.py", line 36, in _loop
+    job["result"] = job["fn"](job["params"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/app/paper_bench.py", line 149, in run_paper_bench
+    raise ValueError("every sample fai
+[2026-11-08T21:44:53] SUBMIT paper_bench tag=G3_pbw_Hermes-3-Llama-3.1-8B params={"model_id": "NousResearch/Hermes-3-Llama-3.1-8B", "n_items": 36, "m": 24, "max_tokens": 384, "seed": 7}
+[2026-11-08T21:46:23] WAVE2 suite restored from test_set_deep90.backup.jsonl
+Traceback (most recent call last):
+  File "/home/arahnema/sources/dr/futurekl/proposal_eval/driver3.py", line 161, in <module>
+    main()
+    ~~~~^^
+  File "/home/arahnema/sources/dr/futurekl/proposal_eval/driver3.py", line 96, in main
+    run_api_job("paper_bench", "/api/paper-bench/run",
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                {"model_id": model, "n_items": n, "m": 24, "max_tokens": 384,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 "seed": 7}, tag)
+                 ^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/proposal_eval/driver.py", line 80, in run_api_job
+    job = wait_job(r["job_id"], tag)
+  File "/home/arahnema/sources/dr/futurekl/proposal_eval/driver.py", line 58, in wait_job
+    job = api("GET", f"/api/jobs/{job_id}")
+  File "/home/arahnema/sources/dr/futurekl/proposal_eval/driver.py", line 50, in api
+    with urllib.request.urlopen(req, timeout=60) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/miniconda3/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/miniconda3/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/home/arahnema/miniconda3/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/home/arahnema/miniconda3/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/home/arahnema/miniconda3/lib/python3.13/urllib/request.py", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/miniconda3/lib/python3.13/urllib/request.py", line 1323, in do_open
+    r = h.getresponse()
+  File "/home/arahnema/miniconda3/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/home/arahnema/miniconda3/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/home/arahnema/miniconda3/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/arahnema/miniconda3/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out

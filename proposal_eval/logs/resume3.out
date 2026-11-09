@@ -1,0 +1,84 @@
+[2026-11-08T21:53:02] === RESUME3 START (remaining jobs after crash recovery) ===
+[2026-11-08T21:53:02] WAVE2 suite swap: wide(396 items) -> test_set.jsonl (backup: test_set_deep90.backup.jsonl)
+[2026-11-08T21:53:02] SUBMIT paper_bench tag=G3_pbw_Qwen2.5-3B-Instruct params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "n_items": 48, "m": 24, "max_tokens": 384, "seed": 7}
+[2026-11-08T21:58:02] API job G3_pbw_Qwen2.5-3B-Instruct [1fc58d19ecfc] still running (300s elapsed)
+[2026-11-08T22:03:02] API job G3_pbw_Qwen2.5-3B-Instruct [1fc58d19ecfc] still running (600s elapsed)
+[2026-11-08T22:08:02] API job G3_pbw_Qwen2.5-3B-Instruct [1fc58d19ecfc] still running (900s elapsed)
+[2026-11-08T22:13:02] API job G3_pbw_Qwen2.5-3B-Instruct [1fc58d19ecfc] still running (1200s elapsed)
+[2026-11-08T22:18:02] API job G3_pbw_Qwen2.5-3B-Instruct [1fc58d19ecfc] still running (1500s elapsed)
+[2026-11-08T22:23:02] API job G3_pbw_Qwen2.5-3B-Instruct [1fc58d19ecfc] still running (1800s elapsed)
+[2026-11-08T22:23:32] API job G3_pbw_Qwen2.5-3B-Instruct [1fc58d19ecfc] -> done in 1830s
+[2026-11-08T22:23:43] SUBMIT paper_bench tag=G3_pbw_Hermes-3-Llama-3.1-8B params={"model_id": "NousResearch/Hermes-3-Llama-3.1-8B", "n_items": 36, "m": 24, "max_tokens": 384, "seed": 7}
+[2026-11-08T22:28:43] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] still running (300s elapsed)
+[2026-11-08T22:33:43] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] still running (600s elapsed)
+[2026-11-08T22:38:43] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] still running (900s elapsed)
+[2026-11-08T22:43:43] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] still running (1200s elapsed)
+[2026-11-08T22:48:43] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] still running (1500s elapsed)
+[2026-11-08T22:53:43] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] still running (1800s elapsed)
+[2026-11-08T22:58:43] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] still running (2100s elapsed)
+[2026-11-08T23:03:13] API job G3_pbw_Hermes-3-Llama-3.1-8B [8ff93ca867b9] -> done in 2370s
+[2026-11-08T23:03:23] WAVE2 suite restored from test_set_deep90.backup.jsonl
+[2026-11-08T23:03:23] SUBMIT verify_sanity_suite tag=A3_sanity_gpt params={"model_id": "google/gemma-3-4b-pt", "m": 64, "max_tokens": 1024, "n_items": 38, "seed": 42, "fraction": 0.2}
+[2026-11-08T23:08:23] API job A3_sanity_gpt [7bf9fd955271] still running (300s elapsed)
+[2026-11-08T23:13:24] API job A3_sanity_gpt [7bf9fd955271] still running (600s elapsed)
+[2026-11-08T23:18:24] API job A3_sanity_gpt [7bf9fd955271] still running (900s elapsed)
+[2026-11-08T23:23:24] API job A3_sanity_gpt [7bf9fd955271] still running (1200s elapsed)
+[2026-11-08T23:28:24] API job A3_sanity_gpt [7bf9fd955271] still running (1500s elapsed)
+[2026-11-08T23:33:24] API job A3_sanity_gpt [7bf9fd955271] still running (1800s elapsed)
+[2026-11-08T23:38:24] API job A3_sanity_gpt [7bf9fd955271] still running (2100s elapsed)
+[2026-11-08T23:43:24] API job A3_sanity_gpt [7bf9fd955271] still running (2400s elapsed)
+[2026-11-08T23:45:24] API job A3_sanity_gpt [7bf9fd955271] -> done in 2520s
+[2026-11-08T23:45:34] SUBMIT verify_sanity_suite tag=A3_sanity_git params={"model_id": "google/gemma-3-4b-it", "m": 64, "max_tokens": 1024, "n_items": 38, "seed": 42, "fraction": 0.2}
+[2026-11-08T23:50:34] API job A3_sanity_git [12311666870f] still running (300s elapsed)
+[2026-11-08T23:55:34] API job A3_sanity_git [12311666870f] still running (600s elapsed)
+[2026-11-09T00:00:34] API job A3_sanity_git [12311666870f] still running (900s elapsed)
+[2026-11-09T00:05:34] API job A3_sanity_git [12311666870f] still running (1200s elapsed)
+[2026-11-09T00:10:34] API job A3_sanity_git [12311666870f] still running (1500s elapsed)
+[2026-11-09T00:15:34] API job A3_sanity_git [12311666870f] still running (1800s elapsed)
+[2026-11-09T00:20:34] API job A3_sanity_git [12311666870f] still running (2100s elapsed)
+[2026-11-09T00:25:34] API job A3_sanity_git [12311666870f] still running (2400s elapsed)
+[2026-11-09T00:28:04] API job A3_sanity_git [12311666870f] -> done in 2550s
+[2026-11-09T00:28:15] SUBMIT verify_sanity_suite tag=A3_sanity_qwen params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "m": 64, "max_tokens": 1024, "n_items": 38, "seed": 42, "fraction": 0.2}
+[2026-11-09T00:33:15] API job A3_sanity_qwen [2ac5a3ab80eb] still running (300s elapsed)
+[2026-11-09T00:38:15] API job A3_sanity_qwen [2ac5a3ab80eb] still running (600s elapsed)
+[2026-11-09T00:43:15] API job A3_sanity_qwen [2ac5a3ab80eb] still running (900s elapsed)
+[2026-11-09T00:48:15] API job A3_sanity_qwen [2ac5a3ab80eb] still running (1200s elapsed)
+[2026-11-09T00:53:15] API job A3_sanity_qwen [2ac5a3ab80eb] still running (1500s elapsed)
+[2026-11-09T00:58:15] API job A3_sanity_qwen [2ac5a3ab80eb] still running (1800s elapsed)
+[2026-11-09T01:03:15] API job A3_sanity_qwen [2ac5a3ab80eb] still running (2100s elapsed)
+[2026-11-09T01:05:15] API job A3_sanity_qwen [2ac5a3ab80eb] -> done in 2220s
+[2026-11-09T01:05:25] SUBMIT verify_sanity_suite tag=A3_sanity_hermes params={"model_id": "NousResearch/Hermes-3-Llama-3.1-8B", "m": 48, "max_tokens": 768, "n_items": 38, "seed": 42, "fraction": 0.2}
+[2026-11-09T01:10:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (300s elapsed)
+[2026-11-09T01:15:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (600s elapsed)
+[2026-11-09T01:20:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (900s elapsed)
+[2026-11-09T01:25:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (1200s elapsed)
+[2026-11-09T01:30:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (1500s elapsed)
+[2026-11-09T01:35:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (1800s elapsed)
+[2026-11-09T01:40:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (2100s elapsed)
+[2026-11-09T01:45:25] API job A3_sanity_hermes [5e9d3d18fa23] still running (2400s elapsed)
+[2026-11-09T01:47:25] API job A3_sanity_hermes [5e9d3d18fa23] -> done in 2520s
+[2026-11-09T01:47:36] SUBMIT paper_bench tag=B3_pb_gpt params={"model_id": "google/gemma-3-4b-pt", "n_items": 12, "m": 24, "max_tokens": 384, "seed": 11}
+[2026-11-09T01:52:36] API job B3_pb_gpt [392c3bd6389f] still running (300s elapsed)
+[2026-11-09T01:57:36] API job B3_pb_gpt [392c3bd6389f] still running (600s elapsed)
+[2026-11-09T02:02:36] API job B3_pb_gpt [392c3bd6389f] still running (900s elapsed)
+[2026-11-09T02:03:06] API job B3_pb_gpt [392c3bd6389f] -> done in 930s
+[2026-11-09T02:03:16] SUBMIT paper_bench tag=B3_pb_qwen params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "n_items": 8, "m": 24, "max_tokens": 384, "seed": 11}
+[2026-11-09T02:08:16] API job B3_pb_qwen [3c24241b1963] still running (300s elapsed)
+[2026-11-09T02:09:16] API job B3_pb_qwen [3c24241b1963] -> done in 360s
+[2026-11-09T02:09:27] SUBMIT paper_bench tag=B3_pb_hermes params={"model_id": "NousResearch/Hermes-3-Llama-3.1-8B", "n_items": 8, "m": 24, "max_tokens": 384, "seed": 11}
+[2026-11-09T02:14:27] API job B3_pb_hermes [76cddf6ae798] still running (300s elapsed)
+[2026-11-09T02:19:27] API job B3_pb_hermes [76cddf6ae798] still running (600s elapsed)
+[2026-11-09T02:19:57] API job B3_pb_hermes [76cddf6ae798] -> done in 630s
+[2026-11-09T02:20:07] SUBMIT oracle_both tag=C3_mismatch_qwen params={"model_id": "Qwen/Qwen2.5-3B-Instruct", "dataset": "allenai/openbookqa", "split": "test", "row_idx": 7, "scheme": "both", "m": 24, "max_units": 64, "custom_prompt": ""}
+[2026-11-09T02:20:37] API job C3_mismatch_qwen [36bb95ca25ae] -> done in 30s
+[2026-11-09T02:20:47] SUBMIT oracle_both tag=C3_mismatch_hermes params={"model_id": "NousResearch/Hermes-3-Llama-3.1-8B", "dataset": "allenai/openbookqa", "split": "test", "row_idx": 7, "scheme": "both", "m": 24, "max_units": 64, "custom_prompt": ""}
+[2026-11-09T02:21:17] API job C3_mismatch_hermes [7062e4776e7d] -> done in 30s
+[2026-11-09T02:21:28] SUBPROC D3_stability: /home/arahnema/sources/dr/old/idea6_benchmark_suite/.venv/bin/python 2-verification/multi_y_stability.py --suite /home/arahnema/sources/dr/old/newSunnet/newSunnet_verify/suite.jsonl --model google/gemma-3-4b-it --out raw/stability_it_full --num-samples 6 --max-units 64 --max-prompt-tokens 9500 --batch 2 --batch-tokens 12000  (log: D3_stability.log)
+[2026-11-09T02:36:54] SUBPROC D3_stability -> rc=0 in 925s
+[2026-11-09T02:36:54] SUBPROC D3_crossmodel: /home/arahnema/sources/dr/old/idea6_benchmark_suite/.venv/bin/python 2-verification/cross_model_check.py --suite /home/arahnema/sources/dr/old/newSunnet/newSunnet_verify/suite.jsonl --out raw/cross_model_full --num-samples 6 --max-units 64 --max-prompt-tokens 9500 --batch 2 --batch-tokens 12000  (log: D3_crossmodel.log)
+[2026-11-09T02:49:36] SUBPROC D3_crossmodel -> rc=0 in 762s
+[2026-11-09T02:49:36] SUBMIT flow_compare tag=E3_flow params={"model_id": "google/gemma-3-4b-pt", "custom_prompt": "The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. The capital of Australia is Canberra. Question: What is the capital of Australia? Answer with one word.", "m": 24, "frac": 0.2}
+[2026-11-09T02:51:06] API job E3_flow [ac35a1d1c68d] -> done in 90s
+[2026-11-09T02:51:16] SUBMIT insights tag=E3_insights params={"model_id": "google/gemma-3-4b-pt", "dataset": "allenai/openbookqa", "split": "test", "row_idx": 7, "m": 24, "frac": 0.2}
+[2026-11-09T02:51:46] API job E3_insights [8466b75dd216] -> done in 30s
+[2026-11-09T02:51:56] === RESUME3 COMPLETE in 298 min ===
