@@ -1,0 +1,27 @@
+openapi: 3.1.0
+info: {title: Future-KL API, version: 1.0.0}
+paths:
+  /api/v1/health: {get: {summary: وضعیت سرور/GPU/صف, responses: {'200': {description: ok}}}}
+  /api/v1/kinds: {get: {summary: انواع کار و وضعیت پیاده‌سازی, responses: {'200': {description: ok}}}}
+  /api/v1/jobs:
+    post:
+      summary: ثبت کار
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/JobCreate'}}}}
+      responses: {'202': {description: accepted/existing}, '422': {description: پارامتر نامعتبر}, '429': {description: صف پر}}
+    get:
+      summary: فهرست کارها
+      parameters: [{name: status, in: query, schema: {type: string}}, {name: limit, in: query, schema: {type: integer, default: 50}}]
+      responses: {'200': {description: ok}}
+  /api/v1/jobs/{id}:
+    get: {summary: جزئیات, responses: {'200': {description: ok}, '404': {description: نیست}}}
+    delete: {summary: لغو, responses: {'202': {description: cancelling}, '404': {description: نیست}, '409': {description: پایان‌یافته}}}
+  /api/v1/jobs/{id}/events: {get: {summary: SSE (status, progress, done), responses: {'200': {description: text/event-stream}}}}
+components:
+  schemas:
+    JobCreate:
+      type: object
+      required: [kind, params]
+      properties:
+        kind: {enum: [oracle, verify.sanity, verify.stability, verify.cross_model, bench, learned.train]}
+        params: {type: object}
+        force: {type: boolean, default: false}

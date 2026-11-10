@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@theme { --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif; }
+.tok { unicode-bidi: plaintext; white-space: pre-wrap; }
