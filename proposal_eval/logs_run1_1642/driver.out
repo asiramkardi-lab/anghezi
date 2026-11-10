@@ -1,0 +1,10 @@
+[2026-11-08T16:42:24] === PROPOSAL EVALUATION BATTERY START ===
+[2026-11-08T16:42:24] SUBMIT verify_sanity_suite tag=A1_sanity_gemma_pt params={"model_id": "google/gemma-3-4b-pt", "m": 100, "max_tokens": 4000, "n_items": 38, "seed": 42, "fraction": 0.2}
+[2026-11-08T16:47:24] API job A1_sanity_gemma_pt [383507bc0289] still running (300s elapsed)
+[2026-11-08T16:52:24] API job A1_sanity_gemma_pt [383507bc0289] still running (600s elapsed)
+[2026-11-08T16:57:24] API job A1_sanity_gemma_pt [383507bc0289] still running (900s elapsed)
+[2026-11-08T17:02:24] API job A1_sanity_gemma_pt [383507bc0289] still running (1200s elapsed)
+[2026-11-08T17:07:24] API job A1_sanity_gemma_pt [383507bc0289] still running (1500s elapsed)
+[2026-11-08T17:12:24] API job A1_sanity_gemma_pt [383507bc0289] still running (1800s elapsed)
+[2026-11-08T17:17:25] API job A1_sanity_gemma_pt [383507bc0289] still running (2100s elapsed)
+[2026-11-08T17:22:25] API job A1_sanity_gemma_pt [383507bc0289] still running (2400s elapsed)

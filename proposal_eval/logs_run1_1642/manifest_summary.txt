@@ -1,0 +1,14 @@
+HuggingFaceH4/ultrachat_200k 8 [(82, 19321), (83, 9986), (84, 4907), (85, 16983), (86, 11762), (87, 19042), (88, 3126), (89, 11197)]
+TIGER-Lab/MMLU-Pro 8 [(66, 5435), (67, 2727), (68, 8694), (69, 7351), (70, 2837), (71, 2524), (72, 11923), (73, 10628)]
+hotpotqa/hotpot_qa 8 [(74, 1349), (75, 1775), (76, 4113), (77, 2688), (78, 5066), (79, 1556), (80, 3272), (81, 6278)]
+mandarjoshi/trivia_qa 8 [(50, 16791), (51, 8001), (52, 9845), (53, 11970), (54, 6867), (55, 14539), (56, 15019), (57, 16669)]
+openai/gsm8k 8 [(58, 292), (59, 398), (60, 212), (61, 456), (62, 393), (63, 941), (64, 445), (65, 195)]
+--- D lane ---
+synth_niah old_idx 318 {'target_tokens': 4000, 'depth': 0.33842342778611856}
+synth_kv old_idx 323 {'target_tokens': 8000, 'pairs': 363}
+synth_niah old_idx 336 {'target_tokens': 1000, 'depth': 0.6934586903167758}
+synth_niah old_idx 304 {'target_tokens': 1000, 'depth': 0.7929006353052933}
+synth_niah old_idx 302 {'target_tokens': 4000, 'depth': 0.005719170457618827}
+synth_kv old_idx 303 {'target_tokens': 8000, 'pairs': 363}
+--- synth counts new suite ---
+{'synth_niah': 25, 'synth_kv': 25, 'qa_short': 8, 'math_cot': 8, 'mcq': 8, 'qa_multidoc': 8, 'multi_turn': 8}

@@ -1,0 +1,46 @@
+{
+ "started": "2026-11-08T16:42:24",
+ "gpu": "0 (shared; foreign ~5GB)",
+ "seed_policy": "fixed seeds everywhere; suite sampling seed=42 for sanity, seed=11 for paper-bench (pre-registered)",
+ "sanity": {
+  "endpoint": "/api/verify/sanity-suite",
+  "n_items": 38,
+  "seed": 42,
+  "fraction": 0.2,
+  "sink": 4,
+  "oracle": "canonical remove (live)"
+ },
+ "paper_bench": {
+  "endpoint": "/api/paper-bench/run",
+  "m": 24,
+  "max_tokens": 384,
+  "seed": 11,
+  "note": "25 official methods vs canonical oracle"
+ },
+ "mismatch": {
+  "endpoint": "/api/oracle/run",
+  "scheme": "both",
+  "max_tokens": 512
+ },
+ "stability": {
+  "script": "multi_y_stability.py",
+  "model": "google/gemma-3-4b-it",
+  "n": 6,
+  "cap": 9500,
+  "batch": 2,
+  "batch_tokens": 12000
+ },
+ "cross_model": {
+  "script": "cross_model_check.py",
+  "pair": [
+   "google/gemma-3-4b-pt",
+   "google/gemma-3-4b-it"
+  ],
+  "n": 6,
+  "cap": 9500
+ },
+ "flow_compare": {
+  "endpoint": "/api/flow/compare",
+  "model": "google/gemma-3-4b-pt"
+ }
+}

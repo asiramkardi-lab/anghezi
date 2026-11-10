@@ -1,0 +1,1 @@
+{"id": "999da3c7453b", "kind": "features", "params": {"model_id": "google/gemma-3-1b-pt", "dataset": "allenai/openbookqa", "split": "test", "row_idx": 275, "custom_prompt": "", "needle": "", "frac": 0.2, "m": 100, "corr_metric": "spearman"}, "status": "queued", "progress": 0.0, "error": null, "result": {}, "created": 1794143691.1022065, "finished": null}

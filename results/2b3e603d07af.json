@@ -1,0 +1,1 @@
+{"id": "2b3e603d07af", "kind": "paper_bench", "params": {"model_id": "NousResearch/Hermes-3-Llama-3.1-8B", "n_items": 36, "m": 24, "max_tokens": 384, "seed": 7}, "status": "queued", "progress": 0.0, "error": null, "result": {}, "created": 1794161693.304127, "finished": null}
