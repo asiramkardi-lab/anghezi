@@ -1,0 +1,90 @@
+{
+ "started": "2026-11-08T17:31:36",
+ "gpu": "0 (shared; foreign ~5GB); single serialized queue via backend :8001",
+ "tier_wide": {
+  "suite": "data/test_set_wide.jsonl (396)",
+  "F": {
+   "endpoint": "/api/verify/sanity-suite",
+   "seed": 7,
+   "real": {
+    "n": 36,
+    "cap": 1024,
+    "m": 32
+   },
+   "synth": {
+    "n": 72,
+    "cap": 384,
+    "m": 24
+   },
+   "models": [
+    "google/gemma-3-4b-pt",
+    "Qwen/Qwen2.5-3B-Instruct"
+   ]
+  },
+  "G": {
+   "endpoint": "/api/paper-bench/run",
+   "seed": 7,
+   "m": 24,
+   "cap": 384,
+   "n": {
+    "google/gemma-3-4b-pt": 48,
+    "Qwen/Qwen2.5-3B-Instruct": 48,
+    "NousResearch/Hermes-3-Llama-3.1-8B": 36
+   }
+  }
+ },
+ "tier_deep": {
+  "suite": "data/test_set.jsonl (deep-90)",
+  "A": {
+   "endpoint": "/api/verify/sanity-suite",
+   "seed": 42,
+   "n": 38,
+   "cap": 1024,
+   "m": 64,
+   "hermes": {
+    "cap": 768,
+    "m": 48
+   }
+  },
+  "B": {
+   "endpoint": "/api/paper-bench/run",
+   "seed": 11,
+   "m": 24,
+   "cap": 384,
+   "n": {
+    "google/gemma-3-4b-pt": 12,
+    "Qwen/Qwen2.5-3B-Instruct": 8,
+    "NousResearch/Hermes-3-Llama-3.1-8B": 8
+   }
+  },
+  "C": {
+   "endpoint": "/api/oracle/run",
+   "scheme": "both",
+   "openbookqa_test_row": 7,
+   "models": [
+    "Qwen/Qwen2.5-3B-Instruct",
+    "NousResearch/Hermes-3-Llama-3.1-8B"
+   ]
+  },
+  "D": {
+   "stability": {
+    "model": "google/gemma-3-4b-it",
+    "n": 6,
+    "cap": 9500
+   },
+   "cross": {
+    "pair": [
+     "google/gemma-3-4b-pt",
+     "google/gemma-3-4b-it"
+    ],
+    "n": 6,
+    "cap": 9500
+   }
+  },
+  "E": {
+   "flow_needle": "Canberra x12",
+   "insights_row": 7
+  }
+ },
+ "units_note": "canonical per-token units everywhere (make_units); D-lane uses original chunked scripts at --max-units 64"
+}
