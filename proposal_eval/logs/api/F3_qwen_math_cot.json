@@ -1,5 +1,5 @@
 {
- "id": "b9de817c7dea",
+ "id": "116ff8bddbb3",
  "kind": "verify_sanity_suite",
  "params": {
   "model_id": "Qwen/Qwen2.5-3B-Instruct",
@@ -432,6 +432,6 @@
   ],
   "device": "cuda:0"
  },
- "created": 1794152070.0551143,
- "finished": 1794152154.9174206
+ "created": 1794482182.5242639,
+ "finished": 1794482263.5160375
 }

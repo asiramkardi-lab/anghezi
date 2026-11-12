@@ -1,5 +1,5 @@
 {
- "id": "7201c6cff872",
+ "id": "b8e2dfd50c13",
  "kind": "verify_sanity_suite",
  "params": {
   "model_id": "google/gemma-3-4b-pt",
@@ -432,6 +432,6 @@
   ],
   "device": "cuda:0"
  },
- "created": 1794146537.0655463,
- "finished": 1794146629.1133227
+ "created": 1794476679.3158011,
+ "finished": 1794476768.7382295
 }

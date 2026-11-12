@@ -1,5 +1,5 @@
 {
- "id": "2a5d01334e0f",
+ "id": "952ef52cb709",
  "kind": "paper_bench",
  "params": {
   "model_id": "google/gemma-3-4b-pt",
@@ -6017,9 +6017,9 @@
     }
    }
   ],
-  "runtime_s": 4469.9,
+  "runtime_s": 3716.3,
   "note": "official published algorithms from app/kv_methods (see each file's OFFICIAL ALGORITHM docstring); oracle = canonical single-token removal future-KL"
  },
- "created": 1794156812.035569,
- "finished": 1794161289.8523421
+ "created": 1794486954.67429,
+ "finished": 1794490676.9776254
 }

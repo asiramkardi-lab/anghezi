@@ -1,5 +1,5 @@
 {
- "started": "2026-11-08T17:31:36",
+ "started": "2026-11-12T13:12:28",
  "gpu": "0 (shared; foreign ~5GB); single serialized queue via backend :8001",
  "tier_wide": {
   "suite": "data/test_set_wide.jsonl (396)",

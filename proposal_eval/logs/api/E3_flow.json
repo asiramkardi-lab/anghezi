@@ -1,5 +1,5 @@
 {
- "id": "ac35a1d1c68d",
+ "id": "f815664b2524",
  "kind": "flow_compare",
  "params": {
   "model_id": "google/gemma-3-4b-pt",
@@ -10156,8 +10156,8 @@
     }
    }
   ],
-  "runtime_s": 60.028
+  "runtime_s": 33.073
  },
- "created": 1794179976.1677444,
- "finished": 1794180036.2158582
+ "created": 1794498504.5644393,
+ "finished": 1794498538.0312555
 }

@@ -1,5 +1,5 @@
 {
- "id": "392c3bd6389f",
+ "id": "3c2b363c25b8",
  "kind": "paper_bench",
  "params": {
   "model_id": "google/gemma-3-4b-pt",
@@ -1485,9 +1485,9 @@
     "error": "ValueError: prompt too short after tokenizing (N=16)"
    }
   ],
-  "runtime_s": 836.5,
+  "runtime_s": 686.8,
   "note": "official published algorithms from app/kv_methods (see each file's OFFICIAL ALGORITHM docstring); oracle = canonical single-token removal future-KL"
  },
- "created": 1794176256.269924,
- "finished": 1794177174.3708658
+ "created": 1794497046.979897,
+ "finished": 1794497739.518652
 }

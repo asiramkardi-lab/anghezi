@@ -1,5 +1,5 @@
 {
- "id": "3c24241b1963",
+ "id": "14d8b80bdd28",
  "kind": "paper_bench",
  "params": {
   "model_id": "Qwen/Qwen2.5-3B-Instruct",
@@ -1337,9 +1337,9 @@
     }
    }
   ],
-  "runtime_s": 277.1,
+  "runtime_s": 225.8,
   "note": "official published algorithms from app/kv_methods (see each file's OFFICIAL ALGORITHM docstring); oracle = canonical single-token removal future-KL"
  },
- "created": 1794177196.6901283,
- "finished": 1794177538.0674796
+ "created": 1794497777.4064145,
+ "finished": 1794498006.852084
 }
