@@ -1,5 +1,5 @@
 {
- "id": "d1d33d611f23",
+ "id": "cbdb693a7de9",
  "kind": "verify_sanity_suite",
  "params": {
   "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
@@ -15,10 +15,479 @@
   "max_tokens": 768,
   "raw_text": false
  },
- "status": "error",
- "progress": 0.15,
- "error": "OSError: [Errno 5] Input/output error: '/mnt/cephfs/.cache/huggingface/hub/.locks/models--NousResearch--Hermes-3-Llama-3.1-8B'\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/pathlib.py\", line 1313, in mkdir\n    os.mkdir(self, mode)\nOSError: [Errno 5] Input/output error: '/mnt/cephfs/.cache/huggingface/hub/.locks/models--NousResearch--Hermes-3-Llama-3.1-8B'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/arahnema/sources/dr/futurekl/backend/app/jobs.py\", line 36, in _loop\n    job[\"result\"] = job[\"fn\"](job[\"params\"])\n                    ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/arahnema/sources/dr/futurekl/backend/app/verify.py\", line 229, in run_sanity_suite\n    model, tok = ModelManager.get(model_id)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/arahnema/sources/dr/futurekl/backend/app/runner.py\", line 41, in get\n    tok = AutoTokenizer.from_pretrained(model_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py\", line 811, in from_pretrained\n    tokenizer_config = get_tokenizer_config(pretrained_model_name_or_path, **kwargs)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py\", line 638, in get_tokenizer_config\n    resolved_config_file = cached_file(\n                           ^^^^^^^^^^^^\n  File \"/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 370, in cached_file\n    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 634, in cached_files\n    raise e\nOSError: [Errno 5] Input/output error: '/mnt/cephfs/.cache/huggingface/hub/.locks/models--NousResearch--Hermes-3-Llama-3.1-8B'\n",
- "result": {},
- "created": 1794497006.970348,
- "finished": 1794497008.1929536
+ "status": "done",
+ "progress": 1.0,
+ "error": null,
+ "result": {
+  "mode": "sanity_suite",
+  "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+  "category": "",
+  "fraction": 0.2,
+  "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
+  "top": {
+   "mean": 0.53101,
+   "median": 0.26157,
+   "n_worse": 38
+  },
+  "random": {
+   "mean": 0.43958,
+   "median": 0.2454,
+   "n_worse": 38
+  },
+  "bottom": {
+   "mean": 0.22031,
+   "median": 0.02619,
+   "n_worse": 27
+  },
+  "pairs": {
+   "top_vs_random": {
+    "mean_diff": 0.09143,
+    "wins": 18,
+    "n": 38,
+    "wilcoxon_p_greater": 0.460042
+   },
+   "random_vs_bottom": {
+    "mean_diff": 0.21927,
+    "wins": 30,
+    "n": 38,
+    "wilcoxon_p_greater": 0.000171
+   },
+   "top_vs_bottom": {
+    "mean_diff": 0.3107,
+    "wins": 33,
+    "n": 38,
+    "wilcoxon_p_greater": 2e-06
+   }
+  },
+  "verdict": "weak",
+  "per_category": {
+   "math_cot": {
+    "n": 2,
+    "mean_top": 0.36815,
+    "mean_random": 0.36244,
+    "mean_bottom": 0.35362
+   },
+   "mcq": {
+    "n": 6,
+    "mean_top": 1.16765,
+    "mean_random": 1.18738,
+    "mean_bottom": 0.9195
+   },
+   "multi_turn": {
+    "n": 1,
+    "mean_top": 0.63599,
+    "mean_random": 0.49772,
+    "mean_bottom": 0.29985
+   },
+   "qa_multidoc": {
+    "n": 3,
+    "mean_top": 0.88542,
+    "mean_random": 0.36707,
+    "mean_bottom": 0.31739
+   },
+   "qa_short": {
+    "n": 2,
+    "mean_top": 0.4673,
+    "mean_random": 0.18395,
+    "mean_bottom": 0.22628
+   },
+   "synth_kv": {
+    "n": 10,
+    "mean_top": 0.47984,
+    "mean_random": 0.26785,
+    "mean_bottom": 0.01575
+   },
+   "synth_niah": {
+    "n": 14,
+    "mean_top": 0.24364,
+    "mean_random": 0.30068,
+    "mean_bottom": 0.02038
+   }
+  },
+  "rows": [
+   {
+    "idx": 40,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.09621,
+    "delta_top": 0.06766,
+    "delta_random": 0.23903,
+    "delta_bottom": 0.00608
+   },
+   {
+    "idx": 22,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.1294,
+    "delta_top": 0.16259,
+    "delta_random": 0.12904,
+    "delta_bottom": 0.0032
+   },
+   {
+    "idx": 55,
+    "category": "qa_short",
+    "N": 38,
+    "removed": 8,
+    "nll_ref": 0.10125,
+    "delta_top": 0.34388,
+    "delta_random": 0.02417,
+    "delta_bottom": 0.14203
+   },
+   {
+    "idx": 70,
+    "category": "mcq",
+    "N": 191,
+    "removed": 38,
+    "nll_ref": 0.00254,
+    "delta_top": 0.37939,
+    "delta_random": 0.01822,
+    "delta_bottom": 0.25827
+   },
+   {
+    "idx": 0,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.18784,
+    "delta_top": 0.04948,
+    "delta_random": 1.17664,
+    "delta_bottom": -0.04649
+   },
+   {
+    "idx": 26,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.15505,
+    "delta_top": 1.73449,
+    "delta_random": 0.24098,
+    "delta_bottom": 0.02538
+   },
+   {
+    "idx": 39,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.56072,
+    "delta_top": 0.66726,
+    "delta_random": 0.28555,
+    "delta_bottom": 0.00386
+   },
+   {
+    "idx": 65,
+    "category": "math_cot",
+    "N": 58,
+    "removed": 12,
+    "nll_ref": 0.09248,
+    "delta_top": 0.37921,
+    "delta_random": 0.40376,
+    "delta_bottom": 0.53858
+   },
+   {
+    "idx": 10,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.12009,
+    "delta_top": 0.15543,
+    "delta_random": 0.28546,
+    "delta_bottom": -0.0141
+   },
+   {
+    "idx": 44,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.11411,
+    "delta_top": 0.10371,
+    "delta_random": 0.1397,
+    "delta_bottom": 0.00804
+   },
+   {
+    "idx": 81,
+    "category": "qa_multidoc",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.61965,
+    "delta_top": 1.25862,
+    "delta_random": 0.37035,
+    "delta_bottom": -0.01399
+   },
+   {
+    "idx": 35,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.67531,
+    "delta_top": 0.95375,
+    "delta_random": 0.75458,
+    "delta_bottom": -0.03475
+   },
+   {
+    "idx": 56,
+    "category": "qa_short",
+    "N": 36,
+    "removed": 7,
+    "nll_ref": 0.16311,
+    "delta_top": 0.59072,
+    "delta_random": 0.34373,
+    "delta_bottom": 0.31052
+   },
+   {
+    "idx": 86,
+    "category": "multi_turn",
+    "N": 90,
+    "removed": 18,
+    "nll_ref": 0.49619,
+    "delta_top": 0.63599,
+    "delta_random": 0.49772,
+    "delta_bottom": 0.29985
+   },
+   {
+    "idx": 12,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.15382,
+    "delta_top": 0.0835,
+    "delta_random": 0.15207,
+    "delta_bottom": 0.01445
+   },
+   {
+    "idx": 4,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.12852,
+    "delta_top": 0.09214,
+    "delta_random": 0.1958,
+    "delta_bottom": 0.03586
+   },
+   {
+    "idx": 18,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.12995,
+    "delta_top": 0.04658,
+    "delta_random": 0.17406,
+    "delta_bottom": 0.01935
+   },
+   {
+    "idx": 28,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.18251,
+    "delta_top": 0.26767,
+    "delta_random": 0.56024,
+    "delta_bottom": -0.02152
+   },
+   {
+    "idx": 49,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.59721,
+    "delta_top": 0.0748,
+    "delta_random": 0.14117,
+    "delta_bottom": -0.0169
+   },
+   {
+    "idx": 62,
+    "category": "math_cot",
+    "N": 55,
+    "removed": 11,
+    "nll_ref": 0.08711,
+    "delta_top": 0.35708,
+    "delta_random": 0.32112,
+    "delta_bottom": 0.16867
+   },
+   {
+    "idx": 73,
+    "category": "mcq",
+    "N": 57,
+    "removed": 11,
+    "nll_ref": 0.17508,
+    "delta_top": 3.3022,
+    "delta_random": 4.25532,
+    "delta_bottom": 2.28058
+   },
+   {
+    "idx": 69,
+    "category": "mcq",
+    "N": 156,
+    "removed": 31,
+    "nll_ref": 0.34461,
+    "delta_top": 0.10329,
+    "delta_random": 0.29777,
+    "delta_bottom": 0.90116
+   },
+   {
+    "idx": 76,
+    "category": "qa_multidoc",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.23281,
+    "delta_top": 0.34809,
+    "delta_random": 0.48102,
+    "delta_bottom": 0.51398
+   },
+   {
+    "idx": 30,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.21015,
+    "delta_top": 0.16939,
+    "delta_random": 0.21637,
+    "delta_bottom": 0.30341
+   },
+   {
+    "idx": 33,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.48904,
+    "delta_top": 1.5359,
+    "delta_random": 0.50384,
+    "delta_bottom": 0.01863
+   },
+   {
+    "idx": 11,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.75409,
+    "delta_top": 0.05162,
+    "delta_random": 0.10809,
+    "delta_bottom": -0.00353
+   },
+   {
+    "idx": 66,
+    "category": "mcq",
+    "N": 79,
+    "removed": 16,
+    "nll_ref": 0.00597,
+    "delta_top": 2.1589,
+    "delta_random": 0.56056,
+    "delta_bottom": 1.36035
+   },
+   {
+    "idx": 67,
+    "category": "mcq",
+    "N": 199,
+    "removed": 40,
+    "nll_ref": 0.00014,
+    "delta_top": 0.44726,
+    "delta_random": 1.02066,
+    "delta_bottom": 0.15059
+   },
+   {
+    "idx": 31,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.48591,
+    "delta_top": 0.09218,
+    "delta_random": 0.17999,
+    "delta_bottom": 0.1093
+   },
+   {
+    "idx": 75,
+    "category": "qa_multidoc",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.35991,
+    "delta_top": 1.04955,
+    "delta_random": 0.24983,
+    "delta_bottom": 0.45218
+   },
+   {
+    "idx": 9,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.4396,
+    "delta_top": 0.18065,
+    "delta_random": 0.17159,
+    "delta_bottom": 0.06815
+   },
+   {
+    "idx": 68,
+    "category": "mcq",
+    "N": 248,
+    "removed": 50,
+    "nll_ref": 0.01092,
+    "delta_top": 0.61487,
+    "delta_random": 0.97176,
+    "delta_bottom": 0.56607
+   },
+   {
+    "idx": 5,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.72565,
+    "delta_top": 0.86793,
+    "delta_random": 0.18433,
+    "delta_bottom": 0.02701
+   },
+   {
+    "idx": 42,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.15088,
+    "delta_top": 0.13531,
+    "delta_random": 0.20438,
+    "delta_bottom": -0.05361
+   },
+   {
+    "idx": 47,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.72248,
+    "delta_top": 0.16049,
+    "delta_random": 0.15562,
+    "delta_bottom": -0.00385
+   },
+   {
+    "idx": 16,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.14459,
+    "delta_top": 0.25546,
+    "delta_random": 0.23164,
+    "delta_bottom": -0.02408
+   },
+   {
+    "idx": 45,
+    "category": "synth_kv",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.8024,
+    "delta_top": 0.21385,
+    "delta_random": 0.19376,
+    "delta_bottom": -0.01046
+   },
+   {
+    "idx": 34,
+    "category": "synth_niah",
+    "N": 768,
+    "removed": 154,
+    "nll_ref": 0.13737,
+    "delta_top": 0.08753,
+    "delta_random": 0.26407,
+    "delta_bottom": 0.02938
+   }
+  ],
+  "device": "cuda:0"
+ },
+ "created": 1794503543.663545,
+ "finished": 1794505995.6126018
 }

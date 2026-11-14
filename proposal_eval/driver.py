@@ -96,8 +96,10 @@ def run_subprocess(cmd: list[str], tag: str, env: dict | None = None) -> bool:
     envf = dict(os.environ)
     envf["CUDA_VISIBLE_DEVICES"] = "0"
     envf["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
-    envf["HF_HOME"] = "/home/arahnema/.cache/huggingface"
-    envf["HF_HUB_CACHE"] = "/home/arahnema/.cache/huggingface/hub"
+    # Respect a caller-provided cache (e.g. local fallback during the 2026-11
+    # NFS outage); default keeps the historical shared-cache behaviour.
+    envf.setdefault("HF_HOME", "/home/arahnema/.cache/huggingface")
+    envf.setdefault("HF_HUB_CACHE", envf["HF_HOME"] + "/hub")
     if env:
         envf.update(env)
     logfile = LOGS / f"{tag}.log"

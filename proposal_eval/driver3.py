@@ -91,7 +91,7 @@ def main() -> None:
                              "fraction": 0.2}, tag)
         for model, n in ((GPT, 48), (QWEN, 48), (HERMES, 36)):
             tag = f"G3_pbw_{model.split('/')[-1]}"
-            if not sel("G3_pbw"):
+            if not sel(tag) and not sel("G3_pbw"):
                 continue
             run_api_job("paper_bench", "/api/paper-bench/run",
                         {"model_id": model, "n_items": n, "m": 24, "max_tokens": 384,
