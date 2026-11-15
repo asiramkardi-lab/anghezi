@@ -373,6 +373,14 @@ const keepSet = computed(() => new Set<number>(res.value?.important?.keep || [])
       </div>
 
       <div v-if="abl && !abl.error" class="ba-rows">
+        <!-- measured effect of the removal on the real model -->
+        <div class="ba-nums small">
+          <span class="muted">اثرِ اندازه‌گیری‌شدهٔ حذفِ این توکن روی مدلِ واقعی:</span>
+          <b>اثرِ Future-KL (مجموعِ KL گام‌ها) = {{ fmt(abl.imp_kl) }}</b>
+          <span class="muted">·</span>
+          <b>افزایشِ زیانِ جوابِ مرجع (ΔNLL) = {{ fmt(abl.dnll) }}</b>
+          <span class="muted">(حذفِ فیزیکیِ توکن از پرامپت، نه ماسکِ توجه)</span>
+        </div>
         <!-- readable text with the changed parts highlighted inline -->
         <div class="ba-txt">
           <div class="ba-txt-row refrow">
@@ -698,6 +706,7 @@ const keepSet = computed(() => new Set<number>(res.value?.important?.keep || [])
 .verdict.v-warn { background: rgba(251,191,36,.15); color: var(--warn); }
 .verdict.v-bad { background: rgba(248,113,113,.18); color: var(--bad); }
 .ba-rows { display: flex; flex-direction: column; gap: 8px; }
+.ba-nums { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; padding: 6px 10px; border: 1px solid var(--line, rgba(125, 107, 255, .25)); border-radius: 8px; background: rgba(125, 107, 255, .06); }
 .ba-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; direction: ltr; }
 .ba-lab { flex: 0 0 150px; font-size: 13px; font-weight: 600; color: var(--fg); }
 .ba-lab.after { color: var(--warn); }

@@ -196,10 +196,43 @@ def _gen_tokens(model, tok, ids, mask, m):
     return [tok.decode([int(t)], skip_special_tokens=False) for t in y[0, :n].tolist()]
 
 
+def _ref_ids_and_meff(model, tok, ids, m):
+    """Greedy reference continuation as token IDs, truncated at EOS and padded to m."""
+    out = model.generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=m,
+                         do_sample=False, num_beams=1,
+                         pad_token_id=tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id)
+    y = out[:, ids.shape[1]:]
+    eos_cfg = model.generation_config.eos_token_id
+    eos = set(eos_cfg if isinstance(eos_cfg, (list, tuple)) else [eos_cfg]) | {tok.eos_token_id}
+    m_eff = y.shape[1]
+    for j, t in enumerate(y[0].tolist()):
+        if t in eos:
+            m_eff = j + 1
+            break
+    if y.shape[1] < m:
+        y = torch.cat([y, torch.full((1, m - y.shape[1]), tok.eos_token_id,
+                                     device=y.device, dtype=y.dtype)], 1)
+    return y[:, :m], m_eff
+
+
+def _nll_continuation(model, ids, y, m_eff):
+    """Teacher-forced NLL (sum) of the continuation y under the given prompt."""
+    seq = torch.cat([ids, y], 1)
+    with torch.no_grad():
+        out = model(input_ids=seq, use_cache=False)
+    n_prompt = ids.shape[1]
+    lp = torch.log_softmax(out.logits[:, n_prompt - 1: n_prompt - 1 + m_eff].float(), -1)
+    tgt = y[0, :m_eff]
+    return float(-lp[0, torch.arange(m_eff, device=lp.device), tgt].sum())
+
+
 def ablate_token(params: dict) -> dict:
-    """Regenerate the output token-by-token with ONE prompt token evicted (its attention
-    mask set to 0, original position kept) and align it against the reference output.
-    Real model generation, greedy (deterministic) so the diff is clean."""
+    """Regenerate with ONE prompt token PHYSICALLY REMOVED from the input (canonical
+    `remove` semantics of the oracle — positions shift, not attention-mask eviction)
+    and align it against the greedy reference output.  Also returns the quantitative
+    effect of the removal on the real model: the token's Future-KL importance (sum of
+    per-step KL, same quantity as STEP 2 tile colors) and the NLL increase of the
+    reference continuation.  Greedy/deterministic so the diff is clean."""
     t0 = time.time()
     from .runner import ModelManager
     model, tok = ModelManager.get(params.get("model_id") or config.DEFAULT_MODEL)
@@ -216,10 +249,18 @@ def ablate_token(params: dict) -> dict:
 
     ones = torch.ones(1, N, dtype=torch.long, device=ids.device)
     ref = _gen_tokens(model, tok, ids, ones, m)
+    ref_y, m_eff = _ref_ids_and_meff(model, tok, ids, m)
 
-    mask = torch.ones(1, N, dtype=torch.long, device=ids.device)
-    mask[0, i] = 0
-    abl = _gen_tokens(model, tok, ids, mask, m)
+    # physical removal: drop the token from the sequence entirely
+    ids_abl = torch.cat([ids[:, :i], ids[:, i + 1:]], 1)
+    abl = _gen_tokens(model, tok, ids_abl, torch.ones_like(ids_abl), m)
+
+    # quantitative effect on the real model (same metric as STEP 2)
+    diffs, _ = run_remove(model, ids, ref_y, [(i, i + 1)], m, m_eff,
+                          batch_tokens=20000, max_batch=16, metric="kl")
+    imp_kl = float(np.asarray(diffs[0]).sum())
+    nll_full = _nll_continuation(model, ids, ref_y, m_eff)
+    nll_removed = _nll_continuation(model, ids_abl, ref_y, m_eff)
 
     L = max(len(ref), len(abl))
     ref_p = ref + ["∅"] * (L - len(ref))
@@ -230,6 +271,7 @@ def ablate_token(params: dict) -> dict:
         "i": i,
         "n_prompt": N,
         "m": m,
+        "mode": "remove",
         "n_changed": sum(changed),
         "n_total": L,
         "first_changed": first,
@@ -237,6 +279,10 @@ def ablate_token(params: dict) -> dict:
         "ref_tokens": ref_p,
         "abl_tokens": abl_p,
         "changed": changed,
+        "imp_kl": round(imp_kl, 6),
+        "dnll": round(nll_removed - nll_full, 6),
+        "nll_full": round(nll_full, 6),
+        "nll_removed": round(nll_removed, 6),
         "runtime_s": round(time.time() - t0, 3),
     }
 
