@@ -29,7 +29,7 @@ onMounted(async () => {
 const form = ref({
   model_id: 'google/gemma-3-1b-pt',
   custom_prompt: 'A system stores energy in three variables. First x equals 45. Second y equals x times 2 minus 10. Third z equals y plus 20 divided by 4. Finally w equals z squared minus 15. What is the final value of w?',
-  m: 24,
+  m: 100,
   do_sample: false,
   temperature: 1.0,
   top_p: 1.0,
@@ -297,8 +297,8 @@ const keepSet = computed(() => new Set<number>(res.value?.important?.keep || [])
         </select>
       </label>
       <label class="pbox">
-        <span>تعداد توکنِ جواب: <b class="mono">{{ form.m }}</b></span>
-        <input type="range" v-model.number="form.m" min="8" max="64" step="4" :disabled="busy">
+        <span>افقِ ارزیابی: <b class="mono">{{ form.m }}</b> توکنِ آینده <small class="muted">(حداقل ۱۰۰)</small></span>
+        <input type="range" v-model.number="form.m" min="100" max="200" step="10" :disabled="busy">
       </label>
       <label class="pbox chk">
         <input type="checkbox" v-model="form.do_sample" :disabled="busy">
@@ -324,7 +324,7 @@ const keepSet = computed(() => new Set<number>(res.value?.important?.keep || [])
     <div v-if="res" class="genbox">
       <div class="genhead">
         <b>جوابِ مدل:</b>
-        <span class="muted small">{{ res.generation.m_eff }} توکن ({{ res.generation.do_sample ? 'تصادفی' : 'حتمی' }})</span>
+        <span class="muted small">{{ res.generation.m_eff }} توکن ({{ res.generation.do_sample ? 'تصادفی' : 'حتمی' }}) · اثرِ حذف در قدم ۲ روی {{ res.generation.m }} توکنِ آینده سنجیده می‌شود</span>
       </div>
       <div class="gtoks">
         <span v-for="(t, k) in res.generation.tokens" :key="k" class="gtok">{{ chip(t) }}</span>
@@ -341,6 +341,7 @@ const keepSet = computed(() => new Set<number>(res.value?.important?.keep || [])
         <h2>هر توکنِ پرامپت را حذف کن — چه اتفاقی می‌افتد؟</h2>
         <p class="sdesc">
           برای <b>هر</b> توکن، یک‌بار آن را حذف کردیم و جواب را از نو تولید کردیم.
+          اثرِ هر حذف، مجموعِ دگرگونیِ توزیع روی <b>{{ res?.generation?.m ?? 100 }} توکنِ آینده</b> است (حداقل ۱۰۰ گام؛ اگر مدل زودتر تمام کند، ادامه با EOS پُر می‌شود و اثر همان‌جا هم سنجیده می‌شود).
           <b>رنگِ هر کاشی = شدت تأثیرش</b> (بنفش پررنگ = حذفش جواب را خیلی عوض می‌کند).
           روی هر کاشی بزن تا جوابِ <b>قبل و بعدِ حذف</b> را توکن‌به‌توکن ببینی.
         </p>
@@ -379,7 +380,7 @@ const keepSet = computed(() => new Set<number>(res.value?.important?.keep || [])
           <b>اثرِ Future-KL (مجموعِ KL گام‌ها) = {{ fmt(abl.imp_kl) }}</b>
           <span class="muted">·</span>
           <b>افزایشِ زیانِ جوابِ مرجع (ΔNLL) = {{ fmt(abl.dnll) }}</b>
-          <span class="muted">(حذفِ فیزیکیِ توکن از پرامپت، نه ماسکِ توجه)</span>
+          <span class="muted">(حذفِ فیزیکیِ توکن از پرامپت، نه ماسکِ توجه · اثر روی {{ abl.m }} گامِ آینده سنجیده شد)</span>
         </div>
         <!-- readable text with the changed parts highlighted inline -->
         <div class="ba-txt">
@@ -612,10 +613,10 @@ const keepSet = computed(() => new Set<number>(res.value?.important?.keep || [])
       <code>P(x<sub>k</sub> | x<sub>&lt;k</sub>, prompt) → token<sub>k</sub></code>
 
       <h4>قدم ۲ — سنجش اثر هر توکن (هستهٔ روش)</h4>
-      <p>توکنِ i را از attention-mask خارج می‌کنیم (موقعیت اصلی حفظ می‌شود) و جواب را از نو تولید می‌کنیم. برای هر توکنِ آیندهٔ k، دگرگونیِ توزیع را می‌سنجیم:</p>
+      <p>توکنِ i را کامل از پرامپت حذف می‌کنیم (موقعیتِ توکن‌های بعدی یکی کم می‌شود) و جواب را از نو تولید می‌کنیم. برای هر گامِ آیندهٔ k روی افقِ m (حداقل ۱۰۰ توکن؛ اگر مدل زودتر به EOS برسد، ادامه با EOS پُر می‌شود)، دگرگونیِ توزیع را می‌سنجیم:</p>
       <code>D[i,k] = KL( P<sub>مرجع</sub> ‖ P<sub>بدون-i</sub> )</code>
-      <p>«اثر حذف»ِ توکنِ i مجموعِ همهٔ گام‌هاست:</p>
-      <code>importance(i) = Σ<sub>k=1..m</sub> D[i,k]</code>
+      <p>«اثر حذف»ِ توکنِ i مجموعِ همهٔ گام‌هایِ افقِ m است:</p>
+      <code>importance(i) = Σ<sub>k=1..m</sub> D[i,k]  (m ≥ 100)</code>
 
       <h4>قدم ۳ — انتخاب توکن‌های مهم</h4>
       <p>توکن‌هایی با بیشترین «اثر حذف» نگه می‌مانند (به‌علاوهٔ چند توکنِ سینکِ اول):</p>

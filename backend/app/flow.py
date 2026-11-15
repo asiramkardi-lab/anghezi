@@ -19,6 +19,19 @@ import torch
 from . import config
 from .oracle import SINK, run_remove
 
+# The flow ALWAYS evaluates the effect of removing a prompt token over at least
+# this many future-token steps.  STEP 1 generates up to `m` tokens; if the model
+# reaches EOS earlier, the reference continuation is padded with EOS and the
+# per-step KL (and the ΔNLL) are still measured over the FULL horizon — the
+# steps after a premature EOS are real measurements (does the removal break the
+# model's ability to continue/stop correctly), not artificial zeros.
+MIN_HORIZON = 100
+
+
+def _horizon(params: dict) -> int:
+    """Evaluation horizon in future-token steps — never below MIN_HORIZON."""
+    return max(MIN_HORIZON, int(params.get("m") or MIN_HORIZON))
+
 
 def _imp_from_diffs(diffs, units, N):
     """Mean of each unit's D[i,k] row, broadcast back to the unit's token span."""
@@ -70,7 +83,7 @@ def compare_methods(params: dict) -> dict:
     model.to(torch.device(config.DEVICE))
 
     prompt = (params.get("custom_prompt") or "").strip()
-    m = int(params.get("m", 24))
+    m = _horizon(params)
     frac = float(params.get("frac", 0.2))
     overrides = params.get("overrides") or {}
     names = params.get("methods") or [n for n in available_methods() if n not in ("full_kv",)]
@@ -100,14 +113,18 @@ def compare_methods(params: dict) -> dict:
             "continuation to score the KV methods on. Use a longer/different prompt "
             "or another model (e.g. an instruct variant) for STEP 4.")
 
-    resm = kv_bridge.score_kv_methods(model, ids, y, m, m_eff, list(names), N, frac,
+    # full-horizon evaluation: pad the reference continuation with EOS up to m so
+    # every method and the oracle row are scored over all m (>= 100) future steps
+    y = torch.cat([y, torch.full((1, m - y.shape[1]), tok.eos_token_id,
+                                 device=y.device, dtype=y.dtype)], 1) if y.shape[1] < m else y[:, :m]
+    resm = kv_bridge.score_kv_methods(model, ids, y, m, m, list(names), N, frac,
                                    overrides=overrides)
     methods = {r["method"]: r for r in resm["methods"]}
 
     # ---- our method (Future-KL oracle) as the reference row ----
     from .oracle import run_remove
     units = [(i, i + 1) for i in range(N)]
-    diffs, _ = run_remove(model, ids, y, units, m, m_eff, batch_tokens=20000, max_batch=16,
+    diffs, _ = run_remove(model, ids, y, units, m, m, batch_tokens=20000, max_batch=8,
                           metric="kl")
     imp_fk = _imp_from_diffs(diffs, units, N)
     imp_fk_n = (imp_fk - imp_fk.min()) / (imp_fk.max() - imp_fk.min() or 1.0)
@@ -239,7 +256,7 @@ def ablate_token(params: dict) -> dict:
     model.to(torch.device(config.DEVICE))
 
     prompt = (params.get("custom_prompt") or "").strip()
-    m = int(params.get("m", 24))
+    m = _horizon(params)
     i = int(params.get("idx", 0))
 
     ids, prompt_text, user_mask, offsets = _tokenize(model, tok, prompt)
@@ -255,12 +272,13 @@ def ablate_token(params: dict) -> dict:
     ids_abl = torch.cat([ids[:, :i], ids[:, i + 1:]], 1)
     abl = _gen_tokens(model, tok, ids_abl, torch.ones_like(ids_abl), m)
 
-    # quantitative effect on the real model (same metric as STEP 2)
-    diffs, _ = run_remove(model, ids, ref_y, [(i, i + 1)], m, m_eff,
+    # quantitative effect on the real model (same metric as STEP 2), measured over
+    # the FULL horizon m (>= 100 future steps), not just until EOS
+    diffs, _ = run_remove(model, ids, ref_y, [(i, i + 1)], m, m,
                           batch_tokens=20000, max_batch=16, metric="kl")
     imp_kl = float(np.asarray(diffs[0]).sum())
-    nll_full = _nll_continuation(model, ids, ref_y, m_eff)
-    nll_removed = _nll_continuation(model, ids_abl, ref_y, m_eff)
+    nll_full = _nll_continuation(model, ids, ref_y, m)
+    nll_removed = _nll_continuation(model, ids_abl, ref_y, m)
 
     L = max(len(ref), len(abl))
     ref_p = ref + ["∅"] * (L - len(ref))
@@ -271,6 +289,7 @@ def ablate_token(params: dict) -> dict:
         "i": i,
         "n_prompt": N,
         "m": m,
+        "m_eff": m_eff,
         "mode": "remove",
         "n_changed": sum(changed),
         "n_total": L,
@@ -321,7 +340,7 @@ def run_flow(params: dict) -> dict:
     if not prompt:
         raise ValueError("custom_prompt is required for the flow")
 
-    m = int(params.get("m", 24))
+    m = _horizon(params)
     temp = float(params.get("temperature", 1.0))
     do_sample = bool(params.get("do_sample", False))
     top_p = float(params.get("top_p", 1.0))
@@ -360,7 +379,10 @@ def run_flow(params: dict) -> dict:
 
     # ---------------- STEP 2: ablate every prompt token (real leave-one-out) ----------------
     units = [(i, i + 1) for i in range(N)]
-    diffs, _ = run_remove(model, ids, y, units, m, m_eff, batch_tokens=20000, max_batch=16,
+    # full-horizon evaluation: importance sums ALL m (>= 100) future steps of the
+    # EOS-padded reference continuation, never truncated at the first EOS.
+    # max_batch=8 keeps the [B, m, V] log-softmax tensor bounded for large vocab + m=100.
+    diffs, _ = run_remove(model, ids, y, units, m, m, batch_tokens=20000, max_batch=8,
                           metric=metric)
     imp = _imp_from_diffs(diffs, units, N)                    # [N]
     imp_n = (imp - imp.min()) / (imp.max() - imp.min() or 1.0)
@@ -390,7 +412,7 @@ def run_flow(params: dict) -> dict:
             {"i": i, "text": tok_text(i), "user": bool(user_mask[i]),
              "imp": round(float(imp[i]), 6), "imp_n": round(float(imp_n[i]), 6),
              "kept": i in keep_set, "sink": i in sink_set,
-             "curve": [round(float(v), 6) for v in diffs[i][:m_eff]]}
+             "curve": [round(float(v), 6) for v in diffs[i][:m]]}
             for i in range(N)
         ],
         "generation": {
@@ -401,7 +423,7 @@ def run_flow(params: dict) -> dict:
             "steps": steps,
         },
         "ablation": {
-            "metric": metric, "m_eff": m_eff,
+            "metric": metric, "m_eff": m_eff, "steps_evaluated": m,
             "imp": [round(float(v), 6) for v in imp],
             "imp_n": [round(float(v), 6) for v in imp_n],
             "total_imp": round(float(imp.sum()), 6),

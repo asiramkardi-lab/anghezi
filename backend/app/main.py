@@ -113,7 +113,7 @@ def oracle_run(body: OracleBody):
 class FlowBody(BaseModel):
     model_id: Optional[str] = None
     custom_prompt: str = ""
-    m: Optional[int] = 24
+    m: Optional[int] = 100          # flow.py clamps the evaluation horizon to >= 100
     temperature: Optional[float] = 1.0
     do_sample: Optional[bool] = False
     top_p: Optional[float] = 1.0
@@ -134,13 +134,14 @@ def flow_run(body: FlowBody):
 class FlowAblateBody(BaseModel):
     model_id: Optional[str] = None
     custom_prompt: str = ""
-    m: Optional[int] = 24
+    m: Optional[int] = 100          # flow.py clamps the evaluation horizon to >= 100
     idx: Optional[int] = 0
 
 
 @app.post("/api/flow/ablate")
 def flow_ablate(body: FlowAblateBody):
-    """Regenerate the output token-by-token with ONE prompt token evicted; align vs reference."""
+    """Regenerate the output token-by-token with ONE prompt token PHYSICALLY REMOVED;
+    align vs reference and report the measured effect over the full (>= 100-step) horizon."""
     params = body.model_dump(exclude_none=True)
     if not params.get("custom_prompt", "").strip():
         raise HTTPException(400, "custom_prompt is required")
@@ -151,7 +152,7 @@ def flow_ablate(body: FlowAblateBody):
 class FlowCompareBody(BaseModel):
     model_id: Optional[str] = None
     custom_prompt: str = ""
-    m: Optional[int] = 24
+    m: Optional[int] = 100          # flow.py clamps the evaluation horizon to >= 100
     frac: Optional[float] = 0.2
     methods: Optional[List[str]] = None
     overrides: Optional[dict] = None   # {method: {frac, sink, window}}
