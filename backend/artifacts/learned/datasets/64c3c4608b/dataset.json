@@ -1,0 +1,114 @@
+{
+ "id": "64c3c4608b",
+ "created": 1795097954.5508926,
+ "model_id": "google/gemma-3-4b-pt",
+ "source": "suite",
+ "params": {
+  "n_items": 8,
+  "m": 16,
+  "max_units": 0,
+  "max_tokens": 256,
+  "seed": 11,
+  "dataset": null,
+  "split": null
+ },
+ "truncate_side": "left",
+ "use_cache_mode": "false",
+ "schema": 2,
+ "feature_names": [
+  "attn/h2o",
+  "attn/recv_all",
+  "attn/win",
+  "attn/ent",
+  "attn/head_var",
+  "norm/v_mean",
+  "norm/k_mean",
+  "pos/rel",
+  "pos/is_sink",
+  "lex/word_start",
+  "lex/punct",
+  "lex/digit",
+  "lex/count",
+  "model/surprisal",
+  "model/pred_ent",
+  "model/cos_last"
+ ],
+ "items": [
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 46,
+   "N": 256,
+   "m": 16,
+   "text_head": "The museum closes early on Mondays except during the summer months. Many people enjoy walking along the river before the sun goes down. Bird"
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 60,
+   "N": 46,
+   "m": 16,
+   "text_head": "Gary likes to walk around the edge of the local park, which is a rectangle that measures 1.5 miles by 6 miles. If he walks at 3 miles/hour, "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 20,
+   "N": 256,
+   "m": 16,
+   "text_head": "Many people enjoy walking along the river before the sun goes down. Birds gather on the wires above the market when it starts to rain. The g"
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 72,
+   "N": 242,
+   "m": 16,
+   "text_head": "A model pump has an impeller of 6 in. diameter. When runningat 1200 rpm, the pump delivers 2cfsagainst a head of16 ft. A similar pump is req"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 36,
+   "N": 256,
+   "m": 16,
+   "text_head": "A small bakery on the corner sells fresh bread every single morning. The museum closes early on Mondays except during the summer months. A s"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 16,
+   "N": 256,
+   "m": 16,
+   "text_head": "A blue bicycle is parked next to the old stone fountain downtown. Many people enjoy walking along the river before the sun goes down. The tr"
+  }
+ ],
+ "skipped": [
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 50,
+   "error": "ValueError: prompt too short after tokenizing (N=20)"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 51,
+   "error": "ValueError: prompt too short after tokenizing (N=17)"
+  }
+ ],
+ "split": {
+  "train": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "val": [
+   0
+  ],
+  "holdout": [
+   1
+  ]
+ }
+}

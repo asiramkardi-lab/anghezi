@@ -1,0 +1,119 @@
+{
+ "id": "9827428f7e",
+ "created": 1795096402.7197146,
+ "model_id": "google/gemma-3-4b-pt",
+ "source": "suite",
+ "params": {
+  "n_items": 8,
+  "m": 16,
+  "max_units": 0,
+  "max_tokens": 256,
+  "seed": 11,
+  "dataset": null,
+  "split": null
+ },
+ "truncate_side": "left",
+ "use_cache_mode": "false",
+ "schema": 2,
+ "feature_names": [
+  "attn/h2o",
+  "attn/recv_all",
+  "attn/win",
+  "attn/ent",
+  "attn/head_var",
+  "norm/v_mean",
+  "norm/k_mean",
+  "pos/rel",
+  "pos/is_sink",
+  "lex/word_start",
+  "lex/punct",
+  "lex/digit",
+  "lex/count",
+  "model/surprisal",
+  "model/pred_ent",
+  "model/cos_last"
+ ],
+ "items": [
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 31,
+   "N": 256,
+   "m": 16,
+   "text_head": "JSON data: {\"f667babdd52f\": \"74af31ba0d31\", \"da27a4a2520c\": \"a6e7fd19b4ca\", \"9f183f6fcb9e\": \"3779040a3cf6\", \"b7d2d6441c94\": \"017966b85e22\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 29,
+   "N": 256,
+   "m": 16,
+   "text_head": "JSON data: {\"c23382a3a0ef\": \"a30d85588cb0\", \"742f5677dfd0\": \"b0e830568783\", \"0a430791cbc0\": \"3249842fb1b8\", \"ea0c79f5c02d\": \"fb489965b792\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 38,
+   "N": 256,
+   "m": 16,
+   "text_head": "Birds gather on the wires above the market when it starts to rain. Children often play chess in the park when the weather is warm. Children "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 26,
+   "N": 256,
+   "m": 16,
+   "text_head": "Coffee beans are roasted and ground before they are brewed slowly. The train leaves the station at noon and arrives before dinner. A small b"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 8,
+   "N": 256,
+   "m": 16,
+   "text_head": "Coffee beans are roasted and ground before they are brewed slowly. Children often play chess in the park when the weather is warm. Children "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 14,
+   "N": 256,
+   "m": 16,
+   "text_head": "Children often play chess in the park when the weather is warm. A small bakery on the corner sells fresh bread every single morning. The tra"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 43,
+   "N": 256,
+   "m": 16,
+   "text_head": "JSON data: {\"1d5e3ef36aff\": \"f55ce2cb24af\", \"ee5d50f89b95\": \"8be3cd7d5626\", \"548a0f35531e\": \"6d2b7c8ea19c\", \"3aabf91a541d\": \"7981f7ea5386\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 30,
+   "N": 256,
+   "m": 16,
+   "text_head": "Coffee beans are roasted and ground before they are brewed slowly. Birds gather on the wires above the market when it starts to rain. The mu"
+  }
+ ],
+ "skipped": [],
+ "split": {
+  "train": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "val": [
+   0,
+   3
+  ],
+  "holdout": [
+   1
+  ]
+ }
+}
