@@ -5,6 +5,8 @@
 #
 #  Usage:   ./run_all.sh [options]
 #    --profile quick|full     quick = ~1-2 GPU hours smoke profile; full = thesis-grade sizes (days)  [quick]
+#    --n N                    override the prompt count of every step (cap/m keep the profile values)
+#    --smoke                  alias for --only preflight,tests,data,smoke (quick GPU sanity pass)
 #    --only a,b,c             run only these steps         --skip a,b   skip these steps
 #    --force                  ignore "done" markers and recompute (raw per-prompt data is still reused;
 #                             delete $OUT/<step>/raw to recompute that too)
@@ -14,8 +16,8 @@
 #    --truncate left|right    which end of an over-long prompt is kept (default right = original behaviour;
 #                             use left for new work: the end of the prompt is preserved)
 #    --use-cache false|omit   what the oracle passes as use_cache (default false = original behaviour;
-                             omit = argument not passed, per thesis rule 5; alias of the new
-                             FUTUREKL_ORACLE_USE_CACHE_ARG key)
+#                             omit = argument not passed, per thesis rule 5; alias of the new
+#                             FUTUREKL_ORACLE_USE_CACHE_ARG key)
 #    --dry-run                print the plan only
 #    -h | --help
 #  Steps in order: preflight tests data smoke x1 x2 x6 x9 div x5 x3 matrix surrogate report
@@ -33,6 +35,8 @@ STEPS=(preflight tests data smoke x1 x2 x6 x9 div x5 x3 matrix surrogate report)
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --profile) PROFILE="$2"; shift 2;;
+    --n) export FUTUREKL_N="$2"; shift 2;;
+    --smoke) ONLY="preflight,tests,data,smoke"; shift;;
     --only) ONLY="$2"; shift 2;;
     --skip) SKIP="$2"; shift 2;;
     --force) FORCE=1; shift;;

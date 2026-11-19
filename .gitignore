@@ -16,3 +16,7 @@ frontend/.data/
 
 # generated experiment outputs
 experiments_out*/
+
+# experiment run dirs and packs
+experiments_*/
+results_pack.tar.gz

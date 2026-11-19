@@ -292,8 +292,12 @@ def main(argv=None) -> int:
     ap.add_argument("--profile", default=os.environ.get("FUTUREKL_PROFILE", "quick"), choices=sorted(PROFILES))
     ap.add_argument("--analyze-only", action="store_true", help="skip GPU collection, analyse existing raw data")
     a = ap.parse_args(argv)
+    prof = PROFILES[a.profile]
+    if os.environ.get("FUTUREKL_N"):        # --n N: force the prompt count of every step (cap/m keep profile values)
+        n = max(1, int(os.environ["FUTUREKL_N"]))
+        prof = {k: ({**v, "n": n} if "n" in v else dict(v)) for k, v in prof.items()}
     try:
-        return STEPS[a.step](PROFILES[a.profile], a.analyze_only)
+        return STEPS[a.step](prof, a.analyze_only)
     except Exception as e:                                         # noqa: BLE001
         traceback.print_exc()
         common.save_result(a.step, {}, status="failed", error=f"{type(e).__name__}: {e}", synthetic=FAKE)
