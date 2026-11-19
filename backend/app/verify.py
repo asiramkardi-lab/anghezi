@@ -200,7 +200,8 @@ def _item_ids(tok, item: dict, dev, max_tokens: int, raw: bool = False):
                    else tok.apply_chat_template([{"role": "user", "content": text}],
                                                 tokenize=False, add_generation_prompt=True))
     ids = tok(prompt_text, add_special_tokens=False, return_tensors="pt").input_ids
-    return ids[:, :max_tokens].to(dev)
+    from .oracle import truncate_ids          # [v2] side controlled by FUTUREKL_TRUNCATE_SIDE
+    return truncate_ids(ids, max_tokens, config.TRUNCATE_SIDE).to(dev)
 
 
 def _wilcoxon(x, y):
@@ -290,6 +291,16 @@ def run_sanity_suite(params: dict) -> dict:
         verdict = "weak"
     else:
         verdict = "none"
+    # [v2] The legacy rule above still contains the old "top > 1.5 x random" criterion and never checks
+    # random > bottom (the thesis text says that rule was dropped). Keep it as ``verdict`` for comparability
+    # and add the rule the thesis describes as ``verdict_v2``:
+    #   strong = order top > random > bottom holds AND both one-sided Wilcoxon tests are significant after Holm
+    #   weak   = order holds but not significant;  none = otherwise
+    p_rb = pairs["random_vs_bottom"]["wilcoxon_p_greater"]
+    order_ok = float(t.mean()) > float(rd.mean()) > float(b.mean())
+    ps = sorted([x for x in (p_tr, p_rb) if x is not None])
+    holm_ok = bool(len(ps) == 2 and min(1.0, 2 * ps[0]) < 0.05 and max(min(1.0, 2 * ps[0]), ps[1]) < 0.05)
+    verdict_v2 = "strong" if (order_ok and holm_ok) else ("weak" if order_ok else "none")
     cats: dict = {}
     for r in ok:
         c = cats.setdefault(r["category"], {"n": 0, "top_sum": 0.0, "rand_sum": 0.0, "bot_sum": 0.0})
@@ -304,7 +315,8 @@ def run_sanity_suite(params: dict) -> dict:
             "category": params.get("category", ""), "fraction": fraction,
             "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
             "top": _stats(t), "random": _stats(rd), "bottom": _stats(b),
-            "pairs": pairs, "verdict": verdict, "per_category": per_category,
+            "pairs": pairs, "verdict": verdict, "verdict_legacy_1p5x": verdict, "verdict_v2": verdict_v2,
+            "per_category": per_category,
             "rows": rows, "device": config.DEVICE}
 
 

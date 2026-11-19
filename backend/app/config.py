@@ -51,7 +51,9 @@ GPU_INDEX: int = _prefer_gpu()
 DEVICE: str = f"cuda:{GPU_INDEX}" if GPU_INDEX is not None else "cpu"
 
 # --------------------------------------------------------------------------- results store
-RESULTS_DIR: Path = Path(os.environ.get("FUTUREKL_RESULTS", "/home/arahnema/sources/dr/futurekl/results"))
+# [v2 patch] default is now relative to the repo (was the author's personal absolute path).
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+RESULTS_DIR: Path = Path(os.environ.get("FUTUREKL_RESULTS", str(_REPO_ROOT / "results")))
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # --------------------------------------------------------------------------- defaults / safety
@@ -60,10 +62,31 @@ DEFAULT_MODEL = os.environ.get("FUTUREKL_MODEL", "google/gemma-3-4b-pt")
 FAST_MODEL = "google/gemma-3-1b-pt"
 DEFAULT_M = 100
 DEFAULT_MAX_UNITS = 48
-DEFAULT_BATCH_TOKENS = 24000
-DEFAULT_BATCH = 6
+# [v2] overridable so the orchestrator can retry after CUDA OOM with smaller batches
+DEFAULT_BATCH_TOKENS = int(os.environ.get("FUTUREKL_BATCH_TOKENS", "24000"))
+DEFAULT_BATCH = int(os.environ.get("FUTUREKL_BATCH", "6"))
 DEFAULT_FRAC = 0.2
 MAX_PROMPT_TOKENS = 1024      # hard cap for oracle runs
+
+# [v2 patch] --- two knobs that the thesis found under-specified -------------------------
+# USE_CACHE_MODE controls what the three oracle schemes (remove/evict/zero) pass as
+# ``use_cache`` to the model forward:
+#   "false" (default) -> use_cache=False   (what the original code did; keeps old numbers comparable)
+#   "unset"           -> argument not passed (what thesis rule 5 claimed; transformers>=5 may pick
+#                        a different attention kernel, shifting logits by ~1e-2)
+# Experiment X1 measures the difference between the two.
+USE_CACHE_MODE: str = os.environ.get("FUTUREKL_USE_CACHE", "false").strip().lower()
+if USE_CACHE_MODE not in ("false", "unset"):
+    raise ValueError("FUTUREKL_USE_CACHE must be 'false' or 'unset'")
+USE_CACHE_KW: dict = {"use_cache": False} if USE_CACHE_MODE == "false" else {}
+
+# TRUNCATE_SIDE: which end of an over-long prompt is kept when it is cut to the token cap.
+#   "right" (default, original behaviour) -> keep the FIRST tokens (the END of the prompt,
+#                                            incl. the question / chat generation prompt, is lost)
+#   "left"                                -> keep the LAST tokens (the end is preserved)
+TRUNCATE_SIDE: str = os.environ.get("FUTUREKL_TRUNCATE_SIDE", "right").strip().lower()
+if TRUNCATE_SIDE not in ("right", "left"):
+    raise ValueError("FUTUREKL_TRUNCATE_SIDE must be 'right' or 'left'")
 # افق m: سقف نرم. مرزِ واقعی، طولِ کانتکست مدل است (cfg_max - N - 4)؛ این فقط از
 # مقادیرِ خارج‌منطق جلوگیری می‌کند. ۴۰۹۶ → m می‌تواند به‌راحتی فراتر از ۱۰۰ برود.
 MAX_M = 4096

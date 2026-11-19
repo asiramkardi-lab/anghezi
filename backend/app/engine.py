@@ -18,7 +18,7 @@ import torch
 from . import config
 from . import datasets_store as ds
 from .oracle import (SINK, config_max_len, generate_ref, make_units, run_evict, run_remove,
-                     run_zero, select_important, fwd)
+                     run_zero, select_important, fwd, truncate_ids)
 from .policies import attention_h2o_importance, nll_for_policy, policy_name_and_keep, jaccard
 from .runner import ModelManager
 
@@ -155,7 +155,7 @@ def run_oracle_raw(model, tok, text, answer, p: OracleParams):
     N0 = ids.shape[1]
     truncated = N0 > config.MAX_PROMPT_TOKENS
     if truncated:
-        ids = ids[:, : config.MAX_PROMPT_TOKENS]
+        ids = truncate_ids(ids, config.MAX_PROMPT_TOKENS, config.TRUNCATE_SIDE)
     N = ids.shape[1]
 
     cfg_max = config_max_len(model.config)

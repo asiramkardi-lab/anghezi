@@ -1,0 +1,6 @@
+# Versions that the thesis REPORTS were used for the published numbers.
+# They could not be verified from the archive (no logs). Install them for a faithful
+# reproduction, then record the real versions with:  python ../experiments/env_fingerprint.py
+python==3.12
+torch==2.14.1+cu130
+transformers==5.18.0

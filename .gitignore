@@ -13,3 +13,6 @@ frontend/.data/
 # runtime artifacts
 *.log
 .DS_Store
+
+# generated experiment outputs
+experiments_out/

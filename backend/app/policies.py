@@ -161,7 +161,9 @@ def policy_name_and_keep(policy: str, imp_tok, h2o_imp, units, N, frac) -> tuple
     elif policy == "h2o":
         keep = select_important(h2o_imp, units, N, frac, SINK)
     elif policy == "position":
-        pos = (N - np.arange(N)).astype(float)
+        # [v2 fix] was (N - arange(N)): that scores EARLY tokens highest, i.e. keeps the head, not the
+        # recent tail. Recency = later token -> higher score.
+        pos = np.arange(N).astype(float)
         keep = select_important(pos, units, N, frac, SINK)
     elif policy == "random":
         K = min(k_budget(N, frac), max(N - SINK, 1))

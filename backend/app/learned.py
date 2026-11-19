@@ -5,7 +5,7 @@ builds a ladder of learned STUDENTS, from simplest to most complex, all predicti
 per-token importance number from real measured features (features.token_features):
 
     attn          - no training: raw received-attention (H2O signal)          [baseline]
-    position      - no training: recency (-normalised position)               [baseline]
+    position      - no training: recency (+normalised position; later = more important) [baseline]
     linear        - Ridge regression on the standardised feature vector
     poly2         - Ridge on degree-2 polynomial features
     gbm           - histogram gradient-boosted trees (HistGradientBoosting)
@@ -101,7 +101,7 @@ def run_build_dataset(params: dict) -> dict:
     """Job fn: sample prompts, measure REAL features + REAL oracle labels, persist npz."""
     import torch
     from .features import token_features
-    from .oracle import (config_max_len, generate_ref, make_units, run_remove)
+    from .oracle import (config_max_len, generate_ref, make_units, run_remove, truncate_ids)
     from .runner import ModelManager
 
     model_id = params.get("model_id") or config.DEFAULT_MODEL
@@ -111,6 +111,7 @@ def run_build_dataset(params: dict) -> dict:
     max_units = int(params.get("max_units", 24))
     max_tokens = int(params.get("max_tokens", 512))
     seed = int(params.get("seed", 1234))
+    truncate_side = str(params.get("truncate_side") or config.TRUNCATE_SIDE)   # [v2] left | right
     dataset_id = params.get("dataset", "allenai/openbookqa")
     split_name = params.get("split", "test")
     dataset = params.get("dataset_id") or uuid.uuid4().hex[:10]
@@ -157,7 +158,7 @@ def run_build_dataset(params: dict) -> dict:
                 [{"role": "user", "content": pr["text"]}], tokenize=False,
                 add_generation_prompt=True) if getattr(tok, "chat_template", None) else pr["text"]
             ids = tok(prompt_text, add_special_tokens=False, return_tensors="pt").input_ids
-            ids = ids[:, :max_tokens].to(dev)
+            ids = truncate_ids(ids, max_tokens, truncate_side).to(dev)   # [v2] side is explicit now
             N = ids.shape[1]
             if N < 24:
                 raise ValueError(f"prompt too short after tokenizing (N={N})")
@@ -193,11 +194,11 @@ def run_build_dataset(params: dict) -> dict:
             torch.cuda.empty_cache()
 
     # meta_items may include errors interleaved; rebuild aligned lists
-    items_final, Xs2, ys2, tk2 = [], [], [], []
+    items_final, skipped, Xs2, ys2, tk2 = [], [], [], [], []
     mi = 0
     for it in meta_items:
         if "error" in it:
-            items_final.append(it)
+            skipped.append(it)                 # [v2] kept apart: items[i] <-> arrays x{i}/y{i}
         else:
             j = mi
             if j < len(Xs):
@@ -219,14 +220,17 @@ def run_build_dataset(params: dict) -> dict:
     meta = {"id": dataset, "created": time.time(), "model_id": model_id, "source": source,
             "params": {k: params.get(k) for k in
                        ("n_items", "m", "max_units", "max_tokens", "seed", "dataset", "split")},
+            "truncate_side": truncate_side, "use_cache_mode": config.USE_CACHE_MODE,
+            "schema": 2,
             "feature_names": LEAN_FEATURES,
-            "items": items_final,
+            "items": items_final,            # aligned with x{i}/y{i}
+            "skipped": skipped,              # failed items (e.g. too short)
             "split": _split_items(n, seed)}
     _dataset_meta_path(dataset).write_text(json.dumps(meta, ensure_ascii=False, indent=1),
                                            encoding="utf-8")
     return {"dataset_id": dataset, "n_samples": n,
             "n_tokens": int(sum(x.shape[0] for x in Xs2)),
-            "split": meta["split"], "errors": [it for it in items_final if "error" in it]}
+            "split": meta["split"], "errors": skipped}
 
 # --------------------------------------------------------------------------- target transform
 def _target_transform(ys: List[np.ndarray], train_idx: List[int]) -> dict:
@@ -261,7 +265,8 @@ def _rank_metrics(y: np.ndarray, s: np.ndarray, frac: float, sink: int = 4) -> d
         t = kendalltau(yy, ss).statistic
         out["spearman"] = round(float(r), 4) if np.isfinite(r) else None
         out["kendall"] = round(float(t), 4) if np.isfinite(t) else None
-        k = max(1, int(len(yy) * frac))
+        # [v2 fix] same rule as oracle.k_budget (round, on the FULL length N) - was int(frac*(N-sink)).
+        k = min(max(1, int(round(frac * len(y)))), max(len(y) - sink, 1))
         top_y = set(np.argsort(-yy)[:k].tolist())
         top_s = set(np.argsort(-ss)[:k].tolist())
         out["recall_at_k"] = round(len(top_y & top_s) / k, 4)
@@ -421,7 +426,9 @@ def run_train(params: dict) -> dict:
                 preds_by_model[name] = [X[:, ci].astype(np.float64) for X in Xs]
             elif name == "position":
                 ci = LEAN_FEATURES.index("pos/rel")
-                preds_by_model[name] = [-X[:, ci].astype(np.float64) for X in Xs]
+                # [v2 fix] was -X[:, ci] (that ranks EARLY tokens first = anti-recency, so the card showed rho=-0.947).
+                # Recency means: the later the token, the higher the score.
+                preds_by_model[name] = [X[:, ci].astype(np.float64) for X in Xs]
             elif name == "linear":
                 est = Ridge(alpha=1.0)
                 Xtr = np.concatenate([Xstd[i] for i in fit_idx])

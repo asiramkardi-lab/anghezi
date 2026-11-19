@@ -35,6 +35,8 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 import torch
 
+from . import config
+
 # Number of leading prompt tokens never eligible as "important".
 SINK: int = 4
 
@@ -83,6 +85,22 @@ def legacy_to_cache(legacy):
 
 def k_budget(n: int, frac: float) -> int:
     return max(1, int(round(frac * n)))
+
+
+def truncate_ids(ids: torch.Tensor, max_tokens: int, side: str = "right") -> torch.Tensor:
+    """[v2] Cut an over-long prompt to ``max_tokens``.
+
+    side="right": keep the FIRST tokens (original behaviour; drops the end of the prompt,
+                  i.e. the question and the chat generation prompt);
+    side="left" : keep the LAST tokens (the end of the prompt is preserved).
+    """
+    if ids.shape[1] <= max_tokens:
+        return ids
+    if side == "left":
+        return ids[:, -max_tokens:]
+    if side == "right":
+        return ids[:, :max_tokens]
+    raise ValueError(f"truncate side must be 'left' or 'right', got {side!r}")
 
 
 def topk_indices(scores: np.ndarray, k: int, allowed: np.ndarray) -> np.ndarray:
@@ -239,7 +257,7 @@ def run_evict(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: s
     def fwd_masked(mask):
         return tobatch(fwd(model, keep=m + 1, input_ids=S.expand(mask.shape[0], -1),
                            position_ids=all_pos.expand(mask.shape[0], -1),
-                           attention_mask=mask, use_cache=False).logits[:, :m])
+                           attention_mask=mask, **config.USE_CACHE_KW).logits[:, :m])
 
     def tobatch(rows):                                          # rows [B', m, V] (keep=m+1, sliced)
         return torch.log_softmax(rows.float(), -1)
@@ -281,7 +299,7 @@ def run_zero(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: st
 
     def fwd_emb(emb_t):
         out = fwd(model, keep=m + 1, inputs_embeds=emb_t,
-                  position_ids=pos_all.expand(emb_t.shape[0], -1), use_cache=False)
+                  position_ids=pos_all.expand(emb_t.shape[0], -1), **config.USE_CACHE_KW)
         return torch.log_softmax(out.logits[:, :m].float(), -1)
 
     p_ref = fwd_emb(emb)[0].exp()
@@ -311,7 +329,7 @@ def run_remove(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: 
     pos_all = torch.arange(N + m, device=dev)
 
     def rows(seq, pos):
-        out = fwd(model, keep=m + 1, input_ids=seq, position_ids=pos, use_cache=False)
+        out = fwd(model, keep=m + 1, input_ids=seq, position_ids=pos, **config.USE_CACHE_KW)
         return torch.log_softmax(out.logits[:, :m].float(), -1)
 
     p_ref = rows(S, pos_all[None])[0].exp()
@@ -327,6 +345,57 @@ def run_remove(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: 
             fw += 1
     diffs[:, m_eff:] = 0.0
     return diffs, fw
+
+
+
+@torch.no_grad()
+def run_swap(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: str = "kl",
+             repl_ids=None):
+    """[v2] Position-control intervention used by experiment X2.
+
+    Every unit is REPLACED (same length, same position ids) by a replacement token drawn
+    from ``repl_ids`` instead of being deleted.  The divergence is averaged over the
+    replacement tokens, giving s_i = "how much does ANY perturbation at position i move the
+    continuation".  If imp_remove(i) is almost fully explained by s_i and by the position
+    itself, the oracle mostly measures locality/sensitivity of the position, not the
+    content of the token.
+
+    A replacement that equals the original token would be a no-op; for such pairs the next
+    candidate (cyclically) is used.  Reference protocol identical to ``run_remove``.
+    """
+    if repl_ids is None or len(repl_ids) == 0:
+        raise ValueError("run_swap needs at least one replacement token id")
+    N = ids.shape[1]
+    dev = ids.device
+    m = min(m, y.shape[1])
+    m_eff = min(m_eff, m)
+    S = torch.cat([ids, y], 1)
+    pos_all = torch.arange(N + m, device=dev)[None]
+    R = [int(t) for t in repl_ids]
+
+    def rows(seq):
+        out = fwd(model, keep=m + 1, input_ids=seq,
+                  position_ids=pos_all.expand(seq.shape[0], -1), **config.USE_CACHE_KW)
+        return torch.log_softmax(out.logits[:, :m].float(), -1)
+
+    p_ref = rows(S)[0].exp()
+    U = len(units)
+    diffs = np.zeros((U, m), dtype=np.float64)
+    fw = 1
+    B = max(1, min(max_batch, batch_tokens // max(N + m, 1)))
+    orig = S[0].tolist()
+    for r in range(len(R)):
+        for b0 in range(0, U, B):
+            chunk = units[b0:b0 + B]
+            seqs = S.expand(len(chunk), -1).clone()
+            for j, (s_, e_) in enumerate(chunk):
+                cand = next((R[(r + q) % len(R)] for q in range(len(R))
+                             if any(orig[t] != R[(r + q) % len(R)] for t in range(s_, e_))), R[r])
+                seqs[j, s_:e_] = cand
+            diffs[b0:b0 + len(chunk)] += divergence_rows(p_ref, rows(seqs), metric).cpu().numpy() / len(R)
+            fw += 1
+    diffs[:, m_eff:] = 0.0
+    return diffs.astype(np.float32), fw
 
 
 # --------------------------------------------------------------------------- attention importances (H2O-style, REAL)

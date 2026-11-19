@@ -25,6 +25,10 @@ SUITE_PATH = _DATA_DIR / "test_set.jsonl"
 _LEGACY_SUITE_PATH = _DATA_DIR / "suite.jsonl"   # pre-rename fallback (2026-11-02)
 if not SUITE_PATH.exists() and _LEGACY_SUITE_PATH.exists():
     SUITE_PATH = _LEGACY_SUITE_PATH
+import os as _os
+from pathlib import Path as _Path
+if _os.environ.get("FUTUREKL_SUITE_PATH"):          # [v2] point to e.g. data/test_set_wide.jsonl
+    SUITE_PATH = _Path(_os.environ["FUTUREKL_SUITE_PATH"])
 SUITE_MAX_TOKENS = 4096          # oracle safety cap for suite records
 
 CITIES = ["Paris", "Lima", "Oslo", "Cairo", "Seoul", "Quito",

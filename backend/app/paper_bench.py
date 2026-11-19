@@ -34,7 +34,8 @@ from . import config
 from . import kv_bridge
 from . import suite_store
 from .learned import _agg, _rank_metrics
-from .oracle import config_max_len, generate_ref, k_budget, make_units, run_remove
+from .oracle import (config_max_len, generate_ref, k_budget, make_units, run_evict, run_remove,
+                     run_zero, truncate_ids)
 from .runner import ModelManager
 
 _log = logging.getLogger(__name__)
@@ -74,6 +75,12 @@ def run_paper_bench(params: dict) -> dict:
     frac = float(params.get("frac", config.DEFAULT_FRAC))
     max_layers = params.get("max_layers")
     category = str(params.get("category", "") or "")
+    # [v2] labelling intervention / divergence are now parameters (defaults = original behaviour)
+    scheme = str(params.get("scheme", "remove"))
+    metric = str(params.get("metric", "kl"))
+    if scheme not in ("remove", "evict", "zero"):
+        raise ValueError(f"paper_bench scheme must be remove|evict|zero, got {scheme!r}")
+    label_fn = {"remove": run_remove, "evict": run_evict, "zero": run_zero}[scheme]
 
     model, tok = ModelManager.get(model_id)
     dev = torch.device(config.DEVICE)
@@ -93,7 +100,7 @@ def run_paper_bench(params: dict) -> dict:
                 [{"role": "user", "content": pr["text"]}], tokenize=False,
                 add_generation_prompt=True) if getattr(tok, "chat_template", None) else pr["text"]
             ids = tok(prompt_text, add_special_tokens=False, return_tensors="pt").input_ids
-            ids = ids[:, :max_tokens].to(dev)
+            ids = truncate_ids(ids, max_tokens, config.TRUNCATE_SIDE).to(dev)   # [v2]
             N = ids.shape[1]
             if N < 24:
                 raise ValueError(f"prompt too short after tokenizing (N={N})")
@@ -102,8 +109,8 @@ def run_paper_bench(params: dict) -> dict:
             # 1) canonical teacher labels: physical single-token removal
             y_ref, m_eff = generate_ref(model, tok, ids, m)
             units = make_units(N, 0)[1]
-            diffs, _fw = run_remove(model, ids, y_ref, units, m, m_eff,
-                                    config.DEFAULT_BATCH_TOKENS, config.DEFAULT_BATCH, "kl")
+            diffs, _fw = label_fn(model, ids, y_ref, units, m, m_eff,
+                                  config.DEFAULT_BATCH_TOKENS, config.DEFAULT_BATCH, metric)
             imp = np.zeros(N, dtype=np.float64)
             for u, (s, e) in enumerate(units):
                 imp[s:e] += float(np.asarray(diffs)[u].sum()) / (e - s)
@@ -162,7 +169,8 @@ def run_paper_bench(params: dict) -> dict:
                      "jaccard_oracle": round(float(np.mean(jj)), 4) if jj else None})
     rows.sort(key=lambda r: float("inf") if r["spearman"] is None else -r["spearman"])
 
-    return {"model_id": model_id, "scheme": "remove (canonical)", "n_items_ok": len(
+    return {"model_id": model_id, "scheme": scheme + (" (canonical)" if scheme == "remove" else " (ablation)"), "metric": metric,
+        "truncate_side": config.TRUNCATE_SIDE, "use_cache_mode": config.USE_CACHE_MODE, "n_items_ok": len(
         [r for r in per_item if "error" not in r]),
         "frac": frac, "m_requested": m_req, "seed": seed, "category": category,
         "methods": rows,
