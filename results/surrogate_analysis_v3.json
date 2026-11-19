@@ -1,0 +1,153 @@
+{
+ "n_prompts": 40,
+ "oracle_vs_position": {
+  "mean": 0.9470372621894612,
+  "lo": 0.9338343137407629,
+  "hi": 0.9589154082738897,
+  "n": 40
+ },
+ "oracle_vs_position_by_category": {
+  "math_cot": 0.8977202827290096,
+  "mcq": 0.963323247671861,
+  "multi_turn": 0.9737852027875219,
+  "qa_multidoc": 0.9678660914790355,
+  "qa_short": 0.9692307692307693,
+  "synth_kv": 0.9098549690856075,
+  "synth_niah": 0.958687351927805
+ },
+ "models": {
+  "recency(+position)": {
+   "spearman": {
+    "mean": 0.9470372621894612,
+    "lo": 0.9338343137407629,
+    "hi": 0.9589154082738897,
+    "n": 40
+   },
+   "recall_at_k": 0.9006464063851416,
+   "jaccard": 0.8280708869802954,
+   "partial_spearman_given_position": {
+    "mean": NaN,
+    "lo": NaN,
+    "hi": NaN,
+    "n": 0
+   }
+  },
+  "attn/h2o (raw)": {
+   "spearman": {
+    "mean": -0.6662341567636824,
+    "lo": -0.6854252993900096,
+    "hi": -0.6449333704223471,
+    "n": 40
+   },
+   "recall_at_k": 0.013131051867921618,
+   "jaccard": 0.0066908607514043344,
+   "partial_spearman_given_position": {
+    "mean": 0.036425592929684655,
+    "lo": 0.007599440865089172,
+    "hi": 0.06590371157155453,
+    "n": 40
+   }
+  },
+  "linear: all features": {
+   "spearman": {
+    "mean": 0.9253508313295882,
+    "lo": 0.9110526224458528,
+    "hi": 0.9383020282218323,
+    "n": 40
+   },
+   "recall_at_k": 0.8472815317561405,
+   "jaccard": 0.7419580842916143,
+   "partial_spearman_given_position": {
+    "mean": 0.023589072526511573,
+    "lo": -0.0009486793095760884,
+    "hi": 0.05155308178657805,
+    "n": 40
+   }
+  },
+  "linear: no position features": {
+   "spearman": {
+    "mean": 0.6409307614558688,
+    "lo": 0.6057044018116273,
+    "hi": 0.6746172619423885,
+    "n": 40
+   },
+   "recall_at_k": 0.6783176987434811,
+   "jaccard": 0.5206316916808008,
+   "partial_spearman_given_position": {
+    "mean": 0.048087924990337094,
+    "lo": 0.021798394008511975,
+    "hi": 0.07889335128129706,
+    "n": 40
+   }
+  },
+  "linear: no position, no attention": {
+   "spearman": {
+    "mean": 0.09061443767996827,
+    "lo": 0.03995936583193769,
+    "hi": 0.13288809783172942,
+    "n": 40
+   },
+   "recall_at_k": 0.22407552449161763,
+   "jaccard": 0.12927976036046746,
+   "partial_spearman_given_position": {
+    "mean": -0.00778279611389576,
+    "lo": -0.02642919278384731,
+    "hi": 0.010544779728806762,
+    "n": 40
+   }
+  },
+  "gbm: all features": {
+   "spearman": {
+    "mean": 0.876020673518829,
+    "lo": 0.8569523247478986,
+    "hi": 0.8934491338349325,
+    "n": 40
+   },
+   "recall_at_k": 0.8220950496397832,
+   "jaccard": 0.705984896909723,
+   "partial_spearman_given_position": {
+    "mean": 0.037103903785950965,
+    "lo": 0.003142196535236673,
+    "hi": 0.07462324340154465,
+    "n": 40
+   }
+  },
+  "gbm: no position features": {
+   "spearman": {
+    "mean": 0.8533183122909735,
+    "lo": 0.8359392676963529,
+    "hi": 0.870260915407335,
+    "n": 40
+   },
+   "recall_at_k": 0.7877745274413812,
+   "jaccard": 0.659773412763764,
+   "partial_spearman_given_position": {
+    "mean": 0.015388657367016636,
+    "lo": -0.013529303388848888,
+    "hi": 0.04982430367143642,
+    "n": 40
+   }
+  }
+ },
+ "feature_vs_position_rho": {
+  "attn/h2o": -0.7120514019145403,
+  "attn/recv_all": 0.5509344361409803,
+  "attn/win": 0.549472363042128,
+  "attn/ent": -0.1703246679303667,
+  "attn/head_var": 0.5794035751187011,
+  "norm/v_mean": -0.03163988760454565,
+  "norm/k_mean": 0.062297348573366405,
+  "pos/rel": 1.0,
+  "pos/is_sink": NaN,
+  "lex/word_start": NaN,
+  "lex/punct": -0.0024075283497550703,
+  "lex/digit": -0.012213319636021463,
+  "lex/count": 0.01014015935665133,
+  "model/surprisal": -0.3999067804501104,
+  "model/pred_ent": -0.23429455662716708,
+  "model/cos_last": 0.3998944866617653
+ },
+ "best_learned": "linear: all features",
+ "learned_beats_recency": false,
+ "verdict": "learned_surrogate_not_better_than_recency"
+}
