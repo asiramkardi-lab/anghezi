@@ -1,0 +1,14 @@
+step	status	rc	attempts	seconds	log
+preflight	ok	0	1	5	/home/arahnema/sources/dr/futurekl/experiments_out/logs/preflight.log
+tests	ok	0	1	2	/home/arahnema/sources/dr/futurekl/experiments_out/logs/tests.log
+data	ok	0	1	1	/home/arahnema/sources/dr/futurekl/experiments_out/logs/data.log
+smoke	ok	0	1	13	/home/arahnema/sources/dr/futurekl/experiments_out/logs/smoke.log
+x1	ok	0	1	56	/home/arahnema/sources/dr/futurekl/experiments_out/logs/x1.log
+x2	partial	2	1	79	/home/arahnema/sources/dr/futurekl/experiments_out/logs/x2.log
+x6	ok	0	1	45	/home/arahnema/sources/dr/futurekl/experiments_out/logs/x6.log
+x9	ok	0	1	85	/home/arahnema/sources/dr/futurekl/experiments_out/logs/x9.log
+div	ok	0	1	239	/home/arahnema/sources/dr/futurekl/experiments_out/logs/div.log
+x5	ok	0	1	242	/home/arahnema/sources/dr/futurekl/experiments_out/logs/x5.log
+x3	ok	0	1	455	/home/arahnema/sources/dr/futurekl/experiments_out/logs/x3.log
+matrix	ok	0	1	89	/home/arahnema/sources/dr/futurekl/experiments_out/logs/matrix.log
+surrogate	ok	0	1	98	/home/arahnema/sources/dr/futurekl/experiments_out/logs/surrogate.log

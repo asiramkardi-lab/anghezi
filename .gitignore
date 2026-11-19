@@ -15,4 +15,4 @@ frontend/.data/
 .DS_Store
 
 # generated experiment outputs
-experiments_out/
+experiments_out*/

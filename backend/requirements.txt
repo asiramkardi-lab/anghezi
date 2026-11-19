@@ -18,3 +18,4 @@ joblib>=1.3            # learned.py (model persistence)
 scipy>=1.11            # verify.py / learned.py / experiments (Spearman, Wilcoxon)
 pandas>=2.0            # experiments reports
 pytest>=8.0            # tests_verify_ideas.py and tests/
+matplotlib>=3.8        # experiments/make_report.py figures
