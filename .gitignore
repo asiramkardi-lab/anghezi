@@ -17,6 +17,7 @@ frontend/.data/
 # generated experiment outputs
 experiments_out*/
 
-# experiment run dirs and packs
-experiments_*/
-results_pack.tar.gz
+# experiment run dirs and packs (repo root only; snapshots under results/ stay tracked)
+/experiments_out*/
+/experiments_*/
+/results_pack.tar.gz

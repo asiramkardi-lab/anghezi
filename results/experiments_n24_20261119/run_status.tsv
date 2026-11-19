@@ -1,0 +1,14 @@
+step	status	rc	attempts	seconds	log
+preflight	ok	0	1	5	experiments_n24/logs/preflight.log
+tests	ok	0	1	2	experiments_n24/logs/tests.log
+data	ok	0	1	2	experiments_n24/logs/data.log
+smoke	ok	0	1	13	experiments_n24/logs/smoke.log
+x1	partial	2	1	472	experiments_n24/logs/x1.log
+x2	partial	2	1	299	experiments_n24/logs/x2.log
+x6	partial	2	1	220	experiments_n24/logs/x6.log
+x9	partial	2	1	454	experiments_n24/logs/x9.log
+div	ok	0	1	1029	experiments_n24/logs/div.log
+x5	ok	0	1	1027	experiments_n24/logs/x5.log
+x3	ok	0	1	1192	experiments_n24/logs/x3.log
+matrix	ok	0	1	379	experiments_n24/logs/matrix.log
+surrogate	ok	0	1	196	experiments_n24/logs/surrogate.log
