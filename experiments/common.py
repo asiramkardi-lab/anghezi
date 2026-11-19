@@ -89,7 +89,8 @@ def fingerprint() -> dict:
                                           capture_output=True, text=True, timeout=5).stdout.strip() or None
     except Exception:
         fp["git_commit"] = None
-    for k in ("FUTUREKL_USE_CACHE", "FUTUREKL_TRUNCATE_SIDE", "FUTUREKL_MODEL", "FUTUREKL_DTYPE",
+    for k in ("FUTUREKL_USE_CACHE", "FUTUREKL_ORACLE_USE_CACHE_ARG", "FUTUREKL_TRUNCATE_SIDE",
+              "FUTUREKL_MODEL", "FUTUREKL_DTYPE",
               "FUTUREKL_BATCH", "FUTUREKL_BATCH_TOKENS", "FUTUREKL_SUITE_PATH", "FUTUREKL_FAKE"):
         fp[k] = os.environ.get(k)
     return fp

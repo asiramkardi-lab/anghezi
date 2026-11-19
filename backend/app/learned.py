@@ -1,6 +1,7 @@
 """Learned importance scorers: distil the Future-KL oracle into cheap per-token models.
 
-The oracle (leave-one-out Future-KL dNLL under real eviction) is the TEACHER; this module
+The oracle (leave-one-out Future-KL dNLL under physical token removal, ``oracle.run_remove``
+— not KV-cache eviction; پیوست الف item 26) is the TEACHER; this module
 builds a ladder of learned STUDENTS, from simplest to most complex, all predicting the same
 per-token importance number from real measured features (features.token_features):
 

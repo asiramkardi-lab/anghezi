@@ -13,7 +13,9 @@
 #    --model ID               main model (default google/gemma-3-4b-pt)   --models a,b,c   models for 'matrix'
 #    --truncate left|right    which end of an over-long prompt is kept (default right = original behaviour;
 #                             use left for new work: the end of the prompt is preserved)
-#    --use-cache false|unset  what the oracle passes as use_cache (default false = original behaviour)
+#    --use-cache false|omit   what the oracle passes as use_cache (default false = original behaviour;
+                             omit = argument not passed, per thesis rule 5; alias of the new
+                             FUTUREKL_ORACLE_USE_CACHE_ARG key)
 #    --dry-run                print the plan only
 #    -h | --help
 #  Steps in order: preflight tests data smoke x1 x2 x6 x9 div x5 x3 matrix surrogate report

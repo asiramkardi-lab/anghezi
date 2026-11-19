@@ -72,12 +72,16 @@ MAX_PROMPT_TOKENS = 1024      # hard cap for oracle runs
 # USE_CACHE_MODE controls what the three oracle schemes (remove/evict/zero) pass as
 # ``use_cache`` to the model forward:
 #   "false" (default) -> use_cache=False   (what the original code did; keeps old numbers comparable)
-#   "unset"           -> argument not passed (what thesis rule 5 claimed; transformers>=5 may pick
-#                        a different attention kernel, shifting logits by ~1e-2)
-# Experiment X1 measures the difference between the two.
-USE_CACHE_MODE: str = os.environ.get("FUTUREKL_USE_CACHE", "false").strip().lower()
-if USE_CACHE_MODE not in ("false", "unset"):
-    raise ValueError("FUTUREKL_USE_CACHE must be 'false' or 'unset'")
+#   "omit" (legacy alias: "unset") -> argument not passed (what thesis rule 5 claimed;
+#                        transformers>=5 may pick a different attention kernel, shifting logits ~1e-2)
+# The key name follows the thesis (پیوست الف، مورد 29); FUTUREKL_USE_CACHE is kept as a legacy
+# alias so earlier scripts keep working. Experiment X1 measures the difference.
+USE_CACHE_MODE: str = (os.environ.get("FUTUREKL_ORACLE_USE_CACHE_ARG")
+                       or os.environ.get("FUTUREKL_USE_CACHE", "false")).strip().lower()
+if USE_CACHE_MODE == "unset":                       # legacy spelling of omit
+    USE_CACHE_MODE = "omit"
+if USE_CACHE_MODE not in ("false", "omit"):
+    raise ValueError("FUTUREKL_ORACLE_USE_CACHE_ARG must be 'false' or 'omit'")
 USE_CACHE_KW: dict = {"use_cache": False} if USE_CACHE_MODE == "false" else {}
 
 # TRUNCATE_SIDE: which end of an over-long prompt is kept when it is cut to the token cap.

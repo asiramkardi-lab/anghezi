@@ -58,7 +58,7 @@ def load_model(model_id: str):
 
 @contextlib.contextmanager
 def use_cache_mode(mode: str):
-    """Temporarily switch what oracle schemes pass as use_cache ('false' | 'unset')."""
+    """Temporarily switch what oracle schemes pass as use_cache ('false' | 'omit')."""
     from app import config
     old_kw, old_mode = config.USE_CACHE_KW, config.USE_CACHE_MODE
     config.USE_CACHE_KW = {"use_cache": False} if mode == "false" else {}
@@ -109,7 +109,7 @@ def collect_x1(model_id, items, max_tokens, m_req, truncate_side, raw_dir, try_s
     from app.oracle import make_units, run_remove
     model, tok = load_model(model_id)
     base_mode = __import__("app.config", fromlist=["x"]).USE_CACHE_MODE
-    flip_mode = "unset" if base_mode == "false" else "false"
+    flip_mode = "omit" if base_mode == "false" else "false"
     for it in items:
         key = it["id"].replace("/", "_")
         if common.raw_exists(raw_dir, key):
