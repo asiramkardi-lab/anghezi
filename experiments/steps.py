@@ -6,6 +6,7 @@ FUTUREKL_FAKE=1 replaces the GPU parts by synthetic data (pipeline test only; re
 from __future__ import annotations
 
 import argparse
+import math
 import os
 import sys
 import traceback
@@ -174,8 +175,15 @@ def _mean_by_method(res, metric):
 
 
 def _rank_agreement(a: dict, b: dict) -> float:
+    # methods without per-token scores (full_kv/first_k/last_k) carry None; pairing them
+    # poisons spearman with NaN and silently breaks the div/x5 verdicts -> keep finite pairs only
     keys = sorted(set(a) & set(b))
-    return spearman([a[k] for k in keys], [b[k] for k in keys])
+    xs = [(a[k], b[k]) for k in keys
+          if isinstance(a[k], (int, float)) and isinstance(b[k], (int, float))
+          and math.isfinite(a[k]) and math.isfinite(b[k])]
+    if len(xs) < 5:
+        return float("nan")
+    return spearman([x for x, _ in xs], [y for _, y in xs])
 
 
 def step_div(p, analyze_only):

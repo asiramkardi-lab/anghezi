@@ -1,6 +1,6 @@
 # گزارش اجرای آزمایش‌ها
 
-- پوشهٔ خروجی: `experiments_n24`
+- پوشهٔ خروجی: `/home/arahnema/sources/dr/futurekl/experiments_n24`
 - زمان: 2026-11-19T20:09:48
 - GPU: NVIDIA GeForce RTX 4090 · torch 2.14.1+cu130 · transformers 5.20.2 · python 3.12.3
 - `use_cache` mode: false · truncate side: right · commit: 725206d
@@ -13,7 +13,7 @@
 | X2 — کنترلِ موقعیت (و X7: attention) | partial | position_dominant |
 | X6 — remove در برابرِ evict و zero | partial | sanity_holds_under_evict |
 | X9 — ممیزیِ پایداریِ ادامهٔ مرجع | partial | stable |
-| حساسیت به نوعِ واگرایی | ok | divergence_sensitive |
+| حساسیت به نوعِ واگرایی | ok | robust_to_divergence |
 | X5 — حساسیت به بودجه | ok | budget_sensitive |
 | X3 — ناسازگاریِ لایهٔ deep | ok | inconsistency_not_explained_by_cap |
 | X4 و X8 — آمار و اعتبارِ ملاکیِ ماتریسِ ۲۵ روش | ok | criterion_not_established |
@@ -120,12 +120,12 @@ Reframe the thesis as a measurement/phenomenology tool (position/locality explai
 
 **وضعیت:** ✅ موفق
 
-**حکم:** `divergence_sensitive` — نتیجه به نوعِ واگرایی حساس است
+**حکم:** `robust_to_divergence` — نتیجه به نوعِ واگرایی حساس نیست
 
 | جفت | توافقِ رتبهٔ روش‌ها با KL |
 |---|---|
-| reverse_kl | — |
-| jsd | — |
+| reverse_kl | 0.991 |
+| jsd | 0.998 |
 
 ## X5 — حساسیت به بودجه
 
