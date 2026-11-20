@@ -18,6 +18,8 @@
 #    --use-cache false|omit   what the oracle passes as use_cache (default false = original behaviour;
 #                             omit = argument not passed, per thesis rule 5; alias of the new
 #                             FUTUREKL_ORACLE_USE_CACHE_ARG key)
+#    --allow-synthetic        let the data step proceed with a synthetic-only suite (pipeline tests only;
+#                             without it, missing real questions is a hard error)
 #    --dry-run                print the plan only
 #    -h | --help
 #  Steps in order: preflight tests data smoke x1 x2 x6 x9 div x5 x3 matrix surrogate report
@@ -48,8 +50,9 @@ while [[ $# -gt 0 ]]; do
     --models) export FUTUREKL_MODELS="$2"; shift 2;;
     --truncate) export FUTUREKL_TRUNCATE_SIDE="$2"; shift 2;;
     --use-cache) export FUTUREKL_USE_CACHE="$2"; shift 2;;
+    --allow-synthetic) export FUTUREKL_ALLOW_SYNTHETIC=1; shift;;
     --dry-run) DRY=1; shift;;
-    -h|--help) sed -n '2,24p' "$0"; exit 0;;
+    -h|--help) sed -n '2,26p' "$0"; exit 0;;
     *) echo "unknown option: $1 (try --help)"; exit 64;;
   esac
 done
