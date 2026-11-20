@@ -1,0 +1,38 @@
+{
+ "x1": {
+  "status": "partial",
+  "verdict": "noise_material"
+ },
+ "x2": {
+  "status": "partial",
+  "verdict": "mixed"
+ },
+ "x6": {
+  "status": "partial",
+  "verdict": "sanity_holds_under_evict"
+ },
+ "x9": {
+  "status": "partial",
+  "verdict": "stable"
+ },
+ "div": {
+  "status": "ok",
+  "verdict": "robust_to_divergence"
+ },
+ "x5": {
+  "status": "ok",
+  "verdict": "budget_sensitive"
+ },
+ "x3": {
+  "status": "ok",
+  "verdict": "inconsistency_not_explained_by_cap"
+ },
+ "matrix": {
+  "status": "ok",
+  "verdict": "criterion_not_established"
+ },
+ "surrogate": {
+  "status": "ok",
+  "verdict": "learned_surrogate_not_better_than_recency"
+ }
+}

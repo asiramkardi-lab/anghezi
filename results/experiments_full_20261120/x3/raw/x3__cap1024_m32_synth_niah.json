@@ -1,0 +1,136 @@
+{
+ "mode": "sanity_suite",
+ "model_id": "google/gemma-3-4b-pt",
+ "category": "synth_niah",
+ "fraction": 0.2,
+ "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
+ "top": {
+  "mean": 1.52264,
+  "median": 1.55434,
+  "n_worse": 8
+ },
+ "random": {
+  "mean": 0.42552,
+  "median": 0.39715,
+  "n_worse": 8
+ },
+ "bottom": {
+  "mean": 0.00084,
+  "median": -0.005,
+  "n_worse": 3
+ },
+ "pairs": {
+  "top_vs_random": {
+   "mean_diff": 1.09712,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
+  },
+  "random_vs_bottom": {
+   "mean_diff": 0.42468,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
+  },
+  "top_vs_bottom": {
+   "mean_diff": 1.5218,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
+  }
+ },
+ "verdict": "strong",
+ "verdict_legacy_1p5x": "strong",
+ "verdict_v2": "strong",
+ "per_category": {
+  "synth_niah": {
+   "n": 8,
+   "mean_top": 1.52264,
+   "mean_random": 0.42552,
+   "mean_bottom": 0.00084
+  }
+ },
+ "rows": [
+  {
+   "idx": 2,
+   "category": "synth_niah",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.08861,
+   "delta_top": 1.77604,
+   "delta_random": 0.19372,
+   "delta_bottom": 0.0435
+  },
+  {
+   "idx": 10,
+   "category": "synth_niah",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.12477,
+   "delta_top": 1.71803,
+   "delta_random": 0.58847,
+   "delta_bottom": -0.02677
+  },
+  {
+   "idx": 22,
+   "category": "synth_niah",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.1229,
+   "delta_top": 1.31915,
+   "delta_random": 0.39041,
+   "delta_bottom": -0.00687
+  },
+  {
+   "idx": 26,
+   "category": "synth_niah",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.15319,
+   "delta_top": 1.46581,
+   "delta_random": 0.27957,
+   "delta_bottom": -0.00312
+  },
+  {
+   "idx": 4,
+   "category": "synth_niah",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.12082,
+   "delta_top": 1.64286,
+   "delta_random": 0.22767,
+   "delta_bottom": -0.02017
+  },
+  {
+   "idx": 42,
+   "category": "synth_niah",
+   "N": 987,
+   "removed": 197,
+   "nll_ref": 0.11778,
+   "delta_top": 1.23179,
+   "delta_random": 0.70609,
+   "delta_bottom": 0.02541
+  },
+  {
+   "idx": 18,
+   "category": "synth_niah",
+   "N": 983,
+   "removed": 197,
+   "nll_ref": 0.1199,
+   "delta_top": 1.37881,
+   "delta_random": 0.61431,
+   "delta_bottom": 0.01056
+  },
+  {
+   "idx": 32,
+   "category": "synth_niah",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.14064,
+   "delta_top": 1.64861,
+   "delta_random": 0.40389,
+   "delta_bottom": -0.01584
+  }
+ ],
+ "device": "cuda:0"
+}

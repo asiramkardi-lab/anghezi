@@ -1,0 +1,190 @@
+{
+ "name": "x1",
+ "status": "partial",
+ "error": null,
+ "synthetic": false,
+ "fingerprint": {
+  "time": "2026-11-20T12:46:24",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-48-generic-x86_64-with-glibc2.39",
+  "numpy": "2.5.4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.20.2",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_mem_gb": 23.5,
+  "git_commit": "4ac1589",
+  "FUTUREKL_USE_CACHE": null,
+  "FUTUREKL_ORACLE_USE_CACHE_ARG": null,
+  "FUTUREKL_TRUNCATE_SIDE": "left",
+  "FUTUREKL_MODEL": null,
+  "FUTUREKL_DTYPE": null,
+  "FUTUREKL_BATCH": null,
+  "FUTUREKL_BATCH_TOKENS": null,
+  "FUTUREKL_SUITE_PATH": "/home/arahnema/sources/dr/futurekl/data/test_set.jsonl",
+  "FUTUREKL_FAKE": null
+ },
+ "result": {
+  "comparisons": {
+   "repeat": {
+    "spearman": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "jaccard_top20": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "median_rel_err": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 5
+    },
+    "frac_above_floor": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "frac_snr3": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "max_abs_diff_overall": 0.0,
+    "floor_mean": 0.0,
+    "imp_median_mean": 19.272768921404168,
+    "bitwise_equal_all": true,
+    "material_ranking_change": false
+   },
+   "batch1": {
+    "spearman": {
+     "mean": 0.9872530313696813,
+     "lo": 0.9790565080550024,
+     "hi": 0.99571213114682,
+     "n": 5
+    },
+    "jaccard_top20": {
+     "mean": 0.9239641431720365,
+     "lo": 0.8724472012037368,
+     "hi": 0.9754810851403359,
+     "n": 5
+    },
+    "median_rel_err": {
+     "mean": 0.0230576151036211,
+     "lo": 0.012616982288116784,
+     "hi": 0.032628236614193694,
+     "n": 5
+    },
+    "frac_above_floor": {
+     "mean": 0.941573266110788,
+     "lo": 0.8803167216081702,
+     "hi": 0.9906857992372828,
+     "n": 5
+    },
+    "frac_snr3": {
+     "mean": 0.9863350785340315,
+     "lo": 0.9673821989528797,
+     "hi": 0.9989528795811518,
+     "n": 5
+    },
+    "max_abs_diff_overall": 6.543675840366632,
+    "floor_mean": 1.4248234923050036,
+    "imp_median_mean": 19.272768921404168,
+    "bitwise_equal_all": false,
+    "material_ranking_change": true
+   },
+   "cache_flip": {
+    "spearman": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "jaccard_top20": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "median_rel_err": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 5
+    },
+    "frac_above_floor": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "frac_snr3": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 5
+    },
+    "max_abs_diff_overall": 0.0,
+    "floor_mean": 0.0,
+    "imp_median_mean": 19.272768921404168,
+    "bitwise_equal_all": true,
+    "material_ranking_change": false
+   },
+   "sdpa": {
+    "spearman": {
+     "mean": 0.9891437152554928,
+     "lo": 0.9814726793104309,
+     "hi": 0.9968147512005545,
+     "n": 5
+    },
+    "jaccard_top20": {
+     "mean": 0.9367640655058181,
+     "lo": 0.8861067473638373,
+     "hi": 0.9874213836477989,
+     "n": 5
+    },
+    "median_rel_err": {
+     "mean": 0.03644887920430227,
+     "lo": 0.014128650725542138,
+     "hi": 0.06669519479070538,
+     "n": 5
+    },
+    "frac_above_floor": {
+     "mean": 0.9762284273802597,
+     "lo": 0.9469090556525112,
+     "hi": 0.9947643979057592,
+     "n": 5
+    },
+    "frac_snr3": {
+     "mean": 0.982216404886562,
+     "lo": 0.9563350785340315,
+     "hi": 0.9992146596858639,
+     "n": 5
+    },
+    "max_abs_diff_overall": 18.051722249714658,
+    "floor_mean": 1.0728672630892833,
+    "imp_median_mean": 19.272768921404168,
+    "bitwise_equal_all": false,
+    "material_ranking_change": true
+   }
+  },
+  "n_prompts": 5,
+  "deterministic": true,
+  "notes": [
+   "'batch1' changes the ranking materially (mean rho=0.987).",
+   "'sdpa' changes the ranking materially (mean rho=0.989)."
+  ],
+  "verdict": "noise_material",
+  "n_errors": 1,
+  "n_expected_prompts": 6
+ }
+}
