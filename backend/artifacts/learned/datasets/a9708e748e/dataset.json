@@ -1,0 +1,255 @@
+{
+ "id": "a9708e748e",
+ "created": 1795111158.8079743,
+ "model_id": "google/gemma-3-4b-pt",
+ "source": "suite",
+ "params": {
+  "n_items": 24,
+  "m": 16,
+  "max_units": 0,
+  "max_tokens": 256,
+  "seed": 11,
+  "dataset": null,
+  "split": null
+ },
+ "truncate_side": "left",
+ "use_cache_mode": "false",
+ "schema": 2,
+ "feature_names": [
+  "attn/h2o",
+  "attn/recv_all",
+  "attn/win",
+  "attn/ent",
+  "attn/head_var",
+  "norm/v_mean",
+  "norm/k_mean",
+  "pos/rel",
+  "pos/is_sink",
+  "lex/word_start",
+  "lex/punct",
+  "lex/digit",
+  "lex/count",
+  "model/surprisal",
+  "model/pred_ent",
+  "model/cos_last"
+ ],
+ "items": [
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 46,
+   "N": 256,
+   "m": 16,
+   "text_head": "The museum closes early on Mondays except during the summer months. Many people enjoy walking along the river before the sun goes down. Bird"
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 60,
+   "N": 46,
+   "m": 16,
+   "text_head": "Gary likes to walk around the edge of the local park, which is a rectangle that measures 1.5 miles by 6 miles. If he walks at 3 miles/hour, "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 20,
+   "N": 256,
+   "m": 16,
+   "text_head": "Many people enjoy walking along the river before the sun goes down. Birds gather on the wires above the market when it starts to rain. The g"
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 72,
+   "N": 242,
+   "m": 16,
+   "text_head": "A model pump has an impeller of 6 in. diameter. When runningat 1200 rpm, the pump delivers 2cfsagainst a head of16 ft. A similar pump is req"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 36,
+   "N": 256,
+   "m": 16,
+   "text_head": "A small bakery on the corner sells fresh bread every single morning. The museum closes early on Mondays except during the summer months. A s"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 16,
+   "N": 256,
+   "m": 16,
+   "text_head": "A blue bicycle is parked next to the old stone fountain downtown. Many people enjoy walking along the river before the sun goes down. The tr"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 82,
+   "N": 244,
+   "m": 16,
+   "text_head": "Absolutely! Here's a recipe for a simple and delicious side dish that will add some carbs to your meal:  Garlic Rice  Ingredients: - 1 cup w"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 86,
+   "N": 70,
+   "m": 16,
+   "text_head": "Absolutely! We understand the importance of staying hydrated throughout the day, so we can add a feature that reminds you to drink water and"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 28,
+   "N": 256,
+   "m": 16,
+   "text_head": "Many people enjoy walking along the river before the sun goes down. Birds gather on the wires above the market when it starts to rain. The m"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 39,
+   "N": 256,
+   "m": 16,
+   "text_head": "JSON data: {\"e24d0d3f38f4\": \"d594526b0952\", \"945629019847\": \"e53c54c7d27e\", \"deaf63f67820\": \"b875da5e4ede\", \"b5fa128fbcc7\": \"5837d266e8d3\", "
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 61,
+   "N": 49,
+   "m": 16,
+   "text_head": "In a set of magicians cards, there are 15 red cards, and 60% more green cards. Yellow cards are as many, as the sum of red and green cards. "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 49,
+   "N": 256,
+   "m": 16,
+   "text_head": "JSON data: {\"bbdc81a63096\": \"d65a4397d498\", \"e1e8f7d7fe88\": \"c116726101d0\", \"1247d5a9b3e4\": \"483aa0a67320\", \"2575264a4e92\": \"a387ad7de478\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 6,
+   "N": 256,
+   "m": 16,
+   "text_head": "The train leaves the station at noon and arrives before dinner. A blue bicycle is parked next to the old stone fountain downtown. The grass "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 22,
+   "N": 256,
+   "m": 16,
+   "text_head": "Birds gather on the wires above the market when it starts to rain. Children often play chess in the park when the weather is warm. The train"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 84,
+   "N": 256,
+   "m": 16,
+   "text_head": "Yes, many modern military tactics and doctrines can be traced back to Prussian innovations in the 19th century. The Prussian army's emphasis"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 21,
+   "N": 256,
+   "m": 16,
+   "text_head": "JSON data: {\"32383dd71ad8\": \"0f8c06af6c64\", \"81ffea9c85bc\": \"3c9ff2846097\", \"799554852045\": \"00716eb0e76d\", \"61b7da672281\": \"cbc55a96ba68\", "
+  },
+  {
+   "kind": "suite",
+   "category": "qa_multidoc",
+   "idx": 75,
+   "N": 256,
+   "m": 16,
+   "text_head": "Answer the question using the documents.  José M. de Areilza José M. de Areilza Carvajal, Count of Rodas, (born 1966 in Madrid, Spain) is Pr"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 88,
+   "N": 256,
+   "m": 16,
+   "text_head": "Chapter One  Detective Sam Jones parked his car in front of the small town's police department. It had been a long drive from the city to ge"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 38,
+   "N": 256,
+   "m": 16,
+   "text_head": "Birds gather on the wires above the market when it starts to rain. Children often play chess in the park when the weather is warm. Children "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 29,
+   "N": 256,
+   "m": 16,
+   "text_head": "JSON data: {\"c23382a3a0ef\": \"a30d85588cb0\", \"742f5677dfd0\": \"b0e830568783\", \"0a430791cbc0\": \"3249842fb1b8\", \"ea0c79f5c02d\": \"fb489965b792\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 2,
+   "N": 256,
+   "m": 16,
+   "text_head": "The museum closes early on Mondays except during the summer months. Many people enjoy walking along the river before the sun goes down. A bl"
+  }
+ ],
+ "skipped": [
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 50,
+   "error": "ValueError: prompt too short after tokenizing (N=20)"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 51,
+   "error": "ValueError: prompt too short after tokenizing (N=17)"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 56,
+   "error": "ValueError: prompt too short after tokenizing (N=16)"
+  }
+ ],
+ "split": {
+  "train": [
+   0,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   14,
+   15,
+   18,
+   19,
+   20
+  ],
+  "val": [
+   1,
+   2,
+   7,
+   8
+  ],
+  "holdout": [
+   12,
+   13,
+   16,
+   17
+  ]
+ }
+}
