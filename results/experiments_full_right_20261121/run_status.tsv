@@ -1,0 +1,2 @@
+step	status	rc	attempts	seconds	log
+x2	partial	2	1	1080	experiments_full_right/logs/x2.log
