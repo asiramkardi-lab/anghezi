@@ -1,0 +1,8 @@
+# Latexmk configuration file
+$pdf_mode = 1;
+$bibtex_use = 1;
+$bib_mode = 'bibtex';
+$makeindex = 'makeindex %O %S';
+$clean_ext = 'bbl,blg,aux,out,log,nav,snm,toc,lof,lot,synctex.gz,synctex(busy),fls,fdb_latexmk,xdv';
+$clean_full = 'pdf';
+$preview_continuous_mode = 0;

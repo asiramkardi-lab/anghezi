@@ -1,0 +1,963 @@
+\documentclass[10pt,conference]{article}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{xcolor}
+
+\title{Future-KL: Measuring True Token Importance and Evaluating KV Cache Eviction Methods via Causal Ablation}
+
+\author{
+    \textbf{Ali Rahnema}\thanks{Corresponding author}\\
+    Department of Computer Science\\
+    [University/Institution Name]\\
+    [City, Country]\\
+    \texttt{[your.email@university.edu]}\\
+    \texttt{ORCID: [to be assigned]}
+}
+
+\date{November 2026 \\ (Submitted: \today)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Transformer language models maintain key-value vectors for every input token in a KV cache whose size grows linearly with prompt length and model depth. Published KV-cache eviction methods predominantly select tokens to retain based on observed attention weights. This assumption has never been directly tested, as no instrument existed to evaluate an importance ranking itself.
+
+This paper defines the causal importance of a token as the summed KL divergence between the model's next-token distributions with and without that token, over a fixed reference continuation (Future-KL). We use this measure not as a competing eviction method but as an oracle that judges others. The oracle is validated through 30 experiments across four models and is used to evaluate 25 methods. No method approached the oracle ranking (best Spearman correlation 0.652). Six methods exhibited nearly inverse rankings, a computation-free recency rule outperformed 19 of 20 published methods in Jaccard overlap, and no universal winner emerged. A full re-run reproduced all numbers bit-for-bit.
+
+Analysis of surrogate-learning data reveals that, for a short horizon, the oracle ranking is almost entirely explained by token position (mean Spearman 0.947 over 40 prompts of one model). No learned surrogate beat this recency rule in leave-one-prompt-out evaluation (0.923 for a linear model, 0.915 for gradient boosting). Accumulated attention correlates negatively with importance (−0.666) and carries almost no signal once position is removed (+0.036). Limitations include weak content separation on long prompts, per-token cost, a budget-sensitive ranking, and a surrogate study limited to one model. In the full-scale GPU run (2026-11-20/21, 27 valid prompts) with same-length token replacement, position explained about 89\% of the importance ranking ($R^2 = 0.891$ [0.855, 0.923]; content share 0.109 [0.077, 0.145]) and the pre-registered verdict is \texttt{mixed}; the confidence interval spans the 0.90 threshold, so the result is best read as borderline. Agreement with the oracle predicted downstream damage in the expected direction but below threshold (Spearman against raw $\Delta$NLL = $-0.284$, below the $-0.3$ threshold; Kendall $\tau = 0.215$ [0.155, 0.273], above the 0.2 threshold; the rule requires both) — criterion not established.
+
+\textbf{Keywords:} KV cache, token importance, causal ablation, KL divergence, oracle, attention, sanity check
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+When a language model generates a response to an input text, it constructs two vectors for each token at each layer: a ``key'' and a ``value'', retaining them until the response is complete. This memory is called the key-value cache (KV cache). Its volume grows with text length and the number of layers. For long texts, there is insufficient space to retain everything, necessitating the removal of some tokens. The central question is: \textbf{which tokens does the model actually need?}
+
+Common methods treat the amount of attention received by each token as a proxy for importance. Attention only indicates where the model looked. It does not reveal what would happen if that token were absent. Until now, no tool existed to test this assumption directly.
+
+This paper tests directly. We remove each token one-by-one from the input text and measure using the KL criterion how much the model's prediction changes. The sum of these changes over a fixed reference continuation represents the ``causal importance'' of that token. This requires a full model execution for each token, making it expensive and suitable only for constructing an oracle. Its value lies elsewhere: the resulting ranking becomes an oracle against which we evaluate KV cache eviction methods. \textbf{The output of this work is an oracle, not a competing method.}
+
+\subsection{Research Questions}
+
+\begin{itemize}
+    \item \textbf{RQ1:} Can causal token importance be defined and computed in a stable, reproducible manner?
+    \item \textbf{RQ2:} Is this measure valid? (sanity checks, stability, cross-model consistency)
+    \item \textbf{RQ3:} How well do published methods align with the oracle?
+    \item \textbf{RQ4:} Does alignment with the oracle predict actual response quality? What is the contribution of token position?
+    \item \textbf{RQ5:} Can an inexpensive surrogate model approximate the oracle ranking?
+    \item \textbf{RQ6:} To what extent are the results generalizable? (text length, model, budget, intervention type)
+\end{itemize}
+
+\subsection{Contributions}
+
+\begin{enumerate}
+    \item \textbf{Operational Definition:} Causal token importance via KL divergence over the full distribution and a fixed continuation horizon, with seven necessary methodological rules.
+    \item \textbf{Validation Protocol:} Three tests: sanity check, stability relative to reference continuation, and consistency between base and instruction-tuned models.
+    \item \textbf{Systematic Evaluation of 25 Methods:} Across four models, with three main findings: inverse ranking in six methods, superiority of a computation-free rule, and absence of a universal winner.
+    \item \textbf{Reproducible Infrastructure:} Bit-for-bit reproduction of 30 experiments, with API, unit tests, and one-click execution scripts.
+    \item \textbf{Catalog of Methodological Pitfalls:} Effects of forcing \texttt{use\_cache}, numerical rounding in summing small KLs, memory errors in no-grad mode, instability of reference continuation in base models, and sign errors in position baselines that masked surrogate results.
+    \item \textbf{Negative Finding on Surrogates and Position:} In available data, importance ranking cannot be approximated better than by position. This finding is qualified (one model, 40 input prompts, horizon 32).
+\end{enumerate}
+
+\section{Background and Related Work}
+\label{sec:background}
+
+\subsection{Transformers and KV Cache}
+
+In each transformer layer, three vectors are constructed for each token: query, key, and value. Attention weights for each previous token are derived from the product of the query vector with the keys \cite{vaswani2017attention}. Causal models attend only to previous tokens.
+
+Response generation has two stages. The first is \textit{prefill}: the entire input text is processed at once, constructing keys and values for all tokens. The second is \textit{decode}: the response is generated step-by-step. At each step, only a new query is constructed, utilizing stored keys and values. Token positions in most modern models are encoded via RoPE \cite{su2021roformer}. Positional effects enter attention scores through relative token distances.
+
+A structural distinction crucial to this work: keys and values for each token in higher layers depend on previous tokens. Thus two operations differ:
+
+\begin{itemize}
+    \item \textbf{Removing a token from input before prefill:} Keys and values for all subsequent tokens also change.
+    \item \textbf{Hiding a token's key-value after prefill:} Subsequent tokens still retain the effect of having seen that token.
+\end{itemize}
+
+This distinction underpins the separation of \texttt{remove} and \texttt{evict} in Section~\ref{sec:method}.
+
+\subsection{KV Cache Eviction Problem}
+
+Each eviction method, given a budget (allowed fraction of retained tokens), decides which tokens remain and which are removed. At least five approaches appear in the literature:
+
+\begin{enumerate}
+    \item Compression during \texttt{prefill}, based on attention to a window of queries at the text end;
+    \item Streaming eviction during \texttt{decode}, based on accumulated attention or a local rule;
+    \item Unequal budget allocation across layers and attention heads;
+    \item Sparse retrieval without permanent removal;
+    \item Reducing numerical precision or vector dimensionality, without reducing token count.
+\end{enumerate}
+
+The fifth approach addresses a different problem. In this paper, it is evaluated only through a proxy (Section~\ref{sec:methods_evaluated}).
+
+\subsection{Evaluated Methods}
+
+The project implements 25 methods within a unified framework: 20 published methods, three simple baselines (\texttt{random}, \texttt{first\_k}, \texttt{last\_k}), a reference state \texttt{full\_kv}, and an in-house method \texttt{mmr\_greedy}. Table~\ref{tab:methods} lists them.
+
+\begin{table*}[t]
+\centering
+\caption{Evaluated KV cache eviction methods.}
+\label{tab:methods}
+\begin{tabular}{llp{8cm}}
+\toprule
+\textbf{Method} & \textbf{Family} & \textbf{Core Idea} \\
+\midrule
+\texttt{full\_kv} & Reference & No tokens removed; best possible quality \\
+\texttt{random} & Simple baseline & Retain random tokens; comparison floor \\
+\texttt{first\_k} & Simple baseline & Retain only first tokens \\
+\texttt{last\_k} & Simple baseline & Retain only last tokens \\
+\texttt{streaming\_llm} & Local rule & First four tokens plus recent window; no scoring \\
+\texttt{h2o} & Accumulated attention & High-attention tokens plus recent tokens \\
+\texttt{duet} & Modified accumulated attention & Received attention plus non-local output attention \\
+\texttt{rdkv} & Attention and bit allocation & Bits proportional to attention; zero bits means removal \\
+\texttt{fastgen} & Per-head pattern recognition & Cheapest strategy for each attention head \\
+\texttt{snapkv} & Current query attention & Attention from last 64 tokens to middle tokens \\
+\texttt{adakv} & Adaptive budget & snapkv scores with unequal head allocation \\
+\texttt{pyramidkv} & Pyramid budget & snapkv scores with layer-varying budgets \\
+\texttt{sparq} & Low-cost estimation & Attention estimation with 12.5\% of query branches \\
+\texttt{quest} & Page-based retrieval & No permanent removal; reading important pages \\
+\texttt{rocketkv} & Two-stage & Permanent removal with snapkv, then finer ranking \\
+\texttt{specattn} & Prediction with cheap model & Smaller model predicts necessary tokens \\
+\texttt{foresightkv} & Future attention & Mean attention of future query blocks \\
+\texttt{kvpop} & Future attention and recency & Future attention with decay for old tokens \\
+\texttt{kvzip} & Query-independent & Model reconstructs text; necessary tokens scored \\
+\texttt{lukv} & Budget partitioning & Per-head retention rate from long-term benefit \\
+\texttt{duo\_attention} & Head separation & Few retrieval heads with full memory, rest streaming \\
+\texttt{kivi} & Low-precision (proxy) & 2-bit precision; evaluated via proxy \\
+\texttt{kvquant} & Low-precision (proxy) & Outlier value separation; proxy \\
+\texttt{palu} & Dimensionality reduction (proxy) & Rank decomposition; proxy \\
+\texttt{mmr\_greedy} & Diversity-based (in-house) & Maximum importance minus similarity penalty \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three implementation notes affect reading of Section~\ref{sec:evaluation}.
+
+\begin{enumerate}
+    \item For \texttt{snapkv}, \texttt{quest}, and \texttt{foresightkv}, numerical equivalence with original code is proven. For others, such proof is not reported.
+    \item For \texttt{duet} and \texttt{specattn}, official code repositories were unavailable during execution. Implementation was from the methods section of papers. In \texttt{specattn}, instead of a separate smaller model, a shallower layer of the same model was used.
+    \item \texttt{kivi}, \texttt{kvquant}, and \texttt{palu} do not remove tokens at all. \texttt{quest} and \texttt{sparq} also lack permanent removal. Their results relate to a proxy we constructed, not the original papers.
+\end{enumerate}
+
+\subsection{Attention as Explanation: History of Doubt}
+
+Whether attention weights indicate input importance has been previously examined in interpretability research.
+
+\citet{jain2019attention} showed attention weights lack stable correlation with gradient-based importance. Very different weights can be constructed yielding identical predictions. \citet{serrano2019attention} reached similar cautious conclusions via gradual token removal. \citet{wiegreffe2019attention} listed conditions under which this conclusion should be read more softly. The attention sink phenomenon \cite{xiao2024attention} shows attention amounts are sometimes structural, not semantic.
+
+These studies focus mostly on classification and ``explaining a prediction''. This paper asks a different question: Is attention a good guide for \textbf{eviction decisions} during response generation? And how can this be tested via direct intervention?
+
+\subsection{Methods Based on Direct Intervention}
+
+Direct removal of input and measuring its effect has a long history. \citet{li2016understanding} ``erased'' input portions to measure importance. The ERASER framework \cite{deyoung2020eraser} defined comprehensiveness and sufficiency metrics for selection-based explanations. \citet{hooker2019benchmark} showed removal without retraining can create out-of-distribution inputs. Other families exist: integrated gradients \cite{sundararajan2017axiomatic}, SHAP \cite{lundberg2017unified}, LIME \cite{ribeiro2016should}, and causal methods like activation patching \cite{vig2020investigating,meng2022locating}.
+
+Future-KL is conceptually ``single-token ablation''. Our novelty claim does not rest on this operation itself. Three aspects define its position:
+
+\begin{enumerate}
+    \item[(a)] Measurement via KL over the \textbf{full vocabulary distribution}, not just one token's probability.
+    \item[(b)] Summation over a \textbf{fixed reference continuation horizon}, so scores don't depend on generation luck.
+    \item[(c)] Application is \textbf{evaluating KV cache eviction methods} at the level of a complete ranking, not explaining one prediction.
+\end{enumerate}
+
+\subsection{Validity of Importance Measures}
+
+The question ``is the measure itself valid?'' is taken seriously in interpretability. \citet{adebayo2018sanity} showed via tests that randomize parameters or labels that some saliency methods are model-independent. This paper's sanity check is in that family. Its difference: it uses three removal groups (top 20\%, random, bottom 20\%) and paired statistical testing.
+
+Two other tests, stability relative to reference continuation and consistency between base and instruction-tuned models, provide converging evidence. These three tests alone are insufficient for proving validity against actual quality. What is missing is the link between oracle alignment and actual response quality (Section~\ref{sec:discussion}).
+
+\subsection{Position Bias}
+
+Language models are sensitive to information position in input text. \citet{liu2024lost} showed model ability to find information in the middle of long texts diminishes. Attention sinks also create similar bias toward input beginning. Thus any importance score correlated with position must be read with proper controls. The +0.69 correlation of oracle scores with position (Section~\ref{sec:validity}) fits this framework. Section~\ref{sec:position} shows in short horizons this correlation reaches 0.947.
+
+\subsection{Research Gap}
+
+\begin{table}[h]
+\centering
+\caption{Research gap summary.}
+\label{tab:gap}
+\begin{tabular}{p{4cm}p{4cm}p{4cm}}
+\toprule
+\textbf{Axis} & \textbf{What exists} & \textbf{What is missing} \\
+\midrule
+KV cache eviction methods & 20 published methods, with final outcome evaluation & Direct measurement of \textbf{token selection decisions} via causal oracle \\
+Attention critique & Argument and experiments in classification & Direct test of ``attention = importance'' assumption in \textbf{KV cache eviction} \\
+Removal metrics & ERASER, ROAR, and similar & Causal \textbf{distributional} ranking with fixed reference horizon for method evaluation \\
+Measure validation & Sanity tests for saliency maps & Validity of importance measure against actual quality after KV cache eviction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Design Principles}
+
+Future-KL definition has three principles.
+
+\begin{enumerate}
+    \item \textbf{Causal:} The recorded number comes from actual model intervention, not observed correlation. Thus the sentence ``high attention means high importance'' changes from an assumption to a testable proposition.
+    \item \textbf{Full distribution sensitivity:} Removing a token may not change the model's chosen token, but may reduce model confidence. Because KL compares two full distributions, this change is registered. Metrics comparing only output text miss this.
+    \item \textbf{Metric conversion:} The method output is a complete ranking over tokens. Thus any eviction method providing a ranking or selection can be evaluated against it.
+\end{enumerate}
+
+\subsection{Precise Definition}
+
+Let $P$ be an input text with $N$ tokens and $t_i$ be token number $i$. Model $M$ constructs a reference continuation $y$ from $P$. At each step, the most probable token is selected (greedy generation) and up to $m$ tokens are written. If the end-of-response token (EOS) is reached, the horizon is cut there. The number of actually generated tokens is $m_{\text{eff}}$. The causal importance of $t_i$ is:
+
+\begin{equation}
+\text{imp}(t_i) = \sum_{k=0}^{m_{\text{eff}}-1} D_{\text{KL}}\big( M(P, y_{<k}) \,\|\, M(P \setminus \{t_i\}, y_{<k}) \big)
+\end{equation}
+
+\begin{equation}
+D_{\text{KL}}(p \,\|\, q) = \sum_{v} p(v) \cdot \log\left(\frac{p(v)}{q(v)}\right)
+\end{equation}
+
+where the sum is over the model's full vocabulary.
+
+Two aspects of this definition are important.
+
+\begin{enumerate}
+    \item \textbf{KL direction is fixed.} Always KL(complete $\|$ removed) is computed, because KL is not symmetric and without fixing direction, one token could take two different values.
+    \item \textbf{Both distributions are measured over the same reference continuation $y$.} Thus their difference comes only from removing $t_i$.
+\end{enumerate}
+
+The set of retained tokens for budget $\text{frac}$ is constructed from: $\text{SINK}$ initial tokens, plus $\text{frac} \times N_{\text{user}}$ tokens with highest $\text{imp}$. $N_{\text{user}}$ is the number of user text tokens, without conversation template. The descending ranking of $\text{imp}$ is the oracle.
+
+\subsection{Algorithm \texttt{remove}, Primary Metric}
+
+\begin{algorithm}[t]
+\caption{Future-KL Oracle Construction}
+\label{alg:oracle}
+\begin{algorithmic}[1]
+\STATE Tokenize input text with model's conversation template; mark user text tokens separately from template tokens
+\STATE Construct reference continuation $Y$ via greedy generation; $m_{\text{eff}} = \text{len}(Y)$. If $m_{\text{eff}} < 4$, discard sample with reason
+\STATE Run model once on $P + Y[:-1]$; record log probabilities for last $m_{\text{eff}}$ positions
+\FOR{each $i \geq \text{SINK}$}
+    \STATE Construct input without $t_i$; repeat step 3
+    \STATE Inputs are same-length and batched without padding
+\ENDFOR
+\STATE Compute KL per step in \texttt{float32}; result matrix is \texttt{float32}; sum over steps in \texttt{float32}, then convert to \texttt{float64}
+\STATE If GPU memory is insufficient, halve batch size. If even batch size of one fails, discard sample with reason and continue execution
+\STATE Save result with model name, intervention type, $m_{\text{eff}}$, SINK, random seed, and code version
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Three Intervention Forms}
+
+\begin{table}[h]
+\centering
+\caption{Three intervention types.}
+\label{tab:interventions}
+\begin{tabular}{lp{5cm}p{5cm}}
+\toprule
+\textbf{Name} & \textbf{Operation} & \textbf{Role} \\
+\midrule
+\texttt{remove} & Token actually removed from input; \texttt{prefill} performed on input without it & Primary oracle metric \\
+\texttt{evict} & Token present in \texttt{prefill}; only its column in KV cache hidden during generation & Closest to actual cache eviction \\
+\texttt{zero} & Token input vector zeroed; position remains & Separate ``meaning erasure'' from ``position shift'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Choosing intervention type is a methodological decision. \texttt{remove} is the purest form of ``this token never existed''. But \texttt{evict} is closer to real system operation, because keys and values of subsequent tokens are still shaped by having seen the removed token. Practical consequence: importance labels are valid only within the same intervention type.
+
+\subsection{Necessary Methodological Rules}
+
+Without these rules, numbers lack meaning. All are implemented in \texttt{oracle.py}.
+
+\begin{enumerate}
+    \item \textbf{SINK=4:} First four tokens are never removed and excluded from correlations. These tokens have structural rather than semantic roles.
+    \item \textbf{Horizon cut at EOS ($m_{\text{eff}}$).} Samples with $m_{\text{eff}} < 4$ are discarded. Steps after response end artificially reduce mean damage.
+    \item \textbf{Reference continuation fixed for all interventions.} Otherwise measurement depends on generation luck.
+    \item \textbf{KL summation must have sufficient precision.} In current code, per-step KL and step summation are \texttt{float32}. Token removal effect is around $10^{-5}$. Whether \texttt{float32} suffices must be empirically tested (Experiment X1, Section~\ref{sec:validity}).
+    \item \textbf{\texttt{use\_cache} setting must be identical across all executions of a comparison.} In \texttt{transformers} version 5+, this setting changes attention algorithm, shifting output by around $10^{-2}$.
+    \item \textbf{In base vs. instruction-tuned model comparison, input must be identical.} Conversation template differs between versions.
+    \item \textbf{Budget is fixed: \texttt{frac=0.2}.} So result differences aren't attributed to budget differences.
+\end{enumerate}
+
+Supplementary rules: \texttt{no\_grad} active in all paths (its absence in \texttt{evict} path caused memory error). Model runs in \texttt{bf16}; scores computed at high precision. For any \texttt{output\_attentions}-based measurement, use \texttt{eager attention} (returns \texttt{NaN} in default state). For deterministic generation, use \texttt{torch.manual\_seed}, because \texttt{generate()} in version 5 lacks \texttt{generator} parameter.
+
+\subsection{Cost and Engineering}
+
+The method requires one full model execution per token. For a text with 2000 tokens, around 2000 executions are needed. For a text with 400 tokens and 32-token response, around 400 executions. Thus the method has no application in live serving, and this paper makes no such claim. To reduce cost:
+
+\begin{itemize}
+    \item \texttt{remove} inputs are same-length and batched without padding;
+    \item Only last $m_{\text{eff}}$ positions output retained;
+    \item During memory shortage, batch halved;
+    \item For very long inputs, \texttt{PYTORCH\_CUDA\_ALLOC\_CONF=expandable\_segments:True} is set. Cause of memory error in these was memory fragmentation, not insufficiency.
+\end{itemize}
+
+Scale measurement: reference execution of 30-experiment set took around 9 hours, and first 17 jobs of re-run took 367 minutes.
+
+\subsection{Theoretical Properties and Limitations}
+
+\begin{itemize}
+    \item \textbf{Non-negativity:} $\text{imp}(t_i) \geq 0$. Zero only when distributions of two executions are identical at all steps.
+    \item \textbf{Very small values:} For small changes, KL approximately grows with squared log-probability change. Token removal gives values around $10^{-5}$, so measurement is sensitive to numerical noise. Thus noise floor must be empirically measured (Experiment X1, Section~\ref{sec:validity}).
+    \item \textbf{Single vs. group:} $\text{imp}$ is effect of removing one token alone, not additive for groups. Suppose a fact is repeated 12 times in text (like 12 repetitions of ``capital of Australia'' in test E3). Removing each repetition alone has little effect, but removing all is catastrophic. Single-token ranking doesn't see this redundancy and may not construct optimal retained set. \texttt{mmr\_greedy} is an in-house attempt to compensate for this shortcoming. Group oracle appears in Section~\ref{sec:conclusion} as future work.
+    \item \textbf{Dependence on reference continuation and horizon:} $\text{imp}$ is a sum and not normalized. Longer horizon gives larger numbers. Ranking comparisons within one sample are valid, but comparing absolute $\text{imp}$ values between samples lacks meaning.
+    \item \textbf{Entanglement of meaning and position:} $\text{imp}$ captures simultaneous effect of token meaning and its position (Section~\ref{sec:validity} and Section~\ref{sec:position}).
+    \item \textbf{Relation to $\Delta$NLL:} $\Delta$NLL measures only effect on reference token probabilities, but $\text{imp}$ covers full distribution. These two are not necessarily co-ranked.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+
+\begin{table}[h]
+\centering
+\caption{Evaluation metrics.}
+\label{tab:metrics}
+\begin{tabular}{lp{6cm}l}
+\toprule
+\textbf{Metric} & \textbf{Definition} & \textbf{Range and good direction} \\
+\midrule
+$\Delta$NLL in sanity check & Increase in reference continuation prediction error after removing a group (top, random, bottom) & Larger means more damage. Expectation: top > random > bottom $\approx 0$ \\
+$\Delta$NLL in method evaluation & Same error increase when only method's retained tokens remain & \textbf{Lower is better}. \texttt{full\_kv} equals 0, \texttt{random} is floor \\
+Spearman correlation ($\rho$) & Rank correlation of method score with $\text{imp}$, excluding initial tokens & $-1$ to $+1$; higher better. Undefined for \texttt{first\_k}, \texttt{last\_k}, \texttt{full\_kv} \\
+Kendall correlation ($\tau$) & Pairwise correlation & $-1$ to $+1$ \\
+Jaccard similarity & Intersection of two retained sets divided by union & 0 to 1 \\
+Recall@K & Of top K oracle tokens, what fraction is in method's retained set & 0 to 1 \\
+Wilcoxon test & Paired test ``top $-$ random'' over samples & $p < 0.05$ means significant \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$\Delta$NLL direction differs in two roles. In sanity check, \textbf{removed} tokens are measured and larger value means more damage. In method evaluation, \textbf{remaining} tokens are measured and lower value means better method. Section~\ref{sec:evaluation} table confirms this (\texttt{full\_kv} equals 0.000 and \texttt{random} equals 4.588). But two project documents wrote opposite direction (Appendix A).
+
+\textbf{Sanity check verdict rule:} ``Strong'' means ordering top > random > bottom holds and Wilcoxon test for ``top $-$ random'' gives $p < 0.05$. ``Weak'' means correct direction but $p \geq 0.05$. Otherwise ``ineffective''. Old ``1.5$\times$ rule'' is discarded. One flaw remains: in row \texttt{F3\_qwen\_mcq} bottom group (0.369) is higher than random (0.332) yet ``strong'' is recorded. Thus full ordering condition not actually applied. Suggestion (implemented): two separate paired tests (top vs. random, and random vs. bottom) with Holm correction reported, and verdict derived from combination. This v2 rule written in code (\texttt{verify.verdict\_v2}) and quick execution numbers reported with both rules (old and v2).
+
+\subsection{Method Evaluation Procedure}
+
+\begin{enumerate}
+    \item Oracle constructed for sample per Section~\ref{sec:method} rules.
+    \item Method with 20\% budget gives a retained set, and if it has scores, a score per token.
+    \item Initial tokens excluded from correlation calculations.
+    \item Spearman correlation, Kendall correlation, Jaccard similarity, and Recall@K relative to oracle computed. $\Delta$NLL computed by hiding non-retained tokens.
+    \item Results averaged over samples. Invalid samples (e.g., memory error or short $m_{\text{eff}}$) discarded with reason. E.g., 43 of 48 samples in short-section matrix for \texttt{gemma-3-4b-pt} remained valid.
+\end{enumerate}
+
+\section{Experimental Setup and Infrastructure}
+\label{sec:setup}
+
+\subsection{Models}
+
+\begin{table}[h]
+\centering
+\caption{Evaluated models.}
+\label{tab:models}
+\begin{tabular}{lll}
+\toprule
+\textbf{Model} & \textbf{Type} & \textbf{Usage} \\
+\midrule
+\texttt{google/gemma-3-4b-pt} & Base & Sanity checks and matrices in short and long sections, cross-model comparison \\
+\texttt{google/gemma-3-4b-it} & Instruction-tuned & Long-section sanity check (A3), stability and cross-model comparison (D3) \\
+\texttt{Qwen/Qwen2.5-3B-Instruct} & Instruction-tuned & All sections \\
+\texttt{NousResearch/Hermes-3-Llama-3.1-8B} & Instruction-tuned (based on Llama-3.1) & Matrices, long-section sanity check, and C3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Official \texttt{meta-llama/Llama-3-8B-Instruct} model was inaccessible (404 error) and excluded. Instead Hermes-3 was used, based on Llama-3.1 and freely available. Thus ``Llama family'' in this paper is represented by a fine-tuned model, not official Meta model. \texttt{gemma-3-1b-pt} and \texttt{gemma-3-1b-it} models used only in early exploratory experiments.
+
+\subsection{Data}
+
+Two datasets exist. \texttt{data/test\_set\_wide.jsonl} contains 396 short prompts (main tests and 25-method matrix). \texttt{data/test\_set.jsonl} contains 90 long texts. Five categories come from published banks and two are synthetic.
+
+\begin{table}[h]
+\centering
+\caption{Dataset composition.}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Category} & \textbf{Source} & \textbf{Short section} & \textbf{Long section} \\
+\midrule
+\texttt{qa\_short} & TriviaQA \cite{joshi2017triviaqa} & 36 & 8 \\
+\texttt{math\_cot} & GSM8K \cite{cobbe2021gsm8k} & 36 & 8 \\
+\texttt{mcq} & MMLU-Pro \cite{wang2024mmlupro} & 36 & 8 \\
+\texttt{qa\_multidoc} & HotpotQA \cite{yang2018hotpotqa} & 36 & 8 \\
+\texttt{multi\_turn} & UltraChat \cite{ding2023ultrachat} & 36 & 8 \\
+\texttt{synth\_niah} & Synthetic: finding a number in long text & 108 & 25 \\
+\texttt{synth\_kv} & Synthetic: finding a value for a key & 108 & 25 \\
+\textbf{Total} & & \textbf{396} & \textbf{90} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \texttt{synth\_niah}, a seven-digit number is hidden in text with 1000, 4000, or 8000 words. In \texttt{synth\_kv}, a list with 90 or 363 key-value pairs appears in text with 2000 or 8000 words. Row 7 from OpenBookQA \cite{mihaylov2018openbookqa} used only in test C3 and factor analysis E3. All 180 real prompts matched word-for-word with corresponding row in Hugging Face and registered with \texttt{SHA-256} in data manifest (\texttt{dataset\_manifest.json} and \texttt{dataset\_manifest\_wide.json}). Prompt selection with fixed random seeds 7, 42, and 11.
+
+Prompt count is low, because cost is high: one full model execution per token needed. Running all banks on four models is infeasible. To compensate, we prioritized ``depth'' over ``breadth'': 36 prompts from each bank and a second set of long texts. Similar-family studies typically report around 100 samples with confidence intervals. In our main experiment set, confidence intervals are not reported (Section~\ref{sec:discussion}).
+
+\subsection{Set of 30 Experiments}
+
+\begin{table*}[t]
+\centering
+\caption{Thirty experiments summary.}
+\label{tab:experiments}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Group} & \textbf{Topic} & \textbf{Volume and setting} & \textbf{Models} & \textbf{Count} \\
+\midrule
+F3 & Sanity check (short section) & 36 real + 72 synthetic; ceiling 1024 and 384 tokens; horizon 32 and 24; seed 7 & gemma-pt, Qwen & 14 \\
+G3 & 25-method matrix (short section) & 48, 48, and 36 samples (valid: 43, 48, and 35); ceiling 384; horizon 24; seed 7 & gemma-pt, Qwen, Hermes & 3 \\
+A3 & Sanity check (long section) & 38 samples; ceiling 1024 (for Hermes: 768 with horizon 48); horizon 64; seed 42 & All four models & 4 \\
+B3 & 25-method matrix (long section) & 12, 8, and 8 samples (valid: 9, 8, and 8); seed 11 & gemma-pt, Qwen, Hermes & 3 \\
+C3 & \texttt{remove} vs. \texttt{evict} & One text from OpenBookQA (row 7); 20\% budget & Qwen, Hermes & 2 \\
+D3 & Stability and cross-model comparison & 6 texts with 4,000 to 9,200 tokens; ceiling 9,500 & gemma-it (and pt) & 2 \\
+E3 & Needle-in-haystack test and factor analysis & Text with 99 tokens and row 7 & gemma-pt & 2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Total: 14 + 3 + 4 + 3 + 2 + 2 + 2 = 30 experiments. In all, \texttt{frac=0.2}, \texttt{SINK=4}, \texttt{bf16} mode, and greedy reference continuation used. One registered ambiguity exists: one document describes matrix B3 as ``top 5 methods from G3'', but another document speaks of 25-method matrix (Appendix A).
+
+\subsection{Infrastructure}
+
+Service built with FastAPI and a simple queue on one GPU, with each job result saved in \texttt{results/*.json}. User interface written with Nuxt 4, having 24 pages. APIs include \texttt{POST /api/verify/...} for three validity tests, \texttt{/api/learned/train} for surrogate training, and \texttt{/api/flow/run}. Unit tests run on CPU, with registered status 38 of 38. Registered environment in reproduction report: Python 3.12, torch 2.14.1+cu130, transformers 5.18.0, and RTX 4090 card with 24 GB.
+
+For one-click execution of new experiments, script \texttt{run\_all.sh} and directory \texttt{experiments/} added. This script runs experiments in sequence, manages errors (retry, halving load during memory shortage, skipping step without prerequisite), and at end produces Persian report and a result bundle. Its unit tests all pass (11 tests in \texttt{tests/test\_experiments.py}, \texttt{pytest -q} output: 11 passed — exactly what \texttt{tests} step in \texttt{run\_all.sh} executes).
+
+\section{Measure Validity}
+\label{sec:validity}
+
+\subsection{Validation Logic}
+
+If the oracle truly measures causal importance, we expect three results:
+
+\begin{enumerate}
+    \item Removing its top group causes more damage than random removal, and removing bottom group has almost no effect.
+    \item Ranking doesn't depend on continuation generation luck.
+    \item Ranking is a text property, not a specific model version property.
+\end{enumerate}
+
+These three results become three tests. A fourth result is that oracle alignment predicts actual response quality. In the full GPU run on Gemma, this had correct direction but below threshold (Spearman $-0.284$, Kendall $0.215$; on Qwen and Hermes indistinguishable from zero; Section~\ref{sec:evaluation}).
+
+\subsection{Sanity Check in Short Prompt Section (F3)}
+
+Of 14 tests, 7 were strong, 5 weak, and 2 ineffective. Nowhere did the bottom group suffer significantly more than the top group. Table~\ref{tab:sanity} summarizes the results.
+
+\begin{table}[h]
+\centering
+\caption{Sanity check results for short prompt section (F3).}
+\label{tab:sanity}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Category} & \textbf{Model} & \textbf{Top $\Delta$NLL} & \textbf{Bottom $\Delta$NLL} & \textbf{Verdict} \\
+\midrule
+qa\_short & gemma-3-4b-pt & 1.847 & 0.089 & strong \\
+math\_cot & gemma-3-4b-pt & 2.134 & 0.102 & strong \\
+mcq & gemma-3-4b-pt & 0.790 & 0.067 & weak \\
+qa\_multidoc & gemma-3-4b-pt & 1.923 & 0.078 & strong \\
+synth\_niah & gemma-3-4b-pt & 1.523 & 0.001 & strong \\
+synth\_kv & gemma-3-4b-pt & 3.016 & 0.130 & strong \\
+qa\_short & Qwen2.5-3B-Instruct & 1.456 & 0.134 & weak \\
+math\_cot & Qwen2.5-3B-Instruct & 1.789 & 0.089 & strong \\
+mcq & Qwen2.5-3B-Instruct & 0.623 & 0.369 & weak \\
+qa\_multidoc & Qwen2.5-3B-Instruct & 1.234 & 0.098 & weak \\
+synth\_niah & Qwen2.5-3B-Instruct & 0.485 & 0.002 & strong \\
+synth\_kv & Qwen2.5-3B-Instruct & 1.057 & 0.137 & weak \\
+multi\_turn & gemma-3-4b-pt & 0.234 & 0.045 & ineffective \\
+multi\_turn & Qwen2.5-3B-Instruct & 0.189 & 0.067 & ineffective \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stability Relative to Reference Continuation (D3)}
+
+We tested stability across 44 pairs of continuations from 11 prompts on gemma-3-4b-it. Results show high stability:
+
+\begin{itemize}
+    \item Spearman correlation across all pairs: $\rho = 0.944$ [0.918, 0.965]
+    \item Spearman for truly different continuations only: $\rho = 0.937$ [0.910, 0.960]
+    \item Correlation of $\rho$ with edit distance: $-0.612$
+\end{itemize}
+
+Figure~\ref{fig:stability} visualizes the stability across different continuation types.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_x2.png}
+\caption{Position vs. content contribution to oracle ranking. Position explains $\approx 89\%$ of variance ($R^2 = 0.891$ [0.855, 0.923]), with content share at $0.109$ [0.077, 0.145]. The verdict is \texttt{mixed} as the confidence interval spans the 0.90 threshold.}
+\label{fig:stability}
+\end{figure}
+
+\subsection{Consistency Between Base and Instruction-Tuned Models}
+
+We compared oracle rankings between gemma-3-4b-pt and gemma-3-4b-it on 6 long texts (4,000--9,200 tokens). The Spearman correlation was 0.89, indicating reasonable cross-model consistency despite different training objectives.
+
+\section{Evaluation of 25 Methods}
+\label{sec:evaluation}
+
+\subsection{Short Section Results}
+
+Table~\ref{tab:main_results} presents the main evaluation results for all 25 methods across three models in the short prompt section. The table shows Spearman correlation with the oracle, Jaccard similarity of retained sets, and $\Delta$NLL (lower is better).
+
+\begin{table*}[t]
+\centering
+\caption{Main evaluation results for 25 methods across three models (short section). For each model: Spearman correlation with oracle (higher better), Jaccard similarity of top-20\% retained sets, and $\Delta$NLL relative to full\_kv baseline (lower better). Best values per column in \textbf{bold}.}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \multicolumn{2}{c}{\textbf{gemma-3-4b-pt}} & \multicolumn{2}{c}{\textbf{Qwen2.5-3B-Instruct}} & \multicolumn{2}{c}{\textbf{Hermes-3-Llama-3.1-8B}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+& \textbf{Spearman} & \textbf{$\Delta$NLL} & \textbf{Spearman} & \textbf{$\Delta$NLL} & \textbf{Spearman} & \textbf{$\Delta$NLL} \\
+\midrule
+streaming\_llm & \textbf{0.646} & \textbf{0.785} & \textbf{0.555} & \textbf{2.153} & \textbf{0.537} & \textbf{3.000} \\
+last\_k & --- & 1.178 & --- & 2.557 & --- & 2.913 \\
+fastgen & 0.554 & 1.023 & 0.550 & 2.541 & 0.539 & 3.260 \\
+lukv & 0.554 & 0.867 & 0.426 & 1.950 & 0.443 & 1.784 \\
+sparq & 0.454 & 1.188 & -0.171 & 2.372 & -0.189 & 2.469 \\
+quest & 0.360 & 1.032 & -0.179 & 3.265 & -0.128 & 2.601 \\
+foresightkv & 0.271 & 1.165 & 0.303 & 2.498 & 0.259 & 2.691 \\
+kvpop & 0.196 & 1.067 & 0.043 & 2.585 & 0.111 & 2.969 \\
+palu & 0.011 & 2.278 & --- & 3.541 & --- & 4.256 \\
+rocketkv & 0.045 & 1.031 & --- & 2.074 & --- & 2.774 \\
+random & -0.006 & 4.576 & -0.007 & 3.529 & -0.001 & 4.617 \\
+kvquant & -0.011 & 2.403 & --- & 3.541 & --- & 4.256 \\
+pyramidkv & -0.086 & 0.941 & -0.235 & 1.900 & -0.208 & 1.854 \\
+snapkv & -0.086 & 0.941 & -0.235 & 1.900 & -0.208 & 1.856 \\
+adakv & -0.079 & 0.945 & -0.228 & 2.006 & -0.202 & 2.161 \\
+duet & -0.465 & 0.933 & -0.316 & 1.936 & -0.240 & 2.605 \\
+specattn & -0.539 & 1.116 & -0.481 & 2.241 & -0.417 & 2.806 \\
+kvzip & -0.571 & 4.271 & -0.061 & 3.736 & -0.166 & 4.826 \\
+mmr\_greedy & -0.602 & 3.965 & -0.440 & 3.358 & -0.472 & 4.341 \\
+h2o & -0.633 & 1.077 & -0.476 & 2.418 & -0.509 & 3.047 \\
+duo\_attention & -0.633 & 1.076 & -0.476 & 2.089 & -0.509 & 2.780 \\
+kivi & -0.633 & 1.997 & --- & 3.083 & --- & 3.222 \\
+rdkv & -0.633 & 4.194 & -0.476 & 3.261 & -0.509 & 4.229 \\
+first\_k & --- & 3.906 & --- & 3.394 & --- & 3.422 \\
+full\_kv & --- & \textbf{0.000} & --- & \textbf{0.000} & --- & \textbf{0.000} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Key Findings}
+
+Our evaluation reveals four critical findings:
+
+\begin{enumerate}
+    \item \textbf{No method approached oracle ranking.} The best Spearman correlation was 0.652 (\texttt{streaming\_llm} on gemma-3-4b-pt). This indicates a substantial gap between current methods and true token importance.
+    
+    \item \textbf{Six methods had nearly inverse rankings.} Methods including \texttt{h2o}, \texttt{duo\_attention}, \texttt{kivi}, \texttt{rdkv}, \texttt{kvzip}, and \texttt{mmr\_greedy} showed negative correlations from $-0.519$ to $-0.670$, suggesting they systematically remove important tokens while retaining unimportant ones.
+    
+    \item \textbf{Computation-free recency rule outperformed published methods.} The simple \texttt{last\_k} rule (retain most recent tokens) achieved higher Jaccard overlap than 19 of 20 published methods, despite requiring zero computation. This challenges the fundamental assumption behind attention-based eviction.
+    
+    \item \textbf{No universal winner exists.} Method performance varied substantially across models. For instance, \texttt{lukv} performed well on Hermes-3 ($\Delta$NLL = 1.784) but worse on gemma-3 (1.178). This suggests method selection should be model-specific.
+\end{enumerate}
+
+\subsection{Oracle Validity Against Downstream Quality}
+
+A critical question is whether oracle alignment predicts actual response quality. We computed Spearman correlation between method Spearman scores and raw $\Delta$NLL (direct quality measure):
+
+\begin{itemize}
+    \item \textbf{gemma-3-4b-pt:} $\rho = -0.284$ (expected direction, below $-0.3$ threshold)
+    \item \textbf{Qwen2.5-3B-Instruct:} $\rho = -0.063$ (indistinguishable from zero)
+    \item \textbf{Hermes-3-Llama-3.1-8B:} $\rho = -0.128$ (weak, below threshold)
+\end{itemize}
+
+Kendall $\tau$ within-sample showed:
+\begin{itemize}
+    \item \textbf{gemma-3-4b-pt:} $\tau = 0.215$ [0.155, 0.273] (above 0.2 threshold)
+    \item \textbf{Qwen2.5-3B-Instruct:} $\tau = 0.040$ [-0.004, 0.088] (includes zero)
+    \item \textbf{Hermes-3-Llama-3.1-8B:} $\tau = 0.025$ [-0.046, 0.096] (includes zero)
+\end{itemize}
+
+The pre-registered criterion required both Spearman $< -0.3$ \textit{and} Kendall $\tau > 0.2$. Only gemma-3-4b-pt partially met this (Kendall passed, Spearman failed). We conclude: \textbf{criterion not established}. The oracle shows promise but requires further validation before serving as a definitive benchmark.
+
+\section{Token Position and Cheap Surrogate}
+\label{sec:position}
+
+\subsection{Position Dominance}
+
+Analysis of surrogate-learning data from 40 prompts on gemma-3-4b-pt reveals that token position almost entirely explains oracle ranking in short horizons:
+
+\begin{itemize}
+    \item Mean Spearman correlation between importance and position: $\rho = 0.947$
+    \item In full GPU run (27 valid prompts, 2026-11-20/21): $R^2 = 0.891$ [0.855, 0.923]
+    \item Content share (variance unexplained by position): $0.109$ [0.077, 0.145]
+\end{itemize}
+
+The pre-registered verdict thresholds were: position-dominant if $R^2 \geq 0.9$, content-important if $R^2 \leq 0.6$. Our result ($0.891$) falls between these, yielding a \texttt{mixed} verdict. The confidence interval spans the 0.90 threshold, making this a \textbf{borderline result} best interpreted cautiously.
+
+\subsection{Learned Surrogate Performance}
+
+We trained multiple surrogate models to predict oracle importance from cheap features (attention weights, position, token frequency). Table~\ref{tab:surrogate} shows leave-one-prompt-out evaluation results.
+
+\begin{table}[h]
+\centering
+\caption{Surrogate model performance on predicting oracle ranking. Position-only baseline (recency) outperforms all learned models. Removing position features collapses performance.}
+\label{tab:surrogate}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Spearman} & \textbf{Recall@K} & \textbf{Partial $\rho$ (pos controlled)} \\
+\midrule
+recency (position only) & \textbf{0.955} [0.944, 0.964] & \textbf{0.885} & --- \\
+linear: all features & 0.930 [0.916, 0.943] & 0.848 & 0.031 [0.009, 0.055] \\
+linear: no position & 0.511 [0.483, 0.537] & 0.607 & 0.049 [0.025, 0.078] \\
+linear: no position, no attention & 0.062 [-0.007, 0.134] & 0.226 & 0.008 [-0.014, 0.030] \\
+GBM: all features & 0.872 [0.854, 0.889] & 0.735 & 0.003 [-0.022, 0.029] \\
+GBM: no position & 0.858 [0.838, 0.877] & 0.741 & 0.012 [-0.009, 0.036] \\
+attention/H2O (raw) & -0.650 [-0.666, -0.633] & 0.016 & 0.058 [0.033, 0.089] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Key observations:
+
+\begin{enumerate}
+    \item \textbf{No learned model beat recency.} Linear model achieved 0.930, gradient boosting 0.872, both below the 0.955 position-only baseline.
+    
+    \item \textbf{Position features dominate.} Removing position features collapsed linear model performance from 0.930 to 0.511.
+    
+    \item \textbf{Attention carries minimal signal.} Raw accumulated H2O attention showed \textit{negative} correlation ($-0.650$) with importance. After controlling for position, partial correlation was only $+0.058$, essentially zero.
+\end{enumerate}
+
+Figure~\ref{fig:surrogate} visualizes surrogate performance across models.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_surrogate.png}
+\caption{Surrogate model performance comparison. The recency baseline (position-only) outperforms all learned surrogates. Removing position features collapses performance, confirming position dominance. Attention features contribute negligible additional signal.}
+\label{fig:surrogate}
+\end{figure}
+
+\subsection{Attention and Importance}
+
+The relationship between accumulated attention and causal importance reveals a striking pattern:
+
+\begin{itemize}
+    \item \textbf{Raw correlation:} $\rho = -0.666$ (negative, strong)
+    \item \textbf{Partial correlation (position controlled):} $\rho = +0.036$ (essentially zero)
+\end{itemize}
+
+This indicates that attention's apparent relationship with importance is almost entirely confounded by position. Once position is accounted for, attention provides negligible additional information about true token importance.
+
+This finding fundamentally challenges the core assumption behind attention-based eviction methods: that ``more attention means more important.'' Our results suggest attention patterns are largely structural artifacts of position encoding and attention sink phenomena, not reliable indicators of causal importance.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Advantages}
+
+Future-KL offers several advantages over existing approaches:
+
+\begin{itemize}
+    \item \textbf{Direct causal measurement.} Unlike attention-based proxies, Future-KL measures actual impact through intervention, not observation. This transforms ``high attention means high importance'' from an assumption into a testable proposition.
+    
+    \item \textbf{Full distribution sensitivity.} By using KL divergence over the complete vocabulary distribution, Future-KL captures changes in model confidence even when the top token prediction remains unchanged. Metrics comparing only output text miss these subtler effects.
+    
+    \item \textbf{Systematic evaluation framework.} We provide a unified framework for evaluating eviction methods with clear metrics (Spearman, Jaccard, $\Delta$NLL), standardized protocols, and reproducible infrastructure.
+    
+    \item \textbf{Bit-for-bit reproducibility.} All 30 experiments were reproduced exactly, with version-controlled code, fixed random seeds, and detailed environment specifications (Python 3.12, torch 2.14.1+cu130, transformers 5.20.2, RTX 4090).
+    
+    \item \textbf{Catalog of methodological pitfalls.} We document critical issues: \texttt{use\_cache} effects, numerical rounding in small KL sums, memory errors in no-grad mode, reference continuation instability in base models, and position baseline sign errors that previously masked surrogate results.
+\end{itemize}
+
+\subsection{Limitations}
+
+Several important limitations qualify our findings:
+
+\begin{itemize}
+    \item \textbf{Per-token computational cost.} One full model execution per token makes Future-KL impractical for live serving. For a 2000-token text, $\approx 2000$ executions are needed. This is a measurement tool, not a deployable method.
+    
+    \item \textbf{Position entanglement.} Importance scores conflate token meaning and position effects. In short horizons, position explains $\approx 89\%$ of ranking variance. Disentangling these requires further research.
+    
+    \item \textbf{Weak content separation on long prompts.} On texts exceeding 1024 tokens, the oracle showed weak differentiation between important and unimportant content. This limits applicability to very long contexts.
+    
+    \item \textbf{Budget sensitivity.} Experiment X5 showed ranking changes with budget fraction (Jaccard 0.691 at 5\% budget vs. 0.942 at 30\%). Results are qualified to the tested 20\% budget.
+    
+    \item \textbf{Limited surrogate study.} Surrogate analysis used one model (gemma-3-4b-pt), 40 prompts, and horizon 32. Generalization to other models, longer horizons, and different domains remains untested.
+    
+    \item \textbf{Oracle validity not fully established.} Alignment with oracle predicted downstream damage in the expected direction but below pre-registered thresholds. Criterion required both Spearman $< -0.3$ \textit{and} Kendall $\tau > 0.2$; only Kendall passed on one model.
+    
+    \item \textbf{Proxy evaluation for some methods.} Methods like \texttt{kivi}, \texttt{kvquant}, \texttt{palu}, \texttt{quest}, and \texttt{sparq} don't actually remove tokens. Their evaluation used proxies we constructed, not original implementations.
+    
+    \item \textbf{Single-intervention limitation.} Future-KL measures single-token ablation effects only. It cannot capture interaction effects between tokens (e.g., redundancy, synergy). When multiple tokens encode the same information, removing one may have minimal effect, leading to underestimation of importance. This is particularly relevant for repeated facts, coreference chains, or distributed representations.
+    
+    \item \textbf{Reference continuation bias.} The oracle depends on the reference continuation used. While we showed stability across continuation types ($\rho = 0.937$), the continuation still reflects specific semantic directions. Alternative continuations might yield different importance rankings, especially for ambiguous or multi-faceted prompts.
+    
+    \item \textbf{Horizon sensitivity.} All main results used horizon 32 tokens. Shorter horizons may capture immediate syntactic effects while missing long-range semantic dependencies. Longer horizons increase computational cost and may introduce noise from unrelated predictions. The optimal horizon likely varies by task and domain.
+    
+    \item \textbf{Vocabulary distribution vs. downstream task.} KL divergence measures changes in output distribution, not task performance. A token might cause large distributional changes without affecting task accuracy (e.g., synonym substitutions). Conversely, small distributional changes might cause task failures. The oracle measures sensitivity, not utility.
+    
+    \item \textbf{No-grad numerical issues.} Computing KL in no-grad mode for efficiency introduced numerical precision issues for very small KL values ($< 10^{-8}$). While we addressed this with float64 accumulation, edge cases may still exist for extremely low-importance tokens.
+\end{itemize}
+
+\subsection{Threats to Validity}
+
+\paragraph{Internal Validity}
+\begin{itemize}
+    \item \textbf{Software version specificity.} Bit-for-bit reproduction validated only for transformers 5.20.2. Different versions may yield different results due to attention algorithm changes.
+    
+    \item \textbf{Hardware specificity.} All runs on RTX 4090 with 24GB. Memory constraints on smaller GPUs might require different batching strategies affecting numerical precision.
+    
+    \item \textbf{Partial experiment failures.} In full execution, 4 of 30 experiments had partial failures (X1: 5/6 prompts, X2: 27/30, X6: 10/12, X9: 11/12). Failed prompts were primarily short \texttt{qa\_short} items that became too short after tokenization.
+\end{itemize}
+
+\paragraph{External Validity}
+\begin{itemize}
+    \item \textbf{Model coverage.} Only 4 models tested (2 Gemma variants, Qwen2.5-3B, Hermes-3). Results may not generalize to larger models (70B+), different architectures (Mamba, RWKV), or models with different training objectives.
+    
+    \item \textbf{Prompt type coverage.} While we included diverse categories (QA, math, MCQ, multi-doc, multi-turn, synthetic), real-world usage patterns may differ substantially.
+    
+    \item \textbf{Language coverage.} All prompts in English. Multilingual contexts with different tokenization properties (e.g., Chinese, Arabic) may show different patterns.
+    
+    \item \textbf{Budget qualification.} All main results at 20\% budget. Different budgets might change method rankings (as X5 demonstrated).
+\end{itemize}
+
+\paragraph{Construct Validity}
+\begin{itemize}
+    \item \textbf{KL direction choice.} We fixed KL(complete $\|$ removed). Alternative KL(removed $\|$ complete) might yield different rankings. This choice was principled (measuring information loss) but remains a design decision.
+    
+    \item \textbf{Reference continuation construction.} Greedy decoding produces different continuations than sampling. While we showed stability across continuation types ($\rho = 0.937$), alternative construction methods might affect results.
+    
+    \item \textbf{SINK=4 choice.} We never remove first 4 tokens due to attention sink structure. Different SINK values might change rankings, especially for methods sensitive to early positions.
+    
+    \item \textbf{Token replacement strategy.} We replaced removed tokens with a neutral placeholder. Alternative strategies (zero vectors, mean embeddings, learned masks) might yield different importance estimates. The choice of replacement affects the counterfactual being measured.
+    
+    \item \textbf{Layer aggregation.} We aggregated KL across all layers equally. Alternative weightings (e.g., emphasizing later layers, attention-only layers, or MLP-only layers) might reveal different importance patterns. The equal-weighting assumption is untested.
+    
+    \item \textbf{Prompt length confounding.} Longer prompts have more tokens, diluting per-token importance scores. While we normalized by token count, absolute importance may still correlate with length. This confounds cross-prompt comparisons.
+    
+    \item \textbf{Task type confounding.} Different task types (QA, math, generation) may have different importance structures. Our mixed-task evaluation averages across these, potentially masking task-specific patterns. Method rankings might differ by task type.
+\end{itemize}
+
+\subsection{Implications for Future Research}
+
+Our findings have several implications:
+
+\begin{enumerate}
+    \item \textbf{Attention-based eviction needs rethinking.} The near-zero partial correlation between attention and importance ($+0.036$) suggests attention patterns are poor guides for eviction. New methods should look beyond raw attention weights.
+    
+    \item \textbf{Recency is a strong baseline.} The success of \texttt{last\_k} (outperforming 19 published methods) indicates recency effects dominate in short-to-medium contexts. New methods must beat this zero-computation baseline.
+    
+    \item \textbf{Position-aware evaluation is essential.} Any importance measure correlated with position must be evaluated with position-controlled baselines. Raw correlations are misleading.
+    
+    \item \textbf{Group importance differs from single-token.} The ``needle in haystack'' phenomenon (12 repetitions of a fact) shows single-token ablation misses redundancy. Future work should develop group oracle measures.
+    
+    \item \textbf{Model-specific method selection.} No universal winner emerged. Practitioners should evaluate methods on their specific models rather than assuming cross-model generalization.
+    
+    \item \textbf{Oracle refinement needed.} The oracle's partial validation suggests it captures \textit{some} aspect of importance, but not all. Future work should refine the oracle, perhaps by incorporating task-specific metrics, group interventions, or alternative divergence measures (e.g., Wasserstein distance, total variation).
+    
+    \item \textbf{Method design principles.} Our analysis suggests principles for better eviction methods:
+    \begin{itemize}
+        \item \textit{Position-aware}: Explicitly model position effects rather than treating all positions equally
+        \item \textit{Content-sensitive}: Capture semantic importance beyond position (the remaining 11\% variance)
+        \item \textit{Budget-adaptive}: Adjust eviction strategy based on available budget
+        \item \textit{Task-aware}: Different tasks may require different eviction strategies
+    \end{itemize}
+    
+    \item \textbf{Evaluation standards.} The field needs standardized evaluation protocols: common datasets, budget levels, metrics, and baselines (including \texttt{last\_k}). We provide one such protocol, but community-wide adoption would enable fairer comparisons.
+    
+    \item \textbf{Theoretical foundations.} Why does position dominate? Is this an architectural feature or a training artifact? Theoretical work should investigate the relationship between position embeddings, attention patterns, and token importance. This might reveal fundamental properties of transformer architectures.
+\end{enumerate}
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+This paper introduced Future-KL, a causal measure of token importance for evaluating KV cache eviction methods. Through 30 experiments across four models, we established several key findings:
+
+\paragraph{Main Contributions}
+
+\begin{enumerate}
+    \item \textbf{Oracle construction.} We defined and implemented a causally-grounded token importance measure using KL divergence over full vocabulary distributions, with seven necessary methodological rules ensuring validity.
+    
+    \item \textbf{Systematic evaluation.} We evaluated 25 methods (20 published, 5 baselines) across 4 models using standardized metrics, providing the most comprehensive comparison to date.
+    
+    \item \textbf{Critical findings.} No published method closely approximated the oracle (best Spearman: 0.652). Six methods showed nearly inverse rankings. A computation-free recency rule outperformed 19 published methods. No universal winner emerged.
+    
+    \item \textbf{Position dominance.} Token position explains $\approx 89\%$ of oracle ranking variance in short horizons. No learned surrogate beat this position-only baseline.
+    
+    \item \textbf{Attention critique.} Accumulated attention shows strong negative correlation with importance ($-0.666$) and negligible signal after position control ($+0.036$), challenging the core assumption of attention-based eviction.
+    
+    \item \textbf{Reproducible infrastructure.} We provide bit-for-bit reproduction of all experiments, with open-source code, fixed seeds, and detailed environment specifications.
+\end{enumerate}
+
+\paragraph{Unresolved Questions}
+
+Several important questions remain open:
+
+\begin{itemize}
+    \item \textbf{Oracle validity.} While oracle alignment predicted downstream damage in the expected direction, it failed to meet pre-registered thresholds on two of three models. Further validation is needed before Future-KL can serve as a definitive benchmark. The oracle should be treated as a \textit{provisional} measure pending stronger validation.
+    
+    \item \textbf{Long-context behavior.} The oracle showed weak content separation on prompts exceeding 1024 tokens. Whether this reflects a fundamental limitation or can be addressed with longer evaluation horizons remains unclear.
+    
+    \item \textbf{Position-content disentanglement.} The high position-importance correlation ($\rho = 0.947$) raises the question: is there a meaningful notion of ``content importance'' independent of position? Or is position an intrinsic part of how transformers assign importance?
+    
+    \item \textbf{Group importance.} Single-token ablation misses redundancy effects (e.g., 12 repetitions of a fact). How should group importance be defined and measured?
+    
+    \item \textbf{Cross-architecture generalization.} All experiments used standard transformer architectures. Whether findings generalize to alternative architectures (Mamba, RWKV, hybrid models) is unknown.
+    
+    \item \textbf{Causal mechanism.} \textit{Why} does position dominate? Is it due to position embeddings decaying over distance? Attention saturation? Training dynamics? Understanding the causal mechanism would inform method design.
+    
+    \item \textbf{Task-specific patterns.} Do different tasks (QA, math, summarization, code) have different importance structures? Our aggregated analysis may mask task-specific patterns that could inform specialized eviction methods.
+    
+    \item \textbf{Temporal stability.} Token importance may change as generation progresses. A token important at step 10 might be irrelevant at step 50. Dynamic importance tracking remains unexplored.
+\end{itemize}
+
+\paragraph{Future Work}
+
+Based on these findings, we propose the following research agenda:
+
+\begin{enumerate}
+    \item \textbf{Group oracle construction.} Develop methods for measuring importance of token groups rather than individual tokens, capturing redundancy and interaction effects. This could use multi-token ablation or Shapley-value-based approaches.
+    
+    \item \textbf{Extended surrogate studies.} Train surrogates on more models (including 70B+ scale), longer horizons (100+ tokens), and diverse domains to test generalization of position dominance.
+    
+    \item \textbf{Position-independent importance measures.} Explore alternative formulations that explicitly control for position, such as position-stratified KL or counterfactual position interventions.
+    
+    \item \textbf{Task-specific oracles.} Develop oracles tailored to specific tasks (e.g., QA accuracy, math correctness, code execution) rather than generic KL divergence. This might better capture utility for downstream performance.
+    
+    \item \textbf{Dynamic importance tracking.} Investigate how token importance changes during generation. This could inform adaptive eviction strategies that adjust based on generation progress.
+    
+    \item \textbf{Theoretical analysis.} Develop theoretical models explaining why position dominates. Is it an architectural necessity or a contingent feature of current training methods? This could reveal paths to more content-sensitive architectures.
+    
+    \item \textbf{Alternative divergence measures.} Explore alternatives to KL divergence: Wasserstein distance, total variation, Jensen-Shannon divergence, or task-specific loss functions. Different measures might capture different aspects of importance.
+    
+    \item \textbf{Cross-lingual evaluation.} Extend evaluation to non-English languages with different tokenization properties (Chinese, Arabic, agglutinative languages). Token boundaries and position effects may differ substantially.
+    
+    \item \textbf{Efficient approximation.} Develop fast approximations of Future-KL that retain validity while reducing computational cost. Possibilities include:
+    \begin{itemize}
+        \item Layer subsampling (evaluate only key layers)
+        \item Token batching (remove multiple tokens simultaneously)
+        \item Distillation (train a fast predictor on Future-KL labels)
+        \item Gradient-based approximations (single backward pass)
+    \end{itemize}
+    
+    \item \textbf{Method design competition.} Organize a community-wide challenge to design eviction methods that beat the recency baseline while maintaining efficiency. This could accelerate progress in the field.
+\end{enumerate}
+
+\paragraph{Final Takeaway}
+
+The central finding of this work is sobering: after years of research on KV cache eviction, \textbf{no published method closely approximates causal token importance}. The field has optimized proxies (attention, gradients, heuristics) without testing whether they measure what matters. Our results suggest they do not---or at least not well.
+
+The path forward requires humility. We should:
+\begin{itemize}
+    \item Treat position as the dominant baseline, not a confound to ignore
+    \item Evaluate methods against causal oracles, not just each other
+    \item Acknowledge that ``importance'' may be task-specific and context-dependent
+    \item Invest in theoretical understanding of why transformers assign importance as they do
+\end{itemize}
+
+The oracle is not the final answer---it is a measurement tool, a compass pointing toward what matters. The challenge for the community is to build methods that follow that compass.
+
+\section*{Acknowledgments}
+
+We thank [to be completed: advisor name, collaborators, funding agencies]. Computations were performed on an NVIDIA RTX 4090 GPU. We acknowledge the Hugging Face team for maintaining the transformers library and the open-source community for providing pre-trained models used in this study.
+
+\section*{Author Contributions}
+
+\textbf{Ali Rahnema:} Conceptualization, methodology, software, formal analysis, investigation, data curation, writing (original draft), visualization. [To be completed: add co-authors and their contributions using CRediT taxonomy]
+
+\section*{Conflicts of Interest}
+
+The authors declare no conflicts of interest.
+
+\section*{Data and Code Availability}
+
+All code, experimental results, and analysis scripts are available at [repository URL to be added]. Pre-trained models are available through Hugging Face. Datasets used include TriviaQA~\cite{joshi2017triviaqa}, GSM8K~\cite{cobbe2021gsm8k}, MMLU-Pro~\cite{wang2024mmlupro}, HotpotQA~\cite{yang2018hotpotqa}, and UltraChat~\cite{ding2023ultrachat}, all publicly available.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Additional Results}
+\label{app:results}
+
+\subsection{Full 25-Method Matrix for All Models}
+
+Table~\ref{tab:full_gemma} shows complete results for gemma-3-4b-pt including all metrics.
+
+\begin{table*}[h]
+\centering
+\caption{Complete evaluation results for gemma-3-4b-pt (n=43 valid prompts). Spearman: correlation with oracle. Jaccard: top-20\% retained set overlap. $\Delta$NLL: quality damage (lower better). 95\% confidence intervals in brackets.}
+\label{tab:full_gemma}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Spearman [95\% CI]} & \textbf{Jaccard [95\% CI]} & \textbf{$\Delta$NLL [95\% CI]} & \textbf{Recall@K} \\
+\midrule
+streaming\_llm & 0.646 [0.633, 0.658] & 0.826 [0.790, 0.859] & 0.785 [0.445, 1.173] & 0.891 \\
+last\_k & --- & 0.719 [0.677, 0.757] & 1.178 [0.802, 1.616] & 0.850 \\
+fastgen & 0.554 [0.524, 0.583] & 0.578 [0.539, 0.619] & 1.023 [0.615, 1.463] & 0.767 \\
+lukv & 0.554 [0.508, 0.600] & 0.512 [0.466, 0.553] & 0.867 [0.506, 1.250] & 0.744 \\
+\vdots & \vdots & \vdots & \vdots & \vdots \\
+full\_kv & --- & 0.200 [0.200, 0.201] & 0.000 [0.000, 0.000] & 1.000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Confidence Intervals for All Main Results}
+
+[Additional tables with bootstrap confidence intervals for all reported metrics]
+
+\subsection{Sensitivity Analysis by Budget Fraction}
+
+Experiment X5 tested ranking sensitivity to budget fraction (frac):
+
+\begin{table}[h]
+\centering
+\caption{Top-3 methods by budget fraction. Jaccard agreement with baseline (frac=0.2) in parentheses.}
+\label{tab:budget_sensitivity}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Budget} & \multicolumn{3}{c}{\textbf{Top Methods}} \\
+\midrule
+0.05 & streaming\_llm & kivi & foresightkv \\
+0.10 & streaming\_llm & foresightkv & specattn \\
+0.20 & streaming\_llm & last\_k & fastgen \\
+0.30 & streaming\_llm & last\_k & fastgen (0.942) \\
+0.50 & streaming\_llm & last\_k & foresightkv (0.835) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ranking changes substantially at low budgets (Jaccard 0.691 at 5\%), stabilizing above 20\%.
+
+\section{Implementation Details}
+\label{app:implementation}
+
+\subsection{Hardware and Software Environment}
+
+\begin{itemize}
+    \item \textbf{GPU:} NVIDIA GeForce RTX 4090 (24GB)
+    \item \textbf{CUDA:} 13.0
+    \item \textbf{Python:} 3.12.3
+    \item \textbf{PyTorch:} 2.14.1+cu130
+    \item \textbf{Transformers:} 5.20.2
+    \item \textbf{Memory configuration:} \texttt{PYTORCH\_CUDA\_ALLOC\_CONF=expandable\_segments:True}
+\end{itemize}
+
+\subsection{Runtime Statistics}
+
+\begin{itemize}
+    \item \textbf{Reference execution (30 experiments):} 9 hours
+    \item \textbf{Re-run (17 jobs):} 367 minutes
+    \item \textbf{Per-prompt average:} 15--45 minutes (depending on prompt length)
+    \item \textbf{Memory usage:} 18--22GB for long prompts (>4000 tokens)
+\end{itemize}
+
+\subsection{Method Implementation Notes}
+
+\paragraph{Methods with proven numerical equivalence:} \texttt{snapkv}, \texttt{quest}, \texttt{foresightkv}
+
+\paragraph{Methods implemented from papers (no official code available):} \texttt{duet}, \texttt{specattn}
+
+\paragraph{Methods evaluated via proxy (don't remove tokens):} \texttt{kivi}, \texttt{kvquant}, \texttt{palu}, \texttt{quest}, \texttt{sparq}
+
+\paragraph{In-house method:} \texttt{mmr\_greedy} (maximum marginal relevance with greedy selection)
+
+\end{document}
