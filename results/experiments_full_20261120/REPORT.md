@@ -156,22 +156,22 @@ Claim a partially content-sensitive judge; report the position-adjusted residual
 
 | سلول | top | random | bottom | حکمِ قدیمی | حکمِ v2 |
 |---|---|---|---|---|---|
-| cap1024|m32|synth_kv | — | — | — | strong | strong |
-| cap1024|m32|synth_niah | — | — | — | strong | strong |
-| cap1024|m32|qa_multidoc | — | — | — | strong | strong |
-| cap1024|m32|mcq | — | — | — | weak | weak |
-| cap1024|m100|synth_kv | — | — | — | weak | weak |
-| cap1024|m100|synth_niah | — | — | — | strong | strong |
-| cap1024|m100|qa_multidoc | — | — | — | strong | strong |
-| cap1024|m100|mcq | — | — | — | weak | weak |
-| cap4000|m32|synth_kv | — | — | — | strong | strong |
-| cap4000|m32|synth_niah | — | — | — | strong | strong |
-| cap4000|m32|qa_multidoc | — | — | — | strong | strong |
-| cap4000|m32|mcq | — | — | — | weak | weak |
-| cap4000|m100|synth_kv | — | — | — | weak | weak |
-| cap4000|m100|synth_niah | — | — | — | strong | strong |
-| cap4000|m100|qa_multidoc | — | — | — | strong | strong |
-| cap4000|m100|mcq | — | — | — | weak | weak |
+| cap1024|m32|synth_kv | 3.016 | 0.919 | 0.130 | strong | strong |
+| cap1024|m32|synth_niah | 1.523 | 0.426 | 0.001 | strong | strong |
+| cap1024|m32|qa_multidoc | 2.711 | 0.797 | 0.013 | strong | strong |
+| cap1024|m32|mcq | 0.790 | 0.684 | 0.067 | weak | weak |
+| cap1024|m100|synth_kv | 1.057 | 0.593 | 0.137 | weak | weak |
+| cap1024|m100|synth_niah | 0.485 | 0.139 | 0.002 | strong | strong |
+| cap1024|m100|qa_multidoc | 1.020 | 0.297 | 0.006 | strong | strong |
+| cap1024|m100|mcq | 0.304 | 0.301 | 0.027 | weak | weak |
+| cap4000|m32|synth_kv | 2.742 | 1.268 | 0.179 | strong | strong |
+| cap4000|m32|synth_niah | 1.149 | 0.549 | 0.097 | strong | strong |
+| cap4000|m32|qa_multidoc | 1.898 | 0.782 | 0.104 | strong | strong |
+| cap4000|m32|mcq | 0.790 | 0.684 | 0.067 | weak | weak |
+| cap4000|m100|synth_kv | 1.036 | 0.803 | 0.187 | weak | weak |
+| cap4000|m100|synth_niah | 0.381 | 0.208 | 0.040 | strong | strong |
+| cap4000|m100|qa_multidoc | 0.779 | 0.286 | 0.034 | strong | strong |
+| cap4000|m100|mcq | 0.304 | 0.301 | 0.027 | weak | weak |
 
 ## X4 و X8 — آمار و اعتبارِ ملاکیِ ماتریسِ ۲۵ روش
 

@@ -249,8 +249,13 @@ def step_x3(p, analyze_only):
                     except Exception as e:                    # noqa: BLE001  keep the grid going
                         common.log_error("x3", tag, e)
                         continue
-                out_cells[f"cap{cap}|m{m}|{cat}"] = {k: res.get(k) for k in
-                    ("mean_top", "mean_random", "mean_bottom", "verdict", "verdict_v2", "verdict_legacy_1p5x", "n_ok", "n_used")}
+                out_cells[f"cap{cap}|m{m}|{cat}"] = {
+                    "mean_top": (res.get("top") or {}).get("mean"),
+                    "mean_random": (res.get("random") or {}).get("mean"),
+                    "mean_bottom": (res.get("bottom") or {}).get("mean"),
+                    "verdict": res.get("verdict"), "verdict_v2": res.get("verdict_v2"),
+                    "verdict_legacy_1p5x": res.get("verdict_legacy_1p5x"),
+                    "n_ok": sum(1 for r in res.get("rows", []) if "error" not in r)}
     n_strong = sum(1 for c in out_cells.values() if (c.get("verdict_v2") or c.get("verdict")) == "strong")
     by_cap = {}
     for key, c in out_cells.items():

@@ -4,7 +4,7 @@
  "error": null,
  "synthetic": false,
  "fingerprint": {
-  "time": "2026-11-20T23:24:37",
+  "time": "2026-11-21T06:27:50",
   "python": "3.12.3",
   "platform": "Linux-6.8.0-48-generic-x86_64-with-glibc2.39",
   "numpy": "2.5.4",
@@ -15,7 +15,7 @@
   "cuda_available": true,
   "gpu": "NVIDIA GeForce RTX 4090",
   "gpu_mem_gb": 23.5,
-  "git_commit": "9406b2f",
+  "git_commit": "c6d3a11",
   "FUTUREKL_USE_CACHE": null,
   "FUTUREKL_ORACLE_USE_CACHE_ARG": null,
   "FUTUREKL_TRUNCATE_SIDE": "left",
@@ -24,169 +24,153 @@
   "FUTUREKL_BATCH": null,
   "FUTUREKL_BATCH_TOKENS": null,
   "FUTUREKL_SUITE_PATH": "/home/arahnema/sources/dr/futurekl/data/test_set.jsonl",
-  "FUTUREKL_FAKE": null
+  "FUTUREKL_FAKE": "0"
  },
  "result": {
   "cells": {
    "cap1024|m32|synth_kv": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 3.01614,
+    "mean_random": 0.91925,
+    "mean_bottom": 0.12973,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap1024|m32|synth_niah": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 1.52264,
+    "mean_random": 0.42552,
+    "mean_bottom": 0.00084,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap1024|m32|qa_multidoc": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 2.71146,
+    "mean_random": 0.79664,
+    "mean_bottom": 0.01322,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap1024|m32|mcq": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 0.7904,
+    "mean_random": 0.68415,
+    "mean_bottom": 0.06668,
     "verdict": "weak",
     "verdict_v2": "weak",
     "verdict_legacy_1p5x": "weak",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap1024|m100|synth_kv": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 1.05683,
+    "mean_random": 0.59314,
+    "mean_bottom": 0.13733,
     "verdict": "weak",
     "verdict_v2": "weak",
     "verdict_legacy_1p5x": "weak",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap1024|m100|synth_niah": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 0.48529,
+    "mean_random": 0.13885,
+    "mean_bottom": 0.00192,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap1024|m100|qa_multidoc": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 1.02006,
+    "mean_random": 0.29682,
+    "mean_bottom": 0.00626,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap1024|m100|mcq": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 0.30384,
+    "mean_random": 0.30063,
+    "mean_bottom": 0.02662,
     "verdict": "weak",
     "verdict_v2": "weak",
     "verdict_legacy_1p5x": "weak",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m32|synth_kv": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 2.74203,
+    "mean_random": 1.26754,
+    "mean_bottom": 0.17855,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m32|synth_niah": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 1.14914,
+    "mean_random": 0.54905,
+    "mean_bottom": 0.097,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m32|qa_multidoc": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 1.89842,
+    "mean_random": 0.78185,
+    "mean_bottom": 0.10375,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m32|mcq": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 0.7904,
+    "mean_random": 0.68415,
+    "mean_bottom": 0.06668,
     "verdict": "weak",
     "verdict_v2": "weak",
     "verdict_legacy_1p5x": "weak",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m100|synth_kv": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 1.03612,
+    "mean_random": 0.80304,
+    "mean_bottom": 0.18741,
     "verdict": "weak",
     "verdict_v2": "weak",
     "verdict_legacy_1p5x": "weak",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m100|synth_niah": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 0.38101,
+    "mean_random": 0.20781,
+    "mean_bottom": 0.0396,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m100|qa_multidoc": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 0.77852,
+    "mean_random": 0.28558,
+    "mean_bottom": 0.03351,
     "verdict": "strong",
     "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    },
    "cap4000|m100|mcq": {
-    "mean_top": null,
-    "mean_random": null,
-    "mean_bottom": null,
+    "mean_top": 0.30384,
+    "mean_random": 0.30063,
+    "mean_bottom": 0.02662,
     "verdict": "weak",
     "verdict_v2": "weak",
     "verdict_legacy_1p5x": "weak",
-    "n_ok": null,
-    "n_used": null
+    "n_ok": 8
    }
   },
   "n_cells": 16,
