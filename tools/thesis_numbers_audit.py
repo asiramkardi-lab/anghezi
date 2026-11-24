@@ -139,6 +139,17 @@ CLAIMS = [
     ("6.11 attn/ent = -0.053", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.attn/ent.mean", -0.053, 0.001),
     ("6.11 random floor = 0.014", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.random.mean", 0.014, 0.001),
     ("6.11 linear-no-pos resid = 0.056", FULL, "residualized_importance.json", "b_surrogate_content.linear_no_position_features.rho_vs_residualized_imp.mean", 0.056, 0.001),
+    # --- 6.12 single-member judge audit (results/group_judge_stored.json) ---
+    ("6.12 gemma rank-rho = 0.411", FULL, "group_judge_stored.json", "[google/gemma-3-4b-pt].rho_method_rankings", 0.411, 0.001),
+    ("6.12 qwen rank-rho = -0.137", FULL, "group_judge_stored.json", "[Qwen/Qwen2.5-3B-Instruct].rho_method_rankings", -0.137, 0.001),
+    ("6.12 hermes rank-rho = 0.069", FULL, "group_judge_stored.json", "[NousResearch/Hermes-3-Llama-3.1-8B].rho_method_rankings", 0.069, 0.001),
+    ("6.12 gemma mmr shift = -1", FULL, "group_judge_stored.json", "[google/gemma-3-4b-pt].highlight.mmr_greedy.shift", -1, None),
+    ("6.12 gemma h2o shift = 8", FULL, "group_judge_stored.json", "[google/gemma-3-4b-pt].highlight.h2o.shift", 8, None),
+    ("6.12 gemma random shift = -12", FULL, "group_judge_stored.json", "[google/gemma-3-4b-pt].highlight.random.shift", -12, None),
+    ("6.12 e3 needle percentile = 0.647", FULL, "group_judge_stored.json", "_e3_stored.needle_imp_percentile_mean", 0.647, 0.001),
+    ("6.12 e3 judge kept = 2", FULL, "group_judge_stored.json", "_e3_stored.judge_kept_needles", 2, None),
+    ("6.12 e3 needles = 12", FULL, "group_judge_stored.json", "_e3_stored.n_needle_tokens", 12, None),
+    ("6.12 e3 mmr rho = -0.429", FULL, "group_judge_stored.json", "_e3_stored.rho_vs_judge.mmr_greedy", -0.429, 0.001),
 ]
 
 

@@ -1,0 +1,355 @@
+{
+  "google/gemma-3-4b-pt": {
+    "n_methods": 22,
+    "rho_method_rankings": 0.411,
+    "highlight": {
+      "mmr_greedy": {
+        "rho_vs_judge": -0.602,
+        "delta_nll": 3.965,
+        "rank_judge": 18,
+        "rank_damage": 19,
+        "shift": -1
+      },
+      "h2o": {
+        "rho_vs_judge": -0.633,
+        "delta_nll": 1.077,
+        "rank_judge": 20,
+        "rank_damage": 12,
+        "shift": 8
+      },
+      "random": {
+        "rho_vs_judge": -0.006,
+        "delta_nll": 4.576,
+        "rank_judge": 10,
+        "rank_damage": 22,
+        "shift": -12
+      },
+      "streaming_llm": {
+        "rho_vs_judge": 0.646,
+        "delta_nll": 0.785,
+        "rank_judge": 1,
+        "rank_damage": 1,
+        "shift": 0
+      }
+    },
+    "worst_judge_shifts": [
+      [
+        "duet",
+        {
+          "rho_vs_judge": -0.465,
+          "delta_nll": 0.933,
+          "rank_judge": 15,
+          "rank_damage": 3,
+          "shift": 12
+        }
+      ],
+      [
+        "random",
+        {
+          "rho_vs_judge": -0.006,
+          "delta_nll": 4.576,
+          "rank_judge": 10,
+          "rank_damage": 22,
+          "shift": -12
+        }
+      ],
+      [
+        "sparq",
+        {
+          "rho_vs_judge": 0.454,
+          "delta_nll": 1.188,
+          "rank_judge": 4,
+          "rank_damage": 15,
+          "shift": -11
+        }
+      ],
+      [
+        "pyramidkv",
+        {
+          "rho_vs_judge": -0.086,
+          "delta_nll": 0.941,
+          "rank_judge": 14,
+          "rank_damage": 4,
+          "shift": 10
+        }
+      ],
+      [
+        "duo_attention",
+        {
+          "rho_vs_judge": -0.633,
+          "delta_nll": 1.076,
+          "rank_judge": 19,
+          "rank_damage": 11,
+          "shift": 8
+        }
+      ],
+      [
+        "foresightkv",
+        {
+          "rho_vs_judge": 0.271,
+          "delta_nll": 1.165,
+          "rank_judge": 6,
+          "rank_damage": 14,
+          "shift": -8
+        }
+      ]
+    ]
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+    "n_methods": 18,
+    "rho_method_rankings": -0.137,
+    "highlight": {
+      "mmr_greedy": {
+        "rho_vs_judge": -0.44,
+        "delta_nll": 3.358,
+        "rank_judge": 14,
+        "rank_damage": 16,
+        "shift": -2
+      },
+      "h2o": {
+        "rho_vs_judge": -0.476,
+        "delta_nll": 2.418,
+        "rank_judge": 16,
+        "rank_damage": 10,
+        "shift": 6
+      },
+      "random": {
+        "rho_vs_judge": -0.007,
+        "delta_nll": 3.529,
+        "rank_judge": 6,
+        "rank_damage": 17,
+        "shift": -11
+      },
+      "streaming_llm": {
+        "rho_vs_judge": 0.555,
+        "delta_nll": 2.153,
+        "rank_judge": 1,
+        "rank_damage": 7,
+        "shift": -6
+      }
+    },
+    "worst_judge_shifts": [
+      [
+        "kvzip",
+        {
+          "rho_vs_judge": -0.061,
+          "delta_nll": 3.736,
+          "rank_judge": 7,
+          "rank_damage": 18,
+          "shift": -11
+        }
+      ],
+      [
+        "random",
+        {
+          "rho_vs_judge": -0.007,
+          "delta_nll": 3.529,
+          "rank_judge": 6,
+          "rank_damage": 17,
+          "shift": -11
+        }
+      ],
+      [
+        "duet",
+        {
+          "rho_vs_judge": -0.316,
+          "delta_nll": 1.936,
+          "rank_judge": 13,
+          "rank_damage": 3,
+          "shift": 10
+        }
+      ],
+      [
+        "fastgen",
+        {
+          "rho_vs_judge": 0.55,
+          "delta_nll": 2.541,
+          "rank_judge": 2,
+          "rank_damage": 12,
+          "shift": -10
+        }
+      ],
+      [
+        "pyramidkv",
+        {
+          "rho_vs_judge": -0.235,
+          "delta_nll": 1.9,
+          "rank_judge": 11,
+          "rank_damage": 1,
+          "shift": 10
+        }
+      ],
+      [
+        "snapkv",
+        {
+          "rho_vs_judge": -0.235,
+          "delta_nll": 1.9,
+          "rank_judge": 12,
+          "rank_damage": 2,
+          "shift": 10
+        }
+      ]
+    ]
+  },
+  "NousResearch/Hermes-3-Llama-3.1-8B": {
+    "n_methods": 18,
+    "rho_method_rankings": 0.069,
+    "highlight": {
+      "mmr_greedy": {
+        "rho_vs_judge": -0.472,
+        "delta_nll": 4.341,
+        "rank_judge": 15,
+        "rank_damage": 16,
+        "shift": -1
+      },
+      "h2o": {
+        "rho_vs_judge": -0.509,
+        "delta_nll": 3.047,
+        "rank_judge": 17,
+        "rank_damage": 13,
+        "shift": 4
+      },
+      "random": {
+        "rho_vs_judge": -0.001,
+        "delta_nll": 4.617,
+        "rank_judge": 6,
+        "rank_damage": 17,
+        "shift": -11
+      },
+      "streaming_llm": {
+        "rho_vs_judge": 0.537,
+        "delta_nll": 3.0,
+        "rank_judge": 2,
+        "rank_damage": 12,
+        "shift": -10
+      }
+    },
+    "worst_judge_shifts": [
+      [
+        "fastgen",
+        {
+          "rho_vs_judge": 0.539,
+          "delta_nll": 3.26,
+          "rank_judge": 1,
+          "rank_damage": 14,
+          "shift": -13
+        }
+      ],
+      [
+        "random",
+        {
+          "rho_vs_judge": -0.001,
+          "delta_nll": 4.617,
+          "rank_judge": 6,
+          "rank_damage": 17,
+          "shift": -11
+        }
+      ],
+      [
+        "kvzip",
+        {
+          "rho_vs_judge": -0.166,
+          "delta_nll": 4.826,
+          "rank_judge": 8,
+          "rank_damage": 18,
+          "shift": -10
+        }
+      ],
+      [
+        "pyramidkv",
+        {
+          "rho_vs_judge": -0.208,
+          "delta_nll": 1.854,
+          "rank_judge": 12,
+          "rank_damage": 2,
+          "shift": 10
+        }
+      ],
+      [
+        "streaming_llm",
+        {
+          "rho_vs_judge": 0.537,
+          "delta_nll": 3.0,
+          "rank_judge": 2,
+          "rank_damage": 12,
+          "shift": -10
+        }
+      ],
+      [
+        "snapkv",
+        {
+          "rho_vs_judge": -0.208,
+          "delta_nll": 1.856,
+          "rank_judge": 11,
+          "rank_damage": 3,
+          "shift": 8
+        }
+      ]
+    ]
+  },
+  "_e3_stored": {
+    "file": "ac35a1d1c68d.json",
+    "N": 99,
+    "n_needle_tokens": 12,
+    "budget_k": 19,
+    "needle_imp_percentile_mean": 0.647,
+    "judge_kept_needles": 2,
+    "rho_vs_judge": {
+      "adakv": -0.479,
+      "duet": -0.18,
+      "duo_attention": -0.447,
+      "fastgen": 0.38,
+      "first_k": NaN,
+      "foresightkv": -0.106,
+      "h2o": -0.447,
+      "kivi": -0.456,
+      "kvpop": -0.512,
+      "kvquant": 0.175,
+      "kvzip": -0.183,
+      "last_k": NaN,
+      "lukv": 0.435,
+      "mmr_greedy": -0.429,
+      "palu": -0.3,
+      "pyramidkv": -0.4,
+      "quest": 0.131,
+      "random": 0.114,
+      "rdkv": -0.447,
+      "rocketkv": -0.218,
+      "snapkv": -0.4,
+      "sparq": 0.29,
+      "specattn": -0.491
+    },
+    "needle_kept_by": {
+      "future_kl": 3,
+      "mmr_greedy": 3,
+      "duet": 2,
+      "first_k": 2,
+      "lukv": 2,
+      "pyramidkv": 2,
+      "quest": 2,
+      "rdkv": 2
+    },
+    "methods_worst_rho": [
+      [
+        "kvpop",
+        -0.512
+      ],
+      [
+        "specattn",
+        -0.491
+      ],
+      [
+        "adakv",
+        -0.479
+      ],
+      [
+        "kivi",
+        -0.456
+      ],
+      [
+        "duo_attention",
+        -0.447
+      ]
+    ]
+  }
+}
