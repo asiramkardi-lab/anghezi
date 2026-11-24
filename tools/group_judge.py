@@ -136,8 +136,19 @@ def e3_prompt(k: int) -> str:
 
 
 def gpu() -> int:
+    """Group-judge measurement on ~20 prompts (reviewer item 2).
+
+    Per prompt, under the official reference protocol (mask = simultaneous removal,
+    positions preserved, mean KL over the horizon):
+      * imp1(i)          single-token removal value;
+      * V(B_recent), V(B_random) at budget k = 20% of the judge domain, compared with
+        the sum of the singles -> additivity ratio (how wrong the single-member view is
+        for the sets the methods actually evict);
+      * Monte-Carlo Shapley: full 64 permutations on the short E3 prompts, truncated
+        (16 permutations x first 32 positions) on the long suite prompts;
+      * rank agreement of imp1 with Shapley, recency (-i) and h2o scores.
+    """
     import torch
-    from scipy.stats import rankdata
 
     from experiments import collect, common
     from app.oracle import divergence_rows, fwd
@@ -147,10 +158,11 @@ def gpu() -> int:
     model, tok = collect.load_model("google/gemma-3-4b-pt")
     dev = torch.device("cuda")
 
-    prompts = [{"id": f"e3_k{k}", "text": e3_prompt(k), "needle": k >= 1} for k in (12, 6, 3, 1)]
+    prompts = [{"id": f"e3_k{k}", "text": e3_prompt(k), "needle": k >= 1, "shap": "full"} for k in (12, 6, 3, 1)]
     try:
-        suite = collect.select_prompts(2, 42)
-        prompts += [{"id": f"suite_{s['id']}", "text": s["text"], "needle": False} for s in suite]
+        suite = collect.select_prompts(16, 42)
+        prompts += [{"id": f"suite_{s['id']}", "text": s["text"], "needle": False,
+                     "shap": "sub" if i < 4 else ""} for i, s in enumerate(suite)]
     except Exception as exc:  # noqa: BLE001
         print(f"suite prompts unavailable: {exc}")
 
@@ -193,54 +205,75 @@ def gpu() -> int:
             toks = [i for i in range(SINK, N)]                     # judge domain (sink kept)
             singles = v([[i] for i in toks])                       # imp1 under same protocol
             imp1 = {i: float(x) for i, x in zip(toks, singles)}
+            imp1_v = np.asarray([imp1[i] for i in toks], float)
+            pos_score = np.asarray([-i for i in toks], float)
 
             row: dict = {"id": pr["id"], "N": N, "m_eff": m_eff}
+
+            # --- budget-size block removal: recent block and random block
+            k = max(2, round(0.2 * len(toks)))
+            b_rec = toks[-k:]
+            b_rnd = rng.sample(toks, k)
+            v_rec = float(v([b_rec])[0]); v_rnd = float(v([b_rnd])[0])
+            s_rec = sum(imp1[i] for i in b_rec); s_rnd = sum(imp1[i] for i in b_rnd)
+            row.update(budget_k=k, V_recent=v_rec, sum_single_recent=s_rec,
+                       additivity_ratio_recent=v_rec / max(s_rec, EPS),
+                       V_random=v_rnd, sum_single_random=s_rnd,
+                       additivity_ratio_random=v_rnd / max(s_rnd, EPS))
+
+            # --- needle block (E3 only): the 12 redundant copies as one set
             if pr["needle"]:
                 canb = tok("Canberra", add_special_tokens=False).input_ids[0]
                 B = [i for i in toks if int(ids[0, i]) == canb or tok.decode(ids[0, i]).strip() == "Canberra"]
                 row["needle_tokens"] = len(B)
-                vB = float(v([B])[0])
-                sumB = sum(imp1[i] for i in B)
-                row["V_block"], row["sum_single_block"] = vB, sumB
-                row["additivity_ratio_block"] = vB / max(sumB, EPS)
-                ctl = rng.sample([i for i in toks if i not in B], len(B))
-                vC = float(v([ctl])[0])
-                sumC = sum(imp1[i] for i in ctl)
-                row["additivity_ratio_random"] = vC / max(sumC, EPS)
-                row["imp1_rank_needle_mean"] = float(np.mean([rankdata(-singles)[toks.index(i)] for i in B]))
-                # ---- Monte-Carlo Shapley (64 permutations, all tokens, no truncation)
-                M = 64
-                perms = [rng.sample(toks, len(toks)) for _ in range(M)]
-                phi = {i: 0.0 for i in toks}
-                for j in range(len(toks)):
-                    coal = [set(p[: j + 1]) for p in perms]
-                    prev = [set(p[:j]) for p in perms]
-                    vv = v([sorted(c) for c in coal])
-                    vp = v([sorted(c) for c in prev]) if j else np.zeros(M)
-                    marg = vv - vp
-                    for p, mg in zip(perms, marg):
-                        phi[p[j]] += float(mg) / M
-                phis = np.asarray([phi[i] for i in toks], float)
-                row["rho_imp1_vs_shapley"] = spearman(np.asarray([imp1[i] for i in toks]), phis)
-                row["shapley_rank_needle_mean"] = float(np.mean([rankdata(-phis)[toks.index(i)] for i in B]))
-                # ---- method proxies vs each judge
-                pos_score = np.asarray([-i for i in toks], float)
-                try:
-                    from app.policies import attention_h2o_importance
-                    h2o = np.asarray(attention_h2o_importance(model, ids), float)[SINK:N]
-                except Exception:  # noqa: BLE001
-                    h2o = None
+                vB = float(v([B])[0]); sumB = sum(imp1[i] for i in B)
+                row.update(V_block=vB, sum_single_block=sumB,
+                           additivity_ratio_block=vB / max(sumB, EPS))
+
+            # --- Monte-Carlo Shapley: full on E3; 32-player subsample on 4 long prompts
+            mode = pr.get("shap") or ""
+            if mode == "full":
+                players, M = toks, 64
+            elif mode == "sub":
+                top = sorted(toks, key=lambda i: -imp1[i])[:16]
+                rest = [i for i in toks if i not in set(top)]
+                players = sorted(top + rng.sample(rest, min(16, len(rest))))
+                M = 16
             else:
-                pos_score = np.asarray([-i for i in toks], float)
-                h2o = None
-            imp1_v = np.asarray([imp1[i] for i in toks], float)
+                players = []
+            if players:
+                pset = set(players)
+                perms = [rng.sample(players, len(players)) for _ in range(M)]
+                phi = {i: 0.0 for i in players}
+                for j in range(len(players)):
+                    coal = [sorted(p[: j + 1]) for p in perms]
+                    vv = v(coal)
+                    vp = v([sorted(p[:j]) for p in perms]) if j else np.zeros(M)
+                    for p, mg in zip(perms, vv - vp):
+                        phi[p[j]] += float(mg) / M
+                pv = np.asarray([phi[i] for i in players], float)
+                iv = np.asarray([imp1[i] for i in players], float)
+                row["shapley_players"], row["shapley_permutations"], row["shapley_mode"] = len(players), M, mode
+                row["rho_imp1_vs_shapley"] = spearman(iv, pv)
+                row["rho_recency_vs_shapley"] = spearman(np.asarray([-i for i in players], float), pv)
+                row["_phi"] = {str(i): round(float(x), 6) for i, x in zip(players, pv)}
+
+            from scipy.stats import rankdata
             row["rho_recency_vs_imp1"] = spearman(pos_score, imp1_v)
-            if pr["needle"]:
-                row["rho_recency_vs_shapley"] = spearman(pos_score, phis)
-            if h2o is not None:
+            try:
+                from app.policies import attention_h2o_importance
+                h2o = np.asarray(attention_h2o_importance(model, ids), float)[SINK:N]
+            except Exception:  # noqa: BLE001
+                h2o = None
+            if h2o is not None and len(h2o) == len(toks):
                 row["rho_h2o_vs_imp1"] = spearman(h2o, imp1_v)
-                if pr["needle"]:
-                    row["rho_h2o_vs_shapley"] = spearman(h2o, phis)
+            if pr["needle"]:
+                B_i = [toks.index(i) for i in B]
+                row["imp1_rank_needle_mean"] = float(np.mean(rankdata(-imp1_v)[B_i]))
+                if mode == "full":
+                    phis = np.asarray([row["_phi"][str(i)] for i in toks], float)
+                    row["shapley_rank_needle_mean"] = float(np.mean(rankdata(-phis)[B_i]))
+                    row["rho_h2o_vs_shapley"] = spearman(h2o, phis) if h2o is not None and len(h2o) == len(toks) else None
             return row
 
         try:
@@ -249,19 +282,21 @@ def gpu() -> int:
             row = {"id": pr["id"], "error": f"{type(exc).__name__}: {exc}"}
             print(f"[{pr['id']}] FAILED {row['error']}")
         results.append(row)
-        print(json.dumps(row, ensure_ascii=False))
+        print(json.dumps({k: v for k, v in row.items() if not isinstance(v, (list, dict))}, ensure_ascii=False))
 
     ok = [r for r in results if "error" not in r]
-    out = {"prompts": results,
-           "summary": {
-               "additivity_ratio_block": bootstrap_ci([r["additivity_ratio_block"] for r in ok
-                                                       if "additivity_ratio_block" in r], B=2000, seed=0),
-               "additivity_ratio_random": bootstrap_ci([r["additivity_ratio_random"] for r in ok
-                                                        if "additivity_ratio_random" in r], B=2000, seed=0),
-               "rho_imp1_vs_shapley": bootstrap_ci([r["rho_imp1_vs_shapley"] for r in ok
-                                                    if "rho_imp1_vs_shapley" in r], B=2000, seed=0),
-           }}
+
+    def col(key):
+        return [r[key] for r in ok if key in r]
+
+    out = {"prompts": results, "n_prompts": len(ok),
+           "summary": {key: bootstrap_ci(col(key), B=2000, seed=0)
+                       for key in ("additivity_ratio_recent", "additivity_ratio_random",
+                                   "additivity_ratio_block", "rho_imp1_vs_shapley",
+                                   "rho_recency_vs_imp1", "rho_recency_vs_shapley",
+                                   "rho_h2o_vs_imp1", "rho_h2o_vs_shapley")}}
     OUT_GPU.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(out["summary"], ensure_ascii=False, indent=1))
     print(f"wrote {OUT_GPU.relative_to(ROOT)}")
     return 0
 
