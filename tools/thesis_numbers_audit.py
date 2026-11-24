@@ -20,6 +20,8 @@ RIGHT = ROOT / "results" / "experiments_full_right_20261121"
 
 
 def load(step_dir: Path, step: str) -> dict:
+    if step.endswith(".json"):  # analysis output stored directly under results/
+        return json.loads((ROOT / "results" / step).read_text(encoding="utf-8"))
     return json.loads((step_dir / step / "result.json").read_text(encoding="utf-8"))["result"]
 
 
@@ -124,6 +126,19 @@ CLAIMS = [
     ("6.8 mmr rho = -0.602", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.mmr_greedy.spearman.mean", -0.602, 0.001),
     ("6.8 last_k jac = 0.719", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.last_k.jaccard.mean", 0.719, 0.001),
     ("6.8 first_k jac = 0.067", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.first_k.jaccard.mean", 0.067, 0.001),
+    # --- 6.11 position-residualized Future-KL (results/residualized_importance.json) ---
+    ("6.11 residual share = 0.111", FULL, "residualized_importance.json", "a_x2_h2o_residualized.resid_share.mean", 0.111, 0.001),
+    ("6.11 h2o partial = 0.054", FULL, "residualized_importance.json", "a_x2_h2o_residualized.partial_h2o_given_pos.mean", 0.054, 0.001),
+    ("6.11 h2o partial lo = 0.018", FULL, "residualized_importance.json", "a_x2_h2o_residualized.partial_h2o_given_pos.lo", 0.018, 0.001),
+    ("6.11 h2o partial hi = 0.090", FULL, "residualized_importance.json", "a_x2_h2o_residualized.partial_h2o_given_pos.hi", 0.090, 0.001),
+    ("6.11 recv_all = +0.077", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.attn/recv_all.mean", 0.077, 0.001),
+    ("6.11 head_var = +0.073", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.attn/head_var.mean", 0.073, 0.001),
+    ("6.11 h2o surrogate partial = 0.058", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.attn/h2o.mean", 0.058, 0.001),
+    ("6.11 cos_last = +0.051", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.model/cos_last.mean", 0.051, 0.001),
+    ("6.11 win = +0.051", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.attn/win.mean", 0.051, 0.001),
+    ("6.11 attn/ent = -0.053", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.attn/ent.mean", -0.053, 0.001),
+    ("6.11 random floor = 0.014", FULL, "residualized_importance.json", "b_surrogate_content.partial_vs_importance_control_position.random.mean", 0.014, 0.001),
+    ("6.11 linear-no-pos resid = 0.056", FULL, "residualized_importance.json", "b_surrogate_content.linear_no_position_features.rho_vs_residualized_imp.mean", 0.056, 0.001),
 ]
 
 

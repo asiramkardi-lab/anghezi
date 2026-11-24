@@ -1,5 +1,5 @@
 {
-  "n_claims": 69,
+  "n_claims": 81,
   "n_fail": 0,
   "rows": [
     {
@@ -414,6 +414,78 @@
       "claim": "6.8 first_k jac = 0.067",
       "raw": 0.06674418604651162,
       "thesis": 0.067,
+      "ok": true
+    },
+    {
+      "claim": "6.11 residual share = 0.111",
+      "raw": 0.11148883746434643,
+      "thesis": 0.111,
+      "ok": true
+    },
+    {
+      "claim": "6.11 h2o partial = 0.054",
+      "raw": 0.05389240830909845,
+      "thesis": 0.054,
+      "ok": true
+    },
+    {
+      "claim": "6.11 h2o partial lo = 0.018",
+      "raw": 0.01817133040047103,
+      "thesis": 0.018,
+      "ok": true
+    },
+    {
+      "claim": "6.11 h2o partial hi = 0.090",
+      "raw": 0.09013483550298194,
+      "thesis": 0.09,
+      "ok": true
+    },
+    {
+      "claim": "6.11 recv_all = +0.077",
+      "raw": 0.07742720215909579,
+      "thesis": 0.077,
+      "ok": true
+    },
+    {
+      "claim": "6.11 head_var = +0.073",
+      "raw": 0.07339187882746463,
+      "thesis": 0.073,
+      "ok": true
+    },
+    {
+      "claim": "6.11 h2o surrogate partial = 0.058",
+      "raw": 0.05839496216971728,
+      "thesis": 0.058,
+      "ok": true
+    },
+    {
+      "claim": "6.11 cos_last = +0.051",
+      "raw": 0.050754041694538156,
+      "thesis": 0.051,
+      "ok": true
+    },
+    {
+      "claim": "6.11 win = +0.051",
+      "raw": 0.05050377114619691,
+      "thesis": 0.051,
+      "ok": true
+    },
+    {
+      "claim": "6.11 attn/ent = -0.053",
+      "raw": -0.05343013531990635,
+      "thesis": -0.053,
+      "ok": true
+    },
+    {
+      "claim": "6.11 random floor = 0.014",
+      "raw": 0.014059899752579428,
+      "thesis": 0.014,
+      "ok": true
+    },
+    {
+      "claim": "6.11 linear-no-pos resid = 0.056",
+      "raw": 0.055592034481558326,
+      "thesis": 0.056,
       "ok": true
     }
   ]

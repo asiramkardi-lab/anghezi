@@ -309,6 +309,9 @@ def main(argv=None) -> int:
     if os.environ.get("FUTUREKL_N"):        # --n N: force the prompt count of every step (cap/m keep profile values)
         n = max(1, int(os.environ["FUTUREKL_N"]))
         prof = {k: ({**v, "n": n} if "n" in v else dict(v)) for k, v in prof.items()}
+    if os.environ.get("FUTUREKL_M"):        # FUTUREKL_M=M: force the horizon of every step (n/cap keep profile values)
+        m = max(1, int(os.environ["FUTUREKL_M"]))
+        prof = {k: ({**v, "m": m} if "m" in v else dict(v)) for k, v in prof.items()}
     try:
         return STEPS[a.step](prof, a.analyze_only)
     except Exception as e:                                         # noqa: BLE001

@@ -1,0 +1,414 @@
+{
+  "a_x2_h2o_residualized": {
+    "n": 27,
+    "rows": [
+      {
+        "id": "math_cot-58",
+        "N": 54,
+        "rho_imp_pos": 0.8207923169267707,
+        "resid_share": 0.3262999724739836,
+        "partial_h2o_given_pos": -0.1520001289277178,
+        "rho_h2o_raw": -0.7152460984393757
+      },
+      {
+        "id": "math_cot-59",
+        "N": 57,
+        "rho_imp_pos": 0.8719561361070794,
+        "resid_share": 0.23969249670521225,
+        "partial_h2o_given_pos": 0.055186975702575324,
+        "rho_h2o_raw": -0.6906144170295114
+      },
+      {
+        "id": "math_cot-60",
+        "N": 46,
+        "rho_imp_pos": 0.9781217081273804,
+        "resid_share": 0.04327792408997592,
+        "partial_h2o_given_pos": 0.09102103121589908,
+        "rho_h2o_raw": -0.6740944818086055
+      },
+      {
+        "id": "math_cot-63",
+        "N": 75,
+        "rho_imp_pos": 0.9814889336016096,
+        "resid_share": 0.03667947321757507,
+        "partial_h2o_given_pos": 0.15655469366108557,
+        "rho_h2o_raw": -0.6801475519785378
+      },
+      {
+        "id": "math_cot-65",
+        "N": 38,
+        "rho_imp_pos": 0.9874713521772344,
+        "resid_share": 0.024900328629264046,
+        "partial_h2o_given_pos": 0.2848469604315353,
+        "rho_h2o_raw": -0.7112299465240641
+      },
+      {
+        "id": "mcq-67",
+        "N": 175,
+        "rho_imp_pos": 0.983639330885353,
+        "resid_share": 0.03245366673541521,
+        "partial_h2o_given_pos": -0.04142600565732138,
+        "rho_h2o_raw": -0.7747858017135865
+      },
+      {
+        "id": "mcq-68",
+        "N": 275,
+        "rho_imp_pos": 0.9745067891855389,
+        "resid_share": 0.05033651783129163,
+        "partial_h2o_given_pos": 0.01112483234665481,
+        "rho_h2o_raw": -0.7518052239345924
+      },
+      {
+        "id": "mcq-69",
+        "N": 184,
+        "rho_imp_pos": 0.9266397111021946,
+        "resid_share": 0.14133884580844153,
+        "partial_h2o_given_pos": -0.10763808968875821,
+        "rho_h2o_raw": -0.7163430970091669
+      },
+      {
+        "id": "mcq-71",
+        "N": 64,
+        "rho_imp_pos": 0.8962489580439013,
+        "resid_share": 0.19673780520522163,
+        "partial_h2o_given_pos": 0.19388732798738106,
+        "rho_h2o_raw": -0.5887190886357323
+      },
+      {
+        "id": "mcq-72",
+        "N": 242,
+        "rho_imp_pos": 0.9637446207761216,
+        "resid_share": 0.07119630592508978,
+        "partial_h2o_given_pos": 0.1251858176403468,
+        "rho_h2o_raw": -0.7055258520971018
+      },
+      {
+        "id": "multi_turn-83",
+        "N": 328,
+        "rho_imp_pos": 0.9695906432748541,
+        "resid_share": 0.059893984473855216,
+        "partial_h2o_given_pos": -0.015066322829066463,
+        "rho_h2o_raw": -0.7570769054360387
+      },
+      {
+        "id": "multi_turn-85",
+        "N": 367,
+        "rho_imp_pos": 0.8141356383445787,
+        "resid_share": 0.33718316237726553,
+        "partial_h2o_given_pos": 0.044470865802290135,
+        "rho_h2o_raw": -0.5929673039165757
+      },
+      {
+        "id": "multi_turn-87",
+        "N": 313,
+        "rho_imp_pos": 0.9651278567971332,
+        "resid_share": 0.06852822003417207,
+        "partial_h2o_given_pos": -0.0200842543103162,
+        "rho_h2o_raw": -0.703510520171967
+      },
+      {
+        "id": "multi_turn-89",
+        "N": 47,
+        "rho_imp_pos": 0.9941105406221685,
+        "resid_share": 0.011744233023899823,
+        "partial_h2o_given_pos": 0.08722216760793436,
+        "rho_h2o_raw": -0.7585321655089098
+      },
+      {
+        "id": "qa_multidoc-75",
+        "N": 512,
+        "rho_imp_pos": 0.9777042174374743,
+        "resid_share": 0.04409446320497599,
+        "partial_h2o_given_pos": 0.02537371603433402,
+        "rho_h2o_raw": -0.46846764299543403
+      },
+      {
+        "id": "qa_multidoc-76",
+        "N": 512,
+        "rho_imp_pos": 0.9738109179895369,
+        "resid_share": 0.05169229600437546,
+        "partial_h2o_given_pos": 0.10862549489258792,
+        "rho_h2o_raw": -0.5027463995012388
+      },
+      {
+        "id": "qa_multidoc-79",
+        "N": 512,
+        "rho_imp_pos": 0.9789508458244084,
+        "resid_share": 0.04165524145967578,
+        "partial_h2o_given_pos": 0.09044039344183251,
+        "rho_h2o_raw": -0.5482391362592562
+      },
+      {
+        "id": "qa_multidoc-81",
+        "N": 512,
+        "rho_imp_pos": 0.9758880522399447,
+        "resid_share": 0.04764250949532695,
+        "partial_h2o_given_pos": 0.03456751410107659,
+        "rho_h2o_raw": -0.5414028638126911
+      },
+      {
+        "id": "qa_short-57",
+        "N": 31,
+        "rho_imp_pos": 0.9945054945054945,
+        "resid_share": 0.01095882139838184,
+        "partial_h2o_given_pos": 0.19578571855692223,
+        "rho_h2o_raw": -0.7307692307692307
+      },
+      {
+        "id": "synth_kv-1",
+        "N": 512,
+        "rho_imp_pos": 0.9235987696467086,
+        "resid_share": 0.146965312707086,
+        "partial_h2o_given_pos": -0.006930323909447885,
+        "rho_h2o_raw": -0.6513496475453211
+      },
+      {
+        "id": "synth_kv-11",
+        "N": 512,
+        "rho_imp_pos": 0.9362497731052122,
+        "resid_share": 0.12343636236043855,
+        "partial_h2o_given_pos": 0.15573862967721935,
+        "rho_h2o_raw": -0.5821587056154665
+      },
+      {
+        "id": "synth_kv-17",
+        "N": 512,
+        "rho_imp_pos": 0.9354514879034757,
+        "resid_share": 0.12493051377917347,
+        "partial_h2o_given_pos": -0.00397331690707479,
+        "rho_h2o_raw": -0.6364056680171579
+      },
+      {
+        "id": "synth_kv-37",
+        "N": 512,
+        "rho_imp_pos": 0.85736251731975,
+        "resid_share": 0.2649295138951416,
+        "partial_h2o_given_pos": 0.10631831607880948,
+        "rho_h2o_raw": -0.614938743670631
+      },
+      {
+        "id": "synth_niah-0",
+        "N": 512,
+        "rho_imp_pos": 0.9548666334635187,
+        "resid_share": 0.08822971229804596,
+        "partial_h2o_given_pos": 0.04409455822819871,
+        "rho_h2o_raw": -0.6590844370816977
+      },
+      {
+        "id": "synth_niah-16",
+        "N": 512,
+        "rho_imp_pos": 0.9480695384124751,
+        "resid_share": 0.10116415033435625,
+        "partial_h2o_given_pos": 0.03911551921394248,
+        "rho_h2o_raw": -0.7022103282415839
+      },
+      {
+        "id": "synth_niah-40",
+        "N": 512,
+        "rho_imp_pos": 0.8898559562501996,
+        "resid_share": 0.2081563771260428,
+        "partial_h2o_given_pos": -0.09720406534630248,
+        "rho_h2o_raw": -0.5998885824162878
+      },
+      {
+        "id": "synth_niah-6",
+        "N": 512,
+        "rho_imp_pos": 0.9401699841285781,
+        "resid_share": 0.11608040094366937,
+        "partial_h2o_given_pos": 0.04985699930103783,
+        "rho_h2o_raw": -0.6237477993608409
+      }
+    ],
+    "rho_imp_pos": {
+      "mean": 0.9412614342295813,
+      "lo": 0.9210900618388268,
+      "hi": 0.9588793986460296,
+      "n": 27
+    },
+    "rho_h2o_raw": {
+      "mean": -0.6548891718329853,
+      "lo": -0.6837011986824854,
+      "hi": -0.6246914068400745,
+      "n": 27
+    },
+    "partial_h2o_given_pos": {
+      "mean": 0.05389240830909845,
+      "lo": 0.01817133040047103,
+      "hi": 0.09013483550298194,
+      "n": 27
+    },
+    "resid_share": {
+      "mean": 0.11148883746434643,
+      "lo": 0.07921385262724513,
+      "hi": 0.14808652170184608,
+      "n": 27
+    }
+  },
+  "b_surrogate_content": {
+    "n_prompts": 56,
+    "partial_vs_importance_control_position": {
+      "attn/h2o": {
+        "mean": 0.05839496216971728,
+        "lo": 0.03337023555136098,
+        "hi": 0.08905751315347962,
+        "n": 56
+      },
+      "attn/recv_all": {
+        "mean": 0.07742720215909579,
+        "lo": 0.048499175287825054,
+        "hi": 0.11153321066600944,
+        "n": 56
+      },
+      "attn/win": {
+        "mean": 0.05050377114619691,
+        "lo": 0.020203039674708035,
+        "hi": 0.08248287976689012,
+        "n": 56
+      },
+      "attn/ent": {
+        "mean": -0.05343013531990635,
+        "lo": -0.07752465713046201,
+        "hi": -0.030896119939117134,
+        "n": 56
+      },
+      "attn/head_var": {
+        "mean": 0.07339187882746463,
+        "lo": 0.0428723387034875,
+        "hi": 0.10911132991448842,
+        "n": 56
+      },
+      "norm/v_mean": {
+        "mean": 0.002495108424516304,
+        "lo": -0.017039461555037782,
+        "hi": 0.021515254971987318,
+        "n": 56
+      },
+      "norm/k_mean": {
+        "mean": -0.009620576458122459,
+        "lo": -0.03388934479981425,
+        "hi": 0.014178683489561285,
+        "n": 56
+      },
+      "lex/word_start": {
+        "mean": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n": 0
+      },
+      "lex/punct": {
+        "mean": 0.005068717639320478,
+        "lo": -0.013755938029252488,
+        "hi": 0.026480632503581753,
+        "n": 56
+      },
+      "lex/digit": {
+        "mean": 0.013968344517068593,
+        "lo": -0.0079799992805595,
+        "hi": 0.03542374663580274,
+        "n": 49
+      },
+      "lex/count": {
+        "mean": -0.00687752304567543,
+        "lo": -0.02716546421493233,
+        "hi": 0.012023764567644252,
+        "n": 56
+      },
+      "model/surprisal": {
+        "mean": 0.020630946764812728,
+        "lo": -0.0017869827427555705,
+        "hi": 0.04273617443345687,
+        "n": 56
+      },
+      "model/pred_ent": {
+        "mean": 0.01668716722743169,
+        "lo": -0.005317550662641559,
+        "hi": 0.037612277713801906,
+        "n": 56
+      },
+      "model/cos_last": {
+        "mean": 0.050754041694538156,
+        "lo": 0.01812069827621767,
+        "hi": 0.08631130501622401,
+        "n": 56
+      },
+      "random": {
+        "mean": 0.014059899752579428,
+        "lo": -0.0015293869773176404,
+        "hi": 0.032210889031714623,
+        "n": 56
+      }
+    },
+    "linear_no_position_features": {
+      "rho_vs_raw_imp": {
+        "mean": 0.47126337470254637,
+        "lo": 0.44517432446199856,
+        "hi": 0.4969803357010238,
+        "n": 56
+      },
+      "rho_vs_residualized_imp": {
+        "mean": 0.055592034481558326,
+        "lo": 0.03333662962527972,
+        "hi": 0.08125077846564661,
+        "n": 56
+      }
+    },
+    "paired_vs_random": {
+      "attn/h2o": {
+        "wilcoxon_p_greater_than_random": 9.052013870210321e-05,
+        "mean_minus_random": 0.04433506241713785
+      },
+      "attn/recv_all": {
+        "wilcoxon_p_greater_than_random": 2.7935956402425788e-05,
+        "mean_minus_random": 0.06336730240651635
+      },
+      "attn/win": {
+        "wilcoxon_p_greater_than_random": 0.0034670264496080563,
+        "mean_minus_random": 0.03644387139361749
+      },
+      "attn/ent": {
+        "wilcoxon_p_greater_than_random": 0.9999517218326793,
+        "mean_minus_random": -0.06749003507248577
+      },
+      "attn/head_var": {
+        "wilcoxon_p_greater_than_random": 0.00017659024058583352,
+        "mean_minus_random": 0.05933197907488519
+      },
+      "norm/v_mean": {
+        "wilcoxon_p_greater_than_random": 0.4739848183687924,
+        "mean_minus_random": -0.011564791328063123
+      },
+      "norm/k_mean": {
+        "wilcoxon_p_greater_than_random": 0.8715680614158836,
+        "mean_minus_random": -0.02368047621070189
+      },
+      "lex/word_start": {
+        "wilcoxon_p_greater_than_random": null,
+        "mean_minus_random": NaN
+      },
+      "lex/punct": {
+        "wilcoxon_p_greater_than_random": 0.7832099635627389,
+        "mean_minus_random": -0.00899118211325895
+      },
+      "lex/digit": {
+        "wilcoxon_p_greater_than_random": 0.11744500366431687,
+        "mean_minus_random": NaN
+      },
+      "lex/count": {
+        "wilcoxon_p_greater_than_random": 0.7735086688390134,
+        "mean_minus_random": -0.02093742279825486
+      },
+      "model/surprisal": {
+        "wilcoxon_p_greater_than_random": 0.1200733573216648,
+        "mean_minus_random": 0.006571047012233302
+      },
+      "model/pred_ent": {
+        "wilcoxon_p_greater_than_random": 0.09317606867459088,
+        "mean_minus_random": 0.0026272674748522616
+      },
+      "model/cos_last": {
+        "wilcoxon_p_greater_than_random": 0.016292647758248457,
+        "mean_minus_random": 0.036694141941958726
+      }
+    }
+  }
+}
