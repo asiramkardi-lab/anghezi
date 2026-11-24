@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "job": "official_gemma_m24",
+      "model": "google/gemma-3-4b-pt",
+      "m": 24,
+      "r2_pos": 0.891,
+      "content_share": 0.109,
+      "note": "from thesis section 6/7 tables"
+    },
+    {
+      "job": "x2_qwen_m32",
+      "step": "x2",
+      "status": "ok",
+      "n_prompts": 30,
+      "rho_imp_pos": 0.8786,
+      "r2_pos": 0.7887,
+      "r2_swap": 0.1258,
+      "r2_both": 0.7941,
+      "content_share": 0.2059,
+      "rho_imp_swap": 0.1362,
+      "partial_imp_swap_given_pos": 0.0917,
+      "partial_imp_pos_given_swap": 0.8685,
+      "rho_h2o_imp": -0.5121,
+      "partial_h2o_imp_given_pos": 0.0656,
+      "verdict": "mixed",
+      "gate2": "Claim a partially content-sensitive judge; report the position-adjusted residual alongside the raw oracle."
+    },
+    {
+      "job": "x2_gemma_m100",
+      "step": "x2",
+      "status": "failed",
+      "error": "FileNotFoundError: suite file not found: /home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/x2_gemma_m100/data/test_set.jsonl  (run prepare_data first)"
+    },
+    {
+      "job": "x2_qwen_m100",
+      "step": "x2",
+      "status": "failed",
+      "error": "FileNotFoundError: suite file not found: /home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/x2_qwen_m100/data/test_set.jsonl  (run prepare_data first)"
+    },
+    {
+      "job": "sur_qwen_m64",
+      "status": "pending"
+    }
+  ]
+}
