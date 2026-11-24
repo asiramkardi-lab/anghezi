@@ -1,0 +1,420 @@
+{
+  "n_claims": 69,
+  "n_fail": 0,
+  "rows": [
+    {
+      "claim": "X2 verdict",
+      "raw": "mixed",
+      "thesis": "mixed",
+      "ok": true
+    },
+    {
+      "claim": "X2 R2 pos+swap = 0.891",
+      "raw": 0.8905302551409251,
+      "thesis": 0.891,
+      "ok": true
+    },
+    {
+      "claim": "X2 R2 pos+swap lo = 0.855",
+      "raw": 0.8550086626960477,
+      "thesis": 0.855,
+      "ok": true
+    },
+    {
+      "claim": "X2 R2 pos+swap hi = 0.923",
+      "raw": 0.9227074066189631,
+      "thesis": 0.923,
+      "ok": true
+    },
+    {
+      "claim": "X2 R2 pos only = 0.889",
+      "raw": 0.8885111625356537,
+      "thesis": 0.889,
+      "ok": true
+    },
+    {
+      "claim": "X2 unexplained share = 0.109",
+      "raw": 0.10946974485907494,
+      "thesis": 0.109,
+      "ok": true
+    },
+    {
+      "claim": "X2 rho(imp,pos) = 0.941",
+      "raw": 0.9412614342295813,
+      "thesis": 0.941,
+      "ok": true
+    },
+    {
+      "claim": "X2 h2o raw = -0.655",
+      "raw": -0.6548891718329853,
+      "thesis": -0.655,
+      "ok": true
+    },
+    {
+      "claim": "X2 h2o partial|pos = 0.054",
+      "raw": 0.05389240830909845,
+      "thesis": 0.054,
+      "ok": true
+    },
+    {
+      "claim": "X2 n_prompts = 27",
+      "raw": 27,
+      "thesis": 27,
+      "ok": true
+    },
+    {
+      "claim": "X2 right R2 = 0.911",
+      "raw": 0.9106411848734043,
+      "thesis": 0.911,
+      "ok": true
+    },
+    {
+      "claim": "X2 right lo = 0.876",
+      "raw": 0.8762923192369266,
+      "thesis": 0.876,
+      "ok": true
+    },
+    {
+      "claim": "X2 right hi = 0.940",
+      "raw": 0.9397945551855078,
+      "thesis": 0.94,
+      "ok": true
+    },
+    {
+      "claim": "X3 rate cap1024 = 0.625",
+      "raw": 0.625,
+      "thesis": 0.625,
+      "ok": true
+    },
+    {
+      "claim": "X3 rate cap4000 = 0.625",
+      "raw": 0.625,
+      "thesis": 0.625,
+      "ok": true
+    },
+    {
+      "claim": "X3 verdict",
+      "raw": "inconsistency_not_explained_by_cap",
+      "thesis": "inconsistency_not_explained_by_cap",
+      "ok": true
+    },
+    {
+      "claim": "X6 rho remove~evict = 0.240",
+      "raw": 0.24030023722411029,
+      "thesis": 0.24,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho remove~evict no-step0 = 0.244",
+      "raw": 0.2444996286828246,
+      "thesis": 0.244,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho remove~zero = 0.316",
+      "raw": 0.3157050879160425,
+      "thesis": 0.316,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho evict~zero = 0.546",
+      "raw": 0.5460826671754115,
+      "thesis": 0.546,
+      "ok": true
+    },
+    {
+      "claim": "X6 sanity all strong",
+      "raw": "strong",
+      "thesis": "strong",
+      "ok": true
+    },
+    {
+      "claim": "X6 verdict",
+      "raw": "sanity_holds_under_evict",
+      "thesis": "sanity_holds_under_evict",
+      "ok": true
+    },
+    {
+      "claim": "X9 n_pairs = 44",
+      "raw": 44,
+      "thesis": 44,
+      "ok": true
+    },
+    {
+      "claim": "X9 trivial = 5",
+      "raw": 5,
+      "thesis": 5,
+      "ok": true
+    },
+    {
+      "claim": "X9 rho nontrivial = 0.937",
+      "raw": 0.9370615002456273,
+      "thesis": 0.937,
+      "ok": true
+    },
+    {
+      "claim": "X9 lo = 0.910",
+      "raw": 0.909546319040718,
+      "thesis": 0.91,
+      "ok": true
+    },
+    {
+      "claim": "X9 hi = 0.960",
+      "raw": 0.9603537376304467,
+      "thesis": 0.96,
+      "ok": true
+    },
+    {
+      "claim": "X9 n = 39",
+      "raw": 39,
+      "thesis": 39,
+      "ok": true
+    },
+    {
+      "claim": "X9 verdict",
+      "raw": "stable",
+      "thesis": "stable",
+      "ok": true
+    },
+    {
+      "claim": "div reverse_kl = 0.999",
+      "raw": 0.9988674971687429,
+      "thesis": 0.999,
+      "ok": true
+    },
+    {
+      "claim": "div jsd = 0.999",
+      "raw": 0.9988674971687429,
+      "thesis": 0.999,
+      "ok": true
+    },
+    {
+      "claim": "div verdict",
+      "raw": "robust_to_divergence",
+      "thesis": "robust_to_divergence",
+      "ok": true
+    },
+    {
+      "claim": "X5 agreement 0.05 = 0.691",
+      "raw": 0.6906348404422,
+      "thesis": 0.691,
+      "ok": true
+    },
+    {
+      "claim": "X5 agreement 0.3 = 0.942",
+      "raw": 0.942285494420931,
+      "thesis": 0.942,
+      "ok": true
+    },
+    {
+      "claim": "X5 verdict",
+      "raw": "budget_sensitive",
+      "thesis": "budget_sensitive",
+      "ok": true
+    },
+    {
+      "claim": "X1 verdict",
+      "raw": "noise_material",
+      "thesis": "noise_material",
+      "ok": true
+    },
+    {
+      "claim": "X1 repeat bit-exact",
+      "raw": true,
+      "thesis": true,
+      "ok": true
+    },
+    {
+      "claim": "X1 cache_flip bit-exact",
+      "raw": true,
+      "thesis": true,
+      "ok": true
+    },
+    {
+      "claim": "X1 batch1 rho = 0.987",
+      "raw": 0.9872530313696813,
+      "thesis": 0.987,
+      "ok": true
+    },
+    {
+      "claim": "X1 sdpa rho = 0.989",
+      "raw": 0.9891437152554928,
+      "thesis": 0.989,
+      "ok": true
+    },
+    {
+      "claim": "surrogate recency = 0.955",
+      "raw": 0.9545598222090314,
+      "thesis": 0.955,
+      "ok": true
+    },
+    {
+      "claim": "surrogate linear = 0.930",
+      "raw": 0.9302082646891913,
+      "thesis": 0.93,
+      "ok": true
+    },
+    {
+      "claim": "surrogate verdict",
+      "raw": "learned_surrogate_not_better_than_recency",
+      "thesis": "learned_surrogate_not_better_than_recency",
+      "ok": true
+    },
+    {
+      "claim": "X8 verdict",
+      "raw": "criterion_not_established",
+      "thesis": "criterion_not_established",
+      "ok": true
+    },
+    {
+      "claim": "X8 gemma rho = -0.284",
+      "raw": -0.2839971585899072,
+      "thesis": -0.284,
+      "ok": true
+    },
+    {
+      "claim": "X8 gemma tau = 0.215",
+      "raw": 0.21460220542652067,
+      "thesis": 0.215,
+      "ok": true
+    },
+    {
+      "claim": "X8 gemma tau lo = 0.155",
+      "raw": 0.15512451255299428,
+      "thesis": 0.155,
+      "ok": true
+    },
+    {
+      "claim": "X8 gemma tau hi = 0.273",
+      "raw": 0.27320260808189084,
+      "thesis": 0.273,
+      "ok": true
+    },
+    {
+      "claim": "X8 qwen rho = -0.063",
+      "raw": -0.06296958562869107,
+      "thesis": -0.063,
+      "ok": true
+    },
+    {
+      "claim": "X8 hermes rho = -0.128",
+      "raw": -0.12836471996501297,
+      "thesis": -0.128,
+      "ok": true
+    },
+    {
+      "claim": "X4 gemma effective = 15",
+      "raw": 15,
+      "thesis": 15,
+      "ok": true
+    },
+    {
+      "claim": "X4 qwen effective = 14",
+      "raw": 14,
+      "thesis": 14,
+      "ok": true
+    },
+    {
+      "claim": "X4 hermes effective = 14",
+      "raw": 14,
+      "thesis": 14,
+      "ok": true
+    },
+    {
+      "claim": "X4 gemma near-dup pairs = 7",
+      "raw": 7,
+      "thesis": 7,
+      "ok": true
+    },
+    {
+      "claim": "X4 qwen near-dup pairs = 4",
+      "raw": 4,
+      "thesis": 4,
+      "ok": true
+    },
+    {
+      "claim": "X4 hermes near-dup pairs = 4",
+      "raw": 4,
+      "thesis": 4,
+      "ok": true
+    },
+    {
+      "claim": "matrix gemma n_items = 43",
+      "raw": 43,
+      "thesis": 43,
+      "ok": true
+    },
+    {
+      "claim": "matrix qwen n_items = 48",
+      "raw": 48,
+      "thesis": 48,
+      "ok": true
+    },
+    {
+      "claim": "6.8 streaming_llm rho = 0.646",
+      "raw": 0.6464093023255814,
+      "thesis": 0.646,
+      "ok": true
+    },
+    {
+      "claim": "6.8 streaming_llm lo = 0.633",
+      "raw": 0.6326581395348838,
+      "thesis": 0.633,
+      "ok": true
+    },
+    {
+      "claim": "6.8 streaming_llm hi = 0.658",
+      "raw": 0.657995465116279,
+      "thesis": 0.658,
+      "ok": true
+    },
+    {
+      "claim": "6.8 streaming_llm jac = 0.826",
+      "raw": 0.8257906976744186,
+      "thesis": 0.826,
+      "ok": true
+    },
+    {
+      "claim": "6.8 streaming_llm dNLL = 0.785",
+      "raw": 0.7845479069767444,
+      "thesis": 0.785,
+      "ok": true
+    },
+    {
+      "claim": "6.8 h2o rho = -0.633",
+      "raw": -0.6327046511627906,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
+      "claim": "6.8 h2o dNLL = 1.077",
+      "raw": 1.0766123255813953,
+      "thesis": 1.077,
+      "ok": true
+    },
+    {
+      "claim": "6.8 random dNLL = 4.576",
+      "raw": 4.575668372093023,
+      "thesis": 4.576,
+      "ok": true
+    },
+    {
+      "claim": "6.8 mmr rho = -0.602",
+      "raw": -0.6024627906976745,
+      "thesis": -0.602,
+      "ok": true
+    },
+    {
+      "claim": "6.8 last_k jac = 0.719",
+      "raw": 0.7188837209302326,
+      "thesis": 0.719,
+      "ok": true
+    },
+    {
+      "claim": "6.8 first_k jac = 0.067",
+      "raw": 0.06674418604651162,
+      "thesis": 0.067,
+      "ok": true
+    }
+  ]
+}
