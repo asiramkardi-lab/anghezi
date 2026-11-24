@@ -1,0 +1,2973 @@
+{
+  "run_date": "2026-11-24",
+  "protocol": {
+    "source": "arXiv API (export.arxiv.org)",
+    "note": "مقالات ACL/EMNLP/NeurIPS/ICML/ICLR همه پیش‌چاپِ arXiv دارند؛ DBLP/ACL Anthology به‌صورت دستی مکمل شد (قید: خزندهٔ خودکار نبود).",
+    "queries": [
+      "\"KV cache eviction\"",
+      "\"KV cache compression\"",
+      "\"key-value cache\" eviction",
+      "KV cache importance token",
+      "KV cache benchmark evaluation",
+      "cache eviction large language model inference",
+      "token importance evaluation language model",
+      "attention rollout attribution",
+      "\"position bias\" language model evaluation",
+      "\"lost in the middle\" long context",
+      "leave-one-out ablation language model",
+      "Shapley value text classification attribution",
+      "token pruning vision transformer evaluation",
+      "sensitivity input perturbation deletion",
+      "counterfactual explanation text attribution",
+      "recency bias attention long context",
+      "KV cache survey",
+      "prompt compression evaluation"
+    ],
+    "year_from": 2022,
+    "year_to": 2026,
+    "page": 100,
+    "screen1_terms": [
+      "kv cache",
+      "key-value cache",
+      "kv-cache",
+      "cache eviction",
+      "cache compression",
+      "token eviction",
+      "token pruning",
+      "token importance",
+      "token attribution",
+      "saliency",
+      "attribution",
+      "position bias",
+      "long context",
+      "context window",
+      "prompt compression",
+      "leave-one-out",
+      "ablation",
+      "shapley",
+      "interpretability"
+    ]
+  },
+  "per_query": {
+    "\"KV cache eviction\"": {
+      "totalResults": 112,
+      "fetched": 100,
+      "screen1_pass": 83
+    },
+    "\"KV cache compression\"": {
+      "totalResults": 375,
+      "fetched": 100,
+      "screen1_pass": 100
+    },
+    "\"key-value cache\" eviction": {
+      "totalResults": 1038,
+      "fetched": 100,
+      "screen1_pass": 64
+    },
+    "KV cache importance token": {
+      "totalResults": 290862,
+      "fetched": 100,
+      "screen1_pass": 89
+    },
+    "KV cache benchmark evaluation": {
+      "totalResults": 452052,
+      "fetched": 100,
+      "screen1_pass": 87
+    },
+    "cache eviction large language model inference": {
+      "totalResults": 1618736,
+      "fetched": 100,
+      "screen1_pass": 52
+    },
+    "token importance evaluation language model": {
+      "totalResults": 1562789,
+      "fetched": 100,
+      "screen1_pass": 3
+    },
+    "attention rollout attribution": {
+      "totalResults": 161229,
+      "fetched": 100,
+      "screen1_pass": 26
+    },
+    "\"position bias\" language model evaluation": {
+      "totalResults": 1445682,
+      "fetched": 100,
+      "screen1_pass": 8
+    },
+    "\"lost in the middle\" long context": {
+      "totalResults": 360597,
+      "fetched": 100,
+      "screen1_pass": 26
+    },
+    "leave-one-out ablation language model": {
+      "totalResults": 1328341,
+      "fetched": 100,
+      "screen1_pass": 12
+    },
+    "Shapley value text classification attribution": {
+      "totalResults": 638734,
+      "fetched": 100,
+      "screen1_pass": 56
+    },
+    "token pruning vision transformer evaluation": {
+      "totalResults": 659991,
+      "fetched": 100,
+      "screen1_pass": 55
+    },
+    "sensitivity input perturbation deletion": {
+      "totalResults": 402451,
+      "fetched": 100,
+      "screen1_pass": 0
+    },
+    "counterfactual explanation text attribution": {
+      "totalResults": 264242,
+      "fetched": 100,
+      "screen1_pass": 11
+    },
+    "recency bias attention long context": {
+      "totalResults": 488779,
+      "fetched": 100,
+      "screen1_pass": 22
+    },
+    "KV cache survey": {
+      "totalResults": 107036,
+      "fetched": 100,
+      "screen1_pass": 77
+    },
+    "prompt compression evaluation": {
+      "totalResults": 417428,
+      "fetched": 100,
+      "screen1_pass": 21
+    }
+  },
+  "screened_records": [
+    {
+      "id": "2609.38121v1",
+      "title": "wush kv kv cache quantization with data adaptive transforms",
+      "year": 2026
+    },
+    {
+      "id": "2607.28699v3",
+      "title": "witcert sound runtime risk observability and gating for kv cache quantization",
+      "year": 2026
+    },
+    {
+      "id": "2605.02262v1",
+      "title": "windowquant mixed precision kv cache quantization based on window level similarity for vlms inference optimization",
+      "year": 2026
+    },
+    {
+      "id": "2611.02230v1",
+      "title": "who should score the cache mid depth layers are the best judges of kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2610.10422v1",
+      "title": "which rollout taught it that behaviortrace and the limits of training data attribution in online rl",
+      "year": 2026
+    },
+    {
+      "id": "2608.00076v3",
+      "title": "which modality decides counterfactual modality attribution for multimodal classifiers",
+      "year": 2026
+    },
+    {
+      "id": "2603.11564v1",
+      "title": "where matters more than what decoding aligned kv cache compression via position aware pseudo queries",
+      "year": 2026
+    },
+    {
+      "id": "2609.33334v2",
+      "title": "when to evict not what to keep draft guided eviction for training free kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.34861v1",
+      "title": "when text matters design principles for visual token pruning in vision language model",
+      "year": 2026
+    },
+    {
+      "id": "2609.31678v1",
+      "title": "when keywords drop but classifiers hold soft refusals under kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2608.13263v1",
+      "title": "vtoken token level virtualization for reclaimable kv caches",
+      "year": 2026
+    },
+    {
+      "id": "2608.08569v1",
+      "title": "voxzip semantic anchored temporal kv cache compression for long context audio inference",
+      "year": 2026
+    },
+    {
+      "id": "2610.33215v1",
+      "title": "vision token pruning via query vision interaction decomposition",
+      "year": 2026
+    },
+    {
+      "id": "2611.11319v1",
+      "title": "verify before you fetch reliable kv cache compression for llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2605.17613v1",
+      "title": "vericache turning lossy kv cache into lossless llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2609.23314v2",
+      "title": "valuediff value geometric kv cache eviction for sink suppressed llms",
+      "year": 2026
+    },
+    {
+      "id": "2606.03928v1",
+      "title": "value aware stochastic kv cache eviction for reasoning models",
+      "year": 2026
+    },
+    {
+      "id": "2609.32831v1",
+      "title": "unicache task and type aware kv cache compression for unified multimodal models",
+      "year": 2026
+    },
+    {
+      "id": "2608.25230v3",
+      "title": "trust the mass forced weights in kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2609.37581v1",
+      "title": "trevs integrating textual relevance and visual saliency for efficient vision language model token pruning",
+      "year": 2026
+    },
+    {
+      "id": "2611.09598v1",
+      "title": "transformer fsq discrete latents for extreme kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2605.05971v2",
+      "title": "training transformers for kv cache compressibility",
+      "year": 2026
+    },
+    {
+      "id": "2611.15569v1",
+      "title": "tracekv policy preserving low rank kv cache compression for reasoning vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2604.17320v1",
+      "title": "towards joint quantization and token pruning of vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2607.08057v1",
+      "title": "towards efficient large language model serving a survey on system aware kv cache optimization",
+      "year": 2026
+    },
+    {
+      "id": "2604.03143v1",
+      "title": "tokendance scaling multi agent llm serving via collective kv cache sharing",
+      "year": 2026
+    },
+    {
+      "id": "2611.31025v1",
+      "title": "token pruning needs a protected sink token coherent spatial aggregation in vision transformers",
+      "year": 2026
+    },
+    {
+      "id": "2610.24499v1",
+      "title": "tidekv delayed kv eviction via layer wise chunked prefill for memory efficient long context llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2607.01520v2",
+      "title": "the risk of kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2611.07605v1",
+      "title": "the gating mechanism of kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2610.15324v1",
+      "title": "tempokv predictive kv cache quantization for autoregressive video generation",
+      "year": 2026
+    },
+    {
+      "id": "2608.03276v2",
+      "title": "taskpress query agnostic kv cache compression via task guided pruning",
+      "year": 2026
+    },
+    {
+      "id": "2610.03027v1",
+      "title": "tailoring the quantization space for 1 bit kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2611.07593v1",
+      "title": "tact kv tri axis cosine transform for compressing volumetric kv caches in medical vlms",
+      "year": 2026
+    },
+    {
+      "id": "2611.02284v1",
+      "title": "svd prune spectral vision token pruning under extreme compression",
+      "year": 2026
+    },
+    {
+      "id": "2604.21335v3",
+      "title": "sub token routing for kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.22158v2",
+      "title": "stepkv step aware kv cache compression for llm agents",
+      "year": 2026
+    },
+    {
+      "id": "2610.22873v1",
+      "title": "stealthy poisoning attacks via reused kv cache of reasoning",
+      "year": 2026
+    },
+    {
+      "id": "2606.01790v1",
+      "title": "star kv spatio temporal adaptive re weighting for kv cache compression in gui vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2606.08382v1",
+      "title": "star kv low rank kv cache compression via soft thresholding for adaptive rank control",
+      "year": 2026
+    },
+    {
+      "id": "2606.08635v1",
+      "title": "spectrumkv per token mixed precision kv cache transfer for prefill decode disaggregated llm serving",
+      "year": 2026
+    },
+    {
+      "id": "2607.28150v1",
+      "title": "smartgen seamless disaggregated llm inference with selective kv cache transfer",
+      "year": 2026
+    },
+    {
+      "id": "2610.02953v1",
+      "title": "slimkv joint token feature kv cache compression with reconstruction free beacon attention",
+      "year": 2026
+    },
+    {
+      "id": "2608.23296v1",
+      "title": "sigmoid attention as a better substrate for learned kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2601.14543v2",
+      "title": "shapley value on uncertain data",
+      "year": 2026
+    },
+    {
+      "id": "2607.28946v1",
+      "title": "shapley value based feature attribution for data masking",
+      "year": 2026
+    },
+    {
+      "id": "2606.02247v1",
+      "title": "shapleig bayesian experimental design for shapley value estimation",
+      "year": 2026
+    },
+    {
+      "id": "2609.03235v1",
+      "title": "sgd kv summarization guided kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2611.11452v1",
+      "title": "semantically aligned kv cache compression for efficient agentic autoregressive video generation",
+      "year": 2026
+    },
+    {
+      "id": "2603.14303v1",
+      "title": "semanticache efficient kv cache compression via semantic chunking and clustered merging",
+      "year": 2026
+    },
+    {
+      "id": "2607.16213v1",
+      "title": "selkv selective kv cache merging with per token merge or drop and attention compensation",
+      "year": 2026
+    },
+    {
+      "id": "2605.05283v1",
+      "title": "seeing what shouldn t be there counterfactual gans for medical image attribution",
+      "year": 2026
+    },
+    {
+      "id": "2610.15186v1",
+      "title": "safe kv causal suffix repair for behavior preserving non prefix kv cache reuse in rag",
+      "year": 2026
+    },
+    {
+      "id": "2609.32278v2",
+      "title": "rr evict fine grained prefix cache eviction beyond lru for agentic llm serving",
+      "year": 2026
+    },
+    {
+      "id": "2611.25433v1",
+      "title": "rocokv accelerating llm inference serving through uncertainty and redundancy aware kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2607.16892v1",
+      "title": "robust kv cache management for llm serving under output token length uncertainty",
+      "year": 2026
+    },
+    {
+      "id": "2609.27981v1",
+      "title": "risk controlled kv cache eviction from memory budgets to risk targets",
+      "year": 2026
+    },
+    {
+      "id": "2610.31098v1",
+      "title": "rift kv cache compression for draft models with complementary compressibility training",
+      "year": 2026
+    },
+    {
+      "id": "2611.06047v1",
+      "title": "ri prune relation and information aware visual token pruning for multi image vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2610.40545v1",
+      "title": "retrieval as traversal value indexed memory for stateful long context agents",
+      "year": 2026
+    },
+    {
+      "id": "2604.25975v2",
+      "title": "rethinking kv cache eviction via a unified information theoretic objective",
+      "year": 2026
+    },
+    {
+      "id": "2611.00391v1",
+      "title": "rethinking kv cache eviction for agentic llm serving",
+      "year": 2026
+    },
+    {
+      "id": "2605.04075v1",
+      "title": "retentivekv state space memory for uncertainty aware multimodal kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2608.01247v1",
+      "title": "restorekv recovering full cache behavior under aggressive query agnostic kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2605.08840v1",
+      "title": "rest kv robust kv cache eviction with layer wise output reconstruction and spatial temporal smoothing",
+      "year": 2026
+    },
+    {
+      "id": "2607.29591v2",
+      "title": "reskv reconstructing omitted attention contributions for fixed budget kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2610.31972v1",
+      "title": "reproducible evaluation as the substrate for safe prompt compression in production agents",
+      "year": 2026
+    },
+    {
+      "id": "2605.07234v2",
+      "title": "reformulating kv cache eviction problem for long context llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2611.09973v1",
+      "title": "reelcache an efficient kv cache compression and management system for multi round video generation",
+      "year": 2026
+    },
+    {
+      "id": "2605.08317v1",
+      "title": "rdkv rate distortion bit allocation for joint eviction and quantization of the kv cache",
+      "year": 2026
+    },
+    {
+      "id": "2609.03430v2",
+      "title": "random attention rethinking kv cache eviction for efficient reasoning",
+      "year": 2026
+    },
+    {
+      "id": "2603.27900v1",
+      "title": "r nyi entropy a new token pruning metric for vision transformers",
+      "year": 2026
+    },
+    {
+      "id": "2611.09554v1",
+      "title": "query guided rope modulation for lost in the middle mitigation in long context llms",
+      "year": 2026
+    },
+    {
+      "id": "2608.05326v1",
+      "title": "qevict recoverable quantized kv eviction for attention drift robust long context decoding",
+      "year": 2026
+    },
+    {
+      "id": "2604.02816v1",
+      "title": "qapruner quantization aware vision token pruning for multimodal large language models",
+      "year": 2026
+    },
+    {
+      "id": "2608.23843v1",
+      "title": "puzzlekv page wise low rank decomposition for kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2608.10989v1",
+      "title": "putting registers to work task registers for token pruning in vision transformers",
+      "year": 2026
+    },
+    {
+      "id": "2605.17932v2",
+      "title": "prompt compression in diffusion large language models evaluating llmlingua 2 on llada",
+      "year": 2026
+    },
+    {
+      "id": "2605.30574v2",
+      "title": "probing the prompt kv cache where it becomes dispensable",
+      "year": 2026
+    },
+    {
+      "id": "2602.09326v2",
+      "title": "priority aware shapley value",
+      "year": 2026
+    },
+    {
+      "id": "2602.08585v2",
+      "title": "predicting future utility global combinatorial optimization for task agnostic kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2604.24971v1",
+      "title": "polykv a shared asymmetrically compressed kv cache pool for multi agent llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2609.13012v1",
+      "title": "pixel decodability is not a compression signal causally evaluating importance proxies for visual kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2609.39329v4",
+      "title": "patchkv weight space compensation of kv cache",
+      "year": 2026
+    },
+    {
+      "id": "2601.21896v3",
+      "title": "past and future informed kv cache policy with salience estimation in autoregressive video diffusion",
+      "year": 2026
+    },
+    {
+      "id": "2609.22157v2",
+      "title": "page partition aware gated kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2610.03135v1",
+      "title": "page entrokv hardware aligned entropy weighted kv cache eviction under grouped query attention",
+      "year": 2026
+    },
+    {
+      "id": "2606.28065v2",
+      "title": "operatorshap fast and accurate shapley value estimation for neural operators",
+      "year": 2026
+    },
+    {
+      "id": "2603.04411v1",
+      "title": "one size does not fit all token wise adaptive compression for kv cache",
+      "year": 2026
+    },
+    {
+      "id": "2610.22807v1",
+      "title": "on the position bias of large language models a comprehensive study",
+      "year": 2026
+    },
+    {
+      "id": "2601.14279v1",
+      "title": "on the limits of learned importance scoring for kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.11582v1",
+      "title": "omnikvquant kv cache quantization for omni llms",
+      "year": 2026
+    },
+    {
+      "id": "2611.29006v1",
+      "title": "nohaircache calibrate once kv cache eviction with one power law exponent",
+      "year": 2026
+    },
+    {
+      "id": "2605.26678v2",
+      "title": "nestedkv nested memory routing for long context kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2602.08329v2",
+      "title": "near oracle kv selection via pre hoc sparsity for long context inference",
+      "year": 2026
+    },
+    {
+      "id": "2606.27660v2",
+      "title": "mvpruner dynamic token pruning for accelerating multi view vision language models in autonomous driving",
+      "year": 2026
+    },
+    {
+      "id": "2610.18642v1",
+      "title": "multialloc budget aware precision allocation for kv cache quantization",
+      "year": 2026
+    },
+    {
+      "id": "2606.02964v1",
+      "title": "multi segment attention enabling efficient kv cache management for faster large language model serving",
+      "year": 2026
+    },
+    {
+      "id": "2605.22269v1",
+      "title": "mukv multi grained kv cache compression for long streaming video question answering",
+      "year": 2026
+    },
+    {
+      "id": "2607.00760v1",
+      "title": "mosaickv serving long context llm with dynamic two d kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2610.07643v2",
+      "title": "monte carlo estimation for kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2606.01563v1",
+      "title": "momentkv closing the directional gap in kv cache eviction for long context inference",
+      "year": 2026
+    },
+    {
+      "id": "2605.29873v1",
+      "title": "moment kv momentum based decode time kv cache compression for long generation",
+      "year": 2026
+    },
+    {
+      "id": "2610.30206v1",
+      "title": "moezip routing aware kv cache compression for sparse mixture of experts llms",
+      "year": 2026
+    },
+    {
+      "id": "2606.07531v1",
+      "title": "mllm shap a shapley value explainability platform for text audio multimodal large language models",
+      "year": 2026
+    },
+    {
+      "id": "2603.20586v2",
+      "title": "mka memory keyed attention for efficient long context reasoning",
+      "year": 2026
+    },
+    {
+      "id": "2609.07966v1",
+      "title": "metakv adaptive kv cache compression for constrained llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2605.22337v2",
+      "title": "meta soft leveraging composable meta tokens for context preserving kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2607.10582v1",
+      "title": "memdecay region aware kv cache eviction for efficient llm agent inference",
+      "year": 2026
+    },
+    {
+      "id": "2609.22163v1",
+      "title": "mechaterp trace a novel approach for component ablation analysis in language models",
+      "year": 2026
+    },
+    {
+      "id": "2610.06996v1",
+      "title": "mask guided kv cache eviction in block diffusion language models",
+      "year": 2026
+    },
+    {
+      "id": "2602.08343v1",
+      "title": "manifoldkv training free kv cache compression via euclidean outlier detection",
+      "year": 2026
+    },
+    {
+      "id": "2605.09649v1",
+      "title": "make each token count towards improving long context performance with kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2603.28018v1",
+      "title": "low latency edge llm handover via joint kv cache transfer and token prefill",
+      "year": 2026
+    },
+    {
+      "id": "2603.10899v1",
+      "title": "lookaheadkv fast and accurate kv cache eviction by glimpsing into the future without generation",
+      "year": 2026
+    },
+    {
+      "id": "2603.11504v2",
+      "title": "longflow efficient kv cache compression for reasoning models",
+      "year": 2026
+    },
+    {
+      "id": "2605.20201v2",
+      "title": "long context reasoning through proxy based chain of thought tuning",
+      "year": 2026
+    },
+    {
+      "id": "2605.06676v1",
+      "title": "lkv end to end learning of head wise budgets and token selection for llm kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2609.13154v1",
+      "title": "lexical prompt compression for large language models a training free deterministic pipeline with empirical pareto analysis across eleven task categories",
+      "year": 2026
+    },
+    {
+      "id": "2610.36986v1",
+      "title": "learnprunerv2 learnable progressive token pruning for vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2604.23950v2",
+      "title": "learnpruner rethinking attention based token pruning in vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2604.01597v2",
+      "title": "learning from the right rollouts data attribution for ppo based llm post training",
+      "year": 2026
+    },
+    {
+      "id": "2608.27975v1",
+      "title": "learning augmented heuristics simple yet smart robust and interpretable cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2603.19742v3",
+      "title": "layer wise target propagation efficient component attribution through target centric propagation",
+      "year": 2026
+    },
+    {
+      "id": "2610.42147v2",
+      "title": "latent sparse attention towards subquadratic ultra long context attention",
+      "year": 2026
+    },
+    {
+      "id": "2606.14782v4",
+      "title": "last but not least boundary attention calibration for multimodal kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2603.27819v1",
+      "title": "kvsculpt kv cache compression as distillation",
+      "year": 2026
+    },
+    {
+      "id": "2611.06138v1",
+      "title": "kvguard a kv cache safety checker for llm serving systems",
+      "year": 2026
+    },
+    {
+      "id": "2610.08811v1",
+      "title": "kvfetch temporal prefetching for the missing half of kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.34060v2",
+      "title": "kvcmas efficient kv cache correction for shared context in multi agent systems",
+      "year": 2026
+    },
+    {
+      "id": "2605.16439v1",
+      "title": "kvcapsule efficient sequential kv cache compression for vision language models with asymmetric redundancy",
+      "year": 2026
+    },
+    {
+      "id": "2610.13060v1",
+      "title": "kv repurpose a testbed for evaluating non prefix kv cache reuse",
+      "year": 2026
+    },
+    {
+      "id": "2605.12471v1",
+      "title": "kv fold one step kv cache recurrence for long context inference",
+      "year": 2026
+    },
+    {
+      "id": "2602.05929v2",
+      "title": "kv core benchmarking data dependent low rank compressibility of kv caches in llms",
+      "year": 2026
+    },
+    {
+      "id": "2609.24298v1",
+      "title": "kv cobra kv cache compression via co optimized bit rank allocation",
+      "year": 2026
+    },
+    {
+      "id": "2610.39853v1",
+      "title": "kv cache quantization for diffusion language models",
+      "year": 2026
+    },
+    {
+      "id": "2610.41480v1",
+      "title": "kv cache patching tracing how and where fine tuned behaviors arise",
+      "year": 2026
+    },
+    {
+      "id": "2604.08426v5",
+      "title": "kv cache offloading for context intensive tasks",
+      "year": 2026
+    },
+    {
+      "id": "2610.03198v2",
+      "title": "kv 2 a self refining kv cache",
+      "year": 2026
+    },
+    {
+      "id": "2604.03270v1",
+      "title": "knowledge packs zero token knowledge delivery via kv cache injection",
+      "year": 2026
+    },
+    {
+      "id": "2607.01237v2",
+      "title": "kara efficient reasoning llm serving via sliding window kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.08131v1",
+      "title": "jacap robust kv cache eviction via jacobian based nonlinear information capacity preservation",
+      "year": 2026
+    },
+    {
+      "id": "2604.00757v3",
+      "title": "iwp token pruning as implicit weight pruning in large vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2602.03060v1",
+      "title": "ivc prune revealing the implicit visual coordinates in lvlms for vision token pruning",
+      "year": 2026
+    },
+    {
+      "id": "2610.02815v1",
+      "title": "is kv online low rank kv cache compression via block incremental svd",
+      "year": 2026
+    },
+    {
+      "id": "2607.22367v1",
+      "title": "interior interpretability with attention rollout contraction and propagation profiles in transformers",
+      "year": 2026
+    },
+    {
+      "id": "2608.20348v1",
+      "title": "inhibitory attention for clinical long context reasoning characterizing and mitigating lost in the middle effects in ehr processing",
+      "year": 2026
+    },
+    {
+      "id": "2606.26875v1",
+      "title": "information aware kv cache compression for long reasoning",
+      "year": 2026
+    },
+    {
+      "id": "2605.25475v2",
+      "title": "indexmem learned kv cache eviction with latent memory for long context llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2608.26930v1",
+      "title": "incremental delta shapley a standalone runtime for predicate attribution on sliding windows",
+      "year": 2026
+    },
+    {
+      "id": "2608.10545v1",
+      "title": "impactho importance aware kv cache transfer for multi user edge llm handover",
+      "year": 2026
+    },
+    {
+      "id": "2604.10539v1",
+      "title": "icecache memory efficient kv cache management for long sequence llms",
+      "year": 2026
+    },
+    {
+      "id": "2602.03560v1",
+      "title": "hysparse a hybrid sparse attention architecture with oracle token selection and kv cache sharing",
+      "year": 2026
+    },
+    {
+      "id": "2604.05887v1",
+      "title": "hybridkv hybrid kv cache compression for efficient multimodal large language model inference",
+      "year": 2026
+    },
+    {
+      "id": "2605.27646v1",
+      "title": "hurwitz quaternion multiplicative quantization for kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.01282v2",
+      "title": "hilrp toward one trustworthy explanation for vision transformer conservation valid attribution via attention primitives",
+      "year": 2026
+    },
+    {
+      "id": "2607.22389v1",
+      "title": "hikv hierarchical importance aware kv cache with hardware acceleration for llm decoding",
+      "year": 2026
+    },
+    {
+      "id": "2607.19957v2",
+      "title": "hijackkv new threat in position independent kv cache reuse",
+      "year": 2026
+    },
+    {
+      "id": "2609.31382v1",
+      "title": "highlight then summarize learning to compress evidence for long context understanding",
+      "year": 2026
+    },
+    {
+      "id": "2602.02197v1",
+      "title": "hierarchical adaptive eviction for kv cache management in multimodal language models",
+      "year": 2026
+    },
+    {
+      "id": "2604.16983v1",
+      "title": "graph guided adaptive channel elimination for kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2603.15373v1",
+      "title": "gradcfa a hybrid gradient based counterfactual and feature attribution explanation algorithm for local interpretation of neural networks",
+      "year": 2026
+    },
+    {
+      "id": "2601.04719v1",
+      "title": "gpu accelerated int8 quantization for kv cache compression in large language models",
+      "year": 2026
+    },
+    {
+      "id": "2611.24969v1",
+      "title": "global importance estimation for kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2605.15852v2",
+      "title": "ghost geometry hierarchical online streaming token eviction for efficient 3d reconstruction",
+      "year": 2026
+    },
+    {
+      "id": "2610.01378v1",
+      "title": "generation provenance before behavior attribution auditing synthetic speech research objects",
+      "year": 2026
+    },
+    {
+      "id": "2601.15305v1",
+      "title": "gated sparse attention combining computational efficiency with training stability for long context language models",
+      "year": 2026
+    },
+    {
+      "id": "2610.30791v1",
+      "title": "gandalf flash shall not die increasing flash storage lifetime for kv cache offloading in llm serving",
+      "year": 2026
+    },
+    {
+      "id": "2607.02574v1",
+      "title": "from tensor buffer to distributed memory hierarchy a survey of kv cache management for llm serving",
+      "year": 2026
+    },
+    {
+      "id": "2607.07144v2",
+      "title": "fractal kv cache archives lossless symbolic storage with in place retrieval for long context llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2606.23961v1",
+      "title": "forget without compromise nexus sampling for streaming kv cache eviction under fixed budgets",
+      "year": 2026
+    },
+    {
+      "id": "2602.03203v2",
+      "title": "foresightkv optimizing kv cache eviction for reasoning models by learning long term contribution",
+      "year": 2026
+    },
+    {
+      "id": "2605.09681v1",
+      "title": "forcing kv hybrid kv cache compression for efficient autoregressive video diffusion models",
+      "year": 2026
+    },
+    {
+      "id": "2602.02159v1",
+      "title": "focus dllm accelerating long context diffusion llm inference via confidence guided context focusing",
+      "year": 2026
+    },
+    {
+      "id": "2609.09768v1",
+      "title": "fine tuning a kv cache concatenation aware model or recomputing kv caches why not both",
+      "year": 2026
+    },
+    {
+      "id": "2602.22882v1",
+      "title": "fair feature attribution for multi output prediction a shapley based perspective",
+      "year": 2026
+    },
+    {
+      "id": "2606.15157v2",
+      "title": "exploring a layer wise design space for kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2608.07001v2",
+      "title": "every cache entry earns its place global allocation of resolution and coverage for kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.31415v1",
+      "title": "evaluating the accuracy of kv cache reuse techniques",
+      "year": 2026
+    },
+    {
+      "id": "2603.11342v1",
+      "title": "evaluating explainable ai attribution methods in neural machine translation via attention guided knowledge distillation",
+      "year": 2026
+    },
+    {
+      "id": "2607.21475v3",
+      "title": "error certificates for kv cache eviction via randomized design",
+      "year": 2026
+    },
+    {
+      "id": "2606.26472v4",
+      "title": "epikv epiphany aware kv cache eviction without the attention matrix",
+      "year": 2026
+    },
+    {
+      "id": "2603.05950v2",
+      "title": "energy driven adaptive visual token pruning for efficient vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2609.07175v1",
+      "title": "enabling high bandwidth flash for generative recommendation serving with write aware kv cache policy",
+      "year": 2026
+    },
+    {
+      "id": "2602.09725v3",
+      "title": "efficient remote kv cache reuse with gpu native video codec",
+      "year": 2026
+    },
+    {
+      "id": "2611.02766v1",
+      "title": "effcomp efficient prompt compression via hybrid reinforcement supervised learning",
+      "year": 2026
+    },
+    {
+      "id": "2609.06663v1",
+      "title": "ecokv geometry aware kv cache eviction via complementary diversity metrics",
+      "year": 2026
+    },
+    {
+      "id": "2611.05903v1",
+      "title": "echokv self corrective kv cache eviction via iterative query feedback",
+      "year": 2026
+    },
+    {
+      "id": "2603.22910v3",
+      "title": "echokv efficient kv cache compression via similarity based reconstruction",
+      "year": 2026
+    },
+    {
+      "id": "2610.22130v1",
+      "title": "dropkv decoupling residual output perturbation for near optimal kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2609.34325v1",
+      "title": "dora dynamic online reinforcement agent for token pruning in vision transformers",
+      "year": 2026
+    },
+    {
+      "id": "2608.01631v2",
+      "title": "does accuracy equal evidence reasoning faithfulness under kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2609.16617v2",
+      "title": "divergence timing and cumulative disagreement under kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2608.08878v1",
+      "title": "distillcache kl guided adaptive kv cache eviction for memory efficient llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2608.14555v1",
+      "title": "discovering kv cache eviction policies via llm guided program evolution",
+      "year": 2026
+    },
+    {
+      "id": "2605.14517v1",
+      "title": "dimension level intent fidelity evaluation for large language models evidence from structured prompt ablation",
+      "year": 2026
+    },
+    {
+      "id": "2608.01985v1",
+      "title": "diffprune differentiable information throttling for token pruning in vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2607.06523v1",
+      "title": "depthweave kv token adaptive cross layer residual factorization for long context kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2608.29993v1",
+      "title": "demystifying and improving lazy promotion in cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2609.27470v1",
+      "title": "deltas reading the gated linear attention state for kv cache eviction in streaming video",
+      "year": 2026
+    },
+    {
+      "id": "2610.06286v1",
+      "title": "deferkv rethinking eviction timing for one shot kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2610.01256v1",
+      "title": "defa dependency guided failure attribution for llm agents",
+      "year": 2026
+    },
+    {
+      "id": "2604.11240v2",
+      "title": "decoupled similarity for task aware token pruning in large vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2605.01858v1",
+      "title": "decouple and cache kv cache construction for streaming video understanding",
+      "year": 2026
+    },
+    {
+      "id": "2611.19698v1",
+      "title": "data attribution should steer pretraining",
+      "year": 2026
+    },
+    {
+      "id": "2603.02631v3",
+      "title": "cross family speculative prefill training free long context compression with small draft models",
+      "year": 2026
+    },
+    {
+      "id": "2606.29563v1",
+      "title": "coverage driven kv cache eviction for efficient and improved inference of llm",
+      "year": 2026
+    },
+    {
+      "id": "2601.13631v1",
+      "title": "contiguouskv accelerating llm prefill with granularity aligned kv cache management",
+      "year": 2026
+    },
+    {
+      "id": "2605.24786v1",
+      "title": "conf kv confidence aware kv cache eviction with mixed precision storage for long horizon llm",
+      "year": 2026
+    },
+    {
+      "id": "2606.24467v1",
+      "title": "compresskv semantic retrieval guided kv cache compression for resource efficient long context llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2603.22473v2",
+      "title": "component ablation for efficient hybrid language model architectures performance resilience and compression implications",
+      "year": 2026
+    },
+    {
+      "id": "2608.07855v2",
+      "title": "commitkv commit aligned kv cache compression for multimodal agents",
+      "year": 2026
+    },
+    {
+      "id": "2604.10235v1",
+      "title": "codecomp structural kv cache compression for agentic coding",
+      "year": 2026
+    },
+    {
+      "id": "2608.23087v1",
+      "title": "closed form predicate level shapley attribution for sliding window aggregates",
+      "year": 2026
+    },
+    {
+      "id": "2610.18026v1",
+      "title": "championkv head wise adaptive budget allocation for kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2611.00058v1",
+      "title": "causalprune counterfactual causal token pruning for efficient large vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2603.11147v4",
+      "title": "catalogue grounded multimodal attribution for museum video under resource and regulatory constraints",
+      "year": 2026
+    },
+    {
+      "id": "2610.28214v1",
+      "title": "can language models get aphasia from neuronal ablation",
+      "year": 2026
+    },
+    {
+      "id": "2611.10511v1",
+      "title": "calfa kv joint calibration and fisher guided anchors for 1 bit kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2607.17715v1",
+      "title": "c 2 kv compressed and composable kv cache reuse for efficient llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2603.20616v1",
+      "title": "beyond token eviction mixed dimension budget allocation for efficient kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2605.28051v1",
+      "title": "beyond surrogate gradients fully differentiable token pruning for vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2609.10346v1",
+      "title": "beyond one size fits all sample adaptive strategy routing for vision token pruning in mllms",
+      "year": 2026
+    },
+    {
+      "id": "2609.30738v1",
+      "title": "beyond mean attention diversity aware layer wise scoring for kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2608.06486v1",
+      "title": "beyond attention signed integrated gradients attribution in a biomegpt style microbiome transformer",
+      "year": 2026
+    },
+    {
+      "id": "2604.11530v3",
+      "title": "beyond attention scores svd based vision token pruning for efficient vision language models",
+      "year": 2026
+    },
+    {
+      "id": "2610.17966v1",
+      "title": "belt behavior aligned low rank kv cache compression with learned top k rank allocation",
+      "year": 2026
+    },
+    {
+      "id": "2610.06479v1",
+      "title": "behavior preserving kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2610.03007v1",
+      "title": "avokv e payload aware kv cache eviction for long reasoning",
+      "year": 2026
+    },
+    {
+      "id": "2604.06694v2",
+      "title": "audiokv kv cache eviction in efficient large audio language models",
+      "year": 2026
+    },
+    {
+      "id": "2609.31973v1",
+      "title": "attributing sensor deviations to degradation weather or attack in oilfield digital twins a simulation study of probabilistic attribution and cost based decisions",
+      "year": 2026
+    },
+    {
+      "id": "2610.24740v1",
+      "title": "are we evaluating vlm token pruning right looking beyond accuracy and token count",
+      "year": 2026
+    },
+    {
+      "id": "2609.36835v1",
+      "title": "arc kv amortizing anchor search for reconstruction based kv cache compaction",
+      "year": 2026
+    },
+    {
+      "id": "2606.17872v1",
+      "title": "anchorkv safety aware kv cache compression via soft penalty with a refusal anchor",
+      "year": 2026
+    },
+    {
+      "id": "2610.18444v2",
+      "title": "an optical kv cache network for disaggregated llm serving",
+      "year": 2026
+    },
+    {
+      "id": "2602.01399v2",
+      "title": "an odd estimator for shapley values",
+      "year": 2026
+    },
+    {
+      "id": "2608.01526v1",
+      "title": "an internet for the kv cache rethinking classical infrastructure boundaries in the llm inference age",
+      "year": 2026
+    },
+    {
+      "id": "2609.29618v1",
+      "title": "an exploratory ablation of a small mla ssm hybrid language model",
+      "year": 2026
+    },
+    {
+      "id": "2607.03374v1",
+      "title": "an asymptotic analysis of the shapley value for dataset valuation",
+      "year": 2026
+    },
+    {
+      "id": "2606.00016v1",
+      "title": "aeyede an attention based attribution framework for ai generated text detection",
+      "year": 2026
+    },
+    {
+      "id": "2606.26631v2",
+      "title": "adaptive visual kv cache reuse for efficient multi turn iterative multimodal reasoning",
+      "year": 2026
+    },
+    {
+      "id": "2607.13205v2",
+      "title": "adaptive filtering of the kv cache diagnosing and correcting structural role bias in llm inference",
+      "year": 2026
+    },
+    {
+      "id": "2609.31395v1",
+      "title": "actkv efficient llm agents through action guided kv cache management",
+      "year": 2026
+    },
+    {
+      "id": "2610.20641v1",
+      "title": "abridgekv compressing long reasoning into the kv cache of learned pause tokens",
+      "year": 2026
+    },
+    {
+      "id": "2607.13738v5",
+      "title": "ablation corrected evaluation of attribution maps in echocardiographic ejection fraction models",
+      "year": 2026
+    },
+    {
+      "id": "2608.03620v2",
+      "title": "a theory of conditional collapse under low rank weight space ablations i the single block theory and synthetic validation",
+      "year": 2026
+    },
+    {
+      "id": "2605.23258v2",
+      "title": "a simple plug in for improving eviction based kv cache compression",
+      "year": 2026
+    },
+    {
+      "id": "2608.28293v1",
+      "title": "a probabilistic interpretation of kv cache eviction",
+      "year": 2026
+    },
+    {
+      "id": "2510.17197v1",
+      "title": "zspaprune zero shot prompt aware token pruning for vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2503.10714v3",
+      "title": "zsmerge zero shot kv cache compression for memory efficient long context llms",
+      "year": 2025
+    },
+    {
+      "id": "2503.17922v2",
+      "title": "windowkv task adaptive group wise kv cache window selection for efficient llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2510.08525v3",
+      "title": "which heads matter for reasoning rl guided kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2502.01549v1",
+      "title": "videorag retrieval augmented generation with extreme long context videos",
+      "year": 2025
+    },
+    {
+      "id": "2507.00797v1",
+      "title": "veda efficient llm generation through voting based kv cache eviction and dataflow flexible accelerator",
+      "year": 2025
+    },
+    {
+      "id": "2503.19114v2",
+      "title": "understanding and improving information preservation in prompt compression for llms",
+      "year": 2025
+    },
+    {
+      "id": "2505.23246v3",
+      "title": "trip shapley propagation aware contribution attribution framework for peer to peer federated learning",
+      "year": 2025
+    },
+    {
+      "id": "2503.14647v1",
+      "title": "towards more economical context augmented llm generation by reusing stored kv cache",
+      "year": 2025
+    },
+    {
+      "id": "2503.18278v2",
+      "title": "topv compatible token pruning with inference time optimization for fast and low memory multimodal vision language model",
+      "year": 2025
+    },
+    {
+      "id": "2507.05261v2",
+      "title": "tokenshapley token level context attribution with shapley value",
+      "year": 2025
+    },
+    {
+      "id": "2504.01690v2",
+      "title": "token pruning in audio transformers optimizing performance and decoding patch importance",
+      "year": 2025
+    },
+    {
+      "id": "2502.17129v2",
+      "title": "thus spake long context large language model",
+      "year": 2025
+    },
+    {
+      "id": "2510.01290v2",
+      "title": "thinkv thought adaptive kv cache compression for efficient reasoning models",
+      "year": 2025
+    },
+    {
+      "id": "2510.00231v2",
+      "title": "the pitfalls of kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2501.15113v1",
+      "title": "task kv task aware kv cache optimization via semantic differentiation of attention heads",
+      "year": 2025
+    },
+    {
+      "id": "2510.13334v1",
+      "title": "taming the fragility of kv cache eviction in llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2506.04642v1",
+      "title": "tada training free recipe for decoding with adaptive kv cache compression and mean centering",
+      "year": 2025
+    },
+    {
+      "id": "2503.24358v2",
+      "title": "squat subspace orthogonal kv cache quantization",
+      "year": 2025
+    },
+    {
+      "id": "2507.06517v1",
+      "title": "spindlekv a novel kv cache reduction method balancing both shallow and deep layers",
+      "year": 2025
+    },
+    {
+      "id": "2508.02558v2",
+      "title": "sparse dllm accelerating diffusion llms with dynamic cache eviction",
+      "year": 2025
+    },
+    {
+      "id": "2508.11661v1",
+      "title": "sparse attention across multiple context kv cache",
+      "year": 2025
+    },
+    {
+      "id": "2508.02751v2",
+      "title": "smallkv small model assisted compensation of kv cache compression for efficient llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2508.06447v2",
+      "title": "sliminfer accelerating long context llm inference via dynamic token pruning",
+      "year": 2025
+    },
+    {
+      "id": "2504.11208v2",
+      "title": "slice slice baby generating last level cache eviction sets in the blink of an eye",
+      "year": 2025
+    },
+    {
+      "id": "2505.08198v2",
+      "title": "sim shapley a stable and computationally efficient approach to shapley value approximation",
+      "year": 2025
+    },
+    {
+      "id": "2510.01663v2",
+      "title": "shift invariant attribute scoring for kolmogorov arnold networks via shapley value",
+      "year": 2025
+    },
+    {
+      "id": "2502.04763v2",
+      "title": "shapley value approximation based on k additive games",
+      "year": 2025
+    },
+    {
+      "id": "2507.20364v1",
+      "title": "sequence aware inline measurement attribution for good bad wafer diagnosis",
+      "year": 2025
+    },
+    {
+      "id": "2508.15813v2",
+      "title": "scope a generative approach for llm prompt compression",
+      "year": 2025
+    },
+    {
+      "id": "2510.22556v1",
+      "title": "sablock semantic aware kv cache eviction with adaptive compression block size",
+      "year": 2025
+    },
+    {
+      "id": "2502.14051v3",
+      "title": "rocketkv accelerating long context llm inference via two stage kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2511.16786v2",
+      "title": "revisiting multimodal kv cache compression a frequency domain guided outlier kv aware approach",
+      "year": 2025
+    },
+    {
+      "id": "2503.24000v1",
+      "title": "rethinking key value cache compression techniques for large language model serving",
+      "year": 2025
+    },
+    {
+      "id": "2503.23459v1",
+      "title": "reinforcement learning based token pruning in vision transformers a markov game approach",
+      "year": 2025
+    },
+    {
+      "id": "2507.09506v2",
+      "title": "ref long benchmarking the long context referencing capability of long context language models",
+      "year": 2025
+    },
+    {
+      "id": "2505.24357v3",
+      "title": "recalkv low rank kv cache compression via head reordering and offline calibration",
+      "year": 2025
+    },
+    {
+      "id": "2508.15806v2",
+      "title": "real retrieval reasoning and logic constructed attention behaviors for long context kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2505.24133v4",
+      "title": "r kv redundancy aware kv cache compression for reasoning models",
+      "year": 2025
+    },
+    {
+      "id": "2503.02812v1",
+      "title": "q filters leveraging qk geometry for efficient kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2510.25600v2",
+      "title": "purekv plug and play kv cache optimization with spatial temporal sparse attention for vision language large models",
+      "year": 2025
+    },
+    {
+      "id": "2502.14504v1",
+      "title": "plphp per layer per head vision token pruning for efficient large vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2504.16574v1",
+      "title": "pis linking importance sampling and attention mechanisms for efficient prompt compression",
+      "year": 2025
+    },
+    {
+      "id": "2508.06526v3",
+      "title": "pikv kv cache management system for mixture of experts",
+      "year": 2025
+    },
+    {
+      "id": "2507.06415v3",
+      "title": "perk long context reasoning as test time learning",
+      "year": 2025
+    },
+    {
+      "id": "2502.14317v2",
+      "title": "parallelcomp parallel long context compressor for length extrapolation",
+      "year": 2025
+    },
+    {
+      "id": "2509.04377v1",
+      "title": "pagedeviction structured block wise kv cache pruning for efficient large language model inference",
+      "year": 2025
+    },
+    {
+      "id": "2511.22208v2",
+      "title": "on computing the shapley value in bankruptcy games llustrated by rectified linear function game",
+      "year": 2025
+    },
+    {
+      "id": "2511.16138v2",
+      "title": "on 10x better scalability kv stores scale up kv cache",
+      "year": 2025
+    },
+    {
+      "id": "2511.20439v2",
+      "title": "object centric vision token pruning for vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2503.08019v1",
+      "title": "multi cue adaptive visual token pruning for large vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2501.06807v2",
+      "title": "mpcache mpc friendly kv cache eviction for efficient private llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2510.20707v2",
+      "title": "mixing importance with diversity joint optimization for kv cache compression in large vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2507.20842v1",
+      "title": "meteor multi encoder collaborative token pruning for efficient vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2505.19602v1",
+      "title": "memory efficient visual autoregressive modeling with scale aware kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2502.17599v2",
+      "title": "meda dynamic kv cache allocation for efficient multimodal long context inference",
+      "year": 2025
+    },
+    {
+      "id": "2510.09309v1",
+      "title": "mask tokens as prophet fine grained cache eviction for efficient dllm inference",
+      "year": 2025
+    },
+    {
+      "id": "2506.15724v1",
+      "title": "madakv adaptive modality perception kv cache eviction for efficient multimodal long context inference",
+      "year": 2025
+    },
+    {
+      "id": "2505.20334v2",
+      "title": "lookahead q cache achieving more consistent kv cache eviction via pseudo query",
+      "year": 2025
+    },
+    {
+      "id": "2503.10589v1",
+      "title": "long context tuning for video generation",
+      "year": 2025
+    },
+    {
+      "id": "2510.09665v2",
+      "title": "lmcache an efficient kv cache layer for enterprise scale llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2503.08879v1",
+      "title": "llms know what to drop self attention guided kv cache eviction for efficient long context inference",
+      "year": 2025
+    },
+    {
+      "id": "2509.00419v1",
+      "title": "lightvlm acceleraing large multimodal models with pyramid token merging and kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2505.09561v2",
+      "title": "learning long context diffusion policies via past token prediction",
+      "year": 2025
+    },
+    {
+      "id": "2506.23074v1",
+      "title": "learning counterfactually decoupled attention for open world model attribution",
+      "year": 2025
+    },
+    {
+      "id": "2509.09754v1",
+      "title": "lava layer wise kv cache eviction with dynamic budget allocation",
+      "year": 2025
+    },
+    {
+      "id": "2504.04704v2",
+      "title": "lagkv lag relative information of the kv cache tells which tokens are important",
+      "year": 2025
+    },
+    {
+      "id": "2505.23416v2",
+      "title": "kvzip query agnostic kv cache compression with context reconstruction",
+      "year": 2025
+    },
+    {
+      "id": "2508.04257v1",
+      "title": "kvsink understanding and enhancing the preservation of attention sinks in kv cache quantization for llms",
+      "year": 2025
+    },
+    {
+      "id": "2503.16525v2",
+      "title": "kvshare an llm service system with efficient and effective multi tenant kv cache reuse",
+      "year": 2025
+    },
+    {
+      "id": "2512.17917v1",
+      "title": "kvreviver reversible kv cache compression with sketch based token reconstruction",
+      "year": 2025
+    },
+    {
+      "id": "2506.08018v3",
+      "title": "kvmix gradient based layer importance aware mixed precision quantization for kv cache",
+      "year": 2025
+    },
+    {
+      "id": "2502.16002v4",
+      "title": "kvlink accelerating large language models via efficient kv cache reuse",
+      "year": 2025
+    },
+    {
+      "id": "2509.05165v2",
+      "title": "kvcompose efficient structured kv cache compression with composite tokens",
+      "year": 2025
+    },
+    {
+      "id": "2512.06727v1",
+      "title": "kv car kv cache compression using autoencoders and kv reuse in large language models",
+      "year": 2025
+    },
+    {
+      "id": "2511.01815v2",
+      "title": "kv cache transform coding for compact storage in llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2504.15364v4",
+      "title": "keydiff key similarity based kv cache eviction for long context llm inference in resource constrained environments",
+      "year": 2025
+    },
+    {
+      "id": "2503.11816v3",
+      "title": "key value compress a systematic exploration of kv cache compression techniques",
+      "year": 2025
+    },
+    {
+      "id": "2504.09936v2",
+      "title": "keepkv achieving periodic lossless kv cache compression for efficient llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2509.10798v2",
+      "title": "judge q trainable queries for optimized information retention in kv cache eviction",
+      "year": 2025
+    },
+    {
+      "id": "2501.01625v1",
+      "title": "icpc in context prompt compression with faster inference",
+      "year": 2025
+    },
+    {
+      "id": "2508.00553v3",
+      "title": "hiprune hierarchical attention for efficient token pruning in vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2512.20120v1",
+      "title": "heart vit hessian guided efficient dynamic attention and token pruning in vision transformer",
+      "year": 2025
+    },
+    {
+      "id": "2510.00628v3",
+      "title": "hearing the order investigating position bias in large audio language models",
+      "year": 2025
+    },
+    {
+      "id": "2504.09261v2",
+      "title": "head aware kv cache compression for efficient visual autoregressive modeling",
+      "year": 2025
+    },
+    {
+      "id": "2507.19823v1",
+      "title": "hcattention extreme kv cache compression via heterogeneous attention computing for llms",
+      "year": 2025
+    },
+    {
+      "id": "2510.00536v2",
+      "title": "gui kv efficient gui agents via kv cache with spatio temporal awareness",
+      "year": 2025
+    },
+    {
+      "id": "2509.00388v1",
+      "title": "graphkv breaking the static selection paradigm with graph based kv cache eviction",
+      "year": 2025
+    },
+    {
+      "id": "2504.19414v1",
+      "title": "gmar gradient driven multi head attention rollout for vision transformer interpretability",
+      "year": 2025
+    },
+    {
+      "id": "2502.15765v1",
+      "title": "generalized attention flow feature attribution for transformer models via maximum flow",
+      "year": 2025
+    },
+    {
+      "id": "2507.06261v6",
+      "title": "gemini 2 5 pushing the frontier with advanced reasoning multimodality long context and next generation agentic capabilities",
+      "year": 2025
+    },
+    {
+      "id": "2512.00504v1",
+      "title": "g kv decoding time kv cache eviction with global attention",
+      "year": 2025
+    },
+    {
+      "id": "2503.06602v1",
+      "title": "fw shapley real time estimation of weighted shapley values",
+      "year": 2025
+    },
+    {
+      "id": "2502.12525v1",
+      "title": "from abstract to actionable pairwise shapley values for explainable ai",
+      "year": 2025
+    },
+    {
+      "id": "2511.05534v2",
+      "title": "flowmm cross modal information flow guided kv cache merging for efficient multimodal context inference",
+      "year": 2025
+    },
+    {
+      "id": "2508.08256v2",
+      "title": "fier fine grained and efficient kv cache retrieval for long context llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2502.01068v7",
+      "title": "fastkv decoupling of context reduction and kv cache compression for prefill decoding acceleration",
+      "year": 2025
+    },
+    {
+      "id": "2505.23842v5",
+      "title": "fair document valuation in llm summaries via shapley values",
+      "year": 2025
+    },
+    {
+      "id": "2507.20030v1",
+      "title": "faedkv infinite window fourier transform for unbiased kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2502.13127v2",
+      "title": "facilitating long context understanding via supervised chain of thought reasoning",
+      "year": 2025
+    },
+    {
+      "id": "2510.00636v1",
+      "title": "expected attention kv cache compression by estimating attention from future queries distribution",
+      "year": 2025
+    },
+    {
+      "id": "2508.14499v1",
+      "title": "exact shapley attributions in quadratic time for fanova gaussian processes",
+      "year": 2025
+    },
+    {
+      "id": "2509.08315v1",
+      "title": "evolkv evolutionary kv cache compression for llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2509.17650v2",
+      "title": "evict3r training free token eviction for memory bounded streaming visual geometry transformers",
+      "year": 2025
+    },
+    {
+      "id": "2512.14946v1",
+      "title": "evicpress joint kv cache compression and eviction for efficient llm serving",
+      "year": 2025
+    },
+    {
+      "id": "2508.02020v1",
+      "title": "evaluating position bias in large language model recommendations",
+      "year": 2025
+    },
+    {
+      "id": "2509.17396v4",
+      "title": "epicache episodic kv cache management for long term conversation on resource constrained environments",
+      "year": 2025
+    },
+    {
+      "id": "2507.20613v1",
+      "title": "enhancing large multimodal models with adaptive sparsity and kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2503.02504v1",
+      "title": "energy efficiency of cache eviction algorithms for zipf distributed objects",
+      "year": 2025
+    },
+    {
+      "id": "2503.01586v1",
+      "title": "elitekv scalable kv cache compression via rope frequency selection and joint low rank projection",
+      "year": 2025
+    },
+    {
+      "id": "2501.12959v2",
+      "title": "efficient prompt compression with evaluator heads for long context transformer inference",
+      "year": 2025
+    },
+    {
+      "id": "2505.15781v1",
+      "title": "dkv cache the cache for diffusion language models",
+      "year": 2025
+    },
+    {
+      "id": "2510.25766v3",
+      "title": "decomposition enhanced training for post hoc attributions in language models",
+      "year": 2025
+    },
+    {
+      "id": "2512.15550v1",
+      "title": "ctkvr kv cache retrieval for long context llms via centroid then token indexing",
+      "year": 2025
+    },
+    {
+      "id": "2502.03805v2",
+      "title": "criticalkv optimizing kv cache eviction from an output perturbation perspective",
+      "year": 2025
+    },
+    {
+      "id": "2508.17243v2",
+      "title": "covipal layer wise contextualized visual token pruning for large vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2507.01267v1",
+      "title": "counterfactual explanation of shapley value in data coalitions",
+      "year": 2025
+    },
+    {
+      "id": "2506.18879v1",
+      "title": "commvq commutative vector quantization for kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2508.12485v1",
+      "title": "cold rl learning cache eviction with offline reinforcement learning for nginx",
+      "year": 2025
+    },
+    {
+      "id": "2502.00299v5",
+      "title": "chunkkv semantic preserving kv cache compression for efficient long context llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2504.14051v6",
+      "title": "caote kv cache selection for llms via attention output error based token eviction",
+      "year": 2025
+    },
+    {
+      "id": "2507.19906v2",
+      "title": "calidrop kv cache compression with calibration",
+      "year": 2025
+    },
+    {
+      "id": "2503.12491v2",
+      "title": "cake cascading and adaptive kv cache eviction with layer preferences",
+      "year": 2025
+    },
+    {
+      "id": "2512.03324v2",
+      "title": "cache what lasts token retention for memory bounded kv cache in llms",
+      "year": 2025
+    },
+    {
+      "id": "2503.04973v1",
+      "title": "beyond rag task aware kv cache compression for comprehensive knowledge reasoning",
+      "year": 2025
+    },
+    {
+      "id": "2503.02756v1",
+      "title": "batchgemba token efficient machine translation evaluation with batched prompting and prompt compression",
+      "year": 2025
+    },
+    {
+      "id": "2505.22038v2",
+      "title": "balanced token pruning accelerating vision language models beyond local optimization",
+      "year": 2025
+    },
+    {
+      "id": "2512.24102v1",
+      "title": "autoregressivity in the latent space of a gp vae language model an empirical ablation study",
+      "year": 2025
+    },
+    {
+      "id": "2510.07293v1",
+      "title": "audiomarathon a comprehensive benchmark for long context audio understanding and efficiency in audio llms",
+      "year": 2025
+    },
+    {
+      "id": "2510.13898v1",
+      "title": "attribution quality in ai generated content benchmarking style embeddings and llm judges",
+      "year": 2025
+    },
+    {
+      "id": "2502.04077v3",
+      "title": "attentionpredictor temporal patterns matter for kv cache compression",
+      "year": 2025
+    },
+    {
+      "id": "2510.14973v2",
+      "title": "attention is all you need for kv cache in diffusion llms",
+      "year": 2025
+    },
+    {
+      "id": "2508.17807v2",
+      "title": "attention debiasing for token pruning in vision language models",
+      "year": 2025
+    },
+    {
+      "id": "2503.12355v1",
+      "title": "atlas multi scale attention improves long context image modeling",
+      "year": 2025
+    },
+    {
+      "id": "2506.19505v2",
+      "title": "antkv anchor token aware sub bit vector quantization for kv cache in large language models",
+      "year": 2025
+    },
+    {
+      "id": "2505.00019v1",
+      "title": "an empirical study on prompt compression for large language models",
+      "year": 2025
+    },
+    {
+      "id": "2504.10326v1",
+      "title": "alayadb the data foundation for efficient and effective long context llm inference",
+      "year": 2025
+    },
+    {
+      "id": "2506.03762v1",
+      "title": "ahakv adaptive holistic attention driven kv cache eviction for efficient inference of large language models",
+      "year": 2025
+    },
+    {
+      "id": "2509.03136v1",
+      "title": "adaptive kv cache compression without manually setting budget",
+      "year": 2025
+    },
+    {
+      "id": "2508.06084v3",
+      "title": "adaptinfer adaptive token pruning for vision language model inference via dynamical text guidance",
+      "year": 2025
+    },
+    {
+      "id": "2505.10938v1",
+      "title": "accurate kv cache quantization with outlier tokens tracing",
+      "year": 2025
+    },
+    {
+      "id": "2507.08038v4",
+      "title": "ablationbench evaluating automated planning of ablations in empirical ai research",
+      "year": 2025
+    },
+    {
+      "id": "2405.14256v1",
+      "title": "zipcache accurate and efficient kv cache quantization with salient token identification",
+      "year": 2024
+    },
+    {
+      "id": "2412.09036v1",
+      "title": "zigzagkv dynamic kv cache compression for long context modeling based on layer uncertainty",
+      "year": 2024
+    },
+    {
+      "id": "2409.08464v2",
+      "title": "vltp vision language guided token pruning for task oriented segmentation",
+      "year": 2024
+    },
+    {
+      "id": "2410.23317v1",
+      "title": "vl cache sparsity and modality aware kv cache compression for vision language model inference acceleration",
+      "year": 2024
+    },
+    {
+      "id": "2411.18092v2",
+      "title": "training noise token pruning",
+      "year": 2024
+    },
+    {
+      "id": "2410.09324v1",
+      "title": "token pruning using a lightweight background aware vision transformer",
+      "year": 2024
+    },
+    {
+      "id": "2404.01332v4",
+      "title": "token noise and the illusion of preference a shapley value framework for auditing llm simulated choice experiments",
+      "year": 2024
+    },
+    {
+      "id": "2410.04803v4",
+      "title": "timer xl long context transformers for unified time series forecasting",
+      "year": 2024
+    },
+    {
+      "id": "2401.06234v1",
+      "title": "the shapley value in database management",
+      "year": 2024
+    },
+    {
+      "id": "2410.03415v2",
+      "title": "surgical cheap and flexible mitigating false refusal in language models via single vector ablation",
+      "year": 2024
+    },
+    {
+      "id": "2410.14042v1",
+      "title": "style compress an llm based prompt compression framework considering task specific styles",
+      "year": 2024
+    },
+    {
+      "id": "2412.10319v2",
+      "title": "scbench a kv cache centric analysis of long context methods",
+      "year": 2024
+    },
+    {
+      "id": "2401.01989v3",
+      "title": "revisiting zero shot abstractive summarization in the era of large language models from the perspective of position bias",
+      "year": 2024
+    },
+    {
+      "id": "2410.15704v1",
+      "title": "residual vector quantization for kv cache compression in large language model",
+      "year": 2024
+    },
+    {
+      "id": "2407.15891v1",
+      "title": "razorattention efficient kv cache compression through retrieval heads",
+      "year": 2024
+    },
+    {
+      "id": "2405.01848v3",
+      "title": "rankshap shapley value based feature attributions for learning to rank",
+      "year": 2024
+    },
+    {
+      "id": "2403.04643v2",
+      "title": "qaq quality adaptive quantization for llm kv cache",
+      "year": 2024
+    },
+    {
+      "id": "2406.02069v4",
+      "title": "pyramidkv dynamic kv cache compression based on pyramidal information funneling",
+      "year": 2024
+    },
+    {
+      "id": "2405.12532v2",
+      "title": "pyramidinfer pyramid kv cache compression for high throughput llm inference",
+      "year": 2024
+    },
+    {
+      "id": "2412.16117v1",
+      "title": "prunevid visual token pruning for efficient video large language models",
+      "year": 2024
+    },
+    {
+      "id": "2412.16120v1",
+      "title": "promptoptme error aware prompt compression for llm based mt evaluation metrics",
+      "year": 2024
+    },
+    {
+      "id": "2404.00489v2",
+      "title": "prompt saw leveraging relation aware graphs for textual prompt compression",
+      "year": 2024
+    },
+    {
+      "id": "2410.12388v2",
+      "title": "prompt compression for large language models a survey",
+      "year": 2024
+    },
+    {
+      "id": "2402.04211v2",
+      "title": "probabilistic shapley value modeling and inference",
+      "year": 2024
+    },
+    {
+      "id": "2403.17411v1",
+      "title": "pctoolkit a unified plug and play prompt compression toolkit of large language models",
+      "year": 2024
+    },
+    {
+      "id": "2405.17489v1",
+      "title": "on the inflation of knn shapley value",
+      "year": 2024
+    },
+    {
+      "id": "2410.19258v4",
+      "title": "not all heads matter a head level kv cache compression method with integrated retrieval and reasoning",
+      "year": 2024
+    },
+    {
+      "id": "2402.18096v1",
+      "title": "no token left behind reliable kv cache compression via importance aware mixed precision quantization",
+      "year": 2024
+    },
+    {
+      "id": "2408.03675v2",
+      "title": "nacl a general and effective kv cache eviction framework for llms at inference time",
+      "year": 2024
+    },
+    {
+      "id": "2412.12706v2",
+      "title": "more tokens lower precision towards the optimal token precision trade off in kv cache compression",
+      "year": 2024
+    },
+    {
+      "id": "2407.08454v2",
+      "title": "model tells you where to merge adaptive kv cache merging for llms on long context tasks",
+      "year": 2024
+    },
+    {
+      "id": "2406.02536v3",
+      "title": "mitigate position bias in large language models via scaling a single dimension",
+      "year": 2024
+    },
+    {
+      "id": "2405.14366v2",
+      "title": "minicache kv cache compression in depth dimension for large language models",
+      "year": 2024
+    },
+    {
+      "id": "2407.19669v2",
+      "title": "mgte generalized long context text representation and reranking models for multilingual text retrieval",
+      "year": 2024
+    },
+    {
+      "id": "2403.02991v1",
+      "title": "madtp multimodal alignment guided dynamic token pruning for accelerating vision language transformer",
+      "year": 2024
+    },
+    {
+      "id": "2412.10079v1",
+      "title": "lost in the middle and in between enhancing language models ability to reason over long contexts in multi hop qa",
+      "year": 2024
+    },
+    {
+      "id": "2410.15252v1",
+      "title": "lossless kv cache compression to 2",
+      "year": 2024
+    },
+    {
+      "id": "2410.05690v2",
+      "title": "long context linear system identification",
+      "year": 2024
+    },
+    {
+      "id": "2403.12968v2",
+      "title": "llmlingua 2 data distillation for efficient and faithful task agnostic prompt compression",
+      "year": 2024
+    },
+    {
+      "id": "2412.08890v1",
+      "title": "lexico extreme kv cache compression via sparse coding over universal dictionaries",
+      "year": 2024
+    },
+    {
+      "id": "2405.10637v2",
+      "title": "layer condensed kv cache for efficient inference of large language models",
+      "year": 2024
+    },
+    {
+      "id": "2410.18517v1",
+      "title": "kvsharer efficient inference via layer wise dissimilar kv cache sharing",
+      "year": 2024
+    },
+    {
+      "id": "2410.00161v2",
+      "title": "kv compress paged kv cache compression with variable compression rates per attention head",
+      "year": 2024
+    },
+    {
+      "id": "2402.02750v2",
+      "title": "kivi a tuning free asymmetric 2bit quantization for kv cache",
+      "year": 2024
+    },
+    {
+      "id": "2403.09054v2",
+      "title": "keyformer kv cache reduction through key tokens selection for efficient generative inference",
+      "year": 2024
+    },
+    {
+      "id": "2410.12876v3",
+      "title": "in context kv cache eviction for llms via attention gate",
+      "year": 2024
+    },
+    {
+      "id": "2402.04108v1",
+      "title": "hierarchical delay attribution classification using unstructured text in train management systems",
+      "year": 2024
+    },
+    {
+      "id": "2406.04606v1",
+      "title": "helpful or harmful data fine tuning free shapley attribution for explaining language model predictions",
+      "year": 2024
+    },
+    {
+      "id": "2412.16187v3",
+      "title": "hashevict a pre attention kv cache eviction strategy using locality sensitive hashing",
+      "year": 2024
+    },
+    {
+      "id": "2410.06875v1",
+      "title": "group shapley value and counterfactual simulations in a structural model",
+      "year": 2024
+    },
+    {
+      "id": "2403.05527v4",
+      "title": "gear an efficient kv cache compression recipe for near lossless generative inference of llm",
+      "year": 2024
+    },
+    {
+      "id": "2410.04139v2",
+      "title": "from reading to compressing exploring the multi document reader for prompt compression",
+      "year": 2024
+    },
+    {
+      "id": "2406.16008v2",
+      "title": "found in the middle calibrating positional attention bias improves long context utilization",
+      "year": 2024
+    },
+    {
+      "id": "2407.11359v1",
+      "title": "feature inference attack on shapley values",
+      "year": 2024
+    },
+    {
+      "id": "2412.13180v2",
+      "title": "feather the throttle revisiting visual token pruning for vision language model acceleration",
+      "year": 2024
+    },
+    {
+      "id": "2406.04612v2",
+      "title": "faithful and accurate self attention attribution for message passing neural networks via the computation tree viewpoint",
+      "year": 2024
+    },
+    {
+      "id": "2409.18962v1",
+      "title": "exploring token pruning in vision state space models",
+      "year": 2024
+    },
+    {
+      "id": "2404.01078v4",
+      "title": "energy based model for accurate estimation of shapley values in feature attribution",
+      "year": 2024
+    },
+    {
+      "id": "2412.08521v2",
+      "title": "ems adaptive evict then merge strategy for head wise kv cache compression based on global local importance",
+      "year": 2024
+    },
+    {
+      "id": "2407.01100v3",
+      "title": "eliminating position bias of language models a mechanistic approach",
+      "year": 2024
+    },
+    {
+      "id": "2408.05646v2",
+      "title": "eigen attention attention in low rank space for kv cache compression",
+      "year": 2024
+    },
+    {
+      "id": "2412.14838v4",
+      "title": "dynamickv task aware adaptive kv cache compression for long context llms",
+      "year": 2024
+    },
+    {
+      "id": "2402.15884v1",
+      "title": "dual wavelength femtosecond laser induced low fluence single shot damage and ablation of silicon",
+      "year": 2024
+    },
+    {
+      "id": "2406.13035v3",
+      "title": "d2o dynamic discriminative operations for efficient long context inference of large language models",
+      "year": 2024
+    },
+    {
+      "id": "2409.10593v3",
+      "title": "cskv training efficient channel shrinking for kv cache in long context scenarios",
+      "year": 2024
+    },
+    {
+      "id": "2408.11252v4",
+      "title": "counterfactuals as a means for evaluating faithfulness of attribution methods in autoregressive language models",
+      "year": 2024
+    },
+    {
+      "id": "2410.03065v2",
+      "title": "compute or load kv cache why not both",
+      "year": 2024
+    },
+    {
+      "id": "2412.02252v2",
+      "title": "compressing kv cache for long context llm inference with inter layer attention similarity",
+      "year": 2024
+    },
+    {
+      "id": "2407.08892v1",
+      "title": "characterizing prompt compression methods for long context inference",
+      "year": 2024
+    },
+    {
+      "id": "2406.12335v2",
+      "title": "attention score is not all you need for token importance indicator in kv cache reduction value also matters",
+      "year": 2024
+    },
+    {
+      "id": "2412.00447v1",
+      "title": "atp llava adaptive token pruning for large vision language models",
+      "year": 2024
+    },
+    {
+      "id": "2407.11550v5",
+      "title": "ada kv optimizing kv cache eviction by adaptive budget allocation for efficient llm inference",
+      "year": 2024
+    },
+    {
+      "id": "2412.19442v3",
+      "title": "a survey on large language model acceleration based on kv cache management",
+      "year": 2024
+    },
+    {
+      "id": "2406.11430v4",
+      "title": "a simple and effective l 2 norm based strategy for kv cache compression",
+      "year": 2024
+    },
+    {
+      "id": "2409.18156v1",
+      "title": "a novel application of shapley values for large multidimensional time series data applying explainable ai to a dna profile classification neural network",
+      "year": 2024
+    },
+    {
+      "id": "2401.14090v1",
+      "title": "a modular approach to automatic cyber threat attribution using opinion pools",
+      "year": 2024
+    },
+    {
+      "id": "2408.03094v1",
+      "title": "500xcompressor generalized prompt compression for large language models",
+      "year": 2024
+    },
+    {
+      "id": "2305.17328v3",
+      "title": "zero tprune zero shot token pruning through leveraging of the attention graph in pre trained transformers",
+      "year": 2023
+    },
+    {
+      "id": "2307.08494v1",
+      "title": "visual explanations with attributions and counterfactuals on time series classification",
+      "year": 2023
+    },
+    {
+      "id": "2309.15559v1",
+      "title": "towards faithful neural network intrinsic interpretation with shapley additive self attribution",
+      "year": 2023
+    },
+    {
+      "id": "2312.01026v1",
+      "title": "token fusion bridging the gap between token pruning and token merging",
+      "year": 2023
+    },
+    {
+      "id": "2302.08160v1",
+      "title": "the inadequacy of shapley values for explainability",
+      "year": 2023
+    },
+    {
+      "id": "2304.13567v4",
+      "title": "technical report impact of position bias on language models in token classification",
+      "year": 2023
+    },
+    {
+      "id": "2309.09902v2",
+      "title": "speaker attribution in german parliamentary debates with qlora adapted large language models",
+      "year": 2023
+    },
+    {
+      "id": "2301.08086v1",
+      "title": "shapley values with uncertain value functions",
+      "year": 2023
+    },
+    {
+      "id": "2306.07171v1",
+      "title": "shapley value on probabilistic classifiers",
+      "year": 2023
+    },
+    {
+      "id": "2307.01777v1",
+      "title": "shapley sets feature attribution via recursive function decomposition",
+      "year": 2023
+    },
+    {
+      "id": "2303.17243v1",
+      "title": "shapley chains extending shapley values to classifier chains",
+      "year": 2023
+    },
+    {
+      "id": "2305.17118v2",
+      "title": "scissorhands exploiting the persistence of importance hypothesis for llm kv cache compression at test time",
+      "year": 2023
+    },
+    {
+      "id": "2306.07050v3",
+      "title": "revisiting token pruning for object detection and instance segmentation",
+      "year": 2023
+    },
+    {
+      "id": "2312.03485v1",
+      "title": "precision of individual shapley value explanations",
+      "year": 2023
+    },
+    {
+      "id": "2310.01812v3",
+      "title": "ppt token pruning and pooling for efficient vision transformers",
+      "year": 2023
+    },
+    {
+      "id": "2307.06941v1",
+      "title": "on the connection between game theoretic feature attributions and counterfactual explanations",
+      "year": 2023
+    },
+    {
+      "id": "2311.09198v2",
+      "title": "never lost in the middle mastering long context question answering with position agnostic decompositional training",
+      "year": 2023
+    },
+    {
+      "id": "2310.01801v4",
+      "title": "model tells you what to discard adaptive kv cache compression for llms",
+      "year": 2023
+    },
+    {
+      "id": "2304.10716v1",
+      "title": "joint token pruning and squeezing towards more aggressive compression of vision transformers",
+      "year": 2023
+    },
+    {
+      "id": "2304.01811v2",
+      "title": "harsanyinet computing accurate shapley values in a single forward propagation",
+      "year": 2023
+    },
+    {
+      "id": "2306.14211v1",
+      "title": "from shapley value to model counting and back",
+      "year": 2023
+    },
+    {
+      "id": "2305.19998v1",
+      "title": "efficient shapley values estimation by amortization for text classification",
+      "year": 2023
+    },
+    {
+      "id": "2310.19245v5",
+      "title": "efficient shapley performance attribution for least squares regression",
+      "year": 2023
+    },
+    {
+      "id": "2308.01045v2",
+      "title": "dynamic token pruning in plain vision transformers for semantic segmentation",
+      "year": 2023
+    },
+    {
+      "id": "2305.01660v1",
+      "title": "data valuation the partial ordinal shapley value for machine learning",
+      "year": 2023
+    },
+    {
+      "id": "2306.14393v1",
+      "title": "constraint aware and ranking distilled token pruning for efficient transformer inference",
+      "year": 2023
+    },
+    {
+      "id": "2310.07240v6",
+      "title": "cachegen kv cache compression and streaming for fast large language model serving",
+      "year": 2023
+    },
+    {
+      "id": "2305.18440v2",
+      "title": "black box anomaly attribution",
+      "year": 2023
+    },
+    {
+      "id": "2303.02829v2",
+      "title": "attribution scores and causal counterfactuals as explanations in artificial intelligence",
+      "year": 2023
+    },
+    {
+      "id": "2310.01427v1",
+      "title": "attention sorting combats recency bias in long context language models",
+      "year": 2023
+    },
+    {
+      "id": "2302.00736v5",
+      "title": "approximating the shapley value without marginal contributions",
+      "year": 2023
+    },
+    {
+      "id": "2311.03386v1",
+      "title": "a simple and efficient baseline for data attribution on images",
+      "year": 2023
+    },
+    {
+      "id": "2301.04727v4",
+      "title": "a quantum algorithm for shapley value estimation",
+      "year": 2023
+    },
+    {
+      "id": "2301.11886v1",
+      "title": "a learned cache eviction framework with minimal overhead",
+      "year": 2023
+    },
+    {
+      "id": "2209.13429v1",
+      "title": "weightedshap analyzing and improving shapley based feature attributions",
+      "year": 2022
+    },
+    {
+      "id": "2202.05594v2",
+      "title": "the shapley value in machine learning",
+      "year": 2022
+    },
+    {
+      "id": "2208.08399v1",
+      "title": "the counterfactual shapley value attributing change in system metrics",
+      "year": 2022
+    },
+    {
+      "id": "2207.07038v5",
+      "title": "shap xrt the shapley value meets conditional independence testing",
+      "year": 2022
+    },
+    {
+      "id": "2210.05832v1",
+      "title": "sait sparse vision transformers through adaptive token pruning",
+      "year": 2022
+    },
+    {
+      "id": "2211.08110v2",
+      "title": "heatvit hardware efficient adaptive token pruning for vision transformers",
+      "year": 2022
+    },
+    {
+      "id": "2211.12702v2",
+      "title": "evaluating feature attribution methods for electrocardiogram",
+      "year": 2022
+    },
+    {
+      "id": "2211.06800v1",
+      "title": "cs shapley class wise shapley values for data valuation in classification",
+      "year": 2022
+    },
+    {
+      "id": "2203.06860v7",
+      "title": "cooperative networks and hodge shapley value",
+      "year": 2022
+    },
+    {
+      "id": "2211.11315v1",
+      "title": "beyond attentive tokens incorporating token importance and diversity for efficient vision transformers",
+      "year": 2022
+    },
+    {
+      "id": "2207.07605v1",
+      "title": "algorithms to estimate shapley value feature attributions",
+      "year": 2022
+    }
+  ],
+  "funnel": {
+    "queries": 18,
+    "records_after_dedup": 512,
+    "primary_corpus": 21,
+    "seed_title_verified": 14,
+    "seed_total_arxiv": 14,
+    "verify": {}
+  },
+  "corpus": [
+    {
+      "id": "2309.17453",
+      "cite": "StreamingLLM (Xiao et al., 2024, ICLR)",
+      "year": 2023,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "match": "attention sinks",
+      "arxiv_title": "efficient streaming language models with attention sinks",
+      "title_verified": true
+    },
+    {
+      "id": "2306.14048",
+      "cite": "H2O: Heavy-Hitter Oracle (Zhang et al., 2023, NeurIPS)",
+      "year": 2023,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "match": "heavy hitter",
+      "arxiv_title": "h 2 o heavy hitter oracle for efficient generative inference of large language models",
+      "title_verified": true
+    },
+    {
+      "id": "2404.14469",
+      "cite": "SnapKV (Li et al., 2024, NeurIPS)",
+      "year": 2024,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "arxiv_title": "snapkv llm knows what you are looking for before generation",
+      "title_verified": true
+    },
+    {
+      "id": "2310.01801",
+      "cite": "FastGen / Model Tells You What to Discard (Ge et al., 2024, ICLR)",
+      "year": 2023,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "match": "model tells you what to discard",
+      "arxiv_title": "model tells you what to discard adaptive kv cache compression for llms",
+      "title_verified": true
+    },
+    {
+      "id": "2406.10774",
+      "cite": "Quest (Tang et al., 2024, ICML)",
+      "year": 2024,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "arxiv_title": "quest query aware sparsity for efficient long context llm inference",
+      "title_verified": true
+    },
+    {
+      "id": "2406.02069",
+      "cite": "PyramidKV (Cai et al., 2025, ICLR)",
+      "year": 2024,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "arxiv_title": "pyramidkv dynamic kv cache compression based on pyramidal information funneling",
+      "title_verified": true
+    },
+    {
+      "id": "2407.11550",
+      "cite": "AdaKV (Feng et al., 2025, NeurIPS)",
+      "year": 2024,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "match": "adaptive budget",
+      "arxiv_title": "ada kv optimizing kv cache eviction by adaptive budget allocation for efficient llm inference",
+      "title_verified": true
+    },
+    {
+      "id": "2410.10819",
+      "cite": "DuoAttention (Xiao et al., 2025, ICLR)",
+      "year": 2024,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "arxiv_title": "duoattention efficient long context llm inference with retrieval and streaming heads",
+      "title_verified": true
+    },
+    {
+      "id": "2505.23416",
+      "cite": "KVzip (Kim et al., 2025, NeurIPS)",
+      "year": 2025,
+      "kind": "method",
+      "causal1": true,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "match": "kvzip",
+      "arxiv_title": "kvzip query agnostic kv cache compression with context reconstruction",
+      "title_verified": true
+    },
+    {
+      "id": "2305.17118",
+      "cite": "Scissorhands (Liu et al., 2023, NeurIPS)",
+      "year": 2023,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "arxiv_title": "scissorhands exploiting the persistence of importance hypothesis for llm kv cache compression at test time",
+      "title_verified": true
+    },
+    {
+      "id": "2402.02750",
+      "cite": "KIVI (Liu et al., 2024, ICML)",
+      "year": 2024,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "arxiv_title": "kivi a tuning free asymmetric 2bit quantization for kv cache",
+      "title_verified": true
+    },
+    {
+      "id": "2401.18079",
+      "cite": "KVQuant (Hooper et al., 2024, NeurIPS)",
+      "year": 2024,
+      "kind": "method",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false,
+      "arxiv_title": "kvquant towards 10 million context length llm inference with kv cache quantization",
+      "title_verified": true
+    },
+    {
+      "id": "2607.01520",
+      "cite": "The Risk of KV Cache Compression (2026)",
+      "year": 2026,
+      "kind": "eval",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": true,
+      "match": "risk of kv cache compression",
+      "arxiv_title": "the risk of kv cache compression",
+      "title_verified": true
+    },
+    {
+      "id": "eraser",
+      "cite": "DeYoung et al., 2020, ERASER (ACL)",
+      "year": 2020,
+      "kind": "eval",
+      "causal1": true,
+      "group": false,
+      "pos": false,
+      "validate": true
+    },
+    {
+      "id": "roar",
+      "cite": "Hooker et al., 2019, ROAR (NeurIPS)",
+      "year": 2019,
+      "kind": "eval",
+      "causal1": false,
+      "group": true,
+      "pos": false,
+      "validate": true
+    },
+    {
+      "id": "sanity",
+      "cite": "Adebayo et al., 2018, Sanity Checks for Saliency Maps (NeurIPS)",
+      "year": 2018,
+      "kind": "eval",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": true
+    },
+    {
+      "id": "jain",
+      "cite": "Jain & Wallace, 2019, (NAACL)",
+      "year": 2019,
+      "kind": "eval",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": true
+    },
+    {
+      "id": "shap",
+      "cite": "Lundberg & Lee, 2017, SHAP (NeurIPS)",
+      "year": 2017,
+      "kind": "attrib",
+      "causal1": false,
+      "group": true,
+      "pos": false,
+      "validate": false
+    },
+    {
+      "id": "lime",
+      "cite": "Ribeiro et al., 2016, LIME (KDD)",
+      "year": 2016,
+      "kind": "attrib",
+      "causal1": false,
+      "group": false,
+      "pos": false,
+      "validate": false
+    },
+    {
+      "id": "li2016",
+      "cite": "Li et al., 2016, What Makes a Good Training Sample? (EACL)",
+      "year": 2016,
+      "kind": "eval",
+      "causal1": true,
+      "group": false,
+      "pos": false,
+      "validate": false
+    },
+    {
+      "id": "2307.03172",
+      "cite": "Lost in the Middle (Liu et al., 2024, TACL)",
+      "year": 2023,
+      "kind": "bias",
+      "causal1": false,
+      "group": false,
+      "pos": true,
+      "validate": false,
+      "match": "lost in the middle",
+      "arxiv_title": "lost in the middle how language models use long contexts",
+      "title_verified": true
+    }
+  ],
+  "corpus_kinds": {
+    "method": 12,
+    "eval": 6,
+    "attrib": 2,
+    "bias": 1
+  },
+  "gap": {
+    "claim": "no_seed_uses_counterfactual_oracle_to_score_eviction_methods",
+    "n_seeds_with_causal1": 3,
+    "n_seeds_with_group": 2,
+    "n_seeds_with_group_and_oracle": 0,
+    "sentence": "هیچ اثرِ شناخته‌شده‌ای در کورپوس، روش‌های حذف را با مرجعِ تقابل‌پذیرِ تک‌توکنی روی افقِ آینده (همین رساله) نمی‌سنجد؛ نزدیک‌ترین‌ها: KVzip (امتیازِ context-aware تقابل‌پذیر، ولی داوریِ روش نیست) و ERASER/ROAR (اعتبارسنجیِ برجسته‌سازی، نه حذفِ حافظه)."
+  }
+}

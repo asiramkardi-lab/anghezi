@@ -1,5 +1,5 @@
 {
-  "n_claims": 106,
+  "n_claims": 112,
   "n_fail": 0,
   "rows": [
     {
@@ -636,6 +636,42 @@
       "claim": "6.13 qwen effective = 14",
       "raw": 14,
       "thesis": 14,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review queries = 18",
+      "raw": 18,
+      "thesis": 18,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review corpus = 21",
+      "raw": 21,
+      "thesis": 21,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review seeds verified = 14",
+      "raw": 14,
+      "thesis": 14,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review seeds total = 14",
+      "raw": 14,
+      "thesis": 14,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review corpus list = 21",
+      "raw": 21,
+      "thesis": 21,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review screened records = 512",
+      "raw": 512,
+      "thesis": 512,
       "ok": true
     }
   ]

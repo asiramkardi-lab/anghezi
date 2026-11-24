@@ -165,6 +165,13 @@ CLAIMS = [
     ("6.13 gemma distinct = 25", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].n_distinct", 25, None),
     ("6.13 qwen dup groups = 2", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].exact_duplicate_groups", 2, None),
     ("6.13 qwen effective = 14", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].n_effective_stored", 14, None),
+    # --- 2.6 systematic review (results/systematic_review.json) ---
+    ("2.6 review queries = 18", FULL, "systematic_review.json", "funnel.queries", 18, None),
+    ("2.6 review corpus = 21", FULL, "systematic_review.json", "funnel.primary_corpus", 21, None),
+    ("2.6 review seeds verified = 14", FULL, "systematic_review.json", "funnel.seed_title_verified", 14, None),
+    ("2.6 review seeds total = 14", FULL, "systematic_review.json", "funnel.seed_total_arxiv", 14, None),
+    ("2.6 review corpus list = 21", FULL, "systematic_review.json", "corpus", 21, None),
+    ("2.6 review screened records = 512", FULL, "systematic_review.json", "screened_records", 512, None),
 ]
 
 
