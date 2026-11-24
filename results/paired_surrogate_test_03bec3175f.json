@@ -1,0 +1,50 @@
+{
+  "dataset_id": "03bec3175f",
+  "n_prompts": 56,
+  "B": 5000,
+  "seed": 0,
+  "models": {
+    "linear: all features": {
+      "model_mean_rho": 0.9302082646891913,
+      "diff_recency_minus_model": {
+        "mean": 0.02435155751983999,
+        "lo": 0.01871709865199583,
+        "hi": 0.031151117045400394,
+        "n": 56
+      },
+      "median_diff": 0.016319197015216558,
+      "n_recency_better": 56,
+      "n_model_better": 0,
+      "n_tie": 0,
+      "wilcoxon_p_two_sided": 7.547498213151496e-11
+    },
+    "gbm: all features": {
+      "model_mean_rho": 0.8720766930341609,
+      "diff_recency_minus_model": {
+        "mean": 0.08248312917487036,
+        "lo": 0.06951628927375726,
+        "hi": 0.09679533505955958,
+        "n": 56
+      },
+      "median_diff": 0.06441774337464773,
+      "n_recency_better": 56,
+      "n_model_better": 0,
+      "n_tie": 0,
+      "wilcoxon_p_two_sided": 7.547498213151496e-11
+    },
+    "linear: no position features": {
+      "model_mean_rho": 0.5108743755581904,
+      "diff_recency_minus_model": {
+        "mean": 0.4436854466508409,
+        "lo": 0.4140510034706855,
+        "hi": 0.47379374514289085,
+        "n": 56
+      },
+      "median_diff": 0.4543556960019242,
+      "n_recency_better": 56,
+      "n_model_better": 0,
+      "n_tie": 0,
+      "wilcoxon_p_two_sided": 7.547498213151496e-11
+    }
+  }
+}
