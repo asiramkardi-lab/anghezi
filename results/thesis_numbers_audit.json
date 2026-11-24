@@ -1,5 +1,5 @@
 {
-  "n_claims": 91,
+  "n_claims": 106,
   "n_fail": 0,
   "rows": [
     {
@@ -546,6 +546,96 @@
       "claim": "6.12 e3 mmr rho = -0.429",
       "raw": -0.429,
       "thesis": -0.429,
+      "ok": true
+    },
+    {
+      "claim": "6.13 gemma full rho = 0.411",
+      "raw": 0.411,
+      "thesis": 0.411,
+      "ok": true
+    },
+    {
+      "claim": "6.13 gemma minus-both rho = 0.495",
+      "raw": 0.495,
+      "thesis": 0.495,
+      "ok": true
+    },
+    {
+      "claim": "6.13 gemma minus-layer rho = 0.462",
+      "raw": 0.462,
+      "thesis": 0.462,
+      "ok": true
+    },
+    {
+      "claim": "6.13 gemma minus-proxy rho = 0.488",
+      "raw": 0.488,
+      "thesis": 0.488,
+      "ok": true
+    },
+    {
+      "claim": "6.13 qwen full rho = -0.137",
+      "raw": -0.137,
+      "thesis": -0.137,
+      "ok": true
+    },
+    {
+      "claim": "6.13 qwen distinct rho = -0.101",
+      "raw": -0.101,
+      "thesis": -0.101,
+      "ok": true
+    },
+    {
+      "claim": "6.13 qwen minus-layer rho = -0.033",
+      "raw": -0.033,
+      "thesis": -0.033,
+      "ok": true
+    },
+    {
+      "claim": "6.13 qwen minus-both rho = 0.027",
+      "raw": 0.027,
+      "thesis": 0.027,
+      "ok": true
+    },
+    {
+      "claim": "6.13 hermes full rho = 0.069",
+      "raw": 0.069,
+      "thesis": 0.069,
+      "ok": true
+    },
+    {
+      "claim": "6.13 hermes minus-both rho = 0.084",
+      "raw": 0.084,
+      "thesis": 0.084,
+      "ok": true
+    },
+    {
+      "claim": "6.13 qwen distinct = 23",
+      "raw": 23,
+      "thesis": 23,
+      "ok": true
+    },
+    {
+      "claim": "6.13 hermes distinct = 24",
+      "raw": 24,
+      "thesis": 24,
+      "ok": true
+    },
+    {
+      "claim": "6.13 gemma distinct = 25",
+      "raw": 25,
+      "thesis": 25,
+      "ok": true
+    },
+    {
+      "claim": "6.13 qwen dup groups = 2",
+      "raw": 2,
+      "thesis": 2,
+      "ok": true
+    },
+    {
+      "claim": "6.13 qwen effective = 14",
+      "raw": 14,
+      "thesis": 14,
       "ok": true
     }
   ]

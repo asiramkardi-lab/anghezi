@@ -1,0 +1,112 @@
+{
+  "NousResearch/Hermes-3-Llama-3.1-8B": {
+    "n_all": 25,
+    "n_scored": 18,
+    "n_distinct": 24,
+    "n_distinct_scored": 18,
+    "exact_duplicate_groups": [
+      [
+        "kvquant",
+        "palu"
+      ]
+    ],
+    "n_effective_stored": 14,
+    "judge_damage_rank_rho": {
+      "full_scored": 0.069,
+      "distinct_scored": 0.069,
+      "distinct_minus_layer_split": 0.033,
+      "distinct_minus_proxies": 0.08,
+      "distinct_minus_layer_split_and_proxies": 0.084
+    },
+    "tier_counts": {
+      "A": 10,
+      "B": 4,
+      "C": 4,
+      "D": 6
+    }
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+    "n_all": 25,
+    "n_scored": 18,
+    "n_distinct": 23,
+    "n_distinct_scored": 17,
+    "exact_duplicate_groups": [
+      [
+        "pyramidkv",
+        "snapkv"
+      ],
+      [
+        "kvquant",
+        "palu"
+      ]
+    ],
+    "n_effective_stored": 14,
+    "judge_damage_rank_rho": {
+      "full_scored": -0.137,
+      "distinct_scored": -0.101,
+      "distinct_minus_layer_split": -0.033,
+      "distinct_minus_proxies": -0.039,
+      "distinct_minus_layer_split_and_proxies": 0.027
+    },
+    "tier_counts": {
+      "A": 9,
+      "B": 4,
+      "C": 4,
+      "D": 6
+    }
+  },
+  "google/gemma-3-4b-pt": {
+    "n_all": 25,
+    "n_scored": 22,
+    "n_distinct": 25,
+    "n_distinct_scored": 22,
+    "exact_duplicate_groups": [],
+    "n_effective_stored": 15,
+    "judge_damage_rank_rho": {
+      "full_scored": 0.411,
+      "distinct_scored": 0.411,
+      "distinct_minus_layer_split": 0.462,
+      "distinct_minus_proxies": 0.488,
+      "distinct_minus_layer_split_and_proxies": 0.495
+    },
+    "tier_counts": {
+      "A": 10,
+      "B": 4,
+      "C": 5,
+      "D": 6
+    }
+  },
+  "_tiers": {
+    "adakv": "A",
+    "duo_attention": "A",
+    "fastgen": "A",
+    "foresightkv": "A",
+    "h2o": "A",
+    "kvzip": "A",
+    "lukv": "A",
+    "pyramidkv": "A",
+    "rocketkv": "A",
+    "snapkv": "A",
+    "kvpop": "B",
+    "rdkv": "B",
+    "duet": "B",
+    "specattn": "B",
+    "kivi": "C",
+    "kvquant": "C",
+    "palu": "C",
+    "quest": "C",
+    "sparq": "C",
+    "mmr_greedy": "D",
+    "first_k": "D",
+    "full_kv": "D",
+    "last_k": "D",
+    "random": "D",
+    "streaming_llm": "D"
+  },
+  "_layer_split_family": [
+    "adakv",
+    "duo_attention",
+    "lukv",
+    "pyramidkv"
+  ]
+}

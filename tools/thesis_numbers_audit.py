@@ -150,6 +150,21 @@ CLAIMS = [
     ("6.12 e3 judge kept = 2", FULL, "group_judge_stored.json", "_e3_stored.judge_kept_needles", 2, None),
     ("6.12 e3 needles = 12", FULL, "group_judge_stored.json", "_e3_stored.n_needle_tokens", 12, None),
     ("6.12 e3 mmr rho = -0.429", FULL, "group_judge_stored.json", "_e3_stored.rho_vs_judge.mmr_greedy", -0.429, 0.001),
+    ("6.13 gemma full rho = 0.411", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].judge_damage_rank_rho.full_scored", 0.411, 0.001),
+    ("6.13 gemma minus-both rho = 0.495", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].judge_damage_rank_rho.distinct_minus_layer_split_and_proxies", 0.495, 0.001),
+    ("6.13 gemma minus-layer rho = 0.462", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].judge_damage_rank_rho.distinct_minus_layer_split", 0.462, 0.001),
+    ("6.13 gemma minus-proxy rho = 0.488", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].judge_damage_rank_rho.distinct_minus_proxies", 0.488, 0.001),
+    ("6.13 qwen full rho = -0.137", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].judge_damage_rank_rho.full_scored", -0.137, 0.001),
+    ("6.13 qwen distinct rho = -0.101", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].judge_damage_rank_rho.distinct_scored", -0.101, 0.001),
+    ("6.13 qwen minus-layer rho = -0.033", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].judge_damage_rank_rho.distinct_minus_layer_split", -0.033, 0.001),
+    ("6.13 qwen minus-both rho = 0.027", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].judge_damage_rank_rho.distinct_minus_layer_split_and_proxies", 0.027, 0.001),
+    ("6.13 hermes full rho = 0.069", FULL, "method_identity_audit.json", "[NousResearch/Hermes-3-Llama-3.1-8B].judge_damage_rank_rho.full_scored", 0.069, 0.001),
+    ("6.13 hermes minus-both rho = 0.084", FULL, "method_identity_audit.json", "[NousResearch/Hermes-3-Llama-3.1-8B].judge_damage_rank_rho.distinct_minus_layer_split_and_proxies", 0.084, 0.001),
+    ("6.13 qwen distinct = 23", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].n_distinct", 23, None),
+    ("6.13 hermes distinct = 24", FULL, "method_identity_audit.json", "[NousResearch/Hermes-3-Llama-3.1-8B].n_distinct", 24, None),
+    ("6.13 gemma distinct = 25", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].n_distinct", 25, None),
+    ("6.13 qwen dup groups = 2", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].exact_duplicate_groups", 2, None),
+    ("6.13 qwen effective = 14", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].n_effective_stored", 14, None),
 ]
 
 
