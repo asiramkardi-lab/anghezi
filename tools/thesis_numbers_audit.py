@@ -372,6 +372,15 @@ def text_checks() -> list[tuple[str, bool, str]]:
     ]:
         has(needle, label)
 
+    # شکل‌هایِ برداری (دورِ پنجم): لینکِ هر شکل باید به فایلی موجود برود و
+    # فایلِ سازنده‌اش هم در مخزن باشد؛ وگرنه شکلِ شکسته در سند می‌ماند.
+    fig_dir = ROOT / "results" / "figures"
+    for stem in ["fig_matrix_rho", "fig_position_share", "fig_surrogates", "fig_validity_x8"]:
+        linked = f"results/figures/{stem}.svg" in text
+        on_disk = (fig_dir / f"{stem}.svg").is_file()
+        out.append((f"figure {stem}: linked and built", linked and on_disk,
+                    "ok" if linked and on_disk else f"linked={linked} file={on_disk}"))
+
     # بررسی‌هایِ نگارشی (بازبین ۲۵ نوامبر، بخشِ ۴٫۲): یکدستیِ ارقام و رسم‌الخط
     style = [
         (r"[۰-۹]\.[۰-۹]", "no Persian digits joined by a Latin dot"),
