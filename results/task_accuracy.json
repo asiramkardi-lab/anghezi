@@ -1,0 +1,290 @@
+{
+  "model": "google/gemma-3-4b-pt",
+  "suite": "task_suite.jsonl",
+  "cue": "\nAnswer:",
+  "cap": 384,
+  "frac": 0.2,
+  "n_prompts": 16,
+  "n_solvable": 2,
+  "categories": [
+    "synth_kv",
+    "synth_niah"
+  ],
+  "baseline_full_kv_acc": 0.125,
+  "methods_all": {
+    "full_kv": {
+      "n": 16,
+      "acc": 0.125,
+      "acc_ci95": [
+        0.0,
+        0.312
+      ],
+      "mean_f1": 0.044,
+      "delta_nll": 0.0
+    },
+    "last_k": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.099
+    },
+    "random": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 4.795
+    },
+    "streaming_llm": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 0.75
+    },
+    "snapkv": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.007
+    },
+    "pyramidkv": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.007
+    },
+    "adakv": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 0.884
+    },
+    "lukv": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.01
+    },
+    "fastgen": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.189
+    },
+    "quest": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.117
+    },
+    "h2o": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.16
+    },
+    "duo_attention": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 1.261
+    },
+    "kvzip": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 4.191
+    },
+    "mmr_greedy": {
+      "n": 16,
+      "acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_f1": 0.0,
+      "delta_nll": 3.939
+    }
+  },
+  "methods_solvable": {
+    "full_kv": {
+      "n": 2,
+      "acc": 1.0,
+      "acc_ci95": null,
+      "mean_f1": 0.35,
+      "delta_nll": 0.0
+    },
+    "last_k": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.864
+    },
+    "random": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 5.852
+    },
+    "streaming_llm": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.612
+    },
+    "snapkv": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.579
+    },
+    "pyramidkv": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.579
+    },
+    "adakv": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.538
+    },
+    "lukv": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.653
+    },
+    "fastgen": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.75
+    },
+    "quest": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.107
+    },
+    "h2o": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.668
+    },
+    "duo_attention": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 0.848
+    },
+    "kvzip": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 5.49
+    },
+    "mmr_greedy": {
+      "n": 2,
+      "acc": 0.0,
+      "acc_ci95": null,
+      "mean_f1": 0.0,
+      "delta_nll": 4.602
+    }
+  },
+  "corr_all": {
+    "n_methods": 14,
+    "rho_acc_vs_minus_damage_methods": 0.448,
+    "per_prompt_rho_acc_vs_damage": {
+      "mean": 0.138,
+      "n_scored": 2,
+      "values": [
+        0.448,
+        -0.172
+      ]
+    }
+  },
+  "corr_solvable": {
+    "n_methods": 14,
+    "rho_acc_vs_minus_damage_methods": 0.448,
+    "per_prompt_rho_acc_vs_damage": {
+      "mean": 0.138,
+      "n_scored": 2,
+      "values": [
+        0.448,
+        -0.172
+      ]
+    }
+  },
+  "note": "آیتم‌هایِ غیرقابل‌حل (full_kv هم پاسخِ درست نمی‌دهد) از تجمیعِ دوم بیرون‌اند؛ ΔNLL روی همان پرسشِ cue دار و با همان پروتکلِ رسمی (ماسکِ حذفِ هم‌زمان، حفظِ جایگاه، افق ۲۴) دوباره محاسبه شده است.",
+  "superseded_first_run": {
+    "present": true,
+    "suite": "data/test_set.jsonl (سوزنِ بیرونِ پنجره، بدون cue)",
+    "n_prompts": 12,
+    "n_cells": 168,
+    "hits": 0,
+    "full_kv_hits": 0,
+    "verdict": "vacuous: ceiling (full_kv) = 0, so no correlation is defined"
+  }
+}

@@ -169,6 +169,18 @@ CLAIMS = [
     ("6.4 seed11 last_k dNLL = 1.178", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.last_k.delta_nll.mean", 1.178, 0.001),
     ("6.8 last_k jac = 0.719", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.last_k.jaccard.mean", 0.719, 0.001),
     ("6.8 first_k jac = 0.067", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.first_k.jaccard.mean", 0.067, 0.001),
+    # --- بند ۴۷ / 8.3(ج): ریشه‌یابی جابه‌جایی مقیاس ΔNLL (results/dnll_scale_drift_diag.json) ---
+    ("band47 common valid items = 6", FULL, "dnll_scale_drift_diag.json", "models.gemma-3-4b-pt.items.common_valid", 6, None),
+    ("band47 last_k gap = 0.931", FULL, "dnll_scale_drift_diag.json", "models.gemma-3-4b-pt.kitagawa.last_k.gap_ref_minus_uni", 0.931, 0.001),
+    ("band47 last_k composition = 0.125", FULL, "dnll_scale_drift_diag.json", "models.gemma-3-4b-pt.kitagawa.last_k.composition_effect", 0.125, 0.001),
+    ("band47 h2o gap = 1.258", FULL, "dnll_scale_drift_diag.json", "models.gemma-3-4b-pt.kitagawa.h2o.gap_ref_minus_uni", 1.258, 0.001),
+    ("band47 random gap = 0.012", FULL, "dnll_scale_drift_diag.json", "models.gemma-3-4b-pt.kitagawa.random.gap_ref_minus_uni", 0.012, 0.001),
+    ("band47 ref N mean = 384", FULL, "dnll_scale_drift_diag.json", "models.gemma-3-4b-pt.N_dist_ref.mean", 384.0, 0.01),
+    ("band47 uni N min = 46", FULL, "dnll_scale_drift_diag.json", "models.gemma-3-4b-pt.N_dist_uni.min", 46, None),
+    # --- بند 6.14: آزمون دقت وظیفه (results/task_accuracy.json) ---
+    ("6.14 n_prompts = 16", FULL, "task_accuracy.json", "n_prompts", 16, None),
+    ("6.14 n_solvable = 2", FULL, "task_accuracy.json", "n_solvable", 2, None),
+    ("6.14 full_kv acc = 0.125", FULL, "task_accuracy.json", "baseline_full_kv_acc", 0.125, 0.001),
     # --- 6.11 position-residualized Future-KL (results/residualized_importance.json) ---
     ("6.11 residual share = 0.111", FULL, "residualized_importance.json", "a_x2_h2o_residualized.resid_share.mean", 0.111, 0.001),
     ("6.11 h2o partial = 0.054", FULL, "residualized_importance.json", "a_x2_h2o_residualized.partial_h2o_given_pos.mean", 0.054, 0.001),
@@ -369,6 +381,10 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("ρ ≥ 0.70", "near-judge threshold stated"),
         ("هفتِ منتشرشده", "reverse group counted as seven published"),
         ("بند ۴۷", "deltaNLL scale-drift item referenced"),
+        ("dnll_scale_drift_diag.json", "band-47 diagnostic output cited"),
+        ("کیتاگاوا", "Kitagawa decomposition mentioned"),
+        ("ids[:, :384]", "old head-truncation code cited"),
+        ("results/task_accuracy.json", "task-accuracy result cited"),
     ]:
         has(needle, label)
 

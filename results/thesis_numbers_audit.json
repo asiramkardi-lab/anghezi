@@ -1,7 +1,7 @@
 {
-  "n_claims": 263,
-  "n_numeric": 231,
-  "n_text_checks": 32,
+  "n_claims": 277,
+  "n_numeric": 241,
+  "n_text_checks": 36,
   "n_fail": 0,
   "rows": [
     {
@@ -608,6 +608,66 @@
       "claim": "6.8 first_k jac = 0.067",
       "raw": 0.06674418604651162,
       "thesis": 0.067,
+      "ok": true
+    },
+    {
+      "claim": "band47 common valid items = 6",
+      "raw": 6,
+      "thesis": 6,
+      "ok": true
+    },
+    {
+      "claim": "band47 last_k gap = 0.931",
+      "raw": 0.931,
+      "thesis": 0.931,
+      "ok": true
+    },
+    {
+      "claim": "band47 last_k composition = 0.125",
+      "raw": 0.125,
+      "thesis": 0.125,
+      "ok": true
+    },
+    {
+      "claim": "band47 h2o gap = 1.258",
+      "raw": 1.258,
+      "thesis": 1.258,
+      "ok": true
+    },
+    {
+      "claim": "band47 random gap = 0.012",
+      "raw": 0.012,
+      "thesis": 0.012,
+      "ok": true
+    },
+    {
+      "claim": "band47 ref N mean = 384",
+      "raw": 384.0,
+      "thesis": 384.0,
+      "ok": true
+    },
+    {
+      "claim": "band47 uni N min = 46",
+      "raw": 46,
+      "thesis": 46,
+      "ok": true
+    },
+    {
+      "claim": "6.14 n_prompts = 16",
+      "raw": 16,
+      "thesis": 16,
+      "ok": true
+    },
+    {
+      "claim": "6.14 n_solvable = 2",
+      "raw": 2,
+      "thesis": 2,
+      "ok": true
+    },
+    {
+      "claim": "6.14 full_kv acc = 0.125",
+      "raw": 0.125,
+      "thesis": 0.125,
       "ok": true
     },
     {
@@ -1489,6 +1549,30 @@
     {
       "claim": "deltaNLL scale-drift item referenced",
       "raw": "بند ۴۷",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "band-47 diagnostic output cited",
+      "raw": "dnll_scale_drift_diag.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "Kitagawa decomposition mentioned",
+      "raw": "کیتاگاوا",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "old head-truncation code cited",
+      "raw": "ids[:, :384]",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "task-accuracy result cited",
+      "raw": "results/task_accuracy.json",
       "thesis": "consistent",
       "ok": true
     },
