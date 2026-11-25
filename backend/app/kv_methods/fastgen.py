@@ -13,8 +13,10 @@ follows the logic in FastGen") and ``cache_configs/fastgen.yaml``:
       special | special_punc | special_punc_heavy_hitter(0.3) |
       special_punc_heavy_hitter_window(0.3, 0.3) | full,  global_tokens=4
   * importance:  ``cum_attn = attn.sum(dim=queries) / (seq_len - input_pos)``
-    -- average attention RECEIVED by each token over exactly the queries that
-    can see it (column j has seq_len - j valid causal queries);
+    -- received attention summed over ALL queries, divided by the SCALAR
+    ``seq_len - input_pos`` (at prefill input_pos=0, so a flat divisor S);
+    parity-verified against cold-compress 25 Nov 2026 (the per-column (S-j)
+    reading was a harness deviation, now fixed);
   * per strategy & head, build the keep-mask (global/special/punc columns +
     heavy hitters = top ceil(heavy_hitter_frac * total_len) of cum_attn among
     still-unmasked columns + per-query banded recent window), and score it by
@@ -71,12 +73,13 @@ class FastGen(EvictionMethod):
         self.recent_window = float(recent_window)
 
     def _cum_attn(self, ctx: LayerContext) -> np.ndarray:
-        """Official profile statistic: attn summed over queries, normalised by
-        the number of queries that can see each column (S - j causal)."""
+        """Official profile statistic (parity-fixed 25 Nov): attn summed over
+        queries divided by the SCALAR ``seq_len - input_pos``; at prefill
+        input_pos = 0, i.e. a flat divisor S for every column
+        (cold-compress cache.py:1158 -- the earlier per-column (S - j)
+        normalisation was our own deviation and changed heavy-hitter ranks)."""
         s = ctx.seq_len
-        received = ctx.attn.astype(np.float64).sum(axis=1)        # (H, S)
-        denom = (s - np.arange(s, dtype=np.float64)).clip(1.0)    # S - j
-        return received / denom
+        return ctx.attn.astype(np.float64).sum(axis=1) / float(s)  # (H, S)
 
     def select_keep_mask(self, ctx: LayerContext) -> SelectionResult:
         s, h_n = ctx.seq_len, ctx.num_heads

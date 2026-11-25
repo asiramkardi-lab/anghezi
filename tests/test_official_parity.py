@@ -383,3 +383,126 @@ def test_adakv_parity_official_cluster():
         cut_amb = (head_scores[hi][excluded] >= ms[0] - 1e-5).any() if len(excluded) else False
         if not cut_amb:
             assert set(mine_pref) == off[hi], f"head {hi}: index sets differ with no tie"
+
+
+# --------------------------------------------------------------------------- FastGen
+# Ge et al., "Model Tells You What to Discard" (ICLR 2024). The authors' repo
+# machilusZ/FastGen is README-only and officially redirects to the community
+# reproduction AnswerDotAI/cold-compress; KVCacheHybrid there is "mostly follows
+# the logic in FastGen". We pin both the code file and the fastgen.yaml menu.
+FG_CACHE = _REFS_ROOT / "cold-compress" / "cache.py"
+FG_YAML = _REFS_ROOT / "cold-compress" / "cache_configs" / "fastgen.yaml"
+# sha256 pinned 25 Nov 2026 (cold-compress commit 15bb3005):
+FG_PINNED_SHA256 = "cd61b67eded9f2e9599b30616932e73e28d54cc9810edff5fda13fcb4a9d0ad3"
+FG_YAML_PINNED_SHA256 = "cdb1509f2f7f5f87e350417cd769d06d3e74b2bd3406e56d204560fdc0bc3a16"
+
+needs_fastgen = pytest.mark.skipif(
+    not (FG_CACHE.is_file() and FG_YAML.is_file()),
+    reason="set FUTUREKL_OFFICIAL_REFS to a clone of AnswerDotAI/cold-compress (see tools/official_refs.md)",
+)
+
+
+@needs_fastgen
+def test_fastgen_parity_official_hybrid_profiling():
+    """Our adaptive core == official profile_attn_heads, verbatim official code.
+
+    Harness adaptation (documented in fastgen.py): the special/punc columns need
+    token ids, our LayerContext has none. Here the OFFICIAL special_ids/punc_id
+    lists are set empty, so special_mask/punc_mask are all-False and the official
+    strategy masks collapse exactly onto our sink | sink_hh | sink_hh_window | full
+    menu (global_tokens = sink_tokens = 4). With that setting the per-head
+    strategy choice must be identical; the keep-mask then follows deterministically
+    from the official mask builders plus the (parity-checked) cum_attn.
+    """
+    import torch
+    import yaml
+
+    assert hashlib.sha256(FG_CACHE.read_bytes()).hexdigest() == FG_PINNED_SHA256, \
+        "official cold-compress cache.py changed upstream; re-verify before trusting this test"
+    assert hashlib.sha256(FG_YAML.read_bytes()).hexdigest() == FG_YAML_PINNED_SHA256, \
+        "official fastgen.yaml changed upstream; re-verify before trusting this test"
+
+    sys.path.insert(0, str(FG_CACHE.parent))       # cold-compress/ (cache.py imports siblings)
+    spec = importlib.util.spec_from_file_location("official_cc_cache", FG_CACHE)
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+
+    cfg = yaml.safe_load(FG_YAML.read_text())
+    strategies = cfg["hybrid_strategies"]
+    g_tok = int(cfg["global_tokens"])
+    assert [s["strategy"] for s in strategies] == [
+        "special", "special_punc", "special_punc_heavy_hitter",
+        "special_punc_heavy_hitter_window", "full"], "official menu order changed"
+
+    h, s = 4, 256
+    rng = np.random.default_rng(11)
+    logits = rng.normal(0, 2.0, (1, h, s, s))
+    causal = np.triu(np.full((s, s), -1e30), 1)
+    attn_np = np.exp(logits + causal)
+    attn_np /= attn_np.sum(axis=-1, keepdims=True)
+    attn_t = torch.tensor(attn_np)                                  # (1,h,s,s) float64
+
+    # official object without __init__ (which needs a full model config): only
+    # the attributes the tested methods read are set, with fastgen.yaml values.
+    cache = cc.KVCacheHybrid.__new__(cc.KVCacheHybrid)
+    cache.hybrid_strategies = strategies
+    cache.global_tokens = g_tok
+    cache.min_recovery_frac = 0.85
+    cache.max_cache_length = s                                      # prefill only
+    cache.requires_special = True
+    cache.requires_punc = True
+    cache.special_ids = torch.zeros(0, dtype=torch.long)            # harness: no token ids
+    cache.punc_ids = torch.zeros(0, dtype=torch.long)
+
+    ids = torch.zeros(1, s, dtype=torch.long)
+    off_strat, off_sp, off_pu, off_mask_opt, off_cum = cache.profile_attn_heads(
+        0, attn_t, input_ids=ids)
+    assert bool(off_sp.sum()) == 0 and bool(off_pu.sum()) == 0     # empty-id precondition
+
+    # official per-strategy recovery scores, recomputed with the official builder
+    masks = cache.build_masks(off_cum, off_sp, off_pu, total_len=s)
+    scores_off = attn_t.expand(masks.shape[0], -1, -1, -1) \
+        .masked_fill(~masks, 0).sum(dim=-1).mean(dim=-1)            # (strat, heads)
+
+    from app.kv_methods.base import LayerContext
+    from app.kv_methods.fastgen import FastGen
+
+    ctx = LayerContext(seq_len=s, num_heads=h, head_dim=8,
+                       keys=np.zeros((h, s, 8)), queries=np.zeros((h, s, 8)),
+                       attn=attn_np[0].astype(np.float32), budget=s,
+                       sink_tokens=g_tok, observation_window=32)
+    ours = FastGen()
+    cum_ours = ours._cum_attn(ctx)                                  # float64 profile
+    assert np.allclose(cum_ours, off_cum.numpy(), rtol=0, atol=1e-8), "cum_attn differs"
+
+    res = ours.select_keep_mask(ctx)
+    chosen = res.info["chosen_policy_per_head"]
+    name_of = {0: "sink", 2: "sink_hh", 3: "sink_hh_window", 4: "full"}
+    for hi in range(h):
+        idx = int(off_strat[hi])
+        assert idx != 1, "special_punc picked: ties must resolve to the cheaper index"
+        assert chosen[hi] == name_of[idx], \
+            f"head {hi}: official strategy {idx} ({name_of.get(idx)}) vs ours {chosen[hi]}"
+        # official first-cheapest argmax must agree with our recovery rule
+        sc = scores_off[:, hi].numpy()
+        first = int(np.argmax(sc >= 0.85)) if (sc >= 0.85).any() else len(strategies) - 1
+        assert first == idx, f"head {hi}: official argmax {first} vs picked {idx}"
+        assert (sc[:idx] < 0.85).all(), f"head {hi}: a cheaper strategy also recovered"
+    # the chosen strategy's official last-row fill-mask must match the size our
+    # priority set implies (sink ∪ hh ∪ per-query band at the final row)
+    w_off = max(1, int(0.3 * s))
+    num_hh = math.ceil(min(0.3 * s, s - g_tok))
+    for hi in range(h):
+        idx = int(off_strat[hi])
+        row = off_mask_opt[hi].numpy()
+        if idx == 0:
+            exp = g_tok
+        elif idx == 2:
+            exp = len({*range(g_tok), *sorted(np.argsort(-off_cum.numpy()[hi][g_tok:])[:num_hh] + g_tok)})
+        elif idx == 3:
+            band = set(range(s - w_off, s))
+            hh = set(int(x) + g_tok for x in np.argsort(-off_cum.numpy()[hi][g_tok:])[:num_hh])
+            exp = len(band | hh | set(range(g_tok)))
+        else:
+            exp = s
+        assert int(row.sum()) == exp, f"head {hi}: official fill-mask size {int(row.sum())} != {exp}"
