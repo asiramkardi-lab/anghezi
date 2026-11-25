@@ -1,7 +1,7 @@
 {
-  "n_claims": 282,
-  "n_numeric": 243,
-  "n_text_checks": 39,
+  "n_claims": 289,
+  "n_numeric": 249,
+  "n_text_checks": 40,
   "n_fail": 0,
   "rows": [
     {
@@ -1091,6 +1091,42 @@
       "ok": true
     },
     {
+      "claim": "6.15 native probe prompts = 10",
+      "raw": 10,
+      "thesis": 10,
+      "ok": true
+    },
+    {
+      "claim": "6.15 native probe methods = 7",
+      "raw": 7,
+      "thesis": 7,
+      "ok": true
+    },
+    {
+      "claim": "6.15 native probe min_n = 128",
+      "raw": 128,
+      "thesis": 128,
+      "ok": true
+    },
+    {
+      "claim": "6.15 native snapkv token median = -0.002",
+      "raw": -0.001581,
+      "thesis": -0.0016,
+      "ok": true
+    },
+    {
+      "claim": "6.15 native duo token median = -0.227",
+      "raw": -0.226712,
+      "thesis": -0.2267,
+      "ok": true
+    },
+    {
+      "claim": "6.15 native fastgen head median = +0.035",
+      "raw": 0.035137,
+      "thesis": 0.035137,
+      "ok": true
+    },
+    {
       "claim": "6.5 gemma fastgen rho = 0.554",
       "raw": 0.5544209302325581,
       "thesis": 0.554,
@@ -1494,7 +1530,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=51 thesis_rows=37",
+      "raw": "audit=54 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -1603,6 +1639,12 @@
     {
       "claim": "bundled Persian font cited",
       "raw": "tools/assets/fonts",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "6.15 native-mask probe output cited",
+      "raw": "results/native_mask_probe.json",
       "thesis": "consistent",
       "ok": true
     },

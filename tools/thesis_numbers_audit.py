@@ -255,6 +255,13 @@ CLAIMS = [
     ("2.6 review screened records = 1146", FULL, "systematic_review.json", "screened_records", 1146, None),
     ("2.6 review arxiv queries ok = 20", FULL, "systematic_review.json", "funnel.per_source_ok.arxiv", 20, None),
     ("2.6 review s2 queries ok = 4", FULL, "systematic_review.json", "funnel.per_source_ok.s2", 4, None),
+    # --- 6.15 native per-layer/head mask probe (results/native_mask_probe.json) ---
+    ("6.15 native probe prompts = 10", FULL, "native_mask_probe.json", "n_prompts", 10, None),
+    ("6.15 native probe methods = 7", FULL, "native_mask_probe.json", "methods", 7, None),
+    ("6.15 native probe min_n = 128", FULL, "native_mask_probe.json", "min_n", 128, None),
+    ("6.15 native snapkv token median = -0.002", FULL, "native_mask_probe.json", "summary.snapkv.median", -0.0016, 0.0005),
+    ("6.15 native duo token median = -0.227", FULL, "native_mask_probe.json", "summary.duo_attention.median", -0.2267, 0.0005),
+    ("6.15 native fastgen head median = +0.035", FULL, "native_mask_probe.json", "summary.fastgen.median_head", 0.035137, 0.0005),
     # --- 6.5 recomputed on the unified matrix (v4.3) ---
     ("6.5 gemma fastgen rho = 0.554", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.fastgen.spearman.mean", 0.554, 0.001),
     ("6.5 gemma lukv rho = 0.554", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.lukv.spearman.mean", 0.554, 0.001),
@@ -390,6 +397,7 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("1146", "three-source review count printed"),
         ("۴ از ۲۰", "Semantic Scholar partial coverage disclosed"),
         ("tools/assets/fonts", "bundled Persian font cited"),
+        ("results/native_mask_probe.json", "6.15 native-mask probe output cited"),
     ]:
         has(needle, label)
 
