@@ -1,6 +1,6 @@
 # گزارش اجرای آزمایش‌ها
 
-- پوشهٔ خروجی: `/home/arahnema/sources/dr/futurekl/results/experiments_suitev2`
+- پوشهٔ خروجی: `results/experiments_suitev2`
 - زمان: 2026-11-24T20:58:16
 - GPU: NVIDIA GeForce RTX 4090 · torch 2.14.1+cu130 · transformers 5.20.2 · python 3.12.3
 - `use_cache` mode: false · truncate side: left · commit: d66307d
@@ -94,12 +94,12 @@
 
 **حکم:** `inconsistency_not_explained_by_cap` — ناسازگاری با سقفِ طول توضیح داده نمی‌شود
 
-سلول‌ها: 16، «قوی»: 8
+سلول‌ها: 16، «قوی»: 10
 
 | سقفِ طول | نرخِ «قوی» |
 |---|---|
 | cap1024 | 0.62 |
-| cap4000 | 0.38 |
+| cap4000 | 0.62 |
 
 | سلول | top | random | bottom | حکمِ قدیمی | حکمِ v2 |
 |---|---|---|---|---|---|
@@ -112,11 +112,11 @@
 | cap1024|m100|qa_multidoc | 1.020 | 0.297 | 0.006 | strong | strong |
 | cap1024|m100|mcq | 0.304 | 0.301 | 0.027 | weak | weak |
 | cap4000|m32|synth_kv | 2.742 | 1.268 | 0.179 | strong | strong |
-| cap4000|m32|synth_niah | 0.840 | 0.284 | 0.011 | strong | weak |
+| cap4000|m32|synth_niah | 0.921 | 0.413 | 0.009 | strong | strong |
 | cap4000|m32|qa_multidoc | 1.898 | 0.782 | 0.104 | strong | strong |
 | cap4000|m32|mcq | 0.790 | 0.684 | 0.067 | weak | weak |
-| cap4000|m100|synth_kv | 1.088 | 0.865 | 0.048 | weak | weak |
-| cap4000|m100|synth_niah | 0.267 | 0.099 | 0.007 | strong | weak |
+| cap4000|m100|synth_kv | 1.062 | 0.803 | 0.182 | weak | weak |
+| cap4000|m100|synth_niah | 0.293 | 0.147 | 0.005 | strong | strong |
 | cap4000|m100|qa_multidoc | 0.779 | 0.286 | 0.034 | strong | strong |
 | cap4000|m100|mcq | 0.304 | 0.301 | 0.027 | weak | weak |
 

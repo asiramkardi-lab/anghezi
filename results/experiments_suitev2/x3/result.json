@@ -4,7 +4,7 @@
  "error": null,
  "synthetic": false,
  "fingerprint": {
-  "time": "2026-11-25T09:11:53",
+  "time": "2026-11-25T23:20:52",
   "python": "3.12.3",
   "platform": "Linux-6.8.0-48-generic-x86_64-with-glibc2.39",
   "numpy": "2.5.4",
@@ -15,15 +15,15 @@
   "cuda_available": true,
   "gpu": "NVIDIA GeForce RTX 4090",
   "gpu_mem_gb": 23.5,
-  "git_commit": "cbcf090",
+  "git_commit": "6d353c7",
   "FUTUREKL_USE_CACHE": null,
   "FUTUREKL_ORACLE_USE_CACHE_ARG": null,
   "FUTUREKL_TRUNCATE_SIDE": "left",
   "FUTUREKL_MODEL": "google/gemma-3-4b-pt",
   "FUTUREKL_DTYPE": null,
-  "FUTUREKL_BATCH": null,
-  "FUTUREKL_BATCH_TOKENS": null,
-  "FUTUREKL_SUITE_PATH": "/home/arahnema/sources/dr/futurekl/data/test_set_v2.jsonl",
+  "FUTUREKL_BATCH": "1",
+  "FUTUREKL_BATCH_TOKENS": "4200",
+  "FUTUREKL_SUITE_PATH": "data/test_set_v2.jsonl",
   "FUTUREKL_FAKE": null
  },
  "result": {
@@ -110,13 +110,13 @@
     "n_ok": 8
    },
    "cap4000|m32|synth_niah": {
-    "mean_top": 0.83978,
-    "mean_random": 0.28398,
-    "mean_bottom": 0.01071,
+    "mean_top": 0.92083,
+    "mean_random": 0.413,
+    "mean_bottom": 0.00854,
     "verdict": "strong",
-    "verdict_v2": "weak",
+    "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": 5
+    "n_ok": 8
    },
    "cap4000|m32|qa_multidoc": {
     "mean_top": 1.89842,
@@ -137,22 +137,22 @@
     "n_ok": 8
    },
    "cap4000|m100|synth_kv": {
-    "mean_top": 1.08797,
-    "mean_random": 0.86524,
-    "mean_bottom": 0.04751,
+    "mean_top": 1.06192,
+    "mean_random": 0.80304,
+    "mean_bottom": 0.18227,
     "verdict": "weak",
     "verdict_v2": "weak",
     "verdict_legacy_1p5x": "weak",
-    "n_ok": 5
+    "n_ok": 8
    },
    "cap4000|m100|synth_niah": {
-    "mean_top": 0.26665,
-    "mean_random": 0.09876,
-    "mean_bottom": 0.00698,
+    "mean_top": 0.29276,
+    "mean_random": 0.14672,
+    "mean_bottom": 0.00482,
     "verdict": "strong",
-    "verdict_v2": "weak",
+    "verdict_v2": "strong",
     "verdict_legacy_1p5x": "strong",
-    "n_ok": 5
+    "n_ok": 8
    },
    "cap4000|m100|qa_multidoc": {
     "mean_top": 0.77852,
@@ -174,10 +174,10 @@
    }
   },
   "n_cells": 16,
-  "n_strong": 8,
+  "n_strong": 10,
   "strong_rate_by_cap": {
    "cap1024": 0.625,
-   "cap4000": 0.375
+   "cap4000": 0.625
   },
   "verdict": "inconsistency_not_explained_by_cap",
   "n_errors": 0,

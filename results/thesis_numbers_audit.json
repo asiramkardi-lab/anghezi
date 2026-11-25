@@ -1,6 +1,6 @@
 {
-  "n_claims": 289,
-  "n_numeric": 249,
+  "n_claims": 290,
+  "n_numeric": 250,
   "n_text_checks": 40,
   "n_fail": 0,
   "rows": [
@@ -1313,9 +1313,9 @@
       "ok": true
     },
     {
-      "claim": "5.3 v2 cap4000 strong rate = 0.375",
-      "raw": 0.375,
-      "thesis": 0.375,
+      "claim": "5.3 v2 cap4000 strong rate = 0.625",
+      "raw": 0.625,
+      "thesis": 0.625,
       "ok": true
     },
     {
@@ -1355,21 +1355,27 @@
       "ok": true
     },
     {
-      "claim": "5.3 v2 kv m100 cap4000 n_ok = 5",
-      "raw": 5,
-      "thesis": 5,
+      "claim": "5.3 v2 kv m100 cap4000 n_ok = 8",
+      "raw": 8,
+      "thesis": 8,
       "ok": true
     },
     {
-      "claim": "5.3 v2 niah m32 cap4000 n_ok = 5",
-      "raw": 5,
-      "thesis": 5,
+      "claim": "5.3 v2 niah m32 cap4000 n_ok = 8",
+      "raw": 8,
+      "thesis": 8,
       "ok": true
     },
     {
-      "claim": "5.3 v2 niah m100 cap4000 n_ok = 5",
-      "raw": 5,
-      "thesis": 5,
+      "claim": "5.3 v2 niah m100 cap4000 n_ok = 8",
+      "raw": 8,
+      "thesis": 8,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 all cells n_ok = 8",
+      "raw": 0,
+      "thesis": 0,
       "ok": true
     },
     {

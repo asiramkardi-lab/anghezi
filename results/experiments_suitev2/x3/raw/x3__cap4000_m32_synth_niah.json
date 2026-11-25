@@ -5,56 +5,61 @@
  "fraction": 0.2,
  "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
  "top": {
-  "mean": 0.83978,
-  "median": 0.95672,
-  "n_worse": 5
+  "mean": 0.92083,
+  "median": 1.08001,
+  "n_worse": 8
  },
  "random": {
-  "mean": 0.28398,
-  "median": 0.23838,
-  "n_worse": 5
+  "mean": 0.413,
+  "median": 0.36111,
+  "n_worse": 8
  },
  "bottom": {
-  "mean": 0.01071,
-  "median": 0.01135,
-  "n_worse": 4
+  "mean": 0.00854,
+  "median": 0.00668,
+  "n_worse": 5
  },
  "pairs": {
   "top_vs_random": {
-   "mean_diff": 0.5558,
-   "wins": 5,
-   "n": 5,
-   "wilcoxon_p_greater": 0.03125
+   "mean_diff": 0.50784,
+   "wins": 7,
+   "n": 8,
+   "wilcoxon_p_greater": 0.019531
   },
   "random_vs_bottom": {
-   "mean_diff": 0.27327,
-   "wins": 5,
-   "n": 5,
-   "wilcoxon_p_greater": 0.03125
+   "mean_diff": 0.40445,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
   },
   "top_vs_bottom": {
-   "mean_diff": 0.82907,
-   "wins": 5,
-   "n": 5,
-   "wilcoxon_p_greater": 0.03125
+   "mean_diff": 0.91229,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
   }
  },
  "verdict": "strong",
  "verdict_legacy_1p5x": "strong",
- "verdict_v2": "weak",
+ "verdict_v2": "strong",
  "per_category": {
   "synth_niah": {
-   "n": 5,
-   "mean_top": 0.83978,
-   "mean_random": 0.28398,
-   "mean_bottom": 0.01071
+   "n": 8,
+   "mean_top": 0.92083,
+   "mean_random": 0.413,
+   "mean_bottom": 0.00854
   }
  },
  "rows": [
   {
    "idx": 2,
    "category": "synth_niah",
-   "error": "CUDA out of memory. Tried to allocate 2.57 GiB. GPU 0 has a total capacity of 23.52 GiB of which 1.93 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+   "N": 3761,
+   "removed": 752,
+   "nll_ref": 0.18651,
+   "delta_top": 0.2801,
+   "delta_random": 0.14819,
+   "delta_bottom": 0.00432
   },
   {
    "idx": 10,
@@ -62,9 +67,9 @@
    "N": 1900,
    "removed": 380,
    "nll_ref": 0.23153,
-   "delta_top": 0.20948,
-   "delta_random": 0.15303,
-   "delta_bottom": 0.02128
+   "delta_top": 0.19357,
+   "delta_random": 0.19017,
+   "delta_bottom": 0.05599
   },
   {
    "idx": 22,
@@ -72,14 +77,19 @@
    "N": 1888,
    "removed": 378,
    "nll_ref": 0.16861,
-   "delta_top": 0.95672,
-   "delta_random": 0.71179,
-   "delta_bottom": 0.00554
+   "delta_top": 0.93549,
+   "delta_random": 0.40224,
+   "delta_bottom": 0.01115
   },
   {
    "idx": 26,
    "category": "synth_niah",
-   "error": "CUDA out of memory. Tried to allocate 2.55 GiB. GPU 0 has a total capacity of 23.52 GiB of which 1.97 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+   "N": 3744,
+   "removed": 749,
+   "nll_ref": 0.33,
+   "delta_top": 1.22452,
+   "delta_random": 0.24328,
+   "delta_bottom": -0.01381
   },
   {
    "idx": 4,
@@ -87,9 +97,9 @@
    "N": 1904,
    "removed": 381,
    "nll_ref": 0.20243,
-   "delta_top": 0.12927,
-   "delta_random": 0.0659,
-   "delta_bottom": 0.0417
+   "delta_top": 0.13295,
+   "delta_random": 0.6032,
+   "delta_bottom": 0.00905
   },
   {
    "idx": 42,
@@ -97,9 +107,9 @@
    "N": 989,
    "removed": 198,
    "nll_ref": 0.14759,
-   "delta_top": 1.51786,
-   "delta_random": 0.23838,
-   "delta_bottom": -0.02631
+   "delta_top": 1.35998,
+   "delta_random": 0.69739,
+   "delta_bottom": -0.0138
   },
   {
    "idx": 18,
@@ -107,14 +117,19 @@
    "N": 985,
    "removed": 197,
    "nll_ref": 0.11216,
-   "delta_top": 1.38559,
-   "delta_random": 0.25082,
-   "delta_bottom": 0.01135
+   "delta_top": 1.35998,
+   "delta_random": 0.69952,
+   "delta_bottom": -0.00591
   },
   {
    "idx": 32,
    "category": "synth_niah",
-   "error": "CUDA out of memory. Tried to allocate 2.54 GiB. GPU 0 has a total capacity of 23.52 GiB of which 2.01 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+   "N": 3739,
+   "removed": 748,
+   "nll_ref": 0.23404,
+   "delta_top": 1.88006,
+   "delta_random": 0.31998,
+   "delta_bottom": 0.02136
   }
  ],
  "device": "cuda:0"
