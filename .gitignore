@@ -24,3 +24,4 @@ experiments_out*/
 gemni.md
 inbox.md
 /results/results_pack.tar.gz
+*.lock
