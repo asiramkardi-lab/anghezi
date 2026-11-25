@@ -34,17 +34,16 @@ import numpy as np
 from .base import EvictionMethod, LayerContext, SelectionResult, register
 
 def _max_pool_1d(x: np.ndarray, kernel: int) -> np.ndarray:
-    """1-D max pool, stride 1, same length (padding ignored by max, exactly
-    like ``torch.nn.functional.max_pool1d``). Kept for backward compatibility
-    with modules importing it (pyramidkv, adakv, rocketkv)."""
+    """1-D max pool, stride 1, same length. Padded slots are -inf (torch
+    ``max_pool1d`` fills padding with the lowest representable value, so it
+    never wins a max). Fixed in round 6 after the official-code parity test
+    (``tests/test_official_parity.py``) caught an ``edge``-padding variant.
+    Used by pyramidkv, adakv, rocketkv."""
     if kernel <= 1:
         return x
     pad = kernel // 2
-    xp = np.pad(x, (pad, pad), mode="edge")
-    out = np.empty_like(x, dtype=float)
-    for i in range(x.shape[0]):
-        out[i] = xp[i : i + kernel].max()
-    return out
+    xp = np.pad(x.astype(float), (pad, pad), mode="constant", constant_values=-np.inf)
+    return np.max(np.lib.stride_tricks.sliding_window_view(xp, kernel)[: x.shape[0]], axis=1)
 
 def _pool_1d(x: np.ndarray, kernel: int, mode: str = "avg") -> np.ndarray:
     """Mirror torch ``F.avg_pool1d``/``F.max_pool1d`` with padding=kernel//2,

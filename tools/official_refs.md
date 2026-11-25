@@ -5,8 +5,8 @@
 
 | روش | مخزنِ رسمیِ کنونی | فایلِ هستۀ امتیاز | وضعیت |
 | --- | --- | --- | --- |
-| SnapKV | `FasterDecoding/SnapKV` (لیانگ‌زد/اسنپ‌کی‌وی دیگر ۴۰۴ است) | `snapkv/monkeypatch/snapkv_utils.py` (`update_kv`: جمعِ ستونیِ attention روی پنجره، `avg/max_pool1d(kernel=5, pad=2, stride=1)`، topk) | کلون‌شده؛ هم‌ارزیِ ما در `kv_methods/snapkv.py` همین بلوک را با torch-بدیلِ `count_include_pad=True` بازتولید می‌کند |
-| H2O | مخزن `tiiuo/llmcache` هم ۴۰۴ است — جایِ تازه در جست‌وجوی GitHub بازیابی شود | — | در صف |
+| SnapKV | `FasterDecoding/SnapKV` (لیانگ‌زد/اسنپ‌کی‌وی دیگر ۴۰۴ است) | `snapkv/monkeypatch/snapkv_utils.py` (`update_kv`: جمعِ ستونیِ attention روی پنجره، `avg/max_pool1d(kernel=5, pad=2, stride=1)`، topk) | سبز (۲۵ نوامبر): `tests/test_official_parity.py` همین بلوکِ رسمی را با `exec` بار می‌کند و keep-set ما را می‌سنجد؛ دو حالتِ avg/max هر دو پاس |
+| H2O | `FMInference/H2O` (۵۴۲ ستاره، NeurIPS’23 — جایِ رسمیِ تازه؛ `tiiuo/llmcache` قدیمی ۴۰۴ است) | در جست‌وجو: `streamingllm/` یا مشابه آن | کلون با `--filter=blob:limit=2m` در جریان |
 | PyramidKV | `zefan-cai/pyramidkv` (ls-remote سالم؛ کلون در این شبکه یک‌بار نصفه ماند — با `GIT_TERMINAL_PROMPT=0` و لاگ به فایل دوباره امتحان شود) | — | در صف |
 | AdaKV / FastGen / DuoAttention | در همان سازمانِ FastGen: `FasterDecoding/*` را بگردید؛ در غیر این صورت از پیوندِ GitHubِ خودِ کاغذها | — | در صف |
 
@@ -22,4 +22,5 @@ git clone --depth 1 https://github.com/zefan-cai/pyramidkv pyramidkv
 - فقط با متغیرِ محیطی `FUTUREKL_OFFICIAL_REFS=<path>` اجرا شود (`pytest.mark.skipif`)؛ hashِ commit هر مخزن در سرِآزمون پین شود.
 - ورودی: یک `LayerContext` تصادفیِ با دانهٔ ثابت (Q/K واقعیِ پسِ RoPE، same for both sides).
 - مقایسه: بردارِ امتیازِ هر هید و سیبِ keep-set؛ تلورانسِ `atol=1e-5, rtol=1e-4` برای fp32.
+- **تبصرۀ tie (یافتۀ ۲۵ نوامبر):** `torch.topk` روی امتیازهایِ مساوی رتبه‌بندیِ قطعی ندارد؛ در fp32 دو ستون می‌توانند دقیقاً برابرِ مقدارِ k-ام شوند و official یک شاخص را بردارد و ما دیگری. پس آزمون برابرِ دقیقِ سیب را فقط وقتی می‌خواهد که هیچ ابهامی در مرزِ cut نباشد (`cut_ambiguous`)؛ وگرنه برابریِ چندگانهٔ امتیازها (score multiset) را با `allclose(atol=1e-9)` می‌سنجد. این یک باگِ ما نبود، ذاتِ topk است.
 - اگر کدِ رسمی به مدلِ کامل (monkeypatch) گره خورده بود، همان بلوکِ محاسبه از فایلِ رسمی با `exec`ِ محدودهٔ خطیِ پین‌شده بیرون کشیده شود و خودِ آزمون صراحتاً بنویسد کدام خطوط تطبیق داده می‌شوند — نه بازنویسیِ دست‌نویسِ ما.
