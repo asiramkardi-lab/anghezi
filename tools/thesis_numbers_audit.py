@@ -253,6 +253,28 @@ CLAIMS = [
     ("5.3 v2 niah cap1024 m100 random = 0.140", SUITEV2, "x3", "cells.cap1024|m100|synth_niah.mean_random", 0.140, 0.001),
     ("5.3 v2 verdict unchanged", SUITEV2, "x3", "verdict", "inconsistency_not_explained_by_cap", None),
     ("5.3 v2 n cells = 16", SUITEV2, "x3", "n_cells", 16, None),
+    # --- 7.4 neural refit on the official 56-text suite (بند ۴۵، v4.3) ---
+    ("7.4 refit recency rho = 0.955", FULL, "surrogate_neural_refit.json", "recency.spearman.mean", 0.955, 0.001),
+    ("7.4 refit recency recall = 0.885", FULL, "surrogate_neural_refit.json", "recency.recall_at_k", 0.885, 0.001),
+    ("7.4 refit n prompts = 56", FULL, "surrogate_neural_refit.json", "n_prompts", 56, None),
+    ("7.4 gru rho = 0.946", FULL, "surrogate_neural_refit.json", "models.gru.spearman.mean", 0.946, 0.001),
+    ("7.4 gru ci lo = 0.934", FULL, "surrogate_neural_refit.json", "models.gru.spearman.lo", 0.934, 0.001),
+    ("7.4 gru ci hi = 0.955", FULL, "surrogate_neural_refit.json", "models.gru.spearman.hi", 0.955, 0.001),
+    ("7.4 gru recall = 0.870", FULL, "surrogate_neural_refit.json", "models.gru.recall_at_k", 0.87, 0.001),
+    ("7.4 gru jaccard = 0.778", FULL, "surrogate_neural_refit.json", "models.gru.jaccard", 0.778, 0.001),
+    ("7.4 gru beats recency = false", FULL, "surrogate_neural_refit.json", "models.gru.beats_recency_holm_005", False, None),
+    ("7.4 mlp rho = 0.934", FULL, "surrogate_neural_refit.json", "models.mlp.spearman.mean", 0.934, 0.001),
+    ("7.4 mlp ci lo = 0.922", FULL, "surrogate_neural_refit.json", "models.mlp.spearman.lo", 0.922, 0.001),
+    ("7.4 mlp ci hi = 0.945", FULL, "surrogate_neural_refit.json", "models.mlp.spearman.hi", 0.945, 0.001),
+    ("7.4 mlp recall = 0.837", FULL, "surrogate_neural_refit.json", "models.mlp.recall_at_k", 0.837, 0.001),
+    ("7.4 mlp jaccard = 0.727", FULL, "surrogate_neural_refit.json", "models.mlp.jaccard", 0.727, 0.001),
+    ("7.4 mlp beats recency = false", FULL, "surrogate_neural_refit.json", "models.mlp.beats_recency_holm_005", False, None),
+    ("7.4 transformer rho = 0.928", FULL, "surrogate_neural_refit.json", "models.transformer.spearman.mean", 0.928, 0.001),
+    ("7.4 transformer ci lo = 0.912", FULL, "surrogate_neural_refit.json", "models.transformer.spearman.lo", 0.912, 0.001),
+    ("7.4 transformer ci hi = 0.940", FULL, "surrogate_neural_refit.json", "models.transformer.spearman.hi", 0.94, 0.001),
+    ("7.4 transformer recall = 0.831", FULL, "surrogate_neural_refit.json", "models.transformer.recall_at_k", 0.831, 0.001),
+    ("7.4 transformer jaccard = 0.718", FULL, "surrogate_neural_refit.json", "models.transformer.jaccard", 0.718, 0.001),
+    ("7.4 transformer beats recency = false", FULL, "surrogate_neural_refit.json", "models.transformer.beats_recency_holm_005", False, None),
 ]
 
 
