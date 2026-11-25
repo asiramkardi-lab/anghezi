@@ -1,7 +1,7 @@
 {
-  "n_claims": 223,
-  "n_numeric": 202,
-  "n_text_checks": 21,
+  "n_claims": 259,
+  "n_numeric": 231,
+  "n_text_checks": 28,
   "n_fail": 0,
   "rows": [
     {
@@ -575,6 +575,30 @@
       "ok": true
     },
     {
+      "claim": "6.3 seed11 duet rho = -0.465",
+      "raw": -0.46506279069767453,
+      "thesis": -0.465,
+      "ok": true
+    },
+    {
+      "claim": "6.3 seed11 duet lo = -0.555",
+      "raw": -0.555427965116279,
+      "thesis": -0.555,
+      "ok": true
+    },
+    {
+      "claim": "6.3 seed11 duet hi = -0.362",
+      "raw": -0.3615281976744185,
+      "thesis": -0.362,
+      "ok": true
+    },
+    {
+      "claim": "6.4 seed11 last_k dNLL = 1.178",
+      "raw": 1.1784839534883722,
+      "thesis": 1.178,
+      "ok": true
+    },
+    {
       "claim": "6.8 last_k jac = 0.719",
       "raw": 0.7188837209302326,
       "thesis": 0.719,
@@ -716,6 +740,156 @@
       "claim": "6.12 e3 mmr rho = -0.429",
       "raw": -0.429,
       "thesis": -0.429,
+      "ok": true
+    },
+    {
+      "claim": "6.12 group n_prompts = 17",
+      "raw": 17,
+      "thesis": 17,
+      "ok": true
+    },
+    {
+      "claim": "6.12 recency vs imp1 rho = 0.936",
+      "raw": 0.936343783490309,
+      "thesis": 0.936,
+      "ok": true
+    },
+    {
+      "claim": "6.12 recency vs imp1 lo = 0.906",
+      "raw": 0.9056502175129763,
+      "thesis": 0.906,
+      "ok": true
+    },
+    {
+      "claim": "6.12 recency vs imp1 hi = 0.961",
+      "raw": 0.9609403430279732,
+      "thesis": 0.961,
+      "ok": true
+    },
+    {
+      "claim": "6.12 recency vs imp1 n = 17",
+      "raw": 17,
+      "thesis": 17,
+      "ok": true
+    },
+    {
+      "claim": "6.12 additivity recent = 0.098",
+      "raw": 0.09787758817877033,
+      "thesis": 0.098,
+      "ok": true
+    },
+    {
+      "claim": "6.12 additivity recent lo = 0.062",
+      "raw": 0.062038805469532686,
+      "thesis": 0.062,
+      "ok": true
+    },
+    {
+      "claim": "6.12 additivity recent hi = 0.139",
+      "raw": 0.13915330762031766,
+      "thesis": 0.139,
+      "ok": true
+    },
+    {
+      "claim": "6.12 additivity random = 0.186",
+      "raw": 0.18600077012510496,
+      "thesis": 0.186,
+      "ok": true
+    },
+    {
+      "claim": "6.12 additivity random lo = 0.134",
+      "raw": 0.13407192036544321,
+      "thesis": 0.134,
+      "ok": true
+    },
+    {
+      "claim": "6.12 additivity random hi = 0.244",
+      "raw": 0.24443672092577412,
+      "thesis": 0.244,
+      "ok": true
+    },
+    {
+      "claim": "6.12 imp1 vs shapley = 0.643",
+      "raw": 0.6429097037944828,
+      "thesis": 0.643,
+      "ok": true
+    },
+    {
+      "claim": "6.12 imp1 vs shapley lo = 0.538",
+      "raw": 0.5375616249015522,
+      "thesis": 0.538,
+      "ok": true
+    },
+    {
+      "claim": "6.12 imp1 vs shapley hi = 0.748",
+      "raw": 0.74772511031666,
+      "thesis": 0.748,
+      "ok": true
+    },
+    {
+      "claim": "6.12 imp1 vs shapley n = 7",
+      "raw": 7,
+      "thesis": 7,
+      "ok": true
+    },
+    {
+      "claim": "6.12 recency vs shapley = 0.612",
+      "raw": 0.6123934863502916,
+      "thesis": 0.612,
+      "ok": true
+    },
+    {
+      "claim": "6.12 recency vs shapley lo = 0.496",
+      "raw": 0.4961723133096359,
+      "thesis": 0.496,
+      "ok": true
+    },
+    {
+      "claim": "6.12 recency vs shapley hi = 0.716",
+      "raw": 0.7161670263787981,
+      "thesis": 0.716,
+      "ok": true
+    },
+    {
+      "claim": "6.12 h2o vs imp1 = -0.664",
+      "raw": -0.6644847002486801,
+      "thesis": -0.664,
+      "ok": true
+    },
+    {
+      "claim": "6.12 h2o vs imp1 lo = -0.698",
+      "raw": -0.6977285287943561,
+      "thesis": -0.698,
+      "ok": true
+    },
+    {
+      "claim": "6.12 h2o vs imp1 hi = -0.630",
+      "raw": -0.6303763298403615,
+      "thesis": -0.63,
+      "ok": true
+    },
+    {
+      "claim": "6.12 h2o vs shapley = -0.398",
+      "raw": -0.397611149913701,
+      "thesis": -0.398,
+      "ok": true
+    },
+    {
+      "claim": "6.12 h2o vs shapley lo = -0.480",
+      "raw": -0.4798087594979936,
+      "thesis": -0.48,
+      "ok": true
+    },
+    {
+      "claim": "6.12 h2o vs shapley hi = -0.258",
+      "raw": -0.2577827547592385,
+      "thesis": -0.258,
+      "ok": true
+    },
+    {
+      "claim": "6.12 h2o vs shapley n = 3",
+      "raw": 3,
+      "thesis": 3,
       "ok": true
     },
     {
@@ -1242,13 +1416,13 @@
     },
     {
       "claim": "appendix heading matches its rows",
-      "raw": "head=36 rows=36",
+      "raw": "head=37 rows=37",
       "thesis": "consistent",
       "ok": true
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=46 thesis_rows=36",
+      "raw": "audit=47 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -1273,6 +1447,48 @@
     {
       "claim": "appendix ref 46 resolves in thesis table",
       "raw": "ok",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "appendix ref 47 resolves in thesis table",
+      "raw": "ok",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "group-judge valid run cited",
+      "raw": "results/group_judge_gpu_remove.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "group-judge sample size printed",
+      "raw": "۱۷ پرسش معتبر",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "fifth credibility label used",
+      "raw": "[ثابت‌نشدن]",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "near-judge threshold stated",
+      "raw": "ρ ≥ 0.70",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "reverse group counted as seven published",
+      "raw": "هفتِ منتشرشده",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "deltaNLL scale-drift item referenced",
+      "raw": "بند ۴۷",
       "thesis": "consistent",
       "ok": true
     },

@@ -162,6 +162,11 @@ CLAIMS = [
     ("6.8 h2o dNLL = 1.077", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.h2o.delta_nll.mean", 1.077, 0.001),
     ("6.8 random dNLL = 4.576", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.random.delta_nll.mean", 4.576, 0.001),
     ("6.8 mmr rho = -0.602", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.mmr_greedy.spearman.mean", -0.602, 0.001),
+    # بند 6.3/6.4 (بازبین 25 نوامبر): شمارشِ وارونه و مقایسه‌هایِ last_k روی پایگاهِ واحد
+    ("6.3 seed11 duet rho = -0.465", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.duet.spearman.mean", -0.465, 0.001),
+    ("6.3 seed11 duet lo = -0.555", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.duet.spearman.lo", -0.555, 0.001),
+    ("6.3 seed11 duet hi = -0.362", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.duet.spearman.hi", -0.362, 0.001),
+    ("6.4 seed11 last_k dNLL = 1.178", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.last_k.delta_nll.mean", 1.178, 0.001),
     ("6.8 last_k jac = 0.719", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.last_k.jaccard.mean", 0.719, 0.001),
     ("6.8 first_k jac = 0.067", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.first_k.jaccard.mean", 0.067, 0.001),
     # --- 6.11 position-residualized Future-KL (results/residualized_importance.json) ---
@@ -188,6 +193,32 @@ CLAIMS = [
     ("6.12 e3 judge kept = 2", FULL, "group_judge_stored.json", "_e3_stored.judge_kept_needles", 2, None),
     ("6.12 e3 needles = 12", FULL, "group_judge_stored.json", "_e3_stored.n_needle_tokens", 12, None),
     ("6.12 e3 mmr rho = -0.429", FULL, "group_judge_stored.json", "_e3_stored.rho_vs_judge.mmr_greedy", -0.429, 0.001),
+    # --- 6.12 group judge, valid run with remove semantics (results/group_judge_gpu_remove.json) ---
+    ("6.12 group n_prompts = 17", FULL, "group_judge_gpu_remove.json", "n_prompts", 17, None),
+    ("6.12 recency vs imp1 rho = 0.936", FULL, "group_judge_gpu_remove.json", "summary.rho_recency_vs_imp1.mean", 0.936, 0.001),
+    ("6.12 recency vs imp1 lo = 0.906", FULL, "group_judge_gpu_remove.json", "summary.rho_recency_vs_imp1.lo", 0.906, 0.001),
+    ("6.12 recency vs imp1 hi = 0.961", FULL, "group_judge_gpu_remove.json", "summary.rho_recency_vs_imp1.hi", 0.961, 0.001),
+    ("6.12 recency vs imp1 n = 17", FULL, "group_judge_gpu_remove.json", "summary.rho_recency_vs_imp1.n", 17, None),
+    ("6.12 additivity recent = 0.098", FULL, "group_judge_gpu_remove.json", "summary.additivity_ratio_recent.mean", 0.098, 0.001),
+    ("6.12 additivity recent lo = 0.062", FULL, "group_judge_gpu_remove.json", "summary.additivity_ratio_recent.lo", 0.062, 0.001),
+    ("6.12 additivity recent hi = 0.139", FULL, "group_judge_gpu_remove.json", "summary.additivity_ratio_recent.hi", 0.139, 0.001),
+    ("6.12 additivity random = 0.186", FULL, "group_judge_gpu_remove.json", "summary.additivity_ratio_random.mean", 0.186, 0.001),
+    ("6.12 additivity random lo = 0.134", FULL, "group_judge_gpu_remove.json", "summary.additivity_ratio_random.lo", 0.134, 0.001),
+    ("6.12 additivity random hi = 0.244", FULL, "group_judge_gpu_remove.json", "summary.additivity_ratio_random.hi", 0.244, 0.001),
+    ("6.12 imp1 vs shapley = 0.643", FULL, "group_judge_gpu_remove.json", "summary.rho_imp1_vs_shapley.mean", 0.643, 0.001),
+    ("6.12 imp1 vs shapley lo = 0.538", FULL, "group_judge_gpu_remove.json", "summary.rho_imp1_vs_shapley.lo", 0.538, 0.001),
+    ("6.12 imp1 vs shapley hi = 0.748", FULL, "group_judge_gpu_remove.json", "summary.rho_imp1_vs_shapley.hi", 0.748, 0.001),
+    ("6.12 imp1 vs shapley n = 7", FULL, "group_judge_gpu_remove.json", "summary.rho_imp1_vs_shapley.n", 7, None),
+    ("6.12 recency vs shapley = 0.612", FULL, "group_judge_gpu_remove.json", "summary.rho_recency_vs_shapley.mean", 0.612, 0.001),
+    ("6.12 recency vs shapley lo = 0.496", FULL, "group_judge_gpu_remove.json", "summary.rho_recency_vs_shapley.lo", 0.496, 0.001),
+    ("6.12 recency vs shapley hi = 0.716", FULL, "group_judge_gpu_remove.json", "summary.rho_recency_vs_shapley.hi", 0.716, 0.001),
+    ("6.12 h2o vs imp1 = -0.664", FULL, "group_judge_gpu_remove.json", "summary.rho_h2o_vs_imp1.mean", -0.664, 0.001),
+    ("6.12 h2o vs imp1 lo = -0.698", FULL, "group_judge_gpu_remove.json", "summary.rho_h2o_vs_imp1.lo", -0.698, 0.001),
+    ("6.12 h2o vs imp1 hi = -0.630", FULL, "group_judge_gpu_remove.json", "summary.rho_h2o_vs_imp1.hi", -0.630, 0.001),
+    ("6.12 h2o vs shapley = -0.398", FULL, "group_judge_gpu_remove.json", "summary.rho_h2o_vs_shapley.mean", -0.398, 0.001),
+    ("6.12 h2o vs shapley lo = -0.480", FULL, "group_judge_gpu_remove.json", "summary.rho_h2o_vs_shapley.lo", -0.480, 0.001),
+    ("6.12 h2o vs shapley hi = -0.258", FULL, "group_judge_gpu_remove.json", "summary.rho_h2o_vs_shapley.hi", -0.258, 0.001),
+    ("6.12 h2o vs shapley n = 3", FULL, "group_judge_gpu_remove.json", "summary.rho_h2o_vs_shapley.n", 3, None),
     ("6.13 gemma full rho = 0.411", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].judge_damage_rank_rho.full_scored", 0.411, 0.001),
     ("6.13 gemma minus-both rho = 0.495", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].judge_damage_rank_rho.distinct_minus_layer_split_and_proxies", 0.495, 0.001),
     ("6.13 gemma minus-layer rho = 0.462", FULL, "method_identity_audit.json", "[google/gemma-3-4b-pt].judge_damage_rank_rho.distinct_minus_layer_split", 0.462, 0.001),
@@ -328,6 +359,18 @@ def text_checks() -> list[tuple[str, bool, str]]:
         present = bool(re.search(rf"^\| {n} \|", seg, flags=re.M))
         out.append((f"appendix ref {n} resolves in thesis table", present,
                     "ok" if present else "item lives only in DOCS_AUDIT.md"))
+
+    # بررسی‌هایِ این دور (بازبینِ میزِ ادعاها و بسته‌شدنِ ممیزیِ گروهی، ۲۵ نوامبر):
+    # اگر این جمله‌ها از متن بیرون بروند، یعنی ادعا یا شاهدش حذف شده است.
+    for needle, label in [
+        ("results/group_judge_gpu_remove.json", "group-judge valid run cited"),
+        ("۱۷ پرسش معتبر", "group-judge sample size printed"),
+        ("[ثابت‌نشدن]", "fifth credibility label used"),
+        ("ρ ≥ 0.70", "near-judge threshold stated"),
+        ("هفتِ منتشرشده", "reverse group counted as seven published"),
+        ("بند ۴۷", "deltaNLL scale-drift item referenced"),
+    ]:
+        has(needle, label)
 
     # بررسی‌هایِ نگارشی (بازبین ۲۵ نوامبر، بخشِ ۴٫۲): یکدستیِ ارقام و رسم‌الخط
     style = [
