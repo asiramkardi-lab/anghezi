@@ -302,6 +302,45 @@ def text_checks() -> list[tuple[str, bool, str]]:
         present = bool(re.search(rf"^\| {n} \|", seg, flags=re.M))
         out.append((f"appendix ref {n} resolves in thesis table", present,
                     "ok" if present else "item lives only in DOCS_AUDIT.md"))
+
+    # بررسی‌هایِ نگارشی (بازبین ۲۵ نوامبر، بخشِ ۴٫۲): یکدستیِ ارقام و رسم‌الخط
+    style = [
+        (r"[۰-۹]\.[۰-۹]", "no Persian digits joined by a Latin dot"),
+        (r"[0-9]٫[0-9]", "no Latin digits joined by a Persian decimal comma"),
+        (r"(?:شکل|جدول)\s+[۰-۹]+(?:[٫.][۰-۹]+)+", "figure/table refs keep Latin numerals"),
+        (r"نسخهٔ?\s*[۰-۹]+٫[۰-۹]+", "version tags keep Latin numerals"),
+        (r"(?:ادامه|نقطه|سطح|حافظه)ه\u200cی", "ezefe style uses هٔ not ه‌ی"),
+        (r"[\[\s(،]-[0-9]+\.[0-9]", "negative numbers use the Unicode minus (−)"),
+    ]
+    for pat, label in style:
+        n = len(re.findall(pat, text))
+        out.append((f"style: {label}", n == 0, "clean" if n == 0 else f"{n} occurrences"))
+
+    # بررسی‌هایِ کتاب‌شناختی (بخش ۴٫۳ِ دورِ چهارم): هر روشِ به‌کاررفته منبعی
+    # در پیوستِ ث داشته باشد و سالِ دو روش با سالِ همایششان بخواند
+    i2, j2 = text.find("## پیوست ث"), text.find("## پیوست ج")
+    bib = text[i2:j2] if i2 >= 0 and j2 > i2 else ""
+    sources = ["StreamingLLM", "H2O", "SnapKV", "FastGen", "Quest", "PyramidKV",
+               "AdaKV", "SparQ", "DuoAttention", "KIVI", "KVQuant", "Palu",
+               "KVzip", "Duet", "RDKV", "RocketKV", "SpecAttn", "ForesightKV",
+               "KVPop", "LUKV", "Scissorhands", "Carbonell"]
+    missing = [s for s in sources if s.lower() not in bib.lower()]
+    out.append(("bibliography: every used method has a source", not missing,
+                "all 22 present" if not missing else ", ".join(missing)))
+    out.append(("bibliography: PyramidKV year matches venue (ICLR 2024)",
+                "Cai et al. (2024) PyramidKV (ICLR)" in bib, "Cai et al. (2024)"))
+    out.append(("bibliography: AdaKV year matches venue (NeurIPS 2024)",
+                "Feng et al. (2024) AdaKV (NeurIPS)" in bib, "Feng et al. (2024)"))
+
+    # بررسیِ نمودارهایِ متنی (بازبین ۲۵ نوامبر، بخشِ ۴٫۱): طولِ میله‌ها با اعداد
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from chart_lint import lint as chart_lint
+        bad = chart_lint(text)
+        out.append(("style: ascii bars proportional to their printed values",
+                    not bad, "clean" if not bad else "; ".join(bad[:3])[:150]))
+    except Exception as exc:  # noqa: BLE001
+        out.append(("style: chart lint runnable", False, str(exc)[:100]))
     return out
 
 

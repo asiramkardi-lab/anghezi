@@ -1,7 +1,7 @@
 {
-  "n_claims": 188,
+  "n_claims": 198,
   "n_numeric": 178,
-  "n_text_checks": 10,
+  "n_text_checks": 20,
   "n_fail": 0,
   "rows": [
     {
@@ -1129,6 +1129,66 @@
     {
       "claim": "appendix ref 46 resolves in thesis table",
       "raw": "ok",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: no Persian digits joined by a Latin dot",
+      "raw": "clean",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: no Latin digits joined by a Persian decimal comma",
+      "raw": "clean",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: figure/table refs keep Latin numerals",
+      "raw": "clean",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: version tags keep Latin numerals",
+      "raw": "clean",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: ezefe style uses هٔ not ه‌ی",
+      "raw": "clean",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: negative numbers use the Unicode minus (−)",
+      "raw": "clean",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "bibliography: every used method has a source",
+      "raw": "all 22 present",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "bibliography: PyramidKV year matches venue (ICLR 2024)",
+      "raw": "Cai et al. (2024)",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "bibliography: AdaKV year matches venue (NeurIPS 2024)",
+      "raw": "Feng et al. (2024)",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: ascii bars proportional to their printed values",
+      "raw": "clean",
       "thesis": "consistent",
       "ok": true
     }
