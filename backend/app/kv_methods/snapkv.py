@@ -39,6 +39,8 @@ def _max_pool_1d(x: np.ndarray, kernel: int) -> np.ndarray:
     never wins a max). Fixed in round 6 after the official-code parity test
     (``tests/test_official_parity.py``) caught an ``edge``-padding variant.
     Used by pyramidkv, adakv, rocketkv."""
+    if x.shape[0] == 0:
+        return x.astype(float)          # empty prefix: nothing to pool (pass10 item-52 crash)
     if kernel <= 1:
         return x
     pad = kernel // 2
@@ -53,6 +55,8 @@ def _pool_1d(x: np.ndarray, kernel: int, mode: str = "avg") -> np.ndarray:
       ``count_include_pad=True``) -- a plain box filter of width ``kernel``.
     * max: padded slots ignored (torch max_pool treats them as -inf).
     """
+    if x.shape[0] == 0:
+        return x.astype(float)
     if kernel <= 1:
         return x
     if mode == "max":

@@ -1,7 +1,7 @@
 {
-  "n_claims": 340,
-  "n_numeric": 294,
-  "n_text_checks": 46,
+  "n_claims": 359,
+  "n_numeric": 312,
+  "n_text_checks": 47,
   "n_fail": 0,
   "rows": [
     {
@@ -1643,6 +1643,114 @@
       "ok": true
     },
     {
+      "claim": "refresh n models = 3",
+      "raw": 3,
+      "thesis": 3,
+      "ok": true
+    },
+    {
+      "claim": "refresh gemma common items = 43",
+      "raw": 43,
+      "thesis": 43,
+      "ok": true
+    },
+    {
+      "claim": "refresh gemma fastgen rho new = -0.633",
+      "raw": -0.6327,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
+      "claim": "refresh gemma fastgen lo = -0.656",
+      "raw": -0.656,
+      "thesis": -0.656,
+      "ok": true
+    },
+    {
+      "claim": "refresh gemma fastgen hi = -0.609",
+      "raw": -0.609,
+      "thesis": -0.609,
+      "ok": true
+    },
+    {
+      "claim": "refresh gemma fastgen dnll = 3.991",
+      "raw": 3.991,
+      "thesis": 3.991,
+      "ok": true
+    },
+    {
+      "claim": "refresh qwen fastgen rho new = -0.476",
+      "raw": -0.4758,
+      "thesis": -0.476,
+      "ok": true
+    },
+    {
+      "claim": "refresh qwen fastgen lo = -0.510",
+      "raw": -0.51,
+      "thesis": -0.51,
+      "ok": true
+    },
+    {
+      "claim": "refresh qwen fastgen hi = -0.443",
+      "raw": -0.443,
+      "thesis": -0.443,
+      "ok": true
+    },
+    {
+      "claim": "refresh qwen fastgen dnll = 3.396",
+      "raw": 3.396,
+      "thesis": 3.396,
+      "ok": true
+    },
+    {
+      "claim": "refresh hermes fastgen rho new = -0.509",
+      "raw": -0.5091,
+      "thesis": -0.509,
+      "ok": true
+    },
+    {
+      "claim": "refresh hermes fastgen lo = -0.550",
+      "raw": -0.55,
+      "thesis": -0.55,
+      "ok": true
+    },
+    {
+      "claim": "refresh hermes fastgen hi = -0.462",
+      "raw": -0.462,
+      "thesis": -0.462,
+      "ok": true
+    },
+    {
+      "claim": "refresh hermes fastgen dnll = 4.477",
+      "raw": 4.477,
+      "thesis": 4.477,
+      "ok": true
+    },
+    {
+      "claim": "refresh gemma cross-rho ex fastgen = 0.9997",
+      "raw": 0.9997,
+      "thesis": 0.9997,
+      "ok": true
+    },
+    {
+      "claim": "refresh qwen cross-rho ex fastgen = 1.0",
+      "raw": 1.0,
+      "thesis": 1.0,
+      "ok": true
+    },
+    {
+      "claim": "refresh hermes cross-rho ex fastgen = 1.0",
+      "raw": 1.0,
+      "thesis": 1.0,
+      "ok": true
+    },
+    {
+      "claim": "refresh gemma max shift ex fastgen = 0.0001",
+      "raw": 0.0001,
+      "thesis": 0.0001,
+      "ok": true
+    },
+    {
       "claim": "7.4 refit recency rho = 0.955",
       "raw": 0.955,
       "thesis": 0.955,
@@ -1951,6 +2059,12 @@
     {
       "claim": "6.17 per-category breakdown cited",
       "raw": "results/neutral_probe_by_category.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "matrix-refresh (3.1 package) comparison cited",
+      "raw": "results/matrix_refresh_compare.json",
       "thesis": "consistent",
       "ok": true
     },

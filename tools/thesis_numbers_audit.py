@@ -356,6 +356,25 @@ CLAIMS = [
     ("6.17 cat synth_kv neutral~remove = -0.133", FULL, "neutral_probe_by_category.json", "categories.synth_kv.rho_neutral_vs_remove", -0.133, 0.001),
     ("6.17 cat math neutral~remove = 0.253", FULL, "neutral_probe_by_category.json", "categories.math_cot.rho_neutral_vs_remove", 0.253, 0.001),
     ("6.17 cat niah n = 6", FULL, "neutral_probe_by_category.json", "categories.synth_niah.n", 6, None),
+    # --- بازآرایِ ماتریس با کدِ رفع‌شده (بستهٔ نهاییِ §۳٫۱، ۲۶ نوامبر) ---
+    ("refresh n models = 3", FULL, "matrix_refresh_compare.json", "n_models_compared", 3, None),
+    ("refresh gemma common items = 43", FULL, "matrix_refresh_compare.json", "models.gemma-3-4b-pt.n_common_items", 43, None),
+    ("refresh gemma fastgen rho new = -0.633", FULL, "matrix_refresh_compare.json", "models.gemma-3-4b-pt.fastgen_headline.rho_new", -0.633, 0.001),
+    ("refresh gemma fastgen lo = -0.656", FULL, "matrix_refresh_compare.json", "models.gemma-3-4b-pt.fastgen_headline.rho_new_lo", -0.656, 0.001),
+    ("refresh gemma fastgen hi = -0.609", FULL, "matrix_refresh_compare.json", "models.gemma-3-4b-pt.fastgen_headline.rho_new_hi", -0.609, 0.001),
+    ("refresh gemma fastgen dnll = 3.991", FULL, "matrix_refresh_compare.json", "models.gemma-3-4b-pt.fastgen_headline.dnll_new", 3.991, 0.001),
+    ("refresh qwen fastgen rho new = -0.476", FULL, "matrix_refresh_compare.json", "models.[Qwen2.5-3B-Instruct].fastgen_headline.rho_new", -0.476, 0.001),
+    ("refresh qwen fastgen lo = -0.510", FULL, "matrix_refresh_compare.json", "models.[Qwen2.5-3B-Instruct].fastgen_headline.rho_new_lo", -0.510, 0.001),
+    ("refresh qwen fastgen hi = -0.443", FULL, "matrix_refresh_compare.json", "models.[Qwen2.5-3B-Instruct].fastgen_headline.rho_new_hi", -0.443, 0.001),
+    ("refresh qwen fastgen dnll = 3.396", FULL, "matrix_refresh_compare.json", "models.[Qwen2.5-3B-Instruct].fastgen_headline.dnll_new", 3.396, 0.001),
+    ("refresh hermes fastgen rho new = -0.509", FULL, "matrix_refresh_compare.json", "models.[Hermes-3-Llama-3.1-8B].fastgen_headline.rho_new", -0.509, 0.001),
+    ("refresh hermes fastgen lo = -0.550", FULL, "matrix_refresh_compare.json", "models.[Hermes-3-Llama-3.1-8B].fastgen_headline.rho_new_lo", -0.550, 0.001),
+    ("refresh hermes fastgen hi = -0.462", FULL, "matrix_refresh_compare.json", "models.[Hermes-3-Llama-3.1-8B].fastgen_headline.rho_new_hi", -0.462, 0.001),
+    ("refresh hermes fastgen dnll = 4.477", FULL, "matrix_refresh_compare.json", "models.[Hermes-3-Llama-3.1-8B].fastgen_headline.dnll_new", 4.477, 0.001),
+    ("refresh gemma cross-rho ex fastgen = 0.9997", FULL, "matrix_refresh_compare.json", "models.gemma-3-4b-pt.cross_method_spearman_old_new_ex_fastgen", 0.9997, 0.0005),
+    ("refresh qwen cross-rho ex fastgen = 1.0", FULL, "matrix_refresh_compare.json", "models.[Qwen2.5-3B-Instruct].cross_method_spearman_old_new_ex_fastgen", 1.0, 0.0005),
+    ("refresh hermes cross-rho ex fastgen = 1.0", FULL, "matrix_refresh_compare.json", "models.[Hermes-3-Llama-3.1-8B].cross_method_spearman_old_new_ex_fastgen", 1.0, 0.0005),
+    ("refresh gemma max shift ex fastgen = 0.0001", FULL, "matrix_refresh_compare.json", "models.gemma-3-4b-pt.max_abs_rho_shift_ex_fastgen", 0.0001, 0.0005),
     # --- 7.4 neural refit on the official 56-text suite (بند ۴۵، v4.3) ---
     ("7.4 refit recency rho = 0.955", FULL, "surrogate_neural_refit.json", "recency.spearman.mean", 0.955, 0.001),
     ("7.4 refit recency recall = 0.885", FULL, "surrogate_neural_refit.json", "recency.recall_at_k", 0.885, 0.001),
@@ -451,6 +470,7 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("### 6.17.", "section 6.17 present"),
         ("results/neutral_probe.json", "6.17 neutral-probe output cited"),
         ("results/neutral_probe_by_category.json", "6.17 per-category breakdown cited"),
+        ("results/matrix_refresh_compare.json", "matrix-refresh (3.1 package) comparison cited"),
     ]:
         has(needle, label)
 

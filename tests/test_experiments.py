@@ -94,3 +94,22 @@ def test_x6_and_x9_run():
 def test_position_policy_is_recency():
     src = (ROOT / "backend/app/policies.py").read_text(encoding="utf-8")
     assert "pos = np.arange(N).astype(float)" in src and "pos = (N - np.arange(N)).astype(float)" not in src
+
+
+def test_pool_1d_empty_prefix_guard():
+    """_max_pool_1d/_pool_1d must survive an empty prefix (pass10 item-52 crash,
+    26 Nov): sliding_window_view raises on len < kernel if we try to pad into it."""
+    src = (ROOT / "backend/app/kv_methods/snapkv.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    ns = {"np": np}
+    for name in ("_max_pool_1d", "_pool_1d"):
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+        exec(compile(ast.Module([fn], []), "x", "exec"), ns)
+    empty = np.array([], dtype=float)
+    for fn in ("_max_pool_1d", "_pool_1d"):
+        out = ns[fn](empty, 5)
+        assert out.shape == (0,), f"{fn} empty -> {out.shape}"
+    # non-empty behaviour must be unchanged (kernel > length is still fine via padding)
+    x = np.array([1.0, 4.0, 2.0])
+    assert list(ns["_max_pool_1d"](x, 5)) == [4.0, 4.0, 4.0]
+    assert list(ns["_pool_1d"](x, 3, "avg")) == [pytest.approx(5 / 3), pytest.approx(7 / 3), pytest.approx(6 / 3)]

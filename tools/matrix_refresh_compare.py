@@ -100,15 +100,36 @@ def main() -> None:
         sc = [m for m in om if m not in NO_SCORE and om[m]["rho_bar"] is not None and nm[m]["rho_bar"] is not None]
         ro = [om[m]["rho_bar"] for m in sc]
         rn = [nm[m]["rho_bar"] for m in sc]
+        sc_x = [m for m in sc if m != "fastgen"]
+        shifts_x = [abs(nm[m]["rho_bar"] - om[m]["rho_bar"]) for m in sc_x]
         report[model] = {
             "n_common_items": len(common),
             "dropped_only_old": sorted(set(oi) - set(ni)),
             "dropped_only_new": sorted(set(ni) - set(oi)),
             "cross_method_spearman_old_new": round(float(spearmanr(ro, rn).statistic), 4) if len(sc) > 3 else None,
+            "cross_method_spearman_old_new_ex_fastgen": (
+                round(float(spearmanr([om[m]["rho_bar"] for m in sc_x],
+                                      [nm[m]["rho_bar"] for m in sc_x]).statistic), 4) if len(sc_x) > 3 else None),
+            "max_abs_rho_shift_ex_fastgen": round(float(max(shifts_x)), 4) if shifts_x else None,
             "n_methods_scored": len(sc),
             "per_method": rows,
         }
     n_models = len(report)
+    # سربرگِ result.json گامِ تازه (آمارِ analyze_matrix با بازنمونه) برای پین‌پذیریِ آسان
+    f_res = REFRESH.parent / "result.json"
+    if f_res.is_file():
+        res = json.loads(f_res.read_text(encoding="utf-8"))
+        pm = (res.get("result") or {}).get("per_model", {})
+        for model, r in report.items():
+            for full_id, stats in pm.items():
+                if full_id.endswith(model):
+                    fg = stats["methods"]["fastgen"]
+                    r["fastgen_headline"] = {
+                        "rho_new": round(fg["spearman"]["mean"], 4),
+                        "rho_new_lo": round(fg["spearman"]["lo"], 3),
+                        "rho_new_hi": round(fg["spearman"]["hi"], 3),
+                        "dnll_new": round(fg["delta_nll"]["mean"], 3),
+                    }
     OUT.write_text(json.dumps({"official": str(OFFICIAL.relative_to(ROOT)),
                                "refresh": str(REFRESH.relative_to(ROOT)),
                                "affected_methods": AFFECTED,
