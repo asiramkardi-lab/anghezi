@@ -1,7 +1,7 @@
 {
-  "n_claims": 290,
-  "n_numeric": 250,
-  "n_text_checks": 40,
+  "n_claims": 309,
+  "n_numeric": 266,
+  "n_text_checks": 43,
   "n_fail": 0,
   "rows": [
     {
@@ -1379,6 +1379,102 @@
       "ok": true
     },
     {
+      "claim": "6.16 common items = 43",
+      "raw": 43,
+      "thesis": 43,
+      "ok": true
+    },
+    {
+      "claim": "6.16 cross-method rho = 0.202",
+      "raw": 0.20187167629302374,
+      "thesis": 0.202,
+      "ok": true
+    },
+    {
+      "claim": "6.16 cross-method ci lo = -0.327",
+      "raw": -0.32745116475333913,
+      "thesis": -0.327,
+      "ok": true
+    },
+    {
+      "claim": "6.16 cross-method ci hi = 0.591",
+      "raw": 0.5914570427550065,
+      "thesis": 0.591,
+      "ok": true
+    },
+    {
+      "claim": "6.16 kendall tau = 0.106",
+      "raw": 0.1061988488107183,
+      "thesis": 0.106,
+      "ok": true
+    },
+    {
+      "claim": "6.16 scored methods = 22",
+      "raw": 22,
+      "thesis": 22,
+      "ok": true
+    },
+    {
+      "claim": "6.16 strong remove = 10",
+      "raw": 10,
+      "thesis": 10,
+      "ok": true
+    },
+    {
+      "claim": "6.16 strong evict = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
+      "claim": "6.16 sign flips = 11",
+      "raw": 11,
+      "thesis": 11,
+      "ok": true
+    },
+    {
+      "claim": "6.16 last_k claims kept = 9",
+      "raw": 9,
+      "thesis": 9,
+      "ok": true
+    },
+    {
+      "claim": "6.16 last_k claims total = 24",
+      "raw": 24,
+      "thesis": 24,
+      "ok": true
+    },
+    {
+      "claim": "6.16 streaming_llm rho evict = 0.161",
+      "raw": 0.16063809523809527,
+      "thesis": 0.161,
+      "ok": true
+    },
+    {
+      "claim": "6.16 streaming_llm rho evict lo = 0.105",
+      "raw": 0.1046084523809524,
+      "thesis": 0.105,
+      "ok": true
+    },
+    {
+      "claim": "6.16 streaming_llm rho evict hi = 0.211",
+      "raw": 0.2110752380952381,
+      "thesis": 0.211,
+      "ok": true
+    },
+    {
+      "claim": "6.16 h2o rho evict = 0.113",
+      "raw": 0.11318333333333334,
+      "thesis": 0.113,
+      "ok": true
+    },
+    {
+      "claim": "6.16 random rho evict = 0.015",
+      "raw": 0.01487142857142857,
+      "thesis": 0.015,
+      "ok": true
+    },
+    {
       "claim": "7.4 refit recency rho = 0.955",
       "raw": 0.955,
       "thesis": 0.955,
@@ -1651,6 +1747,24 @@
     {
       "claim": "6.15 native-mask probe output cited",
       "raw": "results/native_mask_probe.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "6.16 evict-vs-remove comparison output cited",
+      "raw": "results/evict_matrix_compare.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "section 6.16 present",
+      "raw": "### 6.16.",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "6.16 exploratory verdict label stated",
+      "raw": "report_only",
       "thesis": "consistent",
       "ok": true
     },

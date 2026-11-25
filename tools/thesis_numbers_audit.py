@@ -310,6 +310,23 @@ CLAIMS = [
     ("5.3 v2 niah m32 cap4000 n_ok = 8", SUITEV2, "x3", "cells.cap4000|m32|synth_niah.n_ok", 8, None),
     ("5.3 v2 niah m100 cap4000 n_ok = 8", SUITEV2, "x3", "cells.cap4000|m100|synth_niah.n_ok", 8, None),
     ("5.3 v2 all cells n_ok = 8", SUITEV2, "x3", "n_errors", 0, None),
+    # --- 6.16 remove-vs-evict judge comparison (بازبین §۲٫۱، v4.3) ---
+    ("6.16 common items = 43", FULL, "evict_matrix_compare.json", "protocol.n_common_items", 43, None),
+    ("6.16 cross-method rho = 0.202", FULL, "evict_matrix_compare.json", "cross_method.spearman", 0.202, 0.001),
+    ("6.16 cross-method ci lo = -0.327", FULL, "evict_matrix_compare.json", "cross_method.spearman_ci95_by_method_bootstrap[0]", -0.327, 0.001),
+    ("6.16 cross-method ci hi = 0.591", FULL, "evict_matrix_compare.json", "cross_method.spearman_ci95_by_method_bootstrap[1]", 0.591, 0.001),
+    ("6.16 kendall tau = 0.106", FULL, "evict_matrix_compare.json", "cross_method.kendall_tau", 0.106, 0.001),
+    ("6.16 scored methods = 22", FULL, "evict_matrix_compare.json", "counts.n_methods_scored", 22, None),
+    ("6.16 strong remove = 10", FULL, "evict_matrix_compare.json", "counts.n_strong_remove", 10, None),
+    ("6.16 strong evict = 0", FULL, "evict_matrix_compare.json", "counts.n_strong_evict", 0, None),
+    ("6.16 sign flips = 11", FULL, "evict_matrix_compare.json", "counts.n_sign_flips", 11, None),
+    ("6.16 last_k claims kept = 9", FULL, "evict_matrix_compare.json", "counts.claims_kept", 9, None),
+    ("6.16 last_k claims total = 24", FULL, "evict_matrix_compare.json", "counts.claims_total", 24, None),
+    ("6.16 streaming_llm rho evict = 0.161", FULL, "evict_matrix_compare.json", "per_method.streaming_llm.rho_evict", 0.161, 0.001),
+    ("6.16 streaming_llm rho evict lo = 0.105", FULL, "evict_matrix_compare.json", "analysis_evict.methods.streaming_llm.spearman.lo", 0.105, 0.001),
+    ("6.16 streaming_llm rho evict hi = 0.211", FULL, "evict_matrix_compare.json", "analysis_evict.methods.streaming_llm.spearman.hi", 0.211, 0.001),
+    ("6.16 h2o rho evict = 0.113", FULL, "evict_matrix_compare.json", "per_method.h2o.rho_evict", 0.113, 0.001),
+    ("6.16 random rho evict = 0.015", FULL, "evict_matrix_compare.json", "per_method.random.rho_evict", 0.015, 0.001),
     # --- 7.4 neural refit on the official 56-text suite (بند ۴۵، v4.3) ---
     ("7.4 refit recency rho = 0.955", FULL, "surrogate_neural_refit.json", "recency.spearman.mean", 0.955, 0.001),
     ("7.4 refit recency recall = 0.885", FULL, "surrogate_neural_refit.json", "recency.recall_at_k", 0.885, 0.001),
@@ -399,6 +416,9 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("۴ از ۲۰", "Semantic Scholar partial coverage disclosed"),
         ("tools/assets/fonts", "bundled Persian font cited"),
         ("results/native_mask_probe.json", "6.15 native-mask probe output cited"),
+        ("results/evict_matrix_compare.json", "6.16 evict-vs-remove comparison output cited"),
+        ("### 6.16.", "section 6.16 present"),
+        ("report_only", "6.16 exploratory verdict label stated"),
     ]:
         has(needle, label)
 
