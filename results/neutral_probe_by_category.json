@@ -1,0 +1,37 @@
+{
+ "source": "results/neutral_probe.json",
+ "n_prompts_ok": 13,
+ "n_errors": 3,
+ "categories": {
+  "math_cot": {
+   "rho_remove_vs_pos": 0.925,
+   "rho_neutral_vs_remove": 0.253,
+   "rho_evict_vs_pos": 0.33,
+   "n": 2
+  },
+  "mcq": {
+   "rho_remove_vs_pos": 0.965,
+   "rho_neutral_vs_remove": 0.066,
+   "rho_evict_vs_pos": 0.242,
+   "n": 1
+  },
+  "multi_turn": {
+   "rho_remove_vs_pos": 0.952,
+   "rho_neutral_vs_remove": 0.07,
+   "rho_evict_vs_pos": 0.107,
+   "n": 2
+  },
+  "synth_kv": {
+   "rho_remove_vs_pos": 0.953,
+   "rho_neutral_vs_remove": -0.133,
+   "rho_evict_vs_pos": 0.109,
+   "n": 2
+  },
+  "synth_niah": {
+   "rho_remove_vs_pos": 0.886,
+   "rho_neutral_vs_remove": 0.148,
+   "rho_evict_vs_pos": 0.043,
+   "n": 6
+  }
+ }
+}

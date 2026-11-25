@@ -1,7 +1,7 @@
 {
-  "n_claims": 309,
-  "n_numeric": 266,
-  "n_text_checks": 43,
+  "n_claims": 340,
+  "n_numeric": 294,
+  "n_text_checks": 46,
   "n_fail": 0,
   "rows": [
     {
@@ -1475,6 +1475,174 @@
       "ok": true
     },
     {
+      "claim": "6.17 n ok = 13",
+      "raw": 13,
+      "thesis": 13,
+      "ok": true
+    },
+    {
+      "claim": "6.17 n errors = 3",
+      "raw": 3,
+      "thesis": 3,
+      "ok": true
+    },
+    {
+      "claim": "6.17 remove~pos mean = 0.918",
+      "raw": 0.918525171993864,
+      "thesis": 0.918,
+      "ok": true
+    },
+    {
+      "claim": "6.17 remove~pos lo = 0.864",
+      "raw": 0.8641084251703,
+      "thesis": 0.864,
+      "ok": true
+    },
+    {
+      "claim": "6.17 remove~pos hi = 0.955",
+      "raw": 0.9553665680031257,
+      "thesis": 0.955,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~remove mean = 0.103",
+      "raw": 0.1028434564725911,
+      "thesis": 0.103,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~remove lo = -0.077",
+      "raw": -0.07690796853075309,
+      "thesis": -0.077,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~remove hi = 0.301",
+      "raw": 0.3007613996375137,
+      "thesis": 0.301,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~pos mean = 0.077",
+      "raw": 0.07651413932918885,
+      "thesis": 0.077,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~pos lo = -0.111",
+      "raw": -0.11114490987327558,
+      "thesis": -0.111,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~pos hi = 0.283",
+      "raw": 0.28315146506449046,
+      "thesis": 0.283,
+      "ok": true
+    },
+    {
+      "claim": "6.17 zero~remove mean = 0.231",
+      "raw": 0.23135851186788964,
+      "thesis": 0.231,
+      "ok": true
+    },
+    {
+      "claim": "6.17 zero~remove lo = 0.038",
+      "raw": 0.038342494561771245,
+      "thesis": 0.038,
+      "ok": true
+    },
+    {
+      "claim": "6.17 zero~remove hi = 0.427",
+      "raw": 0.42660543975856274,
+      "thesis": 0.427,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~zero mean = 0.671",
+      "raw": 0.6708227128085203,
+      "thesis": 0.671,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~zero lo = 0.574",
+      "raw": 0.5744144319555784,
+      "thesis": 0.574,
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral~zero hi = 0.755",
+      "raw": 0.7545917049207567,
+      "thesis": 0.755,
+      "ok": true
+    },
+    {
+      "claim": "6.17 evict~remove mean = 0.153",
+      "raw": 0.1534212734015966,
+      "thesis": 0.153,
+      "ok": true
+    },
+    {
+      "claim": "6.17 evict~remove lo = 0.006",
+      "raw": 0.006403373092879416,
+      "thesis": 0.006,
+      "ok": true
+    },
+    {
+      "claim": "6.17 evict~remove hi = 0.318",
+      "raw": 0.317600398457672,
+      "thesis": 0.318,
+      "ok": true
+    },
+    {
+      "claim": "6.17 evict~pos mean = 0.122",
+      "raw": 0.12229575958878916,
+      "thesis": 0.122,
+      "ok": true
+    },
+    {
+      "claim": "6.17 evict~pos lo = -0.018",
+      "raw": -0.018223789765229384,
+      "thesis": -0.018,
+      "ok": true
+    },
+    {
+      "claim": "6.17 evict~pos hi = 0.285",
+      "raw": 0.2846178322898934,
+      "thesis": 0.285,
+      "ok": true
+    },
+    {
+      "claim": "6.17 cat niah remove~pos = 0.886",
+      "raw": 0.886,
+      "thesis": 0.886,
+      "ok": true
+    },
+    {
+      "claim": "6.17 cat mcq remove~pos = 0.965",
+      "raw": 0.965,
+      "thesis": 0.965,
+      "ok": true
+    },
+    {
+      "claim": "6.17 cat synth_kv neutral~remove = -0.133",
+      "raw": -0.133,
+      "thesis": -0.133,
+      "ok": true
+    },
+    {
+      "claim": "6.17 cat math neutral~remove = 0.253",
+      "raw": 0.253,
+      "thesis": 0.253,
+      "ok": true
+    },
+    {
+      "claim": "6.17 cat niah n = 6",
+      "raw": 6,
+      "thesis": 6,
+      "ok": true
+    },
+    {
       "claim": "7.4 refit recency rho = 0.955",
       "raw": 0.955,
       "thesis": 0.955,
@@ -1765,6 +1933,24 @@
     {
       "claim": "6.16 exploratory verdict label stated",
       "raw": "report_only",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "section 6.17 present",
+      "raw": "### 6.17.",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "6.17 neutral-probe output cited",
+      "raw": "results/neutral_probe.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "6.17 per-category breakdown cited",
+      "raw": "results/neutral_probe_by_category.json",
       "thesis": "consistent",
       "ok": true
     },
