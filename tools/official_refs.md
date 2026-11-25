@@ -6,7 +6,7 @@
 | روش | مخزنِ رسمیِ کنونی | فایلِ هستۀ امتیاز | وضعیت |
 | --- | --- | --- | --- |
 | SnapKV | `FasterDecoding/SnapKV` (لیانگ‌زد/اسنپ‌کی‌وی دیگر ۴۰۴ است) | `snapkv/monkeypatch/snapkv_utils.py` (`update_kv`: جمعِ ستونیِ attention روی پنجره، `avg/max_pool1d(kernel=5, pad=2, stride=1)`، topk) | سبز (۲۵ نوامبر): `tests/test_official_parity.py` همین بلوکِ رسمی را با `exec` بار می‌کند و keep-set ما را می‌سنجد؛ دو حالتِ avg/max هر دو پاس |
-| H2O | `FMInference/H2O` (۵۴۲ ستاره، NeurIPS’23 — جایِ رسمیِ تازه؛ `tiiuo/llmcache` قدیمی ۴۰۴ است) | در جست‌وجو: `streamingllm/` یا مشابه آن | کلون با `--filter=blob:limit=2m` در جریان |
+| H2O | `FMInference/H2O` (۵۴۲ ستاره، NeurIPS’23 — جایِ رسمیِ تازه؛ `tiiuo/llmcache` قدیمی ۴۰۴ است) | `h2o_hf/utils_lm_eval/modify_llama.py` — بلوکِ «global statistics» در `LlamaAttention_heavy_hitter.forward` (نمونِ ستونیِ softmax روی محورِ پرسش‌ها، topk سراسراسریِ بدونِ استثنایِ تازگی، band موربِ `±recent`) | سبز (۲۵ نوامبر): `test_h2o_parity_official_global_statistics_block` همان بلوک را با نشانگرهایِ پین‌شده بیرون می‌کشد و `exec` می‌کند؛ آزمون صراحتاً می‌پذیرد band رسمی در سطرِ آخر `recent+1`تایی است (موربِ بسته) ولی سازگاریِ harness ما `recent`تایی — تفاوتِ یک‌تاییِ مستند در docstringِ روش |
 | PyramidKV | `zefan-cai/pyramidkv` (ls-remote سالم؛ کلون در این شبکه یک‌بار نصفه ماند — با `GIT_TERMINAL_PROMPT=0` و لاگ به فایل دوباره امتحان شود) | — | در صف |
 | AdaKV / FastGen / DuoAttention | در همان سازمانِ FastGen: `FasterDecoding/*` را بگردید؛ در غیر این صورت از پیوندِ GitHubِ خودِ کاغذها | — | در صف |
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import math
 import os
 import sys
 from pathlib import Path
@@ -119,3 +120,94 @@ def test_snapkv_parity_official_update_kv(pooling, ours):
         cut_ambiguous = (head_scores[hi][excluded_pref] >= cut - 1e-6).any() if len(excluded_pref) else False
         if not cut_ambiguous:
             assert set(mine_pref.tolist()) == off[hi], f"head {hi}: index sets differ with no tie"
+
+
+# --------------------------------------------------------------------------- H2O
+H2O_UTILS = _REFS_ROOT / "h2o/h2o_hf/utils_lm_eval/modify_llama.py"
+# sha256 of the official file pinned 25 Nov 2026 (commit ac75c2a8):
+H2O_PINNED_SHA256 = "d2190922056dbe25e47dfe45fef76b5f08ff05954bdeecec7d376f72e93804e1"
+# the ACTIVE scoring block in LlamaAttention_heavy_hitter.forward ("global
+# statistics" variant; the local variant above it is commented out upstream).
+H2O_BLOCK_START = "# Heavy Hitter Mask (Based on global statistics)"
+H2O_BLOCK_END = "attn_weights[~mask_bottom] = torch.finfo(attn_weights.dtype).min"
+
+needs_h2o = pytest.mark.skipif(
+    not H2O_UTILS.is_file(),
+    reason="set FUTUREKL_OFFICIAL_REFS to a clone of FMInference/H2O (see tools/official_refs.md)",
+)
+
+
+def _official_h2o_block():
+    """Extract the official computation block VERBATIM (contract: never hand-rewrite)."""
+    lines = H2O_UTILS.read_text().splitlines()
+    starts = [i for i, ln in enumerate(lines) if H2O_BLOCK_START in ln]
+    ends = [i for i, ln in enumerate(lines) if H2O_BLOCK_END in ln]
+    assert len(starts) == 1 and len(ends) == 1, "official block markers moved"
+    assert ends[0] > starts[0]
+    block = "\n".join(ln[8:] for ln in lines[starts[0] + 1: ends[0] + 1])   # strip 8-space indent
+    import textwrap
+    return textwrap.dedent(block)
+
+
+@needs_h2o
+def test_h2o_parity_official_global_statistics_block():
+    assert hashlib.sha256(H2O_UTILS.read_bytes()).hexdigest() == H2O_PINNED_SHA256, \
+        "official H2O file changed upstream; re-verify before trusting this test"
+    import torch
+    from app.kv_methods.base import LayerContext
+    from app.kv_methods.h2o import H2O
+
+    rng = np.random.default_rng(11)
+    h, s, d = 4, 256, 32
+    heavy_budget, recent_budget = 48, 25          # recent == int(0.1 * s), official formula
+    q = torch.tensor(rng.normal(0, 1, (1, h, s, d)).astype(np.float32))
+    k = torch.tensor(rng.normal(0, 1, (1, h, s, d)).astype(np.float32))
+    logits = q @ k.transpose(2, 3) / math.sqrt(d)
+    causal = torch.zeros(s, s)
+    causal.masked_fill_(torch.triu(torch.ones(s, s, dtype=torch.bool), 1),
+                        torch.finfo(torch.float32).min)
+    attn_weights = (logits + causal[None, None]).clone()   # exactly what forward passes in
+
+    ns = {"torch": torch, "nn": torch.nn, "attn_weights": attn_weights.clone(),
+          "heavy_budget": heavy_budget, "recent_budget": recent_budget}
+    exec(_official_h2o_block(), ns)                          # noqa: S102 — pinned verbatim block
+    off_mask = ns["mask_bottom"][0]                          # (H, S, S) bool
+    off_sum = ns["tmp_sum"][0]                               # (H, S) received attention
+
+    # our method sees the same softmaxed attention the block computed
+    p = torch.softmax(attn_weights, dim=-1).numpy()[0]       # (H, S, S) float32
+    ctx = LayerContext(seq_len=s, num_heads=h, head_dim=d,
+                       keys=k[0].numpy(), queries=q[0].numpy(),
+                       attn=p, budget=heavy_budget + recent_budget,
+                       observation_window=32)
+    res = H2O().select_keep_mask(ctx)
+    assert res.info["recent_budget"] == recent_budget and res.info["heavy_budget"] == heavy_budget
+
+    received_h = p.sum(axis=1)                               # (H, S) our per-head received
+    assert np.allclose(received_h, off_sum.numpy(), rtol=1e-3, atol=1e-5), \
+        "received-attention column sum diverges from the official tmp_sum"
+
+    for hi in range(h):
+        off_row = set(int(x) for x in np.flatnonzero(off_mask[hi, s - 1].numpy()))
+        mine = set(int(x) for x in np.flatnonzero(res.per_head_keep_mask[hi]))
+        # Official band (tril&triu, |i-j| <= recent) is INCLUSIVE -> recent+1
+        # trailing tokens on the last row; our documented adaptation uses the
+        # trailing `recent` tokens. Assert each band, then compare the heavy
+        # parts on the full score vector.
+        off_band = set(range(max(s - 1 - recent_budget, 0), s))
+        band = set(range(s - recent_budget, s))
+        assert off_band <= off_row and band <= mine, "recent band missing"
+        # the official topk indices are visible in tmp_topk: the final row must be
+        # EXACTLY heavy ∪ band (scatter-union construction, no float judgement here)
+        off_top = set(int(x) for x in ns["tmp_topk"][0, hi].tolist())
+        assert off_row == off_top | off_band, f"head {hi}: official row != heavy ∪ band"
+        # our heavy selection on the same score vector, tie-tolerant
+        mine_heavy = set(np.argsort(-received_h[hi], kind="stable")[:heavy_budget].tolist())
+        so = np.sort(received_h[hi][sorted(off_top)])
+        sm = np.sort(received_h[hi][sorted(mine_heavy)])
+        assert np.allclose(so, sm, rtol=0, atol=1e-6), \
+            f"head {hi}: heavy-hitter score multiset differs from official"
+        excluded = np.setdiff1d(np.arange(s), sorted(mine_heavy))
+        cut = so[0] if len(so) else -np.inf
+        if not (received_h[hi][excluded] >= cut - 1e-6).any():   # no boundary tie
+            assert off_top == mine_heavy, f"head {hi}: heavy sets differ with no tie"
