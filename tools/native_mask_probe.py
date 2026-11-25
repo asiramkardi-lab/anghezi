@@ -76,10 +76,11 @@ def main() -> int:
                    "nll_ref": res["nll_ref"], "methods": {}}
         for row in res["methods"]:
             masks = np.asarray(row.pop("layer_masks"), dtype=bool)   # (L, N)
+            heads = row.pop("layer_head_masks", None)
             nll_nat, _ = nll_for_policy_native(model, ids, y_ref, masks, m, m_eff)
             kept = np.asarray(row["kept"], dtype=bool)
             rho = spearmanr(masks.mean(axis=0), kept.astype(float)).statistic
-            row_out["methods"][row["method"]] = {
+            entry = {
                 "delta_nll_vote": row["delta_nll"],
                 "delta_nll_native": round(float(nll_nat - res["nll_ref"]), 6),
                 "global_kept_frac": row["kept_fraction"],
@@ -87,6 +88,12 @@ def main() -> int:
                 "per_layer_kept_std_frac": round(float(masks.sum(axis=1).std() / N), 4),
                 "rho_layermean_vs_globalkept": None if not np.isfinite(rho) else round(float(rho), 4),
             }
+            if heads is not None:
+                hm = np.asarray(heads, dtype=bool)                   # (L, H, N)
+                nll_h, _ = nll_for_policy_native(model, ids, y_ref, hm, m, m_eff)
+                entry["delta_nll_native_head"] = round(float(nll_h - res["nll_ref"]), 6)
+                entry["per_head_mean_kept_frac"] = round(float(hm.mean()), 4)
+            row_out["methods"][row["method"]] = entry
         per_prompt.append(row_out)
         print(f"[{k}] done N={N} ({time.time() - t0:.0f}s)", flush=True)
 
@@ -94,12 +101,18 @@ def main() -> int:
     for nm in METHODS:
         ds = [(p["methods"][nm]["delta_nll_native"] - p["methods"][nm]["delta_nll_vote"])
               for p in per_prompt if nm in p["methods"]]
+        dh = [(p["methods"][nm]["delta_nll_native_head"] - p["methods"][nm]["delta_nll_vote"])
+              for p in per_prompt if "delta_nll_native_head" in p["methods"].get(nm, {})]
         if ds:
             summary[nm] = {"n": len(ds),
                            "mean_native_minus_vote": round(float(np.mean(ds)), 6),
                            "median": round(float(np.median(ds)), 6),
                            "native_worse_count": int(sum(1 for d in ds if d > 0)),
                            "native_better_count": int(sum(1 for d in ds if d < 0))}
+        if dh:
+            summary[nm]["n_head"] = len(dh)
+            summary[nm]["mean_native_head_minus_vote"] = round(float(np.mean(dh)), 6)
+            summary[nm]["median_head"] = round(float(np.median(dh)), 6)
     out = {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "model": a.model,
            "n_prompts": len(per_prompt), "frac": a.frac, "cap": a.cap, "m": a.m,
            "min_n": a.min_n,

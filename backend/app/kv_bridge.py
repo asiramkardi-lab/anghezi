@@ -330,6 +330,7 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
         window_m = max(1, int(ov.get("window", observation_window)))
         per_layer_kept = []
         per_layer_masks: List[np.ndarray] = []   # only filled when export_layer_masks
+        per_layer_heads: List[np.ndarray] = []   # per-head masks (H,N) where available
         votes = np.zeros(N, dtype=np.float64)   # how many layers wanted each token
         score_sum = np.zeros(N, dtype=np.float64)   # summed per-token importance
         score_cnt = 0                             # how many layers supplied scores
@@ -355,6 +356,12 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
                 if mask.shape[0] < N:
                     mask = np.pad(mask, (0, N - mask.shape[0]), constant_values=False)
                 per_layer_masks.append(mask[:N])
+                ph = getattr(sel, "per_head_keep_mask", None)
+                if ph is not None:
+                    ph = np.asarray(ph, dtype=bool)
+                    if ph.shape[-1] < N:
+                        ph = np.pad(ph, ((0, 0), (0, N - ph.shape[-1])), constant_values=False)
+                    per_layer_heads.append(ph[:, :N])
             # Budget-weighted vote: with UNIFORM per-layer budgets k_li is a
             # constant and this equals the plain vote count, but it lets
             # per-layer-schedule methods (PyramidKV/AdaKV) differ from the
@@ -428,6 +435,8 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
         })
         if export_layer_masks:
             rows[-1]["layer_masks"] = [m.tolist() for m in per_layer_masks]
+            if len(per_layer_heads) == n_layers:
+                rows[-1]["layer_head_masks"] = [m.tolist() for m in per_layer_heads]
     return {"nll_ref": round(float(nll_ref), 6), "kq_source": kq_source,
             "n_layers": n_layers, "budget": budget, "methods": rows,
             "attn_receive_norm": [round(float(x), 4) for x in _minmax(attn_receive)]}

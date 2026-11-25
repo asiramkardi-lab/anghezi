@@ -74,29 +74,33 @@ def find_decoder_layers(model) -> list[nn.Module]:
     return list(candidates[0])
 
 
-def build_native_4d_mask(keep_l: np.ndarray, T: int, N: int, *, sliding: bool,
+def build_native_4d_mask(keep_l, T: int, N: int, *, sliding: bool,
                          window: Optional[int], dtype: torch.dtype,
                          device: torch.device) -> torch.Tensor:
-    """Additive [1,1,T,T] mask for ONE layer.
+    """Additive [1,(1|H),T,T] mask for ONE layer.
 
-    keep_l: bool[N] -- which PROMPT key columns layer l retains.
+    keep_l: bool[N] (shared across heads) OR bool[H,N] (per head) -- which
+    PROMPT key columns layer l retains.
     visible[i,j] = (j <= i) AND ( keep_l[j] | sliding_band(i,j) | j >= N | j == i )
     Continuation columns (j >= N) are always visible; the diagonal is always
     visible so no softmax row can be all-masked.
     """
     keep = torch.as_tensor(np.asarray(keep_l, dtype=bool), device=device)
+    per_head = keep.ndim == 2                       # (H, N)
     ar = torch.arange(T, device=device)
-    col_allow = torch.zeros(T, dtype=torch.bool, device=device)
-    col_allow[:N] = keep                                   # prompt columns: layer's keep set
-    col_allow[N:] = True                                   # continuation always visible
-    vis = (ar[None, :] <= ar[:, None]) & col_allow[None, :]  # causal AND keep
+    col_allow = torch.zeros(keep.shape[:-1] + (T,), dtype=torch.bool, device=device)
+    col_allow[..., :N] = keep                       # prompt columns: layer's keep set
+    col_allow[..., N:] = True                       # continuation always visible
+    causal = (ar[None, :] <= ar[:, None])           # [T,T]
+    vis = causal & col_allow[..., None, :]          # broadcast over query rows
     if sliding and window:
         band = (ar[:, None] - ar[None, :]) < int(window)   # query-local sliding band
-        vis = (ar[None, :] <= ar[:, None]) & (col_allow[None, :] | band)
-    vis = vis | (ar[:, None] == ar[None, :])               # diagonal survives (no empty row)
-    m = torch.zeros(T, T, dtype=dtype, device=device)
+        vis = causal & (col_allow[..., None, :] | band)
+    vis = vis | (ar[:, None] == ar[None, :])        # diagonal survives (no empty row)
+    m = torch.zeros(vis.shape[-2:], dtype=dtype, device=device)
+    m = m.expand(vis.shape).clone()
     m[~vis] = torch.finfo(dtype).min
-    return m[None, None]
+    return m.unsqueeze(0) if per_head else m[None, None]
 
 
 @contextmanager
@@ -106,7 +110,8 @@ def per_layer_mask_context(model, layer_keep: Sequence[np.ndarray], T: int, N: i
     """Install per-decoder-layer native masks for the duration of the block.
 
     Wraps each layer's forward to overwrite the `attention_mask` keyword with
-    that layer's 4-D native mask; restores the original bound methods on exit.
+    that layer's 4-D native mask; restores the original methods on exit.
+    Entries of layer_keep may be bool[N] (token-level) or bool[H,N] (per head).
     """
     layers = find_decoder_layers(model)
     if len(layer_keep) != len(layers):

@@ -70,6 +70,22 @@ def test_builder_dtype_min_no_nan():
     assert not torch.isnan(m).any()
     assert (m[0, 0] == 0).sum() >= 6                    # diagonal exists
 
+def test_builder_per_head_shapes_and_sets():
+    N, T, H = 5, 8, 3
+    keep = np.zeros((H, N), dtype=bool)
+    keep[0, 0] = True                                   # head 0 keeps token 0
+    keep[2, :2] = True                                  # head 2 keeps 0,1
+    m = build_native_4d_mask(keep, T, N, sliding=False, window=None,
+                             dtype=torch.float32, device=torch.device("cpu"))
+    assert m.shape == (1, H, T, T)
+    vis = m[0].numpy() > NEG / 2                        # per-head: (H, T, T)
+    assert vis.shape == (H, T, T)
+    for hi in range(H):
+        for i in range(T):
+            for j in range(T):
+                expect = (j <= i and (keep[hi, j] if j < N else True)) or i == j
+                assert vis[hi, i, j] == expect, (hi, i, j)
+
 class _FakeLayer(nn.Module):
     def __init__(self):
         super().__init__()

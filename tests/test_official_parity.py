@@ -286,3 +286,100 @@ def test_pyramidkv_parity_official_cluster(layer_idx):
         cut_amb = (head_scores[hi][excluded] >= ms[0] - 1e-6).any() if len(excluded) else False
         if not cut_amb:
             assert set(mine_pref) == off[hi], f"head {hi}: index sets differ with no tie"
+
+
+# --------------------------------------------------------------------------- AdaKV
+ADAKV_UTILS = _REFS_ROOT / "adakv/adaptive_snapkv/monkeypatch/snapkv_utils.py"
+# sha256 of the official file pinned 25 Nov 2026 (commit 04497ab):
+ADAKV_PINNED_SHA256 = "16ae10649a54fd5dad7d8a177d153d6d23096ff65b3061b07801155a658d14be"
+
+needs_adakv = pytest.mark.skipif(
+    not ADAKV_UTILS.is_file(),
+    reason="set FUTUREKL_OFFICIAL_REFS to a clone of FFY0/AdaKV (see tools/official_refs.md)",
+)
+
+
+@needs_adakv
+def test_adakv_parity_official_cluster():
+    assert hashlib.sha256(ADAKV_UTILS.read_bytes()).hexdigest() == ADAKV_PINNED_SHA256, \
+        "official AdaKV file changed upstream; re-verify before trusting this test"
+    import torch
+    sys.path.insert(0, str(ADAKV_UTILS.parents[2]))   # .../adakv (holds adaptive_snapkv/)
+    import types
+    # the official MODULE imports flash_attn at top level, but the scoring /
+    # adaptive-budget path under test uses plain torch matmul only; the stub is
+    # never called. The pinned sha256 above still pins the tested code itself.
+    if "flash_attn" not in sys.modules:
+        stub = types.ModuleType("flash_attn")
+        stub.flash_attn_func = stub.flash_attn_varlen_func = lambda *a, **k: (_ for _ in ()).throw(
+            RuntimeError("flash_attn stub must not be called by the tested path"))
+        sys.modules["flash_attn"] = stub
+    from adaptive_snapkv.monkeypatch.snapkv_utils import AdaptiveSnapKVCluster
+    from app.kv_methods.base import LayerContext
+    from app.kv_methods.adakv import AdaKV
+
+    torch.manual_seed(7)
+    rng = np.random.default_rng(7)
+    h, s, d, w, cap = 4, 512, 32, 32, 128            # official defaults w=32, kernel 7
+    k = rng.normal(0, 1, (h, s, d)).astype(np.float32)
+    q = rng.normal(0, 1, (h, s, d)).astype(np.float32)
+    q[:, -w:, :] *= 3.0
+    kt = torch.tensor(k[None]); qt = torch.tensor(q[None]); vt = torch.zeros_like(qt)
+
+    cluster = AdaptiveSnapKVCluster(window_size=w, kernel_size=7, pooling="maxpool",
+                                    base_capacity=cap, floor_alpha=0.25, skip=0,
+                                    normalize=False, layer_idx=5,
+                                    num_hidden_layers=34, pyram_mode=False,
+                                    gqa_support=False, num_key_value_groups=1)
+    k_flat, _ = cluster.update_kv(kt, qt, vt)         # flattened per-head blocks
+    k_np = k_flat.numpy()
+
+    # segment the flattened blocks: every head block ends with the window rows
+    # s-w..s-1 in ascending order; rows are unique (random keys -> exact match)
+    def row_tok(row):
+        m = np.nonzero((k.reshape(-1, d) == row).all(axis=1))[0]
+        assert len(m) == 1, "ambiguous row"
+        return int(m[0]) // s, int(m[0]) % s
+
+    off = [set() for _ in range(h)]
+    pos = 0
+    for hi in range(h):
+        seen_pref, expect_win = [], 0
+        while True:
+            hh, tok = row_tok(k_np[pos])
+            assert hh == hi, f"row {pos}: head {hh} != {hi}"
+            pos += 1
+            if tok == s - w + expect_win:
+                expect_win += 1
+                if expect_win == w:
+                    break                            # full window tail consumed
+            else:
+                seen_pref.append(tok)
+        assert expect_win == w, "window tail not found intact"
+        off[hi] = set(seen_pref)
+
+    # causal softmax attention — exactly the support the official cluster
+    # reconstructs from Q/K (softmax over columns <= query position)
+    logits = qt @ kt.transpose(2, 3) / math.sqrt(d)
+    causal = torch.full((s, s), torch.finfo(torch.float32).min)
+    causal = torch.triu(causal, diagonal=1)
+    attn = torch.softmax(logits + causal[None, None], dim=-1).numpy()[0]
+    ctx = LayerContext(seq_len=s, num_heads=h, head_dim=d,
+                       keys=k.astype(np.float64), queries=q.astype(np.float64),
+                       attn=attn,
+                       budget=cap, observation_window=w, layer_idx=5, num_layers=34)
+    res = AdaKV().select_keep_mask(ctx)
+    head_scores, _w = AdaKV()._head_scores(ctx)
+    for hi in range(h):
+        mine = set(int(x) for x in np.flatnonzero(res.per_head_keep_mask[hi]))
+        assert {i for i in mine if i >= s - w} == set(range(s - w, s))
+        mine_pref = sorted(i for i in mine if i < s - w)
+        assert len(mine_pref) == len(off[hi]), \
+            f"head {hi}: quota differs ({len(mine_pref)} vs official {len(off[hi])}) -- adaptive budget mismatch"
+        ms = np.sort(head_scores[hi][mine_pref])
+        os_ = np.sort(head_scores[hi][sorted(off[hi])])
+        assert np.allclose(ms, os_, rtol=0, atol=1e-7), f"head {hi}: score multiset differs"
+        excluded = np.setdiff1d(np.arange(s - w), mine_pref)
+        cut_amb = (head_scores[hi][excluded] >= ms[0] - 1e-5).any() if len(excluded) else False
+        if not cut_amb:
+            assert set(mine_pref) == off[hi], f"head {hi}: index sets differ with no tie"
