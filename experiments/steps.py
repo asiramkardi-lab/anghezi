@@ -22,12 +22,14 @@ PROFILES = {
                   x9=dict(n=4, cap=256, m=16), div=dict(n=6, cap=256, m=16),
                   x5=dict(n=6, cap=256, m=16, fracs=[0.1, 0.2, 0.4]),
                   x3=dict(n=6, caps=[512], ms=[16, 32], cats=["synth_kv", "qa_multidoc"]),
-                  matrix=dict(n=6, cap=256, m=16, models=1), surrogate=dict(n=8, cap=256, m=16)),
+                  matrix=dict(n=6, cap=256, m=16, models=1), surrogate=dict(n=8, cap=256, m=16),
+                  evict_matrix=dict(n=3, cap=256, m=16, frac=0.2)),
     "full": dict(x1=dict(n=6, cap=768, m=32), x2=dict(n=30, cap=512, m=32), x6=dict(n=12, cap=512, m=32),
                  x9=dict(n=12, cap=384, m=32), div=dict(n=24, cap=384, m=24),
                  x5=dict(n=24, cap=384, m=24, fracs=[0.05, 0.1, 0.2, 0.3, 0.5]),
                  x3=dict(n=8, caps=[1024, 4000], ms=[32, 100], cats=["synth_kv", "synth_niah", "qa_multidoc", "mcq"]),
-                 matrix=dict(n=48, cap=384, m=24, models=3), surrogate=dict(n=60, cap=1024, m=64)),
+                 matrix=dict(n=48, cap=384, m=24, models=3), surrogate=dict(n=60, cap=1024, m=64),
+                 evict_matrix=dict(n=50, cap=384, m=24, frac=0.2)),
 }
 DEFAULT_MODELS = ["google/gemma-3-4b-pt", "Qwen/Qwen2.5-3B-Instruct", "NousResearch/Hermes-3-Llama-3.1-8B"]
 FAKE = os.environ.get("FUTUREKL_FAKE") == "1"
@@ -295,8 +297,49 @@ def step_surrogate(p, analyze_only):
     return _finish("surrogate", out, 1)
 
 
+def step_evict_matrix(p, analyze_only):
+    """Review round-6 section 2.1: the full method matrix judged by the EVICT oracle.
+
+    Only the teacher labels change (run_evict instead of run_remove); delta-NLL is
+    scheme-independent.  Compared against the remove-based matrix through
+    FUTUREKL_MATRIX_BASE (path to that result.json): cross-method rho plus whether
+    each "last_k beats X" claim survives under the evict judge.  Report-only step
+    (no pre-registered threshold; exploratory per PREREGISTRATION.md).
+    """
+    cfg = p["evict_matrix"]
+    from .matrix_stats import analyze_matrix
+    mid = _models(1)[0]
+    tag = f"evict_matrix__{mid.split('/')[-1]}"
+    if analyze_only:
+        res = common.read_json(common.step_dir("evict_matrix") / "raw" / f"{tag}.json")
+    else:
+        res = _bench(tag, mid, cfg["n"], cfg["cap"], cfg["m"], frac=cfg["frac"], scheme="evict")
+    out = {"scheme": "evict", "cap": cfg["cap"], "m": cfg["m"], "frac": cfg["frac"],
+           "per_model": {mid: analyze_matrix(res, mid)}}
+    base_env = os.environ.get("FUTUREKL_MATRIX_BASE", "")
+    if base_env and Path(base_env).exists():
+        base = common.read_json(base_env)
+        bm = base.get("result", base).get("per_model", {}).get(mid, {}).get("methods", {})
+        em = out["per_model"][mid]["methods"]
+        names = sorted(set(bm) & set(em))
+        b = {k: bm[k]["spearman"]["mean"] for k in names}
+        e = {k: em[k]["spearman"]["mean"] for k in names}
+        keep, flip = [], []
+        for k in names:
+            vals = [b.get("last_k"), b.get(k), e.get("last_k"), e.get(k)]
+            if k == "last_k" or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in vals):
+                continue
+            (keep if (b["last_k"] > b[k]) == (e["last_k"] > e[k]) else flip).append(k)
+        out["vs_remove"] = {"baseline": base_env, "n_common_methods": len(names),
+                            "spearman_remove_vs_evict": _rank_agreement(b, e),
+                            "last_k_claims_kept": sorted(keep), "last_k_claims_flipped": sorted(flip)}
+    out["verdict"] = "report_only"
+    return _finish("evict_matrix", out, cfg["n"])
+
+
 STEPS = {"x1": step_x1, "x2": step_x2, "x6": step_x6, "x9": step_x9, "div": step_div, "x5": step_x5,
-         "matrix": step_matrix, "x3": step_x3, "surrogate": step_surrogate}
+         "matrix": step_matrix, "x3": step_x3, "surrogate": step_surrogate,
+         "evict_matrix": step_evict_matrix}
 
 
 def main(argv=None) -> int:
