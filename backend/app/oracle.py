@@ -320,6 +320,49 @@ def run_zero(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: st
 
 
 @torch.no_grad()
+def run_neutral(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: str = "kl"):
+    """``neutral`` scheme (review round-6, section 2.2): like ``zero`` in keeping every token
+    AND its original position, but the target positions get the MEAN input-embedding vector of
+    the whole vocabulary instead of the zero vector.  The zero vector sits far outside the
+    embedding distribution; the mean vector is a single in-distribution point that carries no
+    token-specific content.  Comparing remove/zero/neutral separates "downstream vectors
+    changed" (all three move it) from "off-manifold shock" (zero only).
+    Reference protocol identical to the other schemes."""
+    N = ids.shape[1]
+    dev = ids.device
+    m = min(m, y.shape[1])
+    m_eff = min(m_eff, m)
+    S = torch.cat([ids, y], 1)
+    pos_all = torch.arange(N + m, device=dev)[None]
+    emb = model.get_input_embeddings()(S)                       # [1, L, D]
+    W = model.get_input_embeddings().weight
+    mu = W.float().mean(0).to(emb.dtype).to(dev)                # [D] vocabulary-mean vector
+    U = len(units)
+    B = max(1, min(max_batch, batch_tokens // max(N + m, 1)))
+
+    def fwd_emb(emb_t):
+        out = fwd(model, keep=m + 1, inputs_embeds=emb_t,
+                  position_ids=pos_all.expand(emb_t.shape[0], -1), **config.USE_CACHE_KW)
+        return torch.log_softmax(out.logits[:, :m].float(), -1)
+
+    p_ref = fwd_emb(emb)[0].exp()
+    diffs = np.zeros((U, m), dtype=np.float32)
+    fw = 1
+    for b0 in range(0, U, B):
+        chunk = units[b0:b0 + B]
+        Bc = len(chunk)
+        eb = emb.expand(Bc, -1, -1).clone()
+        for j, (s, e) in enumerate(chunk):
+            eb[j, s:e] = mu
+        lp = fwd_emb(eb)
+        diffs[b0:b0 + Bc] = divergence_rows(p_ref, lp, metric).cpu().numpy()
+        fw += 1
+    diffs[:, 0] = 0.0
+    diffs[:, m_eff:] = 0.0
+    return diffs, fw
+
+
+@torch.no_grad()
 def run_remove(model, ids, y, units, m, m_eff, batch_tokens, max_batch, metric: str = "kl"):
     N = ids.shape[1]
     dev = ids.device

@@ -34,7 +34,7 @@ from . import config
 from . import kv_bridge
 from . import suite_store
 from .learned import _agg, _rank_metrics
-from .oracle import (config_max_len, generate_ref, k_budget, make_units, run_evict, run_remove,
+from .oracle import (config_max_len, generate_ref, k_budget, make_units, run_evict, run_neutral, run_remove,
                      run_zero, truncate_ids)
 from .runner import ModelManager
 
@@ -78,9 +78,9 @@ def run_paper_bench(params: dict) -> dict:
     # [v2] labelling intervention / divergence are now parameters (defaults = original behaviour)
     scheme = str(params.get("scheme", "remove"))
     metric = str(params.get("metric", "kl"))
-    if scheme not in ("remove", "evict", "zero"):
-        raise ValueError(f"paper_bench scheme must be remove|evict|zero, got {scheme!r}")
-    label_fn = {"remove": run_remove, "evict": run_evict, "zero": run_zero}[scheme]
+    if scheme not in ("remove", "evict", "zero", "neutral"):
+        raise ValueError(f"paper_bench scheme must be remove|evict|zero|neutral, got {scheme!r}")
+    label_fn = {"remove": run_remove, "evict": run_evict, "zero": run_zero, "neutral": run_neutral}[scheme]
 
     model, tok = ModelManager.get(model_id)
     dev = torch.device(config.DEVICE)
