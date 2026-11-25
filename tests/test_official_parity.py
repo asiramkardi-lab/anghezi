@@ -506,3 +506,156 @@ def test_fastgen_parity_official_hybrid_profiling():
         else:
             exp = s
         assert int(row.sum()) == exp, f"head {hi}: official fill-mask size {int(row.sum())} != {exp}"
+
+
+# --------------------------------------------------------------------------- DuoAttention
+# mit-han-lab/duo-attention (ICLR 2025), commit fe93c314. The repo clone kept
+# failing (throttled transfers), so the tested files were fetched one-by-one
+# from raw.githubusercontent at the pinned commit; sha256 pins the content.
+# SCOPE: head CLASSIFICATION is trained on synthetic retrieval probes and the
+# official artifacts (attn_patterns/*.tsv) exist only for Llama/Mistral
+# checkpoints -- our harness uses a documented label-free proxy for it
+# (disclosed in duo_attention.py). The parity contract therefore pins the
+# SERVING primitive that defines streaming heads: generate_streaming_mask.
+DA_STREAM = _REFS_ROOT / "duoattention" / "duo_attn" / "patch" / "streaming_attn.py"
+DA_PINNED_SHA256 = "46cf6dc444e2ac48771f0f80a548e8cf644ec6524d1a483a6443d99690a7bfd2"
+
+needs_duo = pytest.mark.skipif(
+    not DA_STREAM.is_file(),
+    reason="set FUTUREKL_OFFICIAL_REFS to raw files of mit-han-lab/duo-attention (see tools/official_refs.md)",
+)
+
+
+@needs_duo
+def test_duo_attention_parity_official_streaming_mask():
+    import importlib.util as ilu
+
+    assert hashlib.sha256(DA_STREAM.read_bytes()).hexdigest() == DA_PINNED_SHA256, \
+        "official streaming_attn.py changed upstream; re-verify before trusting this test"
+    spec = ilu.spec_from_file_location("official_duo_streaming_attn", DA_STREAM)
+    mod = ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)          # xformers/block_sparse_attn are optional
+
+    from app.kv_methods.duo_attention import DuoAttention
+
+    for s_len, sink, recent in [(320, 4, 28), (256, 4, 28), (100, 4, 28),
+                                (64, 4, 60), (20, 4, 28)]:
+        m = mod.generate_streaming_mask(s_len, sink, recent, "cpu")
+        assert m.shape[-1] == (s_len + 7) // 8 * 8        # official 8-rounding
+        sq = m[0, 0, :s_len, :s_len].numpy()
+        ours = DuoAttention._sink_and_recent_mask(s_len, sink, recent)
+        assert np.array_equal(sq[-1], ours), f"last-row mask differs at s={s_len}"
+        for i in range(s_len):
+            exp = ((np.arange(s_len) < sink) |
+                   (np.arange(s_len) >= i + 1 - recent)) & (np.arange(s_len) <= i)
+            assert np.array_equal(sq[i], exp), f"row {i} differs at s={s_len}"
+
+    # harness mapping: our method's streaming heads must equal the official
+    # last-row mask at the official serving params (sink=4, recent=28)
+    rng = np.random.default_rng(11)
+    h, s = 8, 384
+    causal = np.triu(np.full((h, s, s), -1e30), 1)
+    logits = rng.normal(0, 2.0, (h, s, s))
+    attn = np.exp(logits + causal)
+    attn /= attn.sum(axis=-1, keepdims=True)
+    from app.kv_methods.base import LayerContext
+    ctx = LayerContext(seq_len=s, num_heads=h, head_dim=8,
+                       keys=np.zeros((h, s, 8)), queries=np.zeros((h, s, 8)),
+                       attn=attn.astype(np.float32), budget=96, sink_tokens=4)
+    res = DuoAttention().select_keep_mask(ctx)
+    off = mod.generate_streaming_mask(s, 4, 28, "cpu")[0, 0, -1, :s].numpy()
+    for hi in range(h):
+        if hi in res.info["retrieval_heads"]:
+            continue                       # retrieval heads: budget adaptation
+        assert np.array_equal(res.per_head_keep_mask[hi], off), \
+            f"streaming head {hi}: keep-set != official streaming mask"
+
+
+# --------------------------------------------------------------------------- LU-KV
+# baidu-baige/LU-KV (ICML 2026), commit 1c6c3fd -- kvpress fork; the offline
+# budget-curve tables cannot be run in a token-level harness (documented
+# adaptation: our solver reproduces the official greedy marginals in closed
+# form). The parity contract pins the two deterministic ONLINE blocks of
+# LUPress.compress verbatim: sink/window force-keep and per-head top-count
+# selection (stable descending argsort, rank < final_keep_per_head).
+LU_PRESS = _REFS_ROOT / "lukv" / "kvpress" / "presses" / "LU_press.py"
+LU_PINNED_SHA256 = "deb0eb2a5d43c4d88b0e946703d68fbffb719fe4ede25b2e9ab4c51e1a4c9824"
+
+needs_lukv = pytest.mark.skipif(
+    not LU_PRESS.is_file(),
+    reason="set FUTUREKL_OFFICIAL_REFS to raw files of baidu-baige/LU-KV (see tools/official_refs.md)",
+)
+
+
+@needs_lukv
+def test_lukv_parity_official_compress_online_blocks():
+    assert hashlib.sha256(LU_PRESS.read_bytes()).hexdigest() == LU_PINNED_SHA256, \
+        "official LU_press.py changed upstream; re-verify before trusting this test"
+    import torch
+    from app.kv_methods.base import LayerContext
+    from app.kv_methods.lukv import LUKV
+
+    src = LU_PRESS.read_text()
+
+    def block(start_marker: str, end_marker: str) -> str:
+        i = src.index(start_marker)
+        j = src.index(end_marker, i) + len(end_marker)
+        return "\n".join(l[8:] if l.startswith(" " * 8) else l
+                         for l in src[i:j].splitlines())
+
+    force_block = block("if self.sink > 0:", "scores[..., start_idx:] = scores.max().item()")
+    select_block = block("if torch.all(num_to_prune_per_head <= 0):",
+                         "module.masked_key_indices = (batch_indices, head_indices, pruned_seq_indices)")
+
+    rng = np.random.default_rng(11)
+    h, s, w = 4, 512, 32
+    causal = np.triu(np.full((h, s, s), -1e30), 1)
+    logits = rng.normal(0, 2.0, (h, s, s))
+    attn = np.exp(logits + causal)
+    attn /= attn.sum(axis=-1, keepdims=True)
+    ctx = LayerContext(seq_len=s, num_heads=h, head_dim=8,
+                       keys=np.zeros((h, s, 8)), queries=np.zeros((h, s, 8)),
+                       attn=attn.astype(np.float32),
+                       budget=96, sink_tokens=4, observation_window=w)
+    res = LUKV().select_keep_mask(ctx)
+    counts = torch.tensor(res.per_head_keep_mask.sum(axis=1), dtype=torch.long)
+
+    # the official press scores tokens with its INNER press; our inner scorer is
+    # SnapKV-observation-window (documented adaptation) -- feed its scores, so
+    # both sides select over the identical score matrix
+    from app.kv_methods.snapkv import observation_window_attention
+    inner, _ = observation_window_attention(ctx, 5, "avg")
+    raw = inner.astype(np.float64)[None]                        # (1,h,s)
+
+    # official force-keep block (self.sink/self.window = official defaults)
+    class _Self:  # minimal namespace for the verbatim block
+        sink, window = 4, 32
+    scores = torch.tensor(raw)                                  # (1,h,s)
+    seq_len = s
+    exec(force_block, {"self": _Self(), "scores": scores, "seq_len": seq_len, "torch": torch})
+    top = torch.full((h, s), float(raw.max()), dtype=scores.dtype)
+    assert torch.equal(scores[0, :, :4], top[:, :4]), "official sink force-keep"
+    assert torch.equal(scores[0, :, -w:], top[:, -w:]), "official window force-keep"
+
+    # official per-head top-count selection on the force-kept scores
+    class _Module:
+        pass
+    module = _Module()
+    num_to_prune_per_head = s - counts
+    # the official block contains an early `return keys, values` -- wrap in a
+    # function so exec can run it verbatim outside a method body
+    fn_src = "def _official_select():\n" + "".join("    " + l + "\n" for l in select_block.splitlines())
+    ns = {"torch": torch, "module": module, "scores": scores, "seq_len": seq_len,
+          "num_heads": h, "num_to_prune_per_head": num_to_prune_per_head,
+          "final_keep_per_head": counts,
+          "keys": scores, "values": scores}
+    exec(fn_src, ns)
+    ns["_official_select"]()
+    kept = np.ones((h, s), dtype=bool)
+    if getattr(module, "masked_key_indices", None) is not None:
+        b_idx, h_idx, s_idx = (t.numpy() for t in module.masked_key_indices)
+        kept[h_idx, s_idx] = False
+    assert kept.sum(axis=1).tolist() == counts.tolist(), "per-head kept counts differ"
+    for hi in range(h):
+        assert np.array_equal(kept[hi], res.per_head_keep_mask[hi]), \
+            f"head {hi}: official top-count set differs from ours"
