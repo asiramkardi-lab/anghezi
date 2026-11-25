@@ -24,6 +24,7 @@
 #    -h | --help
 #  Steps in order: preflight tests data smoke x1 x2 x6 x9 div x5 x3 matrix surrogate report
 #  Exit codes: 0 all ok · 1 some step failed/partial (report still written) · 3 preflight failed
+#                             · 4 another run is already writing to the same --out (lock)
 #  FUTUREKL_FAKE=1 runs the whole chain on SYNTHETIC data (no GPU) — pipeline test only.
 # =====================================================================================================
 set -uo pipefail
@@ -52,7 +53,7 @@ while [[ $# -gt 0 ]]; do
     --use-cache) export FUTUREKL_USE_CACHE="$2"; shift 2;;
     --allow-synthetic) export FUTUREKL_ALLOW_SYNTHETIC=1; shift;;
     --dry-run) DRY=1; shift;;
-    -h|--help) sed -n '2,26p' "$0"; exit 0;;
+    -h|--help) sed -n '2,27p' "$0"; exit 0;;
     *) echo "unknown option: $1 (try --help)"; exit 64;;
   esac
 done
@@ -67,6 +68,13 @@ export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:T
 export HF_HUB_DISABLE_XET="${HF_HUB_DISABLE_XET:-1}"
 export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
 mkdir -p "$OUT/logs" "$OUT/.done" "$FUTUREKL_RESULTS"
+# single-run lock, per output dir: two concurrent runs would fight for the same GPU and for the same
+# done-markers. The lock is released by the OS when the process exits (also on Ctrl-C or a crash).
+exec 9>"$OUT/.lock"
+if command -v flock >/dev/null 2>&1 && ! flock -n 9; then
+  echo "another run_all.sh is already writing to $OUT (lock: $OUT/.lock) - exiting instead of doubling the GPU load" >&2
+  exit 4
+fi
 STATUS_TSV="$OUT/run_status.tsv"; [[ -f "$STATUS_TSV" ]] || printf 'step\tstatus\trc\tattempts\tseconds\tlog\n' > "$STATUS_TSV"
 
 in_list() { [[ ",$2," == *",$1,"* ]]; }
