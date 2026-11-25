@@ -123,6 +123,19 @@ def analyze_x2(prompts: List[dict]) -> dict:
     else:
         verdict = "mixed"
     out["verdict"] = verdict
+    # [prereg] CI-based verdict (PREREGISTRATION.md, rule X2-CI): the final package is
+    # judged on the 95% bootstrap interval of r2_both, not its point mean; anything
+    # straddling a threshold stays in the explicit "borderline" band.
+    ci = out["overall"].get("r2_both", {})
+    lo, hi = ci.get("lo"), ci.get("hi")
+    if lo is None or hi is None or not (np.isfinite(lo) and np.isfinite(hi)):
+        out["verdict_ci"] = "undetermined"
+    elif lo >= PREREG["x2_position_dominant_r2"]:
+        out["verdict_ci"] = "position_dominant"
+    elif hi <= PREREG["x2_content_matters_r2"]:
+        out["verdict_ci"] = "content_matters"
+    else:
+        out["verdict_ci"] = "borderline"
     out["gate2_recommendation"] = {
         "position_dominant": "Reframe the thesis as a measurement/phenomenology tool (position/locality explains almost all of the oracle).",
         "mixed": "Claim a partially content-sensitive judge; report the position-adjusted residual alongside the raw oracle.",

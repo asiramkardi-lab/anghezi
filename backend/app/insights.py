@@ -118,7 +118,7 @@ def run_insights(params: dict) -> dict:
 
     from .engine import _load_custom_or_dataset, run_oracle_raw
     sample, text, prompt_text, _n = _load_custom_or_dataset(p, tok)
-    enc = tok(prompt_text, return_tensors="pt", return_offsets_mapping=True, add_special_tokens=True)
+    enc = tok(prompt_text, return_tensors="pt", return_offsets_mapping=True, add_special_tokens=False)
     ids = enc["input_ids"].to(torch.device(config.DEVICE))
     N = ids.shape[1]
     if N > 1024:

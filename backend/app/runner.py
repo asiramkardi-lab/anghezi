@@ -131,7 +131,7 @@ def run_oracle(params: OracleParams) -> dict:
                                                   tokenize=False, add_generation_prompt=True)
         else:
             prompt_text = text
-        n_tok = len(tok(prompt_text, add_special_tokens=True).input_ids)
+        n_tok = len(tok(prompt_text, add_special_tokens=False).input_ids)
         candidates.append((sample, text, prompt_text, n_tok))
         if n_tok >= 24:
             break
@@ -140,7 +140,7 @@ def run_oracle(params: OracleParams) -> dict:
         if c[3] >= 24:
             sample, text, prompt_text, n_tok = c
             break
-    enc = tok(prompt_text, return_tensors="pt", return_offsets_mapping=True, add_special_tokens=True)
+    enc = tok(prompt_text, return_tensors="pt", return_offsets_mapping=True, add_special_tokens=False)
     ids = enc["input_ids"].to(dev)
     N = ids.shape[1]
     truncated = N > config.MAX_PROMPT_TOKENS

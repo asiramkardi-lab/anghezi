@@ -112,7 +112,7 @@ def _load_custom_or_dataset(p: OracleParams, tok):
         text = p.custom_prompt.strip()
         prompt_text = tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False,
                                               add_generation_prompt=True) if getattr(tok, "chat_template", None) else text
-        n = len(tok(prompt_text, add_special_tokens=True).input_ids)
+        n = len(tok(prompt_text, add_special_tokens=False).input_ids)  # chat template already carries specials
         lang = "fa" if any("\u0600" <= c <= "\u06FF" for c in text) else "en"
         return {"dataset": "custom", "row_idx": None, "answer": p.needle, "language": lang}, text, prompt_text, n
 
@@ -128,7 +128,7 @@ def _load_custom_or_dataset(p: OracleParams, tok):
         text = sample["prompt"]
         prompt_text = tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False,
                                               add_generation_prompt=True) if getattr(tok, "chat_template", None) else text
-        n = len(tok(prompt_text, add_special_tokens=True).input_ids)
+        n = len(tok(prompt_text, add_special_tokens=False).input_ids)
         if n >= 24:
             return sample, text, prompt_text, n
     try:
@@ -138,7 +138,7 @@ def _load_custom_or_dataset(p: OracleParams, tok):
     text = sample["prompt"]
     prompt_text = tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False,
                                           add_generation_prompt=True) if getattr(tok, "chat_template", None) else text
-    return sample, text, prompt_text, len(tok(prompt_text, add_special_tokens=True).input_ids)
+    return sample, text, prompt_text, len(tok(prompt_text, add_special_tokens=False).input_ids)
 
 
 @torch.no_grad()
@@ -150,7 +150,7 @@ def run_oracle_raw(model, tok, text, answer, p: OracleParams):
                                               add_generation_prompt=True)
     else:
         prompt_text = text
-    enc = tok(prompt_text, return_tensors="pt", return_offsets_mapping=True, add_special_tokens=True)
+    enc = tok(prompt_text, return_tensors="pt", return_offsets_mapping=True, add_special_tokens=False)
     ids = enc["input_ids"].to(torch.device(config.DEVICE))
     N0 = ids.shape[1]
     truncated = N0 > config.MAX_PROMPT_TOKENS

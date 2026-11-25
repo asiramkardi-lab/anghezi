@@ -92,7 +92,7 @@ say() { echo "[$(ts)] $*"; }
 cmd_for() {
   case "$1" in
     preflight) echo "$PY -m experiments.preflight";;
-    tests)     echo "$PY -m pytest -q tests/test_experiments.py";;
+    tests)     echo "$PY -m pytest -q tests";;
     data)      echo "$PY -m experiments.prepare_data";;
     smoke)     echo "$PY -m experiments.smoke";;
     x1|x2|x6|x9|div|x5|x3|matrix|surrogate) echo "$PY -m experiments.steps $1 --profile $PROFILE";;
