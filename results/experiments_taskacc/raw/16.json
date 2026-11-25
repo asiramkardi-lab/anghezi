@@ -1,0 +1,122 @@
+{
+ "idx": 16,
+ "category": "synth_niah",
+ "gold": "6044909",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The special magic number for Oslo is 4015929. The library was renovated last year and now has a reading garden. The special magic",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Answer with the number only Answer with the number only Answer with the number only Answer with the number only Answer with the number only Answer with the number only Answer with",
+   "delta_nll": 2.793763,
+   "delta_nll_stored": 2.79376,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "",
+   "delta_nll": 5.897614,
+   "delta_nll_stored": 5.89761,
+   "rho_stored": -0.0317
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Coffee beans are roasted and ground before they are brewed slowly. Coffee beans are roasted and ground before they are brewed slowly. Coffee beans are roasted and ground before they",
+   "delta_nll": 2.944894,
+   "delta_nll_stored": 2.94489,
+   "rho_stored": 0.6796
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Coffee beans are roasted and ground before they are brewed slowly. Coffee beans are roasted and ground before they are brewed slowly.\n\nWhat is the special magic number for",
+   "delta_nll": 2.897153,
+   "delta_nll_stored": 2.89715,
+   "rho_stored": -0.0213
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Coffee beans are roasted and ground before they are brewed slowly. Coffee beans are roasted and ground before they are brewed slowly.\n\nWhat is the special magic number for",
+   "delta_nll": 2.897153,
+   "delta_nll_stored": 2.89715,
+   "rho_stored": -0.0213
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Quito? Answer with the number only.\n\nWhat is the special magic number for Quito? Answer with the number only.",
+   "delta_nll": 3.073286,
+   "delta_nll_stored": 3.07329,
+   "rho_stored": 0.1152
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Coffee beans are roasted and ground before they are brewed slowly. Coffee beans are roasted and ground before they are brewed slowly. What is the special magic number for Quito",
+   "delta_nll": 2.805813,
+   "delta_nll_stored": 2.80581,
+   "rho_stored": 0.435
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nSpecial Magic Number for Quito\n\nSpecial Magic Number for Quito\n\nSpecial Magic Number for Quito\n\nSpecial Magic Number for Quito\n\nSpecial Magic Number for Quito\n\nSpecial",
+   "delta_nll": 3.350367,
+   "delta_nll_stored": 3.35037,
+   "rho_stored": 0.3943
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nSpecial Magic Number for Quito Answer with the number only.\n\nSpecial Magic Number for Quito Answer with the number only.\n\nSpecial Magic Number for Quito Answer with",
+   "delta_nll": 1.204128,
+   "delta_nll_stored": 1.20413,
+   "rho_stored": 0.4578
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Quito? Answer with the number only.\n\nWhat is the special magic number for Quito? Answer with the number only.",
+   "delta_nll": 3.913563,
+   "delta_nll_stored": 3.91356,
+   "rho_stored": -0.7216
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Quito? Answer with the number only.\n\nWhat is the special magic number for Quito? Answer with the number only.",
+   "delta_nll": 3.859596,
+   "delta_nll_stored": 3.8596,
+   "rho_stored": -0.7216
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds Birds",
+   "delta_nll": 4.078738,
+   "delta_nll_stored": 4.07874,
+   "rho_stored": -0.7285
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+   "delta_nll": 3.610769,
+   "delta_nll_stored": 3.61077,
+   "rho_stored": -0.7033
+  }
+ }
+}

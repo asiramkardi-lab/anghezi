@@ -1,0 +1,136 @@
+{
+ "mode": "sanity_suite",
+ "model_id": "google/gemma-3-4b-pt",
+ "category": "mcq",
+ "fraction": 0.2,
+ "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
+ "top": {
+  "mean": 0.7904,
+  "median": 0.5535,
+  "n_worse": 8
+ },
+ "random": {
+  "mean": 0.68415,
+  "median": 0.67916,
+  "n_worse": 8
+ },
+ "bottom": {
+  "mean": 0.06668,
+  "median": 0.04936,
+  "n_worse": 6
+ },
+ "pairs": {
+  "top_vs_random": {
+   "mean_diff": 0.10626,
+   "wins": 7,
+   "n": 8,
+   "wilcoxon_p_greater": 0.097656
+  },
+  "random_vs_bottom": {
+   "mean_diff": 0.61747,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
+  },
+  "top_vs_bottom": {
+   "mean_diff": 0.72372,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
+  }
+ },
+ "verdict": "weak",
+ "verdict_legacy_1p5x": "weak",
+ "verdict_v2": "weak",
+ "per_category": {
+  "mcq": {
+   "n": 8,
+   "mean_top": 0.7904,
+   "mean_random": 0.68415,
+   "mean_bottom": 0.06668
+  }
+ },
+ "rows": [
+  {
+   "idx": 68,
+   "category": "mcq",
+   "N": 275,
+   "removed": 55,
+   "nll_ref": 0.12418,
+   "delta_top": 0.5416,
+   "delta_random": 0.13695,
+   "delta_bottom": 0.03418
+  },
+  {
+   "idx": 71,
+   "category": "mcq",
+   "N": 64,
+   "removed": 13,
+   "nll_ref": 0.22598,
+   "delta_top": 0.48001,
+   "delta_random": 0.16426,
+   "delta_bottom": 0.06453
+  },
+  {
+   "idx": 66,
+   "category": "mcq",
+   "N": 69,
+   "removed": 14,
+   "nll_ref": 0.14011,
+   "delta_top": 1.00092,
+   "delta_random": 0.96264,
+   "delta_bottom": 0.1216
+  },
+  {
+   "idx": 72,
+   "category": "mcq",
+   "N": 242,
+   "removed": 48,
+   "nll_ref": 0.09261,
+   "delta_top": 0.44806,
+   "delta_random": 0.39567,
+   "delta_bottom": 0.00318
+  },
+  {
+   "idx": 69,
+   "category": "mcq",
+   "N": 184,
+   "removed": 37,
+   "nll_ref": 0.16784,
+   "delta_top": 0.56541,
+   "delta_random": 0.31256,
+   "delta_bottom": 0.19852
+  },
+  {
+   "idx": 67,
+   "category": "mcq",
+   "N": 175,
+   "removed": 35,
+   "nll_ref": 0.23158,
+   "delta_top": 0.4453,
+   "delta_random": 1.09709,
+   "delta_bottom": -0.01274
+  },
+  {
+   "idx": 70,
+   "category": "mcq",
+   "N": 173,
+   "removed": 35,
+   "nll_ref": 0.43534,
+   "delta_top": 1.61211,
+   "delta_random": 1.35739,
+   "delta_bottom": 0.12649
+  },
+  {
+   "idx": 73,
+   "category": "mcq",
+   "N": 36,
+   "removed": 7,
+   "nll_ref": 0.08114,
+   "delta_top": 1.22981,
+   "delta_random": 1.04661,
+   "delta_bottom": -0.00234
+  }
+ ],
+ "device": "cuda:0"
+}

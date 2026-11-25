@@ -1,0 +1,122 @@
+{
+ "idx": 60,
+ "category": "math_cot",
+ "gold": "5",
+ "N": 46,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " If he walks at 3 miles/hour, how many hours does he spend walking? If he walks at 3 miles/hour, how many hours does",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "",
+   "delta_nll": 3.739733,
+   "delta_nll_stored": 3.73973,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "delta_nll": 4.164079,
+   "delta_nll_stored": 4.16408,
+   "rho_stored": 0.16
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\n<h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2><h2>",
+   "delta_nll": 1.967317,
+   "delta_nll_stored": 1.96732,
+   "rho_stored": 0.5611
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to",
+   "delta_nll": 3.392534,
+   "delta_nll_stored": 3.39253,
+   "rho_stored": -0.6737
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to",
+   "delta_nll": 3.392534,
+   "delta_nll_stored": 3.39253,
+   "rho_stored": -0.6737
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " If If If If If If If If If If If If If If If If If If If If If If If If If If If If If If If If",
+   "delta_nll": 2.948505,
+   "delta_nll_stored": 2.9485,
+   "rho_stored": -0.684
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to",
+   "delta_nll": 3.392534,
+   "delta_nll_stored": 3.39253,
+   "rho_stored": 0.6841
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "????????????????????????????????",
+   "delta_nll": 3.448472,
+   "delta_nll_stored": 3.44847,
+   "rho_stored": 0.6777
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " how how how how how how how how how how how how how how how how how how how how how how how how how how how how how how how how",
+   "delta_nll": 2.540286,
+   "delta_nll_stored": 2.54029,
+   "rho_stored": 0.7692
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "",
+   "delta_nll": 2.603962,
+   "delta_nll_stored": 2.60396,
+   "rho_stored": -0.6629
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\n</strong>\n\n<strong></strong>\n\n<strong></strong>\n\n<strong></strong><strong></strong><strong></strong><strong></strong><strong></strong><strong></strong><strong></strong><strong></strong><strong></strong><strong></strong",
+   "delta_nll": 3.066811,
+   "delta_nll_stored": 3.06681,
+   "rho_stored": -0.6629
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "delta_nll": 3.451614,
+   "delta_nll_stored": 3.45161,
+   "rho_stored": -0.6445
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " to to to to to to to to to to to to to o o o o o o o o o o o o o o o o o o o",
+   "delta_nll": 3.572492,
+   "delta_nll_stored": 3.57249,
+   "rho_stored": -0.6181
+  }
+ }
+}

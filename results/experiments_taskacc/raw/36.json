@@ -1,0 +1,122 @@
+{
+ "idx": 36,
+ "category": "synth_niah",
+ "gold": "3191806",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many",
+   "delta_nll": 0.56647,
+   "delta_nll_stored": 0.56647,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "",
+   "delta_nll": 3.963348,
+   "delta_nll_stored": 3.96335,
+   "rho_stored": -0.0439
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Many people enjoy walking along the river before the sun goes down. The train leaves the station at noon and arrives before dinner. A small bakery on the corner sells",
+   "delta_nll": 0.287287,
+   "delta_nll_stored": 0.28729,
+   "rho_stored": 0.6115
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nCoffee beans are special.\n\nWhat is the special magic for Moscow? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer",
+   "delta_nll": 0.14841,
+   "delta_nll_stored": 0.14841,
+   "rho_stored": 0.2073
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nCoffee beans are special.\n\nWhat is the special magic for Moscow? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer",
+   "delta_nll": 0.14841,
+   "delta_nll_stored": 0.14841,
+   "rho_stored": 0.2073
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nCoffee beans are are are are are are are are are are are are are are are are are are are are are are are are are are are are are",
+   "delta_nll": 0.207203,
+   "delta_nll_stored": 0.2072,
+   "rho_stored": 0.2433
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nBeans, beans, beans, beans, beans, beans, beans, beans, beans, beans, beans, beans, beans, beans, beans, beans",
+   "delta_nll": 0.284948,
+   "delta_nll_stored": 0.28495,
+   "rho_stored": 0.662
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.023142,
+   "delta_nll_stored": 0.02314,
+   "rho_stored": 0.4705
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nThe special magic number for Lima is 43. Many people enjoy playing chess in the park when the weather is warm. Many people enjoy playing chess in",
+   "delta_nll": 0.255367,
+   "delta_nll_stored": 0.25537,
+   "rho_stored": 0.4028
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.020259,
+   "delta_nll_stored": 0.02026,
+   "rho_stored": -0.5994
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nMinsk is the special magic number for Minsk.\n\nMinsk is the special magic number for Minsk.\n\nMinsk is the special magic number for Minsk",
+   "delta_nll": 0.089504,
+   "delta_nll_stored": 0.0895,
+   "rho_stored": -0.5994
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Children often play chess in the park when weather.\n\n.\n\n.\n\n.\n\n.\n\n.\n\n.\n\n.\n\n.\n\n.\n\n.\n\n.",
+   "delta_nll": 4.499292,
+   "delta_nll_stored": 4.49929,
+   "rho_stored": -0.5042
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Children Chi",
+   "delta_nll": 3.987473,
+   "delta_nll_stored": 3.98747,
+   "rho_stored": -0.5885
+  }
+ }
+}

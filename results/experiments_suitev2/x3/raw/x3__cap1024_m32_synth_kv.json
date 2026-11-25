@@ -1,0 +1,136 @@
+{
+ "mode": "sanity_suite",
+ "model_id": "google/gemma-3-4b-pt",
+ "category": "synth_kv",
+ "fraction": 0.2,
+ "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
+ "top": {
+  "mean": 3.01614,
+  "median": 3.24498,
+  "n_worse": 8
+ },
+ "random": {
+  "mean": 0.91925,
+  "median": 0.85966,
+  "n_worse": 8
+ },
+ "bottom": {
+  "mean": 0.12973,
+  "median": -0.01043,
+  "n_worse": 2
+ },
+ "pairs": {
+  "top_vs_random": {
+   "mean_diff": 2.09689,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
+  },
+  "random_vs_bottom": {
+   "mean_diff": 0.78952,
+   "wins": 7,
+   "n": 8,
+   "wilcoxon_p_greater": 0.011719
+  },
+  "top_vs_bottom": {
+   "mean_diff": 2.88641,
+   "wins": 8,
+   "n": 8,
+   "wilcoxon_p_greater": 0.003906
+  }
+ },
+ "verdict": "strong",
+ "verdict_legacy_1p5x": "strong",
+ "verdict_v2": "strong",
+ "per_category": {
+  "synth_kv": {
+   "n": 8,
+   "mean_top": 3.01614,
+   "mean_random": 0.91925,
+   "mean_bottom": 0.12973
+  }
+ },
+ "rows": [
+  {
+   "idx": 3,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.1357,
+   "delta_top": 2.53431,
+   "delta_random": 0.80023,
+   "delta_bottom": -0.0133
+  },
+  {
+   "idx": 11,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.18881,
+   "delta_top": 3.28962,
+   "delta_random": 1.64477,
+   "delta_bottom": -0.00337
+  },
+  {
+   "idx": 23,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.20708,
+   "delta_top": 3.2857,
+   "delta_random": 0.72938,
+   "delta_bottom": -0.00755
+  },
+  {
+   "idx": 27,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.20165,
+   "delta_top": 2.46698,
+   "delta_random": 0.76398,
+   "delta_bottom": 1.14206
+  },
+  {
+   "idx": 5,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.18354,
+   "delta_top": 3.43138,
+   "delta_random": 0.28202,
+   "delta_bottom": -0.06332
+  },
+  {
+   "idx": 43,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.17866,
+   "delta_top": 3.49233,
+   "delta_random": 1.24279,
+   "delta_bottom": 0.04263
+  },
+  {
+   "idx": 19,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.1851,
+   "delta_top": 3.20425,
+   "delta_random": 0.97173,
+   "delta_bottom": -0.02459
+  },
+  {
+   "idx": 33,
+   "category": "synth_kv",
+   "N": 1024,
+   "removed": 205,
+   "nll_ref": 0.14898,
+   "delta_top": 2.42452,
+   "delta_random": 0.91909,
+   "delta_bottom": -0.03476
+  }
+ ],
+ "device": "cuda:0"
+}

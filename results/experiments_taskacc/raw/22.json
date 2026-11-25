@@ -1,0 +1,122 @@
+{
+ "idx": 22,
+ "category": "synth_niah",
+ "gold": "2973006",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Cairo? Answer with the number only.\n\nWhat is the special magic number for Cairo? Answer with the number only.",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+   "delta_nll": 0.347155,
+   "delta_nll_stored": 0.34715,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+   "delta_nll": 3.36679,
+   "delta_nll_stored": 3.36679,
+   "rho_stored": -0.0284
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The library was renovated last year and now has a reading garden. Coffee beans are roasted and ground before they are brewed slowly. What is the special magic number for",
+   "delta_nll": -0.104304,
+   "delta_nll_stored": -0.1043,
+   "rho_stored": 0.6758
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The museum was renovated last year and now a reading garden. Coffee beans are roasted and ground before they are brewed slowly.\n\nWhat is the special magic number for",
+   "delta_nll": 0.458768,
+   "delta_nll_stored": 0.45877,
+   "rho_stored": 0.1133
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The museum was renovated last year and now a reading garden. Coffee beans are roasted and ground before they are brewed slowly.\n\nWhat is the special magic number for",
+   "delta_nll": 0.458768,
+   "delta_nll_stored": 0.45877,
+   "rho_stored": 0.1133
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A blue color. A library. Coffee beans.\n\nWhat is the special number for Cairo? Answer with the number only. A blue color. A library.",
+   "delta_nll": 0.304206,
+   "delta_nll_stored": 0.30421,
+   "rho_stored": 0.1711
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The museum was renovated last year and now has a reading garden. Coffee beans are roasted and ground before they are brewed slowly. What is the special magic number for",
+   "delta_nll": 0.02649,
+   "delta_nll_stored": 0.02649,
+   "rho_stored": 0.5836
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A blue bicycle is special and magical.\n\n. . . . . . . . . . . . . . . . . . . . . . .",
+   "delta_nll": 0.857599,
+   "delta_nll_stored": 0.8576,
+   "rho_stored": 0.4508
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The train leaves the station. Coffee beans are roasted and ground before they are brewed. The library is renovated. The library is renovated. The library is renovated.",
+   "delta_nll": 1.632443,
+   "delta_nll_stored": 1.63244,
+   "rho_stored": 0.1444
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nThe special magic number for Cairo is the number only.\n\nThe special magic number for Cairo is the number only.\n\nThe special magic number for Cairo is",
+   "delta_nll": 0.96651,
+   "delta_nll_stored": 0.96651,
+   "rho_stored": -0.676
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Cairo? Answer with the number only.\n\nWhat is the special number for Cairo? Answer with the number only.\n\n",
+   "delta_nll": 2.922059,
+   "delta_nll_stored": 2.92206,
+   "rho_stored": -0.676
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " grass. grass. grass. grass. grass. grass. grass. grass. grass. grass. grass. grass. grass. grass. grass. grass.",
+   "delta_nll": 1.936045,
+   "delta_nll_stored": 1.93605,
+   "rho_stored": -0.6151
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+   "delta_nll": 2.631845,
+   "delta_nll_stored": 2.63185,
+   "rho_stored": -0.6557
+  }
+ }
+}

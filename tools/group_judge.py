@@ -14,9 +14,11 @@ Two modes:
 
   gpu     (queued after the reviewer1 chain; RTX 4090)
     On E3-style repeated-needle prompts (12/6/3/1 copies of "The capital of Australia is
-    Canberra." + the E3 question) plus two suite controls:
-      V(S) = KL between the reference next-token distributions and the same run with the
-             whole set S masked out at once (positions preserved, protocol of run_evict);
+    Canberra." + the E3 question) plus suite controls:
+      V(S) = KL between the reference next-token distributions and the same run with every
+             token of S DELETED at once (survivors keep their position ids -- the official
+             `run_remove` intervention; X6 shows attention-masking is a different
+             intervention: rho(imp,pos) 0.951 under remove vs 0.221 under evict);
       (a) single importance imp1(i) = V({i}) under the same protocol;
       (b) additivity ratio R(B) = V(B) / sum_i imp1(i) for the needle block B and for a
           random control set of equal size;
@@ -29,10 +31,12 @@ Two modes:
 Run:  backend/.venv/bin/python tools/group_judge.py stored
       backend/.venv/bin/python tools/group_judge.py gpu
 Out:  results/group_judge_stored.json · results/group_judge_gpu.json
+      (FUTUREKL_GROUPJUDGE_OUT overrides the gpu-mode output path)
 """
 from __future__ import annotations
 
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -41,11 +45,15 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "backend"))   # app.oracle lives in the backend package
 
 MATRIX = ROOT / "results" / "experiments_full_20261120" / "matrix" / "result.json"
 E3_FILE = ROOT / "results" / "ac35a1d1c68d.json"   # flow_compare, gemma-3-4b-pt, N=99, E3 text
 OUT_STORED = ROOT / "results" / "group_judge_stored.json"
-OUT_GPU = ROOT / "results" / "group_judge_gpu.json"
+# اجرایِ نخست (۲۵ نوامبر) با ماسکِ توجه (evict) بود و به‌همین‌دلیل با بقیهٔ رساله یک‌دست
+# نیست؛ آن فایل نگه داشته می‌شود و اجرایِ درست‌شده (حذفِ واقعی = run_remove) اینجا نوشته می‌شود.
+OUT_GPU = Path(os.environ.get("FUTUREKL_GROUPJUDGE_OUT",
+                              str(ROOT / "results" / "group_judge_gpu_remove.json")))
 
 E3_Q = "Question: What is the capital of Australia? Answer with one word."
 EPS = 1e-9
@@ -138,8 +146,8 @@ def e3_prompt(k: int) -> str:
 def gpu() -> int:
     """Group-judge measurement on ~20 prompts (reviewer item 2).
 
-    Per prompt, under the official reference protocol (mask = simultaneous removal,
-    positions preserved, mean KL over the horizon):
+    Per prompt, under the official reference protocol (mask = simultaneous DELETION, like
+    `oracle.run_remove`; positions of the survivors preserved; mean KL over the horizon):
       * imp1(i)          single-token removal value;
       * V(B_recent), V(B_random) at budget k = 20% of the judge domain, compared with
         the sum of the singles -> additivity ratio (how wrong the single-member view is
@@ -178,27 +186,40 @@ def gpu() -> int:
             pos = torch.arange(L, device=dev)[None]
 
             def v(subsets):
-                """V(S): mean KL over horizon rows when each token set is masked at once."""
-                out = []
+                """V(S): میانگین KL روی ردیف‌های افق، وقتی همهٔ توکن‌های S یک‌باره **حذف** می‌شوند
+                (جایگاهِ بازمانده‌ها دست‌نخورده). یعنی همان مداخلهٔ رسمی `run_remove`؛
+                نه ماسکِ توجه (X6 نشان می‌دهد این دو با هم تفاوت‌اند: ρِ remove با جایگاه
+                0.951 ولی ρِ evict با جایگاه 0.221)."""
+                out: list = [None] * len(subsets)
                 bt, bb = collect.batch_cfg(scale)
-                bs = max(1, min(bb, bt // max(L, 1)))
                 with torch.no_grad():
-                    ones = torch.ones(1, L, dtype=torch.long, device=dev)
                     ref = fwd(model, keep=m + 1, input_ids=S, position_ids=pos,
-                              attention_mask=ones, **{"use_cache": False}).logits[:, :m]
+                              **{"use_cache": False}).logits[:, :m]
                     p_ref = torch.log_softmax(ref[0].float(), -1).exp()
-                    for b0 in range(0, len(subsets), bs):
-                        chunk = subsets[b0:b0 + bs]
-                        masks = torch.ones(len(chunk), L, dtype=torch.long, device=dev)
-                        for j, sub in enumerate(chunk):
-                            masks[j, list(sub)] = 0
-                        lp = torch.log_softmax(
-                            fwd(model, keep=m + 1, input_ids=S.expand(len(chunk), -1),
-                                position_ids=pos.expand(len(chunk), -1), attention_mask=masks,
-                                **{"use_cache": False}).logits[:, :m].float(), -1)
-                        d = divergence_rows(p_ref, lp).cpu().numpy()
-                        d[:, m_eff:] = 0.0
-                        out.extend(d.mean(1).tolist())
+                    by_len: dict = {}
+                    for j, sub in enumerate(subsets):
+                        by_len.setdefault(len(sub), []).append(j)
+                    for ln, js in sorted(by_len.items()):
+                        bs = max(1, min(bb, bt // max(L - ln, 1)))
+                        keep_all = torch.ones(L, dtype=torch.bool, device=dev)
+                        seqs, poss = [], []
+                        for j in js:
+                            km = keep_all.clone()
+                            km[list(subsets[j])] = False
+                            seqs.append(S[0][km])
+                            poss.append(pos[0][km])
+                        for b0 in range(0, len(js), bs):
+                            sel = list(range(b0, min(b0 + bs, len(js))))
+                            lp = torch.log_softmax(
+                                fwd(model, keep=m + 1, input_ids=torch.stack([seqs[i] for i in sel]),
+                                    position_ids=torch.stack([poss[i] for i in sel]),
+                                    **{"use_cache": False}).logits[:, :m].float(), -1)
+                            d = divergence_rows(p_ref, lp).cpu().numpy()
+                            d[:, m_eff:] = 0.0
+                            for i, j in enumerate(sel):
+                                out[j] = float(d[i].mean())
+                if any(o is None for o in out):        # grouping/indexing bug must never pass silently
+                    raise RuntimeError(f"V(S) left {sum(o is None for o in out)} of {len(out)} subsets uncomputed")
                 return np.asarray(out, float)
 
             rng = random.Random(7)
@@ -206,7 +227,7 @@ def gpu() -> int:
             singles = v([[i] for i in toks])                       # imp1 under same protocol
             imp1 = {i: float(x) for i, x in zip(toks, singles)}
             imp1_v = np.asarray([imp1[i] for i in toks], float)
-            pos_score = np.asarray([-i for i in toks], float)
+            pos_score = np.asarray([float(i) for i in toks])   # recency = جایگاه (بزرگ‌تر = تازه‌تر)
 
             row: dict = {"id": pr["id"], "N": N, "m_eff": m_eff}
 
@@ -255,7 +276,7 @@ def gpu() -> int:
                 iv = np.asarray([imp1[i] for i in players], float)
                 row["shapley_players"], row["shapley_permutations"], row["shapley_mode"] = len(players), M, mode
                 row["rho_imp1_vs_shapley"] = spearman(iv, pv)
-                row["rho_recency_vs_shapley"] = spearman(np.asarray([-i for i in players], float), pv)
+                row["rho_recency_vs_shapley"] = spearman(np.asarray([float(i) for i in players]), pv)
                 row["_phi"] = {str(i): round(float(x), 6) for i, x in zip(players, pv)}
 
             from scipy.stats import rankdata
@@ -282,7 +303,8 @@ def gpu() -> int:
             row = {"id": pr["id"], "error": f"{type(exc).__name__}: {exc}"}
             print(f"[{pr['id']}] FAILED {row['error']}")
         results.append(row)
-        print(json.dumps({k: v for k, v in row.items() if not isinstance(v, (list, dict))}, ensure_ascii=False))
+        print(json.dumps({k: v for k, v in row.items() if not isinstance(v, (list, dict))},
+                         ensure_ascii=False), flush=True)
 
     ok = [r for r in results if "error" not in r]
 

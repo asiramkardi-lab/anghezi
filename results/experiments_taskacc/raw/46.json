@@ -1,0 +1,122 @@
+{
+ "idx": 46,
+ "category": "synth_niah",
+ "gold": "2143078",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only\n\nWhat is the special magic number for Minsk? Answer with the number only\n\nWhat",
+   "delta_nll": 0.118115,
+   "delta_nll_stored": 0.11811,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Reading Rea",
+   "delta_nll": 3.848834,
+   "delta_nll_stored": 3.84883,
+   "rho_stored": -0.0206
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.010316,
+   "delta_nll_stored": 0.01032,
+   "rho_stored": 0.6565
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.018675,
+   "delta_nll_stored": 0.01868,
+   "rho_stored": -0.005
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.018675,
+   "delta_nll_stored": 0.01868,
+   "rho_stored": -0.005
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": 0.03082,
+   "delta_nll_stored": 0.03082,
+   "rho_stored": 0.0456
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": -0.026335,
+   "delta_nll_stored": -0.02634,
+   "rho_stored": 0.4532
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": -0.071475,
+   "delta_nll_stored": -0.07147,
+   "rho_stored": 0.4051
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic for Minsk? Answer with the number only.\n\nWhat is the special for Minsk? Answer with the number only.\n\nWhat is",
+   "delta_nll": 0.117877,
+   "delta_nll_stored": 0.11788,
+   "rho_stored": 0.2952
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": -0.04358,
+   "delta_nll_stored": -0.04358,
+   "rho_stored": -0.5822
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Minsk? Answer with the number only.\n\nWhat is the special magic number for Minsk? Answer with the number only.",
+   "delta_nll": -0.041406,
+   "delta_nll_stored": -0.04141,
+   "rho_stored": -0.5822
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many Many",
+   "delta_nll": 5.040906,
+   "delta_nll_stored": 5.04091,
+   "rho_stored": -0.5442
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+   "delta_nll": 4.614888,
+   "delta_nll_stored": 4.61489,
+   "rho_stored": -0.5638
+  }
+ }
+}

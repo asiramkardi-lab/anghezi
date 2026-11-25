@@ -1,0 +1,122 @@
+{
+ "idx": 20,
+ "category": "synth_niah",
+ "gold": "1056927",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+   "delta_nll": 0.246056,
+   "delta_nll_stored": 0.24606,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "",
+   "delta_nll": 3.831198,
+   "delta_nll_stored": 3.8312,
+   "rho_stored": -0.0194
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nThe library was renovated last year and now has a reading garden.\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nThe",
+   "delta_nll": 0.012468,
+   "delta_nll_stored": 0.01247,
+   "rho_stored": 0.6699
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": -0.01361,
+   "delta_nll_stored": -0.01361,
+   "rho_stored": -0.0833
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": -0.01361,
+   "delta_nll_stored": -0.01361,
+   "rho_stored": -0.0833
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nThe special magic number for Perth is the number only.\n\nThe special number for Perth is the number only.\n\nThe special number for Perth is the number",
+   "delta_nll": 0.03013,
+   "delta_nll_stored": 0.03013,
+   "rho_stored": 0.0128
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The library was renovated last year and now has a reading garden.\n\nWhat is the special magic number for Perth? Answer with the number only. The library was",
+   "delta_nll": 0.033803,
+   "delta_nll_stored": 0.0338,
+   "rho_stored": 0.3851
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special number for Perth? Answer with the number only.\n\nWhat is the special number for Perth? Answer with the number only.\n\nWhat",
+   "delta_nll": -0.000122,
+   "delta_nll_stored": -0.00012,
+   "rho_stored": 0.3741
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A small bakery on the corner sells fresh bread every morning. A blue bicycle on the corner sells fresh bread every morning. A blue bicycle on the corner sells fresh",
+   "delta_nll": 0.17111,
+   "delta_nll_stored": 0.17111,
+   "rho_stored": 0.2303
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nThe library was renovated last year and now has a reading garden.\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nThe",
+   "delta_nll": 0.001467,
+   "delta_nll_stored": 0.00147,
+   "rho_stored": -0.6213
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": -0.012399,
+   "delta_nll_stored": -0.0124,
+   "rho_stored": -0.6213
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Coffee Co",
+   "delta_nll": 4.141251,
+   "delta_nll_stored": 4.14125,
+   "rho_stored": -0.5479
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+   "delta_nll": 3.897729,
+   "delta_nll_stored": 3.89773,
+   "rho_stored": -0.6055
+  }
+ }
+}

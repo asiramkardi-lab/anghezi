@@ -1,0 +1,4 @@
+step	status	rc	attempts	seconds	log
+x2	failed	1	1	7	/home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/x2_qwen_m100/logs/x2.log
+x2	failed	1	1	14	/home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/x2_qwen_m100/logs/x2.log
+x2	ok	0	1	1210	/home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/x2_qwen_m100/logs/x2.log

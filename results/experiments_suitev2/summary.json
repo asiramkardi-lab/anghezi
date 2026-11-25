@@ -1,0 +1,38 @@
+{
+ "x1": {
+  "status": "ok",
+  "verdict": "noise_negligible"
+ },
+ "x2": {
+  "status": null,
+  "verdict": null
+ },
+ "x6": {
+  "status": "ok",
+  "verdict": "sanity_holds_under_evict"
+ },
+ "x9": {
+  "status": "ok",
+  "verdict": "stable"
+ },
+ "div": {
+  "status": null,
+  "verdict": null
+ },
+ "x5": {
+  "status": null,
+  "verdict": null
+ },
+ "x3": {
+  "status": "ok",
+  "verdict": "inconsistency_not_explained_by_cap"
+ },
+ "matrix": {
+  "status": null,
+  "verdict": null
+ },
+ "surrogate": {
+  "status": null,
+  "verdict": null
+ }
+}

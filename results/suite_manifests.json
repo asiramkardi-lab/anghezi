@@ -1,0 +1,74 @@
+{
+  "official_suite": {
+    "file": "test_set.jsonl",
+    "n_items": 90,
+    "by_category": {
+      "math_cot": 8,
+      "mcq": 8,
+      "multi_turn": 8,
+      "qa_multidoc": 8,
+      "qa_short": 8,
+      "synth_kv": 25,
+      "synth_niah": 25
+    },
+    "cap_checked": 1024,
+    "gold_or_needle_in_window_by_category": {
+      "qa_multidoc": "6/8",
+      "synth_kv": "11/25",
+      "synth_niah": "18/25"
+    }
+  },
+  "suite_v2": {
+    "file": "test_set_v2.jsonl",
+    "n_items": 83,
+    "by_category": {
+      "math_cot": 8,
+      "mcq": 8,
+      "multi_turn": 8,
+      "qa_multidoc": 8,
+      "qa_short": 1,
+      "synth_kv": 25,
+      "synth_niah": 25
+    },
+    "cap_checked": 1024,
+    "gold_or_needle_in_window_by_category": {
+      "qa_multidoc": "6/8",
+      "synth_kv": "11/25",
+      "synth_niah": "25/25"
+    }
+  },
+  "task_suite": {
+    "file": "task_suite.jsonl",
+    "n_items": 89,
+    "by_category": {
+      "math_cot": 8,
+      "mcq": 8,
+      "multi_turn": 8,
+      "qa_multidoc": 7,
+      "qa_short": 8,
+      "synth_kv": 25,
+      "synth_niah": 25
+    },
+    "cap_checked": 384,
+    "gold_or_needle_in_window_by_category": {
+      "qa_multidoc": "7/7",
+      "synth_kv": "25/25",
+      "synth_niah": "25/25"
+    },
+    "needle_categories": [
+      "synth_niah",
+      "synth_kv",
+      "qa_multidoc"
+    ],
+    "relocated": 57,
+    "needle_tail_tokens_min": 167,
+    "needle_tail_tokens_max": 345,
+    "gold_in_384_window_after_relocation": "57/57"
+  },
+  "first_taskacc_run_superseded": {
+    "suite": "data/test_set.jsonl",
+    "n_prompts": 12,
+    "gold_in_384_window": "3/12",
+    "reason": "سوزن/مقدارِ کلید با برشِ چپِ ۳۸۴ از پنجره بیرون می‌رفت؛ اضافه بر آن مدلِ پایه بدونِ cue سؤال را تکرار می‌کرد"
+  }
+}

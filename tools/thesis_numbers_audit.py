@@ -11,12 +11,14 @@ Exit code 0 means every thesis number matches the raw data within tolerance.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FULL = ROOT / "results" / "experiments_full_20261120"
 RIGHT = ROOT / "results" / "experiments_full_right_20261121"
+SUITEV2 = ROOT / "results" / "experiments_suitev2"
 
 
 def load(step_dir: Path, step: str) -> dict:
@@ -32,12 +34,13 @@ def get(d: dict, path: str):
     i, token = 0, ""
     while i < len(path):
         ch = path[i]
-        if ch == "[":  # bracketed literal key, dots included
+        if ch == "[":  # bracketed literal key, or a list index when it is a number
             if token:
                 cur = cur[token]
                 token = ""
             j = path.index("]", i)
-            cur = cur[path[i + 1 : j]]
+            key = path[i + 1: j]
+            cur = cur[int(key)] if key.isdigit() else cur[key]
             i = j + 1
         elif ch == ".":
             if token:
@@ -74,6 +77,23 @@ CLAIMS = [
     ("X6 rho remove~evict no-step0 = 0.244", FULL, "x6", "overall.rho_remove_no_step0__evict.mean", 0.244, 0.001),
     ("X6 rho remove~zero = 0.316", FULL, "x6", "overall.rho_remove__zero.mean", 0.316, 0.001),
     ("X6 rho evict~zero = 0.546", FULL, "x6", "overall.rho_evict__zero.mean", 0.546, 0.001),
+    # بند 6.12: جدولِ مقایسهٔ طرح‌هایِ مداخله (علتِ بی‌اعتبارشدنِ اجرایِ نخستِ group_judge)
+    ("X6 rho remove~pos = 0.951", FULL, "x6", "overall.rho_remove__pos.mean", 0.951, 0.001),
+    ("X6 rho remove~pos lo = 0.914", FULL, "x6", "overall.rho_remove__pos.lo", 0.914, 0.001),
+    ("X6 rho remove~pos hi = 0.978", FULL, "x6", "overall.rho_remove__pos.hi", 0.978, 0.001),
+    ("X6 rho evict~pos = 0.221", FULL, "x6", "overall.rho_evict__pos.mean", 0.221, 0.001),
+    ("X6 rho evict~pos lo = 0.006", FULL, "x6", "overall.rho_evict__pos.lo", 0.006, 0.001),
+    ("X6 rho evict~pos hi = 0.427", FULL, "x6", "overall.rho_evict__pos.hi", 0.427, 0.001),
+    ("X6 rho zero~pos = 0.308", FULL, "x6", "overall.rho_zero__pos.mean", 0.308, 0.001),
+    ("X6 rho zero~pos lo = 0.013", FULL, "x6", "overall.rho_zero__pos.lo", 0.013, 0.001),
+    ("X6 rho zero~pos hi = 0.532", FULL, "x6", "overall.rho_zero__pos.hi", 0.532, 0.001),
+    ("first group-judge run rho(recency,imp1) = +0.108", FULL, "group_judge_gpu.json",
+     "summary.rho_recency_vs_imp1.mean", 0.108, 0.001),
+    ("first group-judge run lo = -0.030", FULL, "group_judge_gpu.json",
+     "summary.rho_recency_vs_imp1.lo", -0.030, 0.001),
+    ("first group-judge run hi = +0.233", FULL, "group_judge_gpu.json",
+     "summary.rho_recency_vs_imp1.hi", 0.233, 0.001),
+    ("first group-judge run n = 19", FULL, "group_judge_gpu.json", "summary.rho_recency_vs_imp1.n", 19, None),
     ("X6 sanity all strong", FULL, "x6", "sanity.evict.verdict", "strong", None),
     ("X6 verdict", FULL, "x6", "verdict", "sanity_holds_under_evict", None),
     ("X9 n_pairs = 44", FULL, "x9", "n_pairs", 44, None),
@@ -96,6 +116,24 @@ CLAIMS = [
     ("X1 sdpa rho = 0.989", FULL, "x1", "comparisons.sdpa.spearman.mean", 0.989, 0.001),
     ("surrogate recency = 0.955", FULL, "surrogate", "rebuilt.models.recency(+position).spearman.mean", 0.955, 0.001),
     ("surrogate linear = 0.930", FULL, "surrogate", "rebuilt.models.linear: all features.spearman.mean", 0.930, 0.001),
+    # جدول 7.4 (یکدست، ۵۶ متن): هفت سطرِ رسمی + سه سطرِ عصبیِ بازمهم‌خوانی‌شده
+    ("7.4 recency recall = 0.885", FULL, "surrogate", "rebuilt.models.recency(+position).recall_at_k", 0.885, 0.001),
+    ("7.4 recency lo = 0.944", FULL, "surrogate", "rebuilt.models.recency(+position).spearman.lo", 0.944, 0.001),
+    ("7.4 recency hi = 0.964", FULL, "surrogate", "rebuilt.models.recency(+position).spearman.hi", 0.964, 0.001),
+    ("7.4 h2o = -0.650", FULL, "surrogate", "rebuilt.models.attn/h2o (raw).spearman.mean", -0.650, 0.001),
+    ("7.4 h2o recall = 0.016", FULL, "surrogate", "rebuilt.models.attn/h2o (raw).recall_at_k", 0.016, 0.001),
+    ("7.4 linear-nopos = 0.511", FULL, "surrogate", "rebuilt.models.linear: no position features.spearman.mean", 0.511, 0.001),
+    ("7.4 linear-nopos recall = 0.607", FULL, "surrogate", "rebuilt.models.linear: no position features.recall_at_k", 0.607, 0.001),
+    ("7.4 linear-nopos-noattn = 0.062", FULL, "surrogate",
+     "rebuilt.models.linear: no position, no attention.spearman.mean", 0.062, 0.001),
+    ("7.4 linear-nopos-noattn recall = 0.226", FULL, "surrogate",
+     "rebuilt.models.linear: no position, no attention.recall_at_k", 0.226, 0.001),
+    ("7.4 gbm-all = 0.872", FULL, "surrogate", "rebuilt.models.gbm: all features.spearman.mean", 0.872, 0.001),
+    ("7.4 gbm-all recall = 0.735", FULL, "surrogate", "rebuilt.models.gbm: all features.recall_at_k", 0.735, 0.001),
+    ("7.4 gbm-nopos = 0.858", FULL, "surrogate", "rebuilt.models.gbm: no position features.spearman.mean", 0.858, 0.001),
+    ("7.4 gbm-nopos recall = 0.741", FULL, "surrogate", "rebuilt.models.gbm: no position features.recall_at_k", 0.741, 0.001),
+    ("7.4 n_prompts = 56", FULL, "surrogate", "rebuilt.n_prompts", 56, None),
+    ("7.4 dataset id", FULL, "surrogate", "rebuilt_dataset_id", "03bec3175f", None),
     ("surrogate verdict", FULL, "surrogate", "verdict", "learned_surrogate_not_better_than_recency", None),
     # --- matrix: X8 criterion validity (section 6.6) ---
     ("X8 verdict", FULL, "matrix", "verdict", "criterion_not_established", None),
@@ -172,17 +210,110 @@ CLAIMS = [
     ("2.6 review seeds total = 14", FULL, "systematic_review.json", "funnel.seed_total_arxiv", 14, None),
     ("2.6 review corpus list = 21", FULL, "systematic_review.json", "corpus", 21, None),
     ("2.6 review screened records = 512", FULL, "systematic_review.json", "screened_records", 512, None),
+    # --- 6.5 recomputed on the unified matrix (v4.3) ---
+    ("6.5 gemma fastgen rho = 0.554", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.fastgen.spearman.mean", 0.554, 0.001),
+    ("6.5 gemma lukv rho = 0.554", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.lukv.spearman.mean", 0.554, 0.001),
+    ("6.5 qwen streaming rho = 0.555", FULL, "matrix", "per_model.[Qwen/Qwen2.5-3B-Instruct].methods.streaming_llm.spearman.mean", 0.555, 0.001),
+    ("6.5 qwen fastgen rho = 0.550", FULL, "matrix", "per_model.[Qwen/Qwen2.5-3B-Instruct].methods.fastgen.spearman.mean", 0.550, 0.001),
+    ("6.5 qwen lukv rho = 0.426", FULL, "matrix", "per_model.[Qwen/Qwen2.5-3B-Instruct].methods.lukv.spearman.mean", 0.426, 0.001),
+    ("6.5 hermes fastgen rho = 0.539", FULL, "matrix", "per_model.[NousResearch/Hermes-3-Llama-3.1-8B].methods.fastgen.spearman.mean", 0.539, 0.001),
+    ("6.5 hermes streaming rho = 0.537", FULL, "matrix", "per_model.[NousResearch/Hermes-3-Llama-3.1-8B].methods.streaming_llm.spearman.mean", 0.537, 0.001),
+    ("6.5 hermes lukv rho = 0.443", FULL, "matrix", "per_model.[NousResearch/Hermes-3-Llama-3.1-8B].methods.lukv.spearman.mean", 0.443, 0.001),
+    ("6.5 hermes n_items = 48", FULL, "matrix", "per_model.[NousResearch/Hermes-3-Llama-3.1-8B].n_items", 48, None),
+    # --- 9.2 row 7 / table_confidence (v4.3) ---
+    ("table_confidence F3 tests = 42", FULL, "table_confidence.json", "F3_short_sanity.n_tests_holm", 42, None),
+    ("table_confidence F3 rows = 14", FULL, "table_confidence.json", "F3_short_sanity.rows", 14, None),
+    ("table_confidence A3 rows = 4", FULL, "table_confidence.json", "A3_long_sanity.rows", 4, None),
+    ("table_confidence G3 models = 3", FULL, "table_confidence.json", "G3_unified_matrix", 3, None),
+    # --- 6.11 second model / longer horizon (results/reviewer1_summary.json) ---
+    ("6.11 job 2 = qwen m32", FULL, "reviewer1_summary.json", "jobs[1].job", "x2_qwen_m32", None),
+    ("6.11 qwen m32 r2_pos = 0.789", FULL, "reviewer1_summary.json", "jobs[1].r2_pos", 0.789, 0.001),
+    ("6.11 qwen m32 content = 0.206", FULL, "reviewer1_summary.json", "jobs[1].content_share", 0.206, 0.001),
+    ("6.11 job 3 = gemma m100", FULL, "reviewer1_summary.json", "jobs[2].job", "x2_gemma_m100", None),
+    ("6.11 gemma m100 n = 27", FULL, "reviewer1_summary.json", "jobs[2].n_prompts", 27, None),
+    ("6.11 gemma m100 r2_pos = 0.895", FULL, "reviewer1_summary.json", "jobs[2].r2_pos", 0.895, 0.001),
+    ("6.11 gemma m100 content = 0.103", FULL, "reviewer1_summary.json", "jobs[2].content_share", 0.103, 0.001),
+    ("6.11 qwen m100 r2_pos = 0.843", FULL, "reviewer1_summary.json", "jobs[3].r2_pos", 0.843, 0.001),
+    ("6.11 qwen m100 content = 0.153", FULL, "reviewer1_summary.json", "jobs[3].content_share", 0.153, 0.001),
+    ("6.11 qwen m64 r2_pos = 0.814", FULL, "reviewer1_summary.json", "jobs[4].r2_pos", 0.814, 0.001),
+    ("6.11 qwen m64 content = 0.181", FULL, "reviewer1_summary.json", "jobs[4].content_share", 0.181, 0.001),
+    # --- suite manifests (v4.3, بندهای ۴۰ و ۴۴ پیوست الف) ---
+    ("suite v2 items = 83", FULL, "suite_manifests.json", "suite_v2.n_items", 83, None),
+    ("suite v2 niah in window = 25/25", FULL, "suite_manifests.json", "suite_v2.gold_or_needle_in_window_by_category.synth_niah", "25/25", None),
+    ("official suite niah in window = 18/25", FULL, "suite_manifests.json", "official_suite.gold_or_needle_in_window_by_category.synth_niah", "18/25", None),
+    ("task suite relocated = 57", FULL, "suite_manifests.json", "task_suite.relocated", 57, None),
+    ("task suite gold in window = 57/57", FULL, "suite_manifests.json", "task_suite.gold_in_384_window_after_relocation", "57/57", None),
+    ("first taskacc run gold in window = 3/12", FULL, "suite_manifests.json", "first_taskacc_run_superseded.gold_in_384_window", "3/12", None),
+    # --- 5.3 X3 rerun on the clean suite v2 (v4.3) ---
+    ("5.3 v2 cap1024 strong rate = 0.625", SUITEV2, "x3", "strong_rate_by_cap.cap1024", 0.625, 0.001),
+    ("5.3 v2 cap4000 strong rate = 0.375", SUITEV2, "x3", "strong_rate_by_cap.cap4000", 0.375, 0.001),
+    ("5.3 v2 niah cap1024 m32 top = 0.827", SUITEV2, "x3", "cells.cap1024|m32|synth_niah.mean_top", 0.827, 0.001),
+    ("5.3 v2 niah cap1024 m32 random = 0.406", SUITEV2, "x3", "cells.cap1024|m32|synth_niah.mean_random", 0.406, 0.001),
+    ("5.3 v2 niah cap1024 m100 top = 0.263", SUITEV2, "x3", "cells.cap1024|m100|synth_niah.mean_top", 0.263, 0.001),
+    ("5.3 v2 niah cap1024 m100 random = 0.140", SUITEV2, "x3", "cells.cap1024|m100|synth_niah.mean_random", 0.140, 0.001),
+    ("5.3 v2 verdict unchanged", SUITEV2, "x3", "verdict", "inconsistency_not_explained_by_cap", None),
+    ("5.3 v2 n cells = 16", SUITEV2, "x3", "n_cells", 16, None),
 ]
+
+
+THESIS = ROOT / "رساله_نهایی.md"
+AUDIT_LOG = ROOT / "DOCS_AUDIT.md"
+
+
+def text_checks() -> list[tuple[str, bool, str]]:
+    """Consistency checks that compare the thesis prose against its own tables.
+
+    These guard the failure mode the reviewers caught on 25 Nov: a sentence in
+    one section disagreeing with the table or appendix it cites.
+    """
+    out: list[tuple[str, bool, str]] = []
+    if not THESIS.is_file():
+        return [("thesis file present", False, str(THESIS))]
+    text = THESIS.read_text(encoding="utf-8")
+
+    def has(needle: str, label: str) -> None:
+        out.append((label, needle in text, needle[:60]))
+
+    # بند ۱۲ و جدول 5.2 باید یک حکم را بگویند (ایراد ۱ بازبینِ ۲۵ نوامبر)
+    for needle, label in [
+        ("6 قوی", "F3 count: 6 strong printed"),
+        ("5 ضعیف", "F3 count: 5 weak printed"),
+        ("3 بی‌اثر", "F3 count: 3 none printed"),
+    ]:
+        has(needle, label)
+
+    # عنوانِ سند باید با وضعیتِ میانی یکی باشد (ایراد ۵)
+    has("پیش‌نویسِ نهاییِ مرحلهٔ میانی", "mid-stage title used")
+
+    # سرآمدِ پیوستِ الف باید با شمارِ واقعیِ ردیف‌هایش بخواند
+    m = re.search(r"## پیوست الف:.*?\((\d+) مورد\)", text)
+    i, j = text.find("## پیوست الف"), text.find("## پیوست ب")
+    seg = text[i:j] if i >= 0 and j > i else ""
+    rows = len(re.findall(r"^\| \d+ \|", seg, flags=re.M))
+    head = int(m.group(1)) if m else -1
+    n_docs = len(re.findall(r"^\| \d+ \|", AUDIT_LOG.read_text(encoding="utf-8"), flags=re.M)) if AUDIT_LOG.is_file() else -1
+    out.append(("appendix heading matches its rows", head >= 0 and head == rows, f"head={head} rows={rows}"))
+    out.append(("DOCS_AUDIT.md holds every item", n_docs >= rows, f"audit={n_docs} thesis_rows={rows}"))
+
+    # هیچ ارجاعِ «بند N» نباید به موردی برود که در جدولِ رساله نیست
+    fa_num = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
+    refs = {int(x.translate(fa_num)) for x in re.findall(r"پیوست[ِ ]?الف[،, ]+بند\s*([0-9۰-۹]+)", text)}
+    for n in sorted(refs):
+        present = bool(re.search(rf"^\| {n} \|", seg, flags=re.M))
+        out.append((f"appendix ref {n} resolves in thesis table", present,
+                    "ok" if present else "item lives only in DOCS_AUDIT.md"))
+    return out
 
 
 def main() -> int:
     fails = []
     rows = []
+    checks = text_checks()
     for label, base, step, path, expected, tol in CLAIMS:
         try:
             raw = get(load(base, step), path)
-            if isinstance(raw, list):
-                raw = len(raw)  # list-valued path asserts its length
+            if isinstance(raw, (list, dict)):
+                raw = len(raw)  # container-valued path asserts its size
         except Exception as exc:  # noqa: BLE001
             fails.append(f"{label}: cannot read {path} ({exc})")
             rows.append({"claim": label, "raw": None, "thesis": expected, "ok": False})
@@ -190,14 +321,24 @@ def main() -> int:
         ok = (raw == expected) if tol is None else (abs(raw - expected) <= tol)
         mark = "ok  " if ok else "FAIL"
         shown = round(raw, 4) if isinstance(raw, float) else raw
+        if isinstance(shown, (dict, list)):
+            shown = f"<{type(shown).__name__} len={len(shown)}>"
         print(f"[{mark}] {label:42s} raw = {shown}")
         rows.append({"claim": label, "raw": raw, "thesis": expected, "ok": ok})
         if not ok:
-            fails.append(f"{label}: raw={raw} vs thesis={expected}")
+            fails.append(f"{label}: raw={str(raw)[:120]} vs thesis={expected}")
     print(f"\n{len(CLAIMS) - len(fails)}/{len(CLAIMS)} claims match the raw snapshots.")
+    for label, ok, detail in checks:
+        print(f"[{'ok  ' if ok else 'FAIL'}] {label:42s} {detail}")
+        rows.append({"claim": label, "raw": detail, "thesis": "consistent", "ok": ok})
+        if not ok:
+            fails.append(f"{label}: {detail}")
+    total = len(CLAIMS) + len(checks)
+    print(f"\n{total - len(fails)}/{total} claims and consistency checks pass.")
     out = ROOT / "results" / "thesis_numbers_audit.json"
     out.write_text(
-        json.dumps({"n_claims": len(CLAIMS), "n_fail": len(fails), "rows": rows},
+        json.dumps({"n_claims": total, "n_numeric": len(CLAIMS), "n_text_checks": len(checks),
+                    "n_fail": len(fails), "rows": rows},
                    ensure_ascii=False, indent=2),
         encoding="utf-8",
     )

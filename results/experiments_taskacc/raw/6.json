@@ -1,0 +1,122 @@
+{
+ "idx": 6,
+ "category": "synth_niah",
+ "gold": "6422961",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Seoul? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Answer with the number only Answer with the number only Answer with the number only Answer with the number only Answer with the number only Answer with the number only Answer with",
+   "delta_nll": 0.687008,
+   "delta_nll_stored": 0.68701,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+   "delta_nll": 4.335106,
+   "delta_nll_stored": 4.33511,
+   "rho_stored": -0.0085
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The number only. The number only. The number only. The number only. The number only. The number only. The number only. The number only.",
+   "delta_nll": 0.583189,
+   "delta_nll_stored": 0.58319,
+   "rho_stored": 0.6655
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nPerth is special with the number only.\n\nPerth is special with the number only.\n\nPerth is special with the number only.\n\nPer",
+   "delta_nll": 0.157596,
+   "delta_nll_stored": 0.1576,
+   "rho_stored": 0.1225
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nPerth is special with the number only.\n\nPerth is special with the number only.\n\nPerth is special with the number only.\n\nPer",
+   "delta_nll": 0.157596,
+   "delta_nll_stored": 0.1576,
+   "rho_stored": 0.1225
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": 0.245031,
+   "delta_nll_stored": 0.24503,
+   "rho_stored": 0.1529
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": 0.4656,
+   "delta_nll_stored": 0.4656,
+   "rho_stored": 0.5747
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nPerth is the special magic number for Perth. Answer with the number only.\n\nPerth is the special magic number for Perth. Answer with the number",
+   "delta_nll": 0.461018,
+   "delta_nll_stored": 0.46102,
+   "rho_stored": 0.4907
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Many people enjoy walking along the river before the sun goes down. Children often play chess in the park when the weather is warm. Many people enjoy walking along the",
+   "delta_nll": 0.647189,
+   "delta_nll_stored": 0.64719,
+   "rho_stored": 0.2184
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special magic number for Perth? Answer with the number only.",
+   "delta_nll": 0.385717,
+   "delta_nll_stored": 0.38572,
+   "rho_stored": -0.6537
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Perth? Answer with the number only.\n\nWhat is the special number for Perth? Answer with the number only.\n\n",
+   "delta_nll": 0.52987,
+   "delta_nll_stored": 0.52987,
+   "rho_stored": -0.6537
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee coffee co",
+   "delta_nll": 4.380961,
+   "delta_nll_stored": 4.38096,
+   "rho_stored": -0.6421
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+   "delta_nll": 3.082341,
+   "delta_nll_stored": 3.08234,
+   "rho_stored": -0.6289
+  }
+ }
+}

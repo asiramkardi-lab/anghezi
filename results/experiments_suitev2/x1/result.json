@@ -1,0 +1,187 @@
+{
+ "name": "x1",
+ "status": "ok",
+ "error": null,
+ "synthetic": false,
+ "fingerprint": {
+  "time": "2026-11-24T20:58:16",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-48-generic-x86_64-with-glibc2.39",
+  "numpy": "2.5.4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.20.2",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_mem_gb": 23.5,
+  "git_commit": "d66307d",
+  "FUTUREKL_USE_CACHE": null,
+  "FUTUREKL_ORACLE_USE_CACHE_ARG": null,
+  "FUTUREKL_TRUNCATE_SIDE": "left",
+  "FUTUREKL_MODEL": "google/gemma-3-4b-pt",
+  "FUTUREKL_DTYPE": null,
+  "FUTUREKL_BATCH": null,
+  "FUTUREKL_BATCH_TOKENS": null,
+  "FUTUREKL_SUITE_PATH": "/home/arahnema/sources/dr/futurekl/data/test_set_v2.jsonl",
+  "FUTUREKL_FAKE": null
+ },
+ "result": {
+  "comparisons": {
+   "repeat": {
+    "spearman": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "jaccard_top20": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "median_rel_err": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6
+    },
+    "frac_above_floor": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "frac_snr3": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "max_abs_diff_overall": 0.0,
+    "floor_mean": 0.0,
+    "imp_median_mean": 39.46097458701721,
+    "bitwise_equal_all": true,
+    "material_ranking_change": false
+   },
+   "batch1": {
+    "spearman": {
+     "mean": 0.9941363595675942,
+     "lo": 0.9863220642205398,
+     "hi": 0.9984293991246679,
+     "n": 6
+    },
+    "jaccard_top20": {
+     "mean": 0.9541917327499773,
+     "lo": 0.9125250660833105,
+     "hi": 0.989517819706499,
+     "n": 6
+    },
+    "median_rel_err": {
+     "mean": 0.017704336449427125,
+     "lo": 0.00998119257211557,
+     "hi": 0.026175220727559134,
+     "n": 6
+    },
+    "frac_above_floor": {
+     "mean": 0.9440172338568935,
+     "lo": 0.8711551047120419,
+     "hi": 0.9973821989528796,
+     "n": 6
+    },
+    "frac_snr3": {
+     "mean": 0.9969458987783595,
+     "lo": 0.9925828970331588,
+     "hi": 1.0,
+     "n": 6
+    },
+    "max_abs_diff_overall": 7.219060927629471,
+    "floor_mean": 1.5174626070996358,
+    "imp_median_mean": 39.46097458701721,
+    "bitwise_equal_all": false,
+    "material_ranking_change": false
+   },
+   "cache_flip": {
+    "spearman": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "jaccard_top20": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "median_rel_err": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6
+    },
+    "frac_above_floor": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "frac_snr3": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 6
+    },
+    "max_abs_diff_overall": 0.0,
+    "floor_mean": 0.0,
+    "imp_median_mean": 39.46097458701721,
+    "bitwise_equal_all": true,
+    "material_ranking_change": false
+   },
+   "sdpa": {
+    "spearman": {
+     "mean": 0.9938411470585925,
+     "lo": 0.9874907723038345,
+     "hi": 0.9986829101797984,
+     "n": 6
+    },
+    "jaccard_top20": {
+     "mean": 0.9582023060796647,
+     "lo": 0.9165356394129979,
+     "hi": 0.989517819706499,
+     "n": 6
+    },
+    "median_rel_err": {
+     "mean": 0.023654144425507468,
+     "lo": 0.013974701766995862,
+     "hi": 0.032960390573368255,
+     "n": 6
+    },
+    "frac_above_floor": {
+     "mean": 0.9464168848167539,
+     "lo": 0.8770451570680629,
+     "hi": 0.9978184991273996,
+     "n": 6
+    },
+    "frac_snr3": {
+     "mean": 0.9923920157068062,
+     "lo": 0.9826297993019196,
+     "hi": 0.9993455497382199,
+     "n": 6
+    },
+    "max_abs_diff_overall": 15.763189306482673,
+    "floor_mean": 1.7593633588377993,
+    "imp_median_mean": 39.46097458701721,
+    "bitwise_equal_all": false,
+    "material_ranking_change": false
+   }
+  },
+  "n_prompts": 6,
+  "deterministic": true,
+  "notes": [],
+  "verdict": "noise_negligible",
+  "n_errors": 0,
+  "n_expected_prompts": 6
+ }
+}

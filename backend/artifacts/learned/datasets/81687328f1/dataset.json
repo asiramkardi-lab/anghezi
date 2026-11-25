@@ -1,0 +1,587 @@
+{
+ "id": "81687328f1",
+ "created": 1795521731.6957052,
+ "model_id": "Qwen/Qwen2.5-3B-Instruct",
+ "source": "suite",
+ "params": {
+  "n_items": 60,
+  "m": 64,
+  "max_units": 0,
+  "max_tokens": 1024,
+  "seed": 11,
+  "dataset": null,
+  "split": null
+ },
+ "truncate_side": "left",
+ "use_cache_mode": "false",
+ "schema": 2,
+ "feature_names": [
+  "attn/h2o",
+  "attn/recv_all",
+  "attn/win",
+  "attn/ent",
+  "attn/head_var",
+  "norm/v_mean",
+  "norm/k_mean",
+  "pos/rel",
+  "pos/is_sink",
+  "lex/word_start",
+  "lex/punct",
+  "lex/digit",
+  "lex/count",
+  "model/surprisal",
+  "model/pred_ent",
+  "model/cos_last"
+ ],
+ "items": [
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 46,
+   "N": 1024,
+   "m": 8,
+   "text_head": "The museum closes early on Mondays except during the summer months. Many people enjoy walking along the river before the sun goes down. Bird"
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 60,
+   "N": 75,
+   "m": 64,
+   "text_head": "Gary likes to walk around the edge of the local park, which is a rectangle that measures 1.5 miles by 6 miles. If he walks at 3 miles/hour, "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 20,
+   "N": 1024,
+   "m": 5,
+   "text_head": "Many people enjoy walking along the river before the sun goes down. Birds gather on the wires above the market when it starts to rain. The g"
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 72,
+   "N": 270,
+   "m": 64,
+   "text_head": "A model pump has an impeller of 6 in. diameter. When runningat 1200 rpm, the pump delivers 2cfsagainst a head of16 ft. A similar pump is req"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 36,
+   "N": 1002,
+   "m": 8,
+   "text_head": "A small bakery on the corner sells fresh bread every single morning. The museum closes early on Mondays except during the summer months. A s"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 50,
+   "N": 50,
+   "m": 57,
+   "text_head": "\"By what 4 letter word is the \"\"bulb\"\" of a crocus more correctly known?\""
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 51,
+   "N": 45,
+   "m": 64,
+   "text_head": "\"Which radio comedian's catchphrase was \"\"daft as a brush\"\"?\""
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 16,
+   "N": 1024,
+   "m": 8,
+   "text_head": "A blue bicycle is parked next to the old stone fountain downtown. Many people enjoy walking along the river before the sun goes down. The tr"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 82,
+   "N": 276,
+   "m": 64,
+   "text_head": "Absolutely! Here's a recipe for a simple and delicious side dish that will add some carbs to your meal:  Garlic Rice  Ingredients: - 1 cup w"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 86,
+   "N": 99,
+   "m": 64,
+   "text_head": "Absolutely! We understand the importance of staying hydrated throughout the day, so we can add a feature that reminds you to drink water and"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 28,
+   "N": 1024,
+   "m": 8,
+   "text_head": "Many people enjoy walking along the river before the sun goes down. Birds gather on the wires above the market when it starts to rain. The m"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 56,
+   "N": 45,
+   "m": 64,
+   "text_head": "In radio technology, what does the 'A' represent in 'DAB'?"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 39,
+   "N": 1024,
+   "m": 12,
+   "text_head": "JSON data: {\"e24d0d3f38f4\": \"d594526b0952\", \"945629019847\": \"e53c54c7d27e\", \"deaf63f67820\": \"b875da5e4ede\", \"b5fa128fbcc7\": \"5837d266e8d3\", "
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 61,
+   "N": 79,
+   "m": 64,
+   "text_head": "In a set of magicians cards, there are 15 red cards, and 60% more green cards. Yellow cards are as many, as the sum of red and green cards. "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 49,
+   "N": 1024,
+   "m": 10,
+   "text_head": "JSON data: {\"bbdc81a63096\": \"d65a4397d498\", \"e1e8f7d7fe88\": \"c116726101d0\", \"1247d5a9b3e4\": \"483aa0a67320\", \"2575264a4e92\": \"a387ad7de478\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 6,
+   "N": 1013,
+   "m": 8,
+   "text_head": "The train leaves the station at noon and arrives before dinner. A blue bicycle is parked next to the old stone fountain downtown. The grass "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 22,
+   "N": 1024,
+   "m": 8,
+   "text_head": "Birds gather on the wires above the market when it starts to rain. Children often play chess in the park when the weather is warm. The train"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 84,
+   "N": 325,
+   "m": 64,
+   "text_head": "Yes, many modern military tactics and doctrines can be traced back to Prussian innovations in the 19th century. The Prussian army's emphasis"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 21,
+   "N": 1024,
+   "m": 12,
+   "text_head": "JSON data: {\"32383dd71ad8\": \"0f8c06af6c64\", \"81ffea9c85bc\": \"3c9ff2846097\", \"799554852045\": \"00716eb0e76d\", \"61b7da672281\": \"cbc55a96ba68\", "
+  },
+  {
+   "kind": "suite",
+   "category": "qa_multidoc",
+   "idx": 75,
+   "N": 1024,
+   "m": 33,
+   "text_head": "Answer the question using the documents.  José M. de Areilza José M. de Areilza Carvajal, Count of Rodas, (born 1966 in Madrid, Spain) is Pr"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 88,
+   "N": 1024,
+   "m": 64,
+   "text_head": "Chapter One  Detective Sam Jones parked his car in front of the small town's police department. It had been a long drive from the city to ge"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 38,
+   "N": 1024,
+   "m": 3,
+   "text_head": "Birds gather on the wires above the market when it starts to rain. Children often play chess in the park when the weather is warm. Children "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 29,
+   "N": 1024,
+   "m": 12,
+   "text_head": "JSON data: {\"c23382a3a0ef\": \"a30d85588cb0\", \"742f5677dfd0\": \"b0e830568783\", \"0a430791cbc0\": \"3249842fb1b8\", \"ea0c79f5c02d\": \"fb489965b792\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 2,
+   "N": 1024,
+   "m": 8,
+   "text_head": "The museum closes early on Mondays except during the summer months. Many people enjoy walking along the river before the sun goes down. A bl"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 11,
+   "N": 1024,
+   "m": 13,
+   "text_head": "JSON data: {\"530a9136b2ed\": \"e193c1370129\", \"941ee6afe0dd\": \"61f08acf4538\", \"4d58286dca9b\": \"35680c28e119\", \"476001ae16ea\": \"f400f7edd40e\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 9,
+   "N": 1024,
+   "m": 13,
+   "text_head": "JSON data: {\"9a8d74d9c701\": \"f57a53e50d87\", \"ea5e504900de\": \"f3c45fdf9a07\", \"4899b094b9c0\": \"510d2ab13a6c\", \"f17f074d3f2a\": \"7ead816d5eb1\", "
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 52,
+   "N": 58,
+   "m": 52,
+   "text_head": "First held on May 17, 1875, what is the oldest, continuously held major sporting event in the United States?"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 47,
+   "N": 1024,
+   "m": 13,
+   "text_head": "JSON data: {\"ecbee4c82aac\": \"feb992136bf0\", \"307807587270\": \"fce7e8a0d682\", \"bfd998c4a4fb\": \"e44130d5c6e2\", \"2d33d77e73d9\": \"6d03e602cc62\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 42,
+   "N": 1015,
+   "m": 8,
+   "text_head": "Children often play chess in the park when the weather is warm. The grass is green and the sky is blue on a quiet afternoon. Coffee beans ar"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 30,
+   "N": 1011,
+   "m": 8,
+   "text_head": "Coffee beans are roasted and ground before they are brewed slowly. Birds gather on the wires above the market when it starts to rain. The mu"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 41,
+   "N": 1024,
+   "m": 11,
+   "text_head": "JSON data: {\"ac9a0d8226a1\": \"fda379d9d061\", \"8694659c6d14\": \"6bd4c2925851\", \"cacda04d85e8\": \"6b60ddec1244\", \"27c7b6658599\": \"fc3a62139609\", "
+  },
+  {
+   "kind": "suite",
+   "category": "qa_multidoc",
+   "idx": 74,
+   "N": 1024,
+   "m": 28,
+   "text_head": "Answer the question using the documents.  Reek Sunday Reek Sunday (Irish: \"Domhnach na Cruaiche\" ) or Garland Sunday is an annual day of pil"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_short",
+   "idx": 54,
+   "N": 51,
+   "m": 64,
+   "text_head": "The books 'The Edge of Reason' and 'Mad About The Boy' are sequels to which novel?"
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 69,
+   "N": 214,
+   "m": 64,
+   "text_head": "Suppose the FED adds $500,000 to the reserves of the banking system. If the required reserve ratio is 30%, if banks maintain no excess reser"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 18,
+   "N": 1012,
+   "m": 8,
+   "text_head": "The museum closes early on Mondays except during the summer months. Many people enjoy walking along the river before the sun goes down. The "
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 68,
+   "N": 294,
+   "m": 64,
+   "text_head": "The director of a local food bank asks for data on all donations given during the month of November. Of the 100 checks received, the average"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 26,
+   "N": 1024,
+   "m": 8,
+   "text_head": "Coffee beans are roasted and ground before they are brewed slowly. The train leaves the station at noon and arrives before dinner. A small b"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 89,
+   "N": 74,
+   "m": 64,
+   "text_head": "I don't have access to real-time data. However, you can check the 'nex' channel yourself by searching 'nex pranks' or 'nex diy' on youtube t"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 19,
+   "N": 1024,
+   "m": 11,
+   "text_head": "JSON data: {\"6fa06d9cddf8\": \"b506007571cd\", \"0dc64d2427c4\": \"c4f426da20c7\", \"a8dbe80e3518\": \"fcd832ceca1e\", \"c05d02e39414\": \"2109efcfff70\", "
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 59,
+   "N": 88,
+   "m": 64,
+   "text_head": "Nancy is cleaning out her old woodshed. She saw 90 spiders, 1/3rd as many millipedes as spiders, and a number of stink bugs equal to twice t"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_multidoc",
+   "idx": 78,
+   "N": 1024,
+   "m": 29,
+   "text_head": "Answer the question using the documents.  KBXI KBXI (92.5 FM, \"MoJo 92.5\") is a commercial radio station licensed in Park City, Montana, bro"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_multidoc",
+   "idx": 77,
+   "N": 1024,
+   "m": 37,
+   "text_head": "Answer the question using the documents.  Northern Ireland Assembly election, 2017 The 2017 election to the Northern Ireland Assembly was he"
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 83,
+   "N": 361,
+   "m": 64,
+   "text_head": "Certainly! Peer support groups, such as Alcoholics Anonymous (AA) and Narcotics Anonymous (NA), can provide several benefits for individuals"
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 70,
+   "N": 201,
+   "m": 64,
+   "text_head": "Explain how an estimate of the age of a rock is made on the basisof the radioactive elements present. A. By assessing the fossil content fou"
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 66,
+   "N": 88,
+   "m": 43,
+   "text_head": "________ advertising campaigns are focused on gathering support for a particular message or cause. A. Idea-oriented B. Company-oriented C. M"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 8,
+   "N": 1024,
+   "m": 8,
+   "text_head": "Coffee beans are roasted and ground before they are brewed slowly. Children often play chess in the park when the weather is warm. Children "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 3,
+   "N": 1024,
+   "m": 12,
+   "text_head": "JSON data: {\"1a4fba4c3639\": \"de59c3eb2c1b\", \"52349fb4a75c\": \"5585f09cbfc6\", \"9877ce666ac3\": \"17da149315dd\", \"97f312b0a954\": \"9f9adeb4ff20\", "
+  },
+  {
+   "kind": "suite",
+   "category": "mcq",
+   "idx": 73,
+   "N": 66,
+   "m": 64,
+   "text_head": "\" _Ad novitatem_ \" is a specific kind of fallacy of A. Division B. False sign C. False cause D. Hasty Generalization"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 35,
+   "N": 1024,
+   "m": 12,
+   "text_head": "JSON data: {\"8de9d945d99a\": \"e1869f451ee4\", \"1ad18ba53782\": \"de07e95070d3\", \"5310e9dd1fb3\": \"60714f1113c4\", \"eccd4e3c1079\": \"5ca1b97832d7\", "
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 58,
+   "N": 81,
+   "m": 64,
+   "text_head": "Susan earns $5 every 10 minutes for an online task she does. If she works between 8 a.m. and 11 a.m. and pauses in between for half an hour,"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 5,
+   "N": 1024,
+   "m": 12,
+   "text_head": "JSON data: {\"4a86beabbc2c\": \"afe3d3639e4b\", \"964c37414711\": \"9a5faf8a974e\", \"d7b3df401c9f\": \"8d3b344bc7d5\", \"24fe4878b589\": \"b787fb204b9f\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 31,
+   "N": 1024,
+   "m": 12,
+   "text_head": "JSON data: {\"f667babdd52f\": \"74af31ba0d31\", \"da27a4a2520c\": \"a6e7fd19b4ca\", \"9f183f6fcb9e\": \"3779040a3cf6\", \"b7d2d6441c94\": \"017966b85e22\", "
+  },
+  {
+   "kind": "suite",
+   "category": "math_cot",
+   "idx": 62,
+   "N": 65,
+   "m": 64,
+   "text_head": "Carol spends 4 hours writing a song, half that much time recording it, and 90 minutes editing it. What percentage of her total work time did"
+  },
+  {
+   "kind": "suite",
+   "category": "qa_multidoc",
+   "idx": 79,
+   "N": 1024,
+   "m": 28,
+   "text_head": "Answer the question using the documents.  TRS-80 Color Computer The Radio Shack TRS-80 Color Computer (also marketed as the Tandy Color Comp"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 40,
+   "N": 1024,
+   "m": 25,
+   "text_head": "A small bakery on the corner sells fresh bread every single morning. The museum closes early on Mondays except during the summer months. Man"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 0,
+   "N": 1001,
+   "m": 8,
+   "text_head": "Birds gather on the wires above the market when it starts to rain. The museum closes early on Mondays except during the summer months. Many "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 15,
+   "N": 1024,
+   "m": 9,
+   "text_head": "JSON data: {\"952f0a5c08f2\": \"4c4f3cd91cac\", \"29d847655ee6\": \"c74bfa6f5c05\", \"d9534af7d40d\": \"606e4038d79e\", \"2a1d11c13813\": \"2084743d0125\", "
+  },
+  {
+   "kind": "suite",
+   "category": "multi_turn",
+   "idx": 85,
+   "N": 396,
+   "m": 64,
+   "text_head": "Surely! Developing a unique style as a rock singer is essential to stand out from other singers. One of the best ways to find your unique st"
+  },
+  {
+   "kind": "suite",
+   "category": "synth_kv",
+   "idx": 7,
+   "N": 1024,
+   "m": 13,
+   "text_head": "JSON data: {\"4c106e736f87\": \"d8409cf6895d\", \"0184bdae3b03\": \"b8c482e4c486\", \"200dfb886e85\": \"e746904c0585\", \"07397f937d0c\": \"cc6140c5419b\", "
+  },
+  {
+   "kind": "suite",
+   "category": "synth_niah",
+   "idx": 14,
+   "N": 1024,
+   "m": 3,
+   "text_head": "Children often play chess in the park when the weather is warm. A small bakery on the corner sells fresh bread every single morning. The tra"
+  }
+ ],
+ "skipped": [],
+ "split": {
+  "train": [
+   0,
+   2,
+   3,
+   5,
+   6,
+   8,
+   9,
+   11,
+   14,
+   15,
+   19,
+   21,
+   22,
+   23,
+   26,
+   29,
+   30,
+   31,
+   35,
+   36,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   46,
+   47,
+   49,
+   50,
+   51,
+   52,
+   54,
+   57,
+   58,
+   59
+  ],
+  "val": [
+   1,
+   4,
+   10,
+   20,
+   28,
+   32,
+   34,
+   37,
+   44,
+   48,
+   53,
+   56
+  ],
+  "holdout": [
+   7,
+   12,
+   13,
+   16,
+   17,
+   18,
+   24,
+   25,
+   27,
+   33,
+   45,
+   55
+  ]
+ }
+}

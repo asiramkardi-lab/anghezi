@@ -1,0 +1,38 @@
+{
+ "x1": {
+  "status": null,
+  "verdict": null
+ },
+ "x2": {
+  "status": "partial",
+  "verdict": "mixed"
+ },
+ "x6": {
+  "status": null,
+  "verdict": null
+ },
+ "x9": {
+  "status": null,
+  "verdict": null
+ },
+ "div": {
+  "status": null,
+  "verdict": null
+ },
+ "x5": {
+  "status": null,
+  "verdict": null
+ },
+ "x3": {
+  "status": null,
+  "verdict": null
+ },
+ "matrix": {
+  "status": null,
+  "verdict": null
+ },
+ "surrogate": {
+  "status": null,
+  "verdict": null
+ }
+}

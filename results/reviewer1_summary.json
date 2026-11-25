@@ -29,20 +29,57 @@
     {
       "job": "x2_gemma_m100",
       "step": "x2",
-      "status": "failed",
-      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 45.06 MiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1"
+      "status": "partial",
+      "n_prompts": 27,
+      "partial_note": "9 خطای ثبت‌شده روی 30 پرسشِ انتظاری (همه پرسش‌های qa_short با ورودی زیر ۳۲ توکن)",
+      "rho_imp_pos": 0.9447,
+      "r2_pos": 0.8952,
+      "r2_swap": 0.1603,
+      "r2_both": 0.897,
+      "content_share": 0.103,
+      "rho_imp_swap": 0.2573,
+      "partial_imp_swap_given_pos": 0.085,
+      "partial_imp_pos_given_swap": 0.9379,
+      "rho_h2o_imp": -0.6591,
+      "partial_h2o_imp_given_pos": 0.0493,
+      "verdict": "mixed",
+      "gate2": "Claim a partially content-sensitive judge; report the position-adjusted residual alongside the raw oracle."
     },
     {
       "job": "x2_qwen_m100",
       "step": "x2",
-      "status": "failed",
-      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 9.06 MiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1."
+      "status": "ok",
+      "n_prompts": 30,
+      "rho_imp_pos": 0.916,
+      "r2_pos": 0.8434,
+      "r2_swap": 0.1384,
+      "r2_both": 0.8469,
+      "content_share": 0.1531,
+      "rho_imp_swap": 0.1139,
+      "partial_imp_swap_given_pos": 0.0696,
+      "partial_imp_pos_given_swap": 0.9066,
+      "rho_h2o_imp": -0.5369,
+      "partial_h2o_imp_given_pos": 0.0599,
+      "verdict": "mixed",
+      "gate2": "Claim a partially content-sensitive judge; report the position-adjusted residual alongside the raw oracle."
     },
     {
       "job": "sur_qwen_m64",
-      "step": "surrogate",
-      "status": "partial",
-      "error": "None"
+      "step": "x2",
+      "status": "ok",
+      "n_prompts": 30,
+      "rho_imp_pos": 0.899,
+      "r2_pos": 0.8143,
+      "r2_swap": 0.133,
+      "r2_both": 0.8189,
+      "content_share": 0.1811,
+      "rho_imp_swap": 0.145,
+      "partial_imp_swap_given_pos": 0.0866,
+      "partial_imp_pos_given_swap": 0.8885,
+      "rho_h2o_imp": -0.5251,
+      "partial_h2o_imp_given_pos": 0.061,
+      "verdict": "mixed",
+      "gate2": "Claim a partially content-sensitive judge; report the position-adjusted residual alongside the raw oracle."
     }
   ]
 }

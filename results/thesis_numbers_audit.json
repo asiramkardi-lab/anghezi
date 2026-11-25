@@ -1,5 +1,7 @@
 {
-  "n_claims": 112,
+  "n_claims": 188,
+  "n_numeric": 178,
+  "n_text_checks": 10,
   "n_fail": 0,
   "rows": [
     {
@@ -120,6 +122,84 @@
       "claim": "X6 rho evict~zero = 0.546",
       "raw": 0.5460826671754115,
       "thesis": 0.546,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho remove~pos = 0.951",
+      "raw": 0.9513344851978776,
+      "thesis": 0.951,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho remove~pos lo = 0.914",
+      "raw": 0.9135468747653906,
+      "thesis": 0.914,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho remove~pos hi = 0.978",
+      "raw": 0.9778568771085925,
+      "thesis": 0.978,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho evict~pos = 0.221",
+      "raw": 0.22057441264113542,
+      "thesis": 0.221,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho evict~pos lo = 0.006",
+      "raw": 0.005815690008509672,
+      "thesis": 0.006,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho evict~pos hi = 0.427",
+      "raw": 0.42671428518774496,
+      "thesis": 0.427,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho zero~pos = 0.308",
+      "raw": 0.3083457315392907,
+      "thesis": 0.308,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho zero~pos lo = 0.013",
+      "raw": 0.013379115882630672,
+      "thesis": 0.013,
+      "ok": true
+    },
+    {
+      "claim": "X6 rho zero~pos hi = 0.532",
+      "raw": 0.5320355503521608,
+      "thesis": 0.532,
+      "ok": true
+    },
+    {
+      "claim": "first group-judge run rho(recency,imp1) = +0.108",
+      "raw": 0.10773453911620082,
+      "thesis": 0.108,
+      "ok": true
+    },
+    {
+      "claim": "first group-judge run lo = -0.030",
+      "raw": -0.029890760896336292,
+      "thesis": -0.03,
+      "ok": true
+    },
+    {
+      "claim": "first group-judge run hi = +0.233",
+      "raw": 0.23315056223853672,
+      "thesis": 0.233,
+      "ok": true
+    },
+    {
+      "claim": "first group-judge run n = 19",
+      "raw": 19,
+      "thesis": 19,
       "ok": true
     },
     {
@@ -252,6 +332,96 @@
       "claim": "surrogate linear = 0.930",
       "raw": 0.9302082646891913,
       "thesis": 0.93,
+      "ok": true
+    },
+    {
+      "claim": "7.4 recency recall = 0.885",
+      "raw": 0.8848069005070529,
+      "thesis": 0.885,
+      "ok": true
+    },
+    {
+      "claim": "7.4 recency lo = 0.944",
+      "raw": 0.9437435076470518,
+      "thesis": 0.944,
+      "ok": true
+    },
+    {
+      "claim": "7.4 recency hi = 0.964",
+      "raw": 0.964132390060511,
+      "thesis": 0.964,
+      "ok": true
+    },
+    {
+      "claim": "7.4 h2o = -0.650",
+      "raw": -0.6498732801622965,
+      "thesis": -0.65,
+      "ok": true
+    },
+    {
+      "claim": "7.4 h2o recall = 0.016",
+      "raw": 0.016347742020896828,
+      "thesis": 0.016,
+      "ok": true
+    },
+    {
+      "claim": "7.4 linear-nopos = 0.511",
+      "raw": 0.5108743755581904,
+      "thesis": 0.511,
+      "ok": true
+    },
+    {
+      "claim": "7.4 linear-nopos recall = 0.607",
+      "raw": 0.6071176578047695,
+      "thesis": 0.607,
+      "ok": true
+    },
+    {
+      "claim": "7.4 linear-nopos-noattn = 0.062",
+      "raw": 0.062406242352252186,
+      "thesis": 0.062,
+      "ok": true
+    },
+    {
+      "claim": "7.4 linear-nopos-noattn recall = 0.226",
+      "raw": 0.2261834399427416,
+      "thesis": 0.226,
+      "ok": true
+    },
+    {
+      "claim": "7.4 gbm-all = 0.872",
+      "raw": 0.8720766930341609,
+      "thesis": 0.872,
+      "ok": true
+    },
+    {
+      "claim": "7.4 gbm-all recall = 0.735",
+      "raw": 0.7351966652006505,
+      "thesis": 0.735,
+      "ok": true
+    },
+    {
+      "claim": "7.4 gbm-nopos = 0.858",
+      "raw": 0.8582573707179263,
+      "thesis": 0.858,
+      "ok": true
+    },
+    {
+      "claim": "7.4 gbm-nopos recall = 0.741",
+      "raw": 0.741475865837207,
+      "thesis": 0.741,
+      "ok": true
+    },
+    {
+      "claim": "7.4 n_prompts = 56",
+      "raw": 56,
+      "thesis": 56,
+      "ok": true
+    },
+    {
+      "claim": "7.4 dataset id",
+      "raw": "03bec3175f",
+      "thesis": "03bec3175f",
       "ok": true
     },
     {
@@ -672,6 +842,294 @@
       "claim": "2.6 review screened records = 512",
       "raw": 512,
       "thesis": 512,
+      "ok": true
+    },
+    {
+      "claim": "6.5 gemma fastgen rho = 0.554",
+      "raw": 0.5544209302325581,
+      "thesis": 0.554,
+      "ok": true
+    },
+    {
+      "claim": "6.5 gemma lukv rho = 0.554",
+      "raw": 0.5541666666666666,
+      "thesis": 0.554,
+      "ok": true
+    },
+    {
+      "claim": "6.5 qwen streaming rho = 0.555",
+      "raw": 0.5549416666666667,
+      "thesis": 0.555,
+      "ok": true
+    },
+    {
+      "claim": "6.5 qwen fastgen rho = 0.550",
+      "raw": 0.55015625,
+      "thesis": 0.55,
+      "ok": true
+    },
+    {
+      "claim": "6.5 qwen lukv rho = 0.426",
+      "raw": 0.42620416666666666,
+      "thesis": 0.426,
+      "ok": true
+    },
+    {
+      "claim": "6.5 hermes fastgen rho = 0.539",
+      "raw": 0.5391520833333333,
+      "thesis": 0.539,
+      "ok": true
+    },
+    {
+      "claim": "6.5 hermes streaming rho = 0.537",
+      "raw": 0.5370541666666666,
+      "thesis": 0.537,
+      "ok": true
+    },
+    {
+      "claim": "6.5 hermes lukv rho = 0.443",
+      "raw": 0.4425695652173912,
+      "thesis": 0.443,
+      "ok": true
+    },
+    {
+      "claim": "6.5 hermes n_items = 48",
+      "raw": 48,
+      "thesis": 48,
+      "ok": true
+    },
+    {
+      "claim": "table_confidence F3 tests = 42",
+      "raw": 42,
+      "thesis": 42,
+      "ok": true
+    },
+    {
+      "claim": "table_confidence F3 rows = 14",
+      "raw": 14,
+      "thesis": 14,
+      "ok": true
+    },
+    {
+      "claim": "table_confidence A3 rows = 4",
+      "raw": 4,
+      "thesis": 4,
+      "ok": true
+    },
+    {
+      "claim": "table_confidence G3 models = 3",
+      "raw": 3,
+      "thesis": 3,
+      "ok": true
+    },
+    {
+      "claim": "6.11 job 2 = qwen m32",
+      "raw": "x2_qwen_m32",
+      "thesis": "x2_qwen_m32",
+      "ok": true
+    },
+    {
+      "claim": "6.11 qwen m32 r2_pos = 0.789",
+      "raw": 0.7887,
+      "thesis": 0.789,
+      "ok": true
+    },
+    {
+      "claim": "6.11 qwen m32 content = 0.206",
+      "raw": 0.2059,
+      "thesis": 0.206,
+      "ok": true
+    },
+    {
+      "claim": "6.11 job 3 = gemma m100",
+      "raw": "x2_gemma_m100",
+      "thesis": "x2_gemma_m100",
+      "ok": true
+    },
+    {
+      "claim": "6.11 gemma m100 n = 27",
+      "raw": 27,
+      "thesis": 27,
+      "ok": true
+    },
+    {
+      "claim": "6.11 gemma m100 r2_pos = 0.895",
+      "raw": 0.8952,
+      "thesis": 0.895,
+      "ok": true
+    },
+    {
+      "claim": "6.11 gemma m100 content = 0.103",
+      "raw": 0.103,
+      "thesis": 0.103,
+      "ok": true
+    },
+    {
+      "claim": "6.11 qwen m100 r2_pos = 0.843",
+      "raw": 0.8434,
+      "thesis": 0.843,
+      "ok": true
+    },
+    {
+      "claim": "6.11 qwen m100 content = 0.153",
+      "raw": 0.1531,
+      "thesis": 0.153,
+      "ok": true
+    },
+    {
+      "claim": "6.11 qwen m64 r2_pos = 0.814",
+      "raw": 0.8143,
+      "thesis": 0.814,
+      "ok": true
+    },
+    {
+      "claim": "6.11 qwen m64 content = 0.181",
+      "raw": 0.1811,
+      "thesis": 0.181,
+      "ok": true
+    },
+    {
+      "claim": "suite v2 items = 83",
+      "raw": 83,
+      "thesis": 83,
+      "ok": true
+    },
+    {
+      "claim": "suite v2 niah in window = 25/25",
+      "raw": "25/25",
+      "thesis": "25/25",
+      "ok": true
+    },
+    {
+      "claim": "official suite niah in window = 18/25",
+      "raw": "18/25",
+      "thesis": "18/25",
+      "ok": true
+    },
+    {
+      "claim": "task suite relocated = 57",
+      "raw": 57,
+      "thesis": 57,
+      "ok": true
+    },
+    {
+      "claim": "task suite gold in window = 57/57",
+      "raw": "57/57",
+      "thesis": "57/57",
+      "ok": true
+    },
+    {
+      "claim": "first taskacc run gold in window = 3/12",
+      "raw": "3/12",
+      "thesis": "3/12",
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 cap1024 strong rate = 0.625",
+      "raw": 0.625,
+      "thesis": 0.625,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 cap4000 strong rate = 0.375",
+      "raw": 0.375,
+      "thesis": 0.375,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 niah cap1024 m32 top = 0.827",
+      "raw": 0.82677,
+      "thesis": 0.827,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 niah cap1024 m32 random = 0.406",
+      "raw": 0.40642,
+      "thesis": 0.406,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 niah cap1024 m100 top = 0.263",
+      "raw": 0.26272,
+      "thesis": 0.263,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 niah cap1024 m100 random = 0.140",
+      "raw": 0.14028,
+      "thesis": 0.14,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 verdict unchanged",
+      "raw": "inconsistency_not_explained_by_cap",
+      "thesis": "inconsistency_not_explained_by_cap",
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 n cells = 16",
+      "raw": 16,
+      "thesis": 16,
+      "ok": true
+    },
+    {
+      "claim": "F3 count: 6 strong printed",
+      "raw": "6 قوی",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "F3 count: 5 weak printed",
+      "raw": "5 ضعیف",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "F3 count: 3 none printed",
+      "raw": "3 بی‌اثر",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "mid-stage title used",
+      "raw": "پیش‌نویسِ نهاییِ مرحلهٔ میانی",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "appendix heading matches its rows",
+      "raw": "head=36 rows=36",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "DOCS_AUDIT.md holds every item",
+      "raw": "audit=46 thesis_rows=36",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "appendix ref 42 resolves in thesis table",
+      "raw": "ok",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "appendix ref 43 resolves in thesis table",
+      "raw": "ok",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "appendix ref 44 resolves in thesis table",
+      "raw": "ok",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "appendix ref 46 resolves in thesis table",
+      "raw": "ok",
+      "thesis": "consistent",
       "ok": true
     }
   ]

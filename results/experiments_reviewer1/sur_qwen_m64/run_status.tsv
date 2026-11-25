@@ -1,0 +1,4 @@
+step	status	rc	attempts	seconds	log
+surrogate	partial	2	1	77	/home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/sur_qwen_m64/logs/surrogate.log
+surrogate	partial	2	1	3270	/home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/sur_qwen_m64/logs/surrogate.log
+x2	ok	0	1	1077	/home/arahnema/sources/dr/futurekl/results/experiments_reviewer1/sur_qwen_m64/logs/x2.log

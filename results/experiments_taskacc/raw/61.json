@@ -1,0 +1,122 @@
+{
+ "idx": 61,
+ "category": "math_cot",
+ "gold": "78",
+ "N": 49,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\n<strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><s",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of",
+   "delta_nll": 0.182519,
+   "delta_nll_stored": 0.18252,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of",
+   "delta_nll": 0.380683,
+   "delta_nll_stored": 0.38068,
+   "rho_stored": 0.0587
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "????????????????????????????????",
+   "delta_nll": 0.096765,
+   "delta_nll_stored": 0.09677,
+   "rho_stored": 0.5688
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Ye",
+   "delta_nll": 0.240212,
+   "delta_nll_stored": 0.24021,
+   "rho_stored": -0.5727
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Ye",
+   "delta_nll": 0.240212,
+   "delta_nll_stored": 0.24021,
+   "rho_stored": -0.5727
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Ye",
+   "delta_nll": 0.300817,
+   "delta_nll_stored": 0.30082,
+   "rho_stored": -0.5736
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Ye",
+   "delta_nll": 0.240212,
+   "delta_nll_stored": 0.24021,
+   "rho_stored": 0.6422
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "????????????????????????????????",
+   "delta_nll": 0.122758,
+   "delta_nll_stored": 0.12276,
+   "rho_stored": 0.632
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "????????????????????????????????",
+   "delta_nll": 0.437794,
+   "delta_nll_stored": 0.43779,
+   "rho_stored": 0.2438
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "????????????????????????????????",
+   "delta_nll": 0.202321,
+   "delta_nll_stored": 0.20232,
+   "rho_stored": -0.6125
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Ye",
+   "delta_nll": 0.240212,
+   "delta_nll_stored": 0.24021,
+   "rho_stored": -0.6125
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there",
+   "delta_nll": 0.564988,
+   "delta_nll_stored": 0.56499,
+   "rho_stored": -0.6043
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Yellow Ye",
+   "delta_nll": 0.506431,
+   "delta_nll_stored": 0.50643,
+   "rho_stored": -0.6202
+  }
+ }
+}

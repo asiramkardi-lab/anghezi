@@ -1,0 +1,122 @@
+{
+ "idx": 39,
+ "category": "synth_kv",
+ "gold": "a1f5b8686bec",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nExtract the value for the key \"1cd2631d9306\". Answer with the value only.\n\nExtract the value for the",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nExtract the value for the key \"1cd2631d9366\". Answer with the value only\n\nExtract the value for the key",
+   "delta_nll": 0.535626,
+   "delta_nll_stored": 0.53563,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".\".",
+   "delta_nll": 5.736148,
+   "delta_nll_stored": 5.73615,
+   "rho_stored": -0.0302
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nExtract the value for the key \"1cd2631d9306\". Answer with the value only.\n\nExtract the value for the",
+   "delta_nll": 0.213472,
+   "delta_nll_stored": 0.21347,
+   "rho_stored": 0.68
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nExtract the value for the key \"1cd2631d9306\". Answer with the value only.\n\nExtract the value for the",
+   "delta_nll": 0.115473,
+   "delta_nll_stored": 0.11547,
+   "rho_stored": 0.0481
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nExtract the value for the key \"1cd2631d9306\". Answer with the value only.\n\nExtract the value for the",
+   "delta_nll": 0.115473,
+   "delta_nll_stored": 0.11547,
+   "rho_stored": 0.0481
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nExtract the value for the key \"1cd2631d9306\". Answer with the value only.\n\nExtract the value for the",
+   "delta_nll": 0.241079,
+   "delta_nll_stored": 0.24108,
+   "rho_stored": 0.0075
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Answer with the value only. Answer with the value only. Answer with the value only. Answer with the value only. Answer with the value only. Answer with",
+   "delta_nll": 0.136119,
+   "delta_nll_stored": 0.13612,
+   "rho_stored": 0.4996
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWith the value only.\n\nWith the value only.\n\nWith the value only.\n\nWith the value only.\n\nWith the value only.\n\nWith",
+   "delta_nll": 0.177903,
+   "delta_nll_stored": 0.1779,
+   "rho_stored": 0.5371
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nExtract the value for the key \"1cd2631d9306\". Answer with the value only.\n\nExtract the value for the",
+   "delta_nll": 0.096788,
+   "delta_nll_stored": 0.09679,
+   "rho_stored": 0.3266
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\ne22a987d8b888888888888888888888",
+   "delta_nll": 0.453241,
+   "delta_nll_stored": 0.45324,
+   "rho_stored": -0.6523
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nwith the value only.\n\nwith the value only.\n\nwith the value only.\n\nwith the value only.\n\nwith the value only.\n\nwith",
+   "delta_nll": 0.443215,
+   "delta_nll_stored": 0.44322,
+   "rho_stored": -0.6523
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "77777777777777777777777777777777",
+   "delta_nll": 7.440445,
+   "delta_nll_stored": 7.44045,
+   "rho_stored": -0.6755
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\n\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",",
+   "delta_nll": 5.497855,
+   "delta_nll_stored": 5.49786,
+   "rho_stored": -0.6198
+  }
+ }
+}

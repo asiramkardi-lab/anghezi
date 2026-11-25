@@ -1,0 +1,2280 @@
+{
+  "note": "مبنای بازه‌ها: نسبتِ پرسش‌های «بدتر شدن» با فاصلۀ والسون ۹۵٪ و pهای wilcoxon یک‌طرفه با اصلاح هلم در کل خانواده. آرایۀ اختلاف نمونۀ‌ای ذخیره نشده؛ بوت‌استرپ میانگین ممکن نیست (قید متن).",
+  "F3_short_sanity": {
+    "alpha": 0.05,
+    "n_tests_holm": 42,
+    "rows": {
+      "F3_gpt_math_cot": {
+        "verdict": "none",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 10,
+            "win_rate": 0.2777777777777778,
+            "win_rate_ci95": [
+              0.158,
+              0.44
+            ],
+            "p_wilcoxon": 0.788155,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 22,
+            "win_rate": 0.6111111111111112,
+            "win_rate_ci95": [
+              0.449,
+              0.752
+            ],
+            "p_wilcoxon": 4.4e-05,
+            "p_holm": 0.0008359999999999999,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 21,
+            "win_rate": 0.5833333333333334,
+            "win_rate_ci95": [
+              0.422,
+              0.729
+            ],
+            "p_wilcoxon": 0.001972,
+            "p_holm": 0.024154000000000002,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_gpt_mcq": {
+        "verdict": "weak",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 21,
+            "win_rate": 0.5833333333333334,
+            "win_rate_ci95": [
+              0.422,
+              0.729
+            ],
+            "p_wilcoxon": 0.142798,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 36,
+            "win_rate": 1.0,
+            "win_rate_ci95": [
+              0.904,
+              1.0
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 35,
+            "win_rate": 0.9722222222222222,
+            "win_rate_ci95": [
+              0.858,
+              0.995
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_gpt_multi_turn": {
+        "verdict": "weak",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 15,
+            "win_rate": 0.4166666666666667,
+            "win_rate_ci95": [
+              0.271,
+              0.578
+            ],
+            "p_wilcoxon": 0.232641,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 25,
+            "win_rate": 0.6944444444444444,
+            "win_rate_ci95": [
+              0.531,
+              0.82
+            ],
+            "p_wilcoxon": 0.000854,
+            "p_holm": 0.01281,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 20,
+            "win_rate": 0.5555555555555556,
+            "win_rate_ci95": [
+              0.396,
+              0.705
+            ],
+            "p_wilcoxon": 0.016634,
+            "p_holm": 0.182974,
+            "sig_holm_005": false
+          }
+        }
+      },
+      "F3_gpt_qa_multidoc": {
+        "verdict": "strong",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 34,
+            "win_rate": 0.9444444444444444,
+            "win_rate_ci95": [
+              0.819,
+              0.985
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 36,
+            "win_rate": 1.0,
+            "win_rate_ci95": [
+              0.904,
+              1.0
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 36,
+            "win_rate": 1.0,
+            "win_rate_ci95": [
+              0.904,
+              1.0
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_gpt_qa_short": {
+        "verdict": "weak",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 6,
+            "wins": 2,
+            "win_rate": 0.3333333333333333,
+            "win_rate_ci95": [
+              0.097,
+              0.7
+            ],
+            "p_wilcoxon": 0.4375,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 6,
+            "wins": 2,
+            "win_rate": 0.3333333333333333,
+            "win_rate_ci95": [
+              0.097,
+              0.7
+            ],
+            "p_wilcoxon": 0.3125,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "top_vs_bottom": {
+            "n": 6,
+            "wins": 2,
+            "win_rate": 0.3333333333333333,
+            "win_rate_ci95": [
+              0.097,
+              0.7
+            ],
+            "p_wilcoxon": 0.3125,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          }
+        }
+      },
+      "F3_gpt_synth_kv": {
+        "verdict": "none",
+        "n_items": 72,
+        "pairs": {
+          "top_vs_random": {
+            "n": 72,
+            "wins": 31,
+            "win_rate": 0.4305555555555556,
+            "win_rate_ci95": [
+              0.323,
+              0.546
+            ],
+            "p_wilcoxon": 0.865529,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 72,
+            "wins": 70,
+            "win_rate": 0.9722222222222222,
+            "win_rate_ci95": [
+              0.904,
+              0.992
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 72,
+            "wins": 62,
+            "win_rate": 0.8611111111111112,
+            "win_rate_ci95": [
+              0.763,
+              0.923
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_gpt_synth_niah": {
+        "verdict": "strong",
+        "n_items": 72,
+        "pairs": {
+          "top_vs_random": {
+            "n": 72,
+            "wins": 52,
+            "win_rate": 0.7222222222222222,
+            "win_rate_ci95": [
+              0.61,
+              0.812
+            ],
+            "p_wilcoxon": 9.7e-05,
+            "p_holm": 0.001746,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 72,
+            "wins": 69,
+            "win_rate": 0.9583333333333334,
+            "win_rate_ci95": [
+              0.885,
+              0.986
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 72,
+            "wins": 69,
+            "win_rate": 0.9583333333333334,
+            "win_rate_ci95": [
+              0.885,
+              0.986
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_qwen_math_cot": {
+        "verdict": "strong",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 30,
+            "win_rate": 0.8333333333333334,
+            "win_rate_ci95": [
+              0.681,
+              0.921
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 32,
+            "win_rate": 0.8888888888888888,
+            "win_rate_ci95": [
+              0.747,
+              0.956
+            ],
+            "p_wilcoxon": 1e-06,
+            "p_holm": 2.4e-05,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 36,
+            "win_rate": 1.0,
+            "win_rate_ci95": [
+              0.904,
+              1.0
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_qwen_mcq": {
+        "verdict": "strong",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 30,
+            "win_rate": 0.8333333333333334,
+            "win_rate_ci95": [
+              0.681,
+              0.921
+            ],
+            "p_wilcoxon": 8e-06,
+            "p_holm": 0.000168,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 16,
+            "win_rate": 0.4444444444444444,
+            "win_rate_ci95": [
+              0.295,
+              0.604
+            ],
+            "p_wilcoxon": 0.709354,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 27,
+            "win_rate": 0.75,
+            "win_rate_ci95": [
+              0.589,
+              0.862
+            ],
+            "p_wilcoxon": 0.000292,
+            "p_holm": 0.004672,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_qwen_multi_turn": {
+        "verdict": "strong",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 28,
+            "win_rate": 0.7777777777777778,
+            "win_rate_ci95": [
+              0.619,
+              0.883
+            ],
+            "p_wilcoxon": 7e-06,
+            "p_holm": 0.000154,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 21,
+            "win_rate": 0.5833333333333334,
+            "win_rate_ci95": [
+              0.422,
+              0.729
+            ],
+            "p_wilcoxon": 0.113187,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 31,
+            "win_rate": 0.8611111111111112,
+            "win_rate_ci95": [
+              0.713,
+              0.939
+            ],
+            "p_wilcoxon": 2e-06,
+            "p_holm": 4.6e-05,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_qwen_qa_multidoc": {
+        "verdict": "strong",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 36,
+            "win_rate": 1.0,
+            "win_rate_ci95": [
+              0.904,
+              1.0
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 35,
+            "win_rate": 0.9722222222222222,
+            "win_rate_ci95": [
+              0.858,
+              0.995
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 35,
+            "win_rate": 0.9722222222222222,
+            "win_rate_ci95": [
+              0.858,
+              0.995
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_qwen_qa_short": {
+        "verdict": "strong",
+        "n_items": 36,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 29,
+            "win_rate": 0.8055555555555556,
+            "win_rate_ci95": [
+              0.65,
+              0.902
+            ],
+            "p_wilcoxon": 0.00018,
+            "p_holm": 0.0030600000000000002,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 32,
+            "win_rate": 0.8888888888888888,
+            "win_rate_ci95": [
+              0.747,
+              0.956
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 36,
+            "win_rate": 1.0,
+            "win_rate_ci95": [
+              0.904,
+              1.0
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_qwen_synth_kv": {
+        "verdict": "weak",
+        "n_items": 72,
+        "pairs": {
+          "top_vs_random": {
+            "n": 72,
+            "wins": 41,
+            "win_rate": 0.5694444444444444,
+            "win_rate_ci95": [
+              0.454,
+              0.677
+            ],
+            "p_wilcoxon": 0.23113,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 72,
+            "wins": 53,
+            "win_rate": 0.7361111111111112,
+            "win_rate_ci95": [
+              0.624,
+              0.824
+            ],
+            "p_wilcoxon": 2.5e-05,
+            "p_holm": 0.0005,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 72,
+            "wins": 49,
+            "win_rate": 0.6805555555555556,
+            "win_rate_ci95": [
+              0.566,
+              0.777
+            ],
+            "p_wilcoxon": 0.000939,
+            "p_holm": 0.013146,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "F3_qwen_synth_niah": {
+        "verdict": "weak",
+        "n_items": 72,
+        "pairs": {
+          "top_vs_random": {
+            "n": 72,
+            "wins": 52,
+            "win_rate": 0.7222222222222222,
+            "win_rate_ci95": [
+              0.61,
+              0.812
+            ],
+            "p_wilcoxon": 0.001858,
+            "p_holm": 0.024154000000000002,
+            "sig_holm_005": true
+          },
+          "random_vs_bottom": {
+            "n": 72,
+            "wins": 68,
+            "win_rate": 0.9444444444444444,
+            "win_rate_ci95": [
+              0.866,
+              0.978
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 72,
+            "wins": 69,
+            "win_rate": 0.9583333333333334,
+            "win_rate_ci95": [
+              0.885,
+              0.986
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      }
+    }
+  },
+  "A3_long_sanity": {
+    "alpha": 0.05,
+    "n_tests_holm": 12,
+    "rows": {
+      "A3_sanity_git": {
+        "verdict": "none",
+        "n_items": 38,
+        "pairs": {
+          "top_vs_random": {
+            "n": 38,
+            "wins": 11,
+            "win_rate": 0.2894736842105263,
+            "win_rate_ci95": [
+              0.17,
+              0.448
+            ],
+            "p_wilcoxon": 0.987351,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 38,
+            "wins": 14,
+            "win_rate": 0.3684210526315789,
+            "win_rate_ci95": [
+              0.234,
+              0.527
+            ],
+            "p_wilcoxon": 0.968534,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "top_vs_bottom": {
+            "n": 38,
+            "wins": 12,
+            "win_rate": 0.3157894736842105,
+            "win_rate_ci95": [
+              0.191,
+              0.475
+            ],
+            "p_wilcoxon": 0.994022,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          }
+        }
+      },
+      "A3_sanity_gpt": {
+        "verdict": "none",
+        "n_items": 38,
+        "pairs": {
+          "top_vs_random": {
+            "n": 36,
+            "wins": 18,
+            "win_rate": 0.5,
+            "win_rate_ci95": [
+              0.345,
+              0.655
+            ],
+            "p_wilcoxon": 0.653913,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 36,
+            "wins": 35,
+            "win_rate": 0.9722222222222222,
+            "win_rate_ci95": [
+              0.858,
+              0.995
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 36,
+            "wins": 34,
+            "win_rate": 0.9444444444444444,
+            "win_rate_ci95": [
+              0.819,
+              0.985
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "A3_sanity_hermes": {
+        "verdict": "weak",
+        "n_items": 38,
+        "pairs": {
+          "top_vs_random": {
+            "n": 38,
+            "wins": 18,
+            "win_rate": 0.47368421052631576,
+            "win_rate_ci95": [
+              0.325,
+              0.627
+            ],
+            "p_wilcoxon": 0.460042,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 38,
+            "wins": 30,
+            "win_rate": 0.7894736842105263,
+            "win_rate_ci95": [
+              0.637,
+              0.889
+            ],
+            "p_wilcoxon": 0.000171,
+            "p_holm": 0.0011970000000000001,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 38,
+            "wins": 33,
+            "win_rate": 0.868421052631579,
+            "win_rate_ci95": [
+              0.727,
+              0.942
+            ],
+            "p_wilcoxon": 2e-06,
+            "p_holm": 1.8e-05,
+            "sig_holm_005": true
+          }
+        }
+      },
+      "A3_sanity_qwen": {
+        "verdict": "weak",
+        "n_items": 38,
+        "pairs": {
+          "top_vs_random": {
+            "n": 38,
+            "wins": 21,
+            "win_rate": 0.5526315789473685,
+            "win_rate_ci95": [
+              0.397,
+              0.699
+            ],
+            "p_wilcoxon": 0.273324,
+            "p_holm": 1.0,
+            "sig_holm_005": false
+          },
+          "random_vs_bottom": {
+            "n": 38,
+            "wins": 29,
+            "win_rate": 0.7631578947368421,
+            "win_rate_ci95": [
+              0.608,
+              0.87
+            ],
+            "p_wilcoxon": 0.0,
+            "p_holm": 0.0,
+            "sig_holm_005": true
+          },
+          "top_vs_bottom": {
+            "n": 38,
+            "wins": 30,
+            "win_rate": 0.7894736842105263,
+            "win_rate_ci95": [
+              0.637,
+              0.889
+            ],
+            "p_wilcoxon": 4.9e-05,
+            "p_holm": 0.000392,
+            "sig_holm_005": true
+          }
+        }
+      }
+    }
+  },
+  "G3_unified_matrix": {
+    "google/gemma-3-4b-pt": {
+      "n_items": 43,
+      "methods": {
+        "adakv": {
+          "rho": -0.079,
+          "rho_ci95": [
+            -0.17,
+            0.004
+          ],
+          "dNLL": 0.945,
+          "dNLL_ci95": [
+            0.572,
+            1.354
+          ],
+          "jac": 0.517
+        },
+        "duet": {
+          "rho": -0.465,
+          "rho_ci95": [
+            -0.555,
+            -0.362
+          ],
+          "dNLL": 0.933,
+          "dNLL_ci95": [
+            0.557,
+            1.343
+          ],
+          "jac": 0.34
+        },
+        "duo_attention": {
+          "rho": -0.633,
+          "rho_ci95": [
+            -0.656,
+            -0.609
+          ],
+          "dNLL": 1.076,
+          "dNLL_ci95": [
+            0.673,
+            1.506
+          ],
+          "jac": 0.308
+        },
+        "fastgen": {
+          "rho": 0.554,
+          "rho_ci95": [
+            0.524,
+            0.583
+          ],
+          "dNLL": 1.023,
+          "dNLL_ci95": [
+            0.615,
+            1.463
+          ],
+          "jac": 0.578
+        },
+        "foresightkv": {
+          "rho": 0.271,
+          "rho_ci95": [
+            0.214,
+            0.333
+          ],
+          "dNLL": 1.165,
+          "dNLL_ci95": [
+            0.694,
+            1.673
+          ],
+          "jac": 0.423
+        },
+        "h2o": {
+          "rho": -0.633,
+          "rho_ci95": [
+            -0.656,
+            -0.609
+          ],
+          "dNLL": 1.077,
+          "dNLL_ci95": [
+            0.663,
+            1.533
+          ],
+          "jac": 0.437
+        },
+        "kivi": {
+          "rho": -0.633,
+          "rho_ci95": [
+            -0.656,
+            -0.609
+          ],
+          "dNLL": 1.997,
+          "dNLL_ci95": [
+            1.551,
+            2.45
+          ],
+          "jac": 0.243
+        },
+        "kvpop": {
+          "rho": 0.196,
+          "rho_ci95": [
+            0.108,
+            0.277
+          ],
+          "dNLL": 1.067,
+          "dNLL_ci95": [
+            0.648,
+            1.523
+          ],
+          "jac": 0.511
+        },
+        "kvquant": {
+          "rho": -0.011,
+          "rho_ci95": [
+            -0.062,
+            0.032
+          ],
+          "dNLL": 2.403,
+          "dNLL_ci95": [
+            1.874,
+            2.935
+          ],
+          "jac": 0.235
+        },
+        "kvzip": {
+          "rho": -0.571,
+          "rho_ci95": [
+            -0.6,
+            -0.539
+          ],
+          "dNLL": 4.271,
+          "dNLL_ci95": [
+            3.69,
+            4.851
+          ],
+          "jac": 0.081
+        },
+        "lukv": {
+          "rho": 0.554,
+          "rho_ci95": [
+            0.508,
+            0.6
+          ],
+          "dNLL": 0.867,
+          "dNLL_ci95": [
+            0.506,
+            1.25
+          ],
+          "jac": 0.512
+        },
+        "mmr_greedy": {
+          "rho": -0.602,
+          "rho_ci95": [
+            -0.625,
+            -0.58
+          ],
+          "dNLL": 3.965,
+          "dNLL_ci95": [
+            3.435,
+            4.504
+          ],
+          "jac": 0.078
+        },
+        "palu": {
+          "rho": 0.011,
+          "rho_ci95": [
+            -0.032,
+            0.051
+          ],
+          "dNLL": 2.278,
+          "dNLL_ci95": [
+            1.792,
+            2.75
+          ],
+          "jac": 0.245
+        },
+        "pyramidkv": {
+          "rho": -0.086,
+          "rho_ci95": [
+            -0.178,
+            -0.0
+          ],
+          "dNLL": 0.941,
+          "dNLL_ci95": [
+            0.552,
+            1.365
+          ],
+          "jac": 0.525
+        },
+        "quest": {
+          "rho": 0.36,
+          "rho_ci95": [
+            0.307,
+            0.415
+          ],
+          "dNLL": 1.032,
+          "dNLL_ci95": [
+            0.618,
+            1.493
+          ],
+          "jac": 0.333
+        },
+        "random": {
+          "rho": -0.006,
+          "rho_ci95": [
+            -0.022,
+            0.012
+          ],
+          "dNLL": 4.576,
+          "dNLL_ci95": [
+            4.087,
+            5.046
+          ],
+          "jac": 0.145
+        },
+        "rdkv": {
+          "rho": -0.633,
+          "rho_ci95": [
+            -0.656,
+            -0.609
+          ],
+          "dNLL": 4.194,
+          "dNLL_ci95": [
+            3.625,
+            4.772
+          ],
+          "jac": 0.076
+        },
+        "rocketkv": {
+          "rho": 0.045,
+          "rho_ci95": [
+            -0.001,
+            0.089
+          ],
+          "dNLL": 1.031,
+          "dNLL_ci95": [
+            0.621,
+            1.473
+          ],
+          "jac": 0.432
+        },
+        "snapkv": {
+          "rho": -0.086,
+          "rho_ci95": [
+            -0.178,
+            -0.0
+          ],
+          "dNLL": 0.941,
+          "dNLL_ci95": [
+            0.552,
+            1.365
+          ],
+          "jac": 0.525
+        },
+        "sparq": {
+          "rho": 0.454,
+          "rho_ci95": [
+            0.416,
+            0.492
+          ],
+          "dNLL": 1.188,
+          "dNLL_ci95": [
+            0.716,
+            1.682
+          ],
+          "jac": 0.458
+        },
+        "specattn": {
+          "rho": -0.539,
+          "rho_ci95": [
+            -0.57,
+            -0.507
+          ],
+          "dNLL": 1.116,
+          "dNLL_ci95": [
+            0.691,
+            1.58
+          ],
+          "jac": 0.353
+        },
+        "streaming_llm": {
+          "rho": 0.646,
+          "rho_ci95": [
+            0.633,
+            0.658
+          ],
+          "dNLL": 0.785,
+          "dNLL_ci95": [
+            0.445,
+            1.173
+          ],
+          "jac": 0.826
+        }
+      },
+      "paired_holm": {
+        "paired_vs_last_k": {
+          "adakv": {
+            "mean_jaccard_diff": -0.2016511627906977,
+            "p": 3.896764819430365e-08,
+            "p_holm": 3.896764819430365e-07
+          },
+          "duet": {
+            "mean_jaccard_diff": -0.37869767441860464,
+            "p": 2.031893411926459e-08,
+            "p_holm": 3.251029459082334e-07
+          },
+          "duo_attention": {
+            "mean_jaccard_diff": -0.4111860465116278,
+            "p": 1.4750261827916517e-08,
+            "p_holm": 2.6654442077310174e-07
+          },
+          "fastgen": {
+            "mean_jaccard_diff": -0.14062790697674418,
+            "p": 0.00011567677902042368,
+            "p_holm": 0.00011567677902042368
+          },
+          "first_k": {
+            "mean_jaccard_diff": -0.6521395348837208,
+            "p": 1.1109418631330276e-08,
+            "p_holm": 2.6654442077310174e-07
+          },
+          "foresightkv": {
+            "mean_jaccard_diff": -0.29609302325581405,
+            "p": 2.9450549630131215e-07,
+            "p_holm": 1.1780219852052486e-06
+          },
+          "full_kv": {
+            "mean_jaccard_diff": -0.5186046511627906,
+            "p": 1.1106017532212573e-08,
+            "p_holm": 2.6654442077310174e-07
+          },
+          "h2o": {
+            "mean_jaccard_diff": -0.2820232558139535,
+            "p": 4.208777824769773e-06,
+            "p_holm": 8.417555649539546e-06
+          },
+          "kivi": {
+            "mean_jaccard_diff": -0.476,
+            "p": 1.675898227186876e-07,
+            "p_holm": 8.37949113593438e-07
+          },
+          "kvpop": {
+            "mean_jaccard_diff": -0.2075348837209302,
+            "p": 1.2970786578241688e-06,
+            "p_holm": 3.891235973472506e-06
+          },
+          "kvquant": {
+            "mean_jaccard_diff": -0.48374418604651165,
+            "p": 2.423358916887682e-08,
+            "p_holm": 3.251029459082334e-07
+          },
+          "kvzip": {
+            "mean_jaccard_diff": -0.6383023255813953,
+            "p": 1.1191321237537766e-08,
+            "p_holm": 2.6654442077310174e-07
+          },
+          "lukv": {
+            "mean_jaccard_diff": -0.20667441860465116,
+            "p": 5.4462889476045206e-08,
+            "p_holm": 4.901660052844069e-07
+          },
+          "mmr_greedy": {
+            "mean_jaccard_diff": -0.641139534883721,
+            "p": 1.11810543585491e-08,
+            "p_holm": 2.6654442077310174e-07
+          },
+          "palu": {
+            "mean_jaccard_diff": -0.4737441860465117,
+            "p": 1.6468799027036477e-08,
+            "p_holm": 2.799695834596201e-07
+          },
+          "pyramidkv": {
+            "mean_jaccard_diff": -0.19413953488372096,
+            "p": 7.326063300965072e-08,
+            "p_holm": 5.860850640772058e-07
+          },
+          "quest": {
+            "mean_jaccard_diff": -0.3854418604651163,
+            "p": 2.1984965255385668e-08,
+            "p_holm": 3.251029459082334e-07
+          },
+          "random": {
+            "mean_jaccard_diff": -0.5743255813953488,
+            "p": 1.1177633913051815e-08,
+            "p_holm": 2.6654442077310174e-07
+          },
+          "rdkv": {
+            "mean_jaccard_diff": -0.6433720930232558,
+            "p": 1.118789802057802e-08,
+            "p_holm": 2.6654442077310174e-07
+          },
+          "rocketkv": {
+            "mean_jaccard_diff": -0.2867906976744186,
+            "p": 2.363374225214771e-08,
+            "p_holm": 3.251029459082334e-07
+          },
+          "snapkv": {
+            "mean_jaccard_diff": -0.19413953488372096,
+            "p": 7.326063300965072e-08,
+            "p_holm": 5.860850640772058e-07
+          },
+          "sparq": {
+            "mean_jaccard_diff": -0.26095348837209303,
+            "p": 1.3215775375236853e-07,
+            "p_holm": 7.929465225142112e-07
+          },
+          "specattn": {
+            "mean_jaccard_diff": -0.36560465116279073,
+            "p": 2.032537266111297e-08,
+            "p_holm": 3.251029459082334e-07
+          },
+          "streaming_llm": {
+            "mean_jaccard_diff": 0.10690697674418603,
+            "p": 2.418469840452639e-08,
+            "p_holm": 3.251029459082334e-07
+          }
+        },
+        "paired_vs_random": {
+          "adakv": {
+            "mean_jaccard_diff": 0.3726744186046512,
+            "p": 5.670540678243669e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "duet": {
+            "mean_jaccard_diff": 0.1956279069767442,
+            "p": 5.329420084376334e-07,
+            "p_holm": 1.0658840168752667e-06
+          },
+          "duo_attention": {
+            "mean_jaccard_diff": 0.16313953488372093,
+            "p": 6.471543882182003e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "fastgen": {
+            "mean_jaccard_diff": 0.43369767441860474,
+            "p": 1.1194745378746635e-08,
+            "p_holm": 2.651601423967503e-07
+          },
+          "first_k": {
+            "mean_jaccard_diff": -0.0778139534883721,
+            "p": 7.122309921637067e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "foresightkv": {
+            "mean_jaccard_diff": 0.2782325581395349,
+            "p": 1.1177633913051815e-08,
+            "p_holm": 2.651601423967503e-07
+          },
+          "full_kv": {
+            "mean_jaccard_diff": 0.05572093023255815,
+            "p": 0.00014543223369719498,
+            "p_holm": 0.00014543223369719498
+          },
+          "h2o": {
+            "mean_jaccard_diff": 0.29230232558139535,
+            "p": 1.1048339266531261e-08,
+            "p_holm": 2.651601423967503e-07
+          },
+          "kivi": {
+            "mean_jaccard_diff": 0.09832558139534883,
+            "p": 1.1129844535060877e-08,
+            "p_holm": 2.651601423967503e-07
+          },
+          "kvpop": {
+            "mean_jaccard_diff": 0.36679069767441863,
+            "p": 1.118789802057802e-08,
+            "p_holm": 2.651601423967503e-07
+          },
+          "kvquant": {
+            "mean_jaccard_diff": 0.0905813953488372,
+            "p": 1.5590920339774538e-07,
+            "p_holm": 8.797759169855959e-07
+          },
+          "kvzip": {
+            "mean_jaccard_diff": -0.06397674418604651,
+            "p": 7.688323182894308e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "last_k": {
+            "mean_jaccard_diff": 0.5743255813953488,
+            "p": 1.1177633913051815e-08,
+            "p_holm": 2.651601423967503e-07
+          },
+          "lukv": {
+            "mean_jaccard_diff": 0.3676511627906977,
+            "p": 7.740872181545303e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "mmr_greedy": {
+            "mean_jaccard_diff": -0.0668139534883721,
+            "p": 7.580433853518119e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "palu": {
+            "mean_jaccard_diff": 0.10058139534883724,
+            "p": 1.1837283444036615e-07,
+            "p_holm": 8.797759169855959e-07
+          },
+          "pyramidkv": {
+            "mean_jaccard_diff": 0.38018604651162796,
+            "p": 9.076746346944991e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "quest": {
+            "mean_jaccard_diff": 0.18888372093023256,
+            "p": 8.173353775475946e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "rdkv": {
+            "mean_jaccard_diff": -0.06904651162790697,
+            "p": 7.676270041773935e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "rocketkv": {
+            "mean_jaccard_diff": 0.2875348837209302,
+            "p": 5.670540678243669e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "snapkv": {
+            "mean_jaccard_diff": 0.38018604651162796,
+            "p": 9.076746346944991e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "sparq": {
+            "mean_jaccard_diff": 0.3133720930232558,
+            "p": 1.1194745378746635e-08,
+            "p_holm": 2.651601423967503e-07
+          },
+          "specattn": {
+            "mean_jaccard_diff": 0.20872093023255814,
+            "p": 5.4985994811599744e-08,
+            "p_holm": 8.797759169855959e-07
+          },
+          "streaming_llm": {
+            "mean_jaccard_diff": 0.681232558139535,
+            "p": 1.1163961362852681e-08,
+            "p_holm": 2.651601423967503e-07
+          }
+        }
+      }
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "n_items": 48,
+      "methods": {
+        "adakv": {
+          "rho": -0.228,
+          "rho_ci95": [
+            -0.312,
+            -0.148
+          ],
+          "dNLL": 2.006,
+          "dNLL_ci95": [
+            1.56,
+            2.43
+          ],
+          "jac": 0.424
+        },
+        "duet": {
+          "rho": -0.316,
+          "rho_ci95": [
+            -0.422,
+            -0.201
+          ],
+          "dNLL": 1.936,
+          "dNLL_ci95": [
+            1.506,
+            2.349
+          ],
+          "jac": 0.279
+        },
+        "duo_attention": {
+          "rho": -0.476,
+          "rho_ci95": [
+            -0.51,
+            -0.443
+          ],
+          "dNLL": 2.089,
+          "dNLL_ci95": [
+            1.691,
+            2.47
+          ],
+          "jac": 0.267
+        },
+        "fastgen": {
+          "rho": 0.55,
+          "rho_ci95": [
+            0.512,
+            0.589
+          ],
+          "dNLL": 2.541,
+          "dNLL_ci95": [
+            2.05,
+            3.033
+          ],
+          "jac": 0.481
+        },
+        "foresightkv": {
+          "rho": 0.303,
+          "rho_ci95": [
+            0.245,
+            0.364
+          ],
+          "dNLL": 2.498,
+          "dNLL_ci95": [
+            2.015,
+            2.996
+          ],
+          "jac": 0.378
+        },
+        "h2o": {
+          "rho": -0.476,
+          "rho_ci95": [
+            -0.51,
+            -0.443
+          ],
+          "dNLL": 2.418,
+          "dNLL_ci95": [
+            1.947,
+            2.917
+          ],
+          "jac": 0.37
+        },
+        "kvpop": {
+          "rho": 0.043,
+          "rho_ci95": [
+            -0.045,
+            0.127
+          ],
+          "dNLL": 2.585,
+          "dNLL_ci95": [
+            2.108,
+            3.062
+          ],
+          "jac": 0.429
+        },
+        "kvzip": {
+          "rho": -0.061,
+          "rho_ci95": [
+            -0.089,
+            -0.034
+          ],
+          "dNLL": 3.736,
+          "dNLL_ci95": [
+            3.131,
+            4.429
+          ],
+          "jac": 0.149
+        },
+        "lukv": {
+          "rho": 0.426,
+          "rho_ci95": [
+            0.358,
+            0.495
+          ],
+          "dNLL": 1.95,
+          "dNLL_ci95": [
+            1.504,
+            2.372
+          ],
+          "jac": 0.381
+        },
+        "mmr_greedy": {
+          "rho": -0.44,
+          "rho_ci95": [
+            -0.473,
+            -0.407
+          ],
+          "dNLL": 3.358,
+          "dNLL_ci95": [
+            2.806,
+            4.003
+          ],
+          "jac": 0.101
+        },
+        "pyramidkv": {
+          "rho": -0.235,
+          "rho_ci95": [
+            -0.316,
+            -0.159
+          ],
+          "dNLL": 1.9,
+          "dNLL_ci95": [
+            1.47,
+            2.311
+          ],
+          "jac": 0.387
+        },
+        "quest": {
+          "rho": -0.179,
+          "rho_ci95": [
+            -0.283,
+            -0.065
+          ],
+          "dNLL": 3.265,
+          "dNLL_ci95": [
+            2.656,
+            3.944
+          ],
+          "jac": 0.204
+        },
+        "random": {
+          "rho": -0.007,
+          "rho_ci95": [
+            -0.022,
+            0.011
+          ],
+          "dNLL": 3.529,
+          "dNLL_ci95": [
+            3.027,
+            4.11
+          ],
+          "jac": 0.139
+        },
+        "rdkv": {
+          "rho": -0.476,
+          "rho_ci95": [
+            -0.51,
+            -0.443
+          ],
+          "dNLL": 3.261,
+          "dNLL_ci95": [
+            2.731,
+            3.876
+          ],
+          "jac": 0.101
+        },
+        "snapkv": {
+          "rho": -0.235,
+          "rho_ci95": [
+            -0.316,
+            -0.159
+          ],
+          "dNLL": 1.9,
+          "dNLL_ci95": [
+            1.47,
+            2.311
+          ],
+          "jac": 0.387
+        },
+        "sparq": {
+          "rho": -0.171,
+          "rho_ci95": [
+            -0.25,
+            -0.099
+          ],
+          "dNLL": 2.372,
+          "dNLL_ci95": [
+            1.912,
+            2.823
+          ],
+          "jac": 0.235
+        },
+        "specattn": {
+          "rho": -0.481,
+          "rho_ci95": [
+            -0.517,
+            -0.445
+          ],
+          "dNLL": 2.241,
+          "dNLL_ci95": [
+            1.835,
+            2.64
+          ],
+          "jac": 0.309
+        },
+        "streaming_llm": {
+          "rho": 0.555,
+          "rho_ci95": [
+            0.521,
+            0.586
+          ],
+          "dNLL": 2.153,
+          "dNLL_ci95": [
+            1.657,
+            2.666
+          ],
+          "jac": 0.625
+        }
+      },
+      "paired_holm": {
+        "paired_vs_last_k": {
+          "adakv": {
+            "mean_jaccard_diff": -0.12675,
+            "p": 2.0846720128575827e-05,
+            "p_holm": 6.956317925615045e-05
+          },
+          "duet": {
+            "mean_jaccard_diff": -0.27175,
+            "p": 8.982223813835536e-09,
+            "p_holm": 1.3473335720753304e-07
+          },
+          "duo_attention": {
+            "mean_jaccard_diff": -0.284125,
+            "p": 1.0442658716803139e-08,
+            "p_holm": 1.4619722203524394e-07
+          },
+          "fastgen": {
+            "mean_jaccard_diff": -0.07010416666666668,
+            "p": 0.002654264195040508,
+            "p_holm": 0.002654264195040508
+          },
+          "first_k": {
+            "mean_jaccard_diff": -0.4780625,
+            "p": 1.6290099920378263e-09,
+            "p_holm": 3.909623980890783e-08
+          },
+          "foresightkv": {
+            "mean_jaccard_diff": -0.17285416666666667,
+            "p": 1.6711375043527697e-05,
+            "p_holm": 6.956317925615045e-05
+          },
+          "full_kv": {
+            "mean_jaccard_diff": -0.3499999999999999,
+            "p": 2.5321812438604072e-09,
+            "p_holm": 4.8111443633347736e-08
+          },
+          "h2o": {
+            "mean_jaccard_diff": -0.18052083333333332,
+            "p": 1.101877266287844e-06,
+            "p_holm": 1.1018772662878439e-05
+          },
+          "kivi": {
+            "mean_jaccard_diff": -0.25570833333333337,
+            "p": 6.776306826311902e-06,
+            "p_holm": 4.0657840957871415e-05
+          },
+          "kvpop": {
+            "mean_jaccard_diff": -0.12227083333333333,
+            "p": 3.844001244858251e-05,
+            "p_holm": 7.688002489716501e-05
+          },
+          "kvquant": {
+            "mean_jaccard_diff": -0.43150000000000005,
+            "p": 6.662173063393517e-09,
+            "p_holm": 1.1325694207768978e-07
+          },
+          "kvzip": {
+            "mean_jaccard_diff": -0.4023125,
+            "p": 1.7365284599746913e-09,
+            "p_holm": 3.991085693799009e-08
+          },
+          "lukv": {
+            "mean_jaccard_diff": -0.16989583333333333,
+            "p": 6.570409294044366e-07,
+            "p_holm": 7.227450223448802e-06
+          },
+          "mmr_greedy": {
+            "mean_jaccard_diff": -0.44989583333333333,
+            "p": 1.7365284599746913e-09,
+            "p_holm": 3.991085693799009e-08
+          },
+          "palu": {
+            "mean_jaccard_diff": -0.43150000000000005,
+            "p": 6.662173063393517e-09,
+            "p_holm": 1.1325694207768978e-07
+          },
+          "pyramidkv": {
+            "mean_jaccard_diff": -0.16383333333333333,
+            "p": 1.5859063837072838e-06,
+            "p_holm": 1.4273157453365555e-05
+          },
+          "quest": {
+            "mean_jaccard_diff": -0.3470416666666667,
+            "p": 1.8034963512039447e-08,
+            "p_holm": 2.344545256565128e-07
+          },
+          "random": {
+            "mean_jaccard_diff": -0.4116875,
+            "p": 1.7361037636448134e-09,
+            "p_holm": 3.991085693799009e-08
+          },
+          "rdkv": {
+            "mean_jaccard_diff": -0.4504375,
+            "p": 1.73525464947783e-09,
+            "p_holm": 3.991085693799009e-08
+          },
+          "rocketkv": {
+            "mean_jaccard_diff": -0.12237500000000001,
+            "p": 1.7065980215884162e-06,
+            "p_holm": 1.4273157453365555e-05
+          },
+          "snapkv": {
+            "mean_jaccard_diff": -0.16383333333333333,
+            "p": 1.5859063837072838e-06,
+            "p_holm": 1.4273157453365555e-05
+          },
+          "sparq": {
+            "mean_jaccard_diff": -0.3158541666666667,
+            "p": 2.7838177954054573e-09,
+            "p_holm": 5.010872031729823e-08
+          },
+          "specattn": {
+            "mean_jaccard_diff": -0.24158333333333334,
+            "p": 7.986005446646954e-08,
+            "p_holm": 9.583206535976345e-07
+          },
+          "streaming_llm": {
+            "mean_jaccard_diff": 0.07429166666666666,
+            "p": 1.391263585123009e-05,
+            "p_holm": 6.956317925615045e-05
+          }
+        },
+        "paired_vs_random": {
+          "adakv": {
+            "mean_jaccard_diff": 0.2849375,
+            "p": 1.6468799027036477e-08,
+            "p_holm": 2.768427278188684e-07
+          },
+          "duet": {
+            "mean_jaccard_diff": 0.1399375,
+            "p": 6.059201980766813e-08,
+            "p_holm": 7.176024970233214e-07
+          },
+          "duo_attention": {
+            "mean_jaccard_diff": 0.1275625,
+            "p": 5.233830078032723e-08,
+            "p_holm": 7.176024970233214e-07
+          },
+          "fastgen": {
+            "mean_jaccard_diff": 0.34158333333333335,
+            "p": 2.391928309137866e-09,
+            "p_holm": 4.99866874493006e-08
+          },
+          "first_k": {
+            "mean_jaccard_diff": -0.066375,
+            "p": 5.125732121595153e-08,
+            "p_holm": 7.176024970233214e-07
+          },
+          "foresightkv": {
+            "mean_jaccard_diff": 0.23883333333333334,
+            "p": 1.627411530423266e-09,
+            "p_holm": 3.905787673015838e-08
+          },
+          "full_kv": {
+            "mean_jaccard_diff": 0.061687500000000006,
+            "p": 3.548658649220853e-07,
+            "p_holm": 2.484061054454597e-06
+          },
+          "h2o": {
+            "mean_jaccard_diff": 0.23116666666666666,
+            "p": 2.380318449966695e-09,
+            "p_holm": 4.99866874493006e-08
+          },
+          "kivi": {
+            "mean_jaccard_diff": 0.15597916666666667,
+            "p": 5.72295594600736e-09,
+            "p_holm": 1.0301320702813247e-07
+          },
+          "kvpop": {
+            "mean_jaccard_diff": 0.28941666666666666,
+            "p": 2.3925407511277006e-09,
+            "p_holm": 4.99866874493006e-08
+          },
+          "kvquant": {
+            "mean_jaccard_diff": -0.0198125,
+            "p": 0.009432232432342702,
+            "p_holm": 0.028296697297028106
+          },
+          "kvzip": {
+            "mean_jaccard_diff": 0.009375,
+            "p": 0.03802906224415549,
+            "p_holm": 0.03802906224415549
+          },
+          "last_k": {
+            "mean_jaccard_diff": 0.4116875,
+            "p": 1.7361037636448134e-09,
+            "p_holm": 3.993038656383071e-08
+          },
+          "lukv": {
+            "mean_jaccard_diff": 0.2417916666666667,
+            "p": 5.251386888091986e-08,
+            "p_holm": 7.176024970233214e-07
+          },
+          "mmr_greedy": {
+            "mean_jaccard_diff": -0.03820833333333334,
+            "p": 2.334221763883032e-07,
+            "p_holm": 1.8673774111064257e-06
+          },
+          "palu": {
+            "mean_jaccard_diff": -0.0198125,
+            "p": 0.009432232432342702,
+            "p_holm": 0.028296697297028106
+          },
+          "pyramidkv": {
+            "mean_jaccard_diff": 0.24785416666666668,
+            "p": 5.251386888091986e-08,
+            "p_holm": 7.176024970233214e-07
+          },
+          "quest": {
+            "mean_jaccard_diff": 0.06464583333333333,
+            "p": 0.003378343726352671,
+            "p_holm": 0.013513374905410684
+          },
+          "rdkv": {
+            "mean_jaccard_diff": -0.03875000000000001,
+            "p": 4.650374187686357e-07,
+            "p_holm": 2.7902245126118144e-06
+          },
+          "rocketkv": {
+            "mean_jaccard_diff": 0.28931250000000003,
+            "p": 1.770340411306026e-08,
+            "p_holm": 2.768427278188684e-07
+          },
+          "snapkv": {
+            "mean_jaccard_diff": 0.24785416666666668,
+            "p": 5.251386888091986e-08,
+            "p_holm": 7.176024970233214e-07
+          },
+          "sparq": {
+            "mean_jaccard_diff": 0.09583333333333333,
+            "p": 2.71883175712019e-06,
+            "p_holm": 1.359415878560095e-05
+          },
+          "specattn": {
+            "mean_jaccard_diff": 0.1701041666666667,
+            "p": 1.6284866342286375e-08,
+            "p_holm": 2.768427278188684e-07
+          },
+          "streaming_llm": {
+            "mean_jaccard_diff": 0.48597916666666663,
+            "p": 1.7365284599746913e-09,
+            "p_holm": 3.993038656383071e-08
+          }
+        }
+      }
+    },
+    "NousResearch/Hermes-3-Llama-3.1-8B": {
+      "n_items": 48,
+      "methods": {
+        "adakv": {
+          "rho": -0.202,
+          "rho_ci95": [
+            -0.283,
+            -0.124
+          ],
+          "dNLL": 2.161,
+          "dNLL_ci95": [
+            1.63,
+            2.691
+          ],
+          "jac": 0.416
+        },
+        "duet": {
+          "rho": -0.24,
+          "rho_ci95": [
+            -0.349,
+            -0.12
+          ],
+          "dNLL": 2.605,
+          "dNLL_ci95": [
+            1.922,
+            3.315
+          ],
+          "jac": 0.298
+        },
+        "duo_attention": {
+          "rho": -0.509,
+          "rho_ci95": [
+            -0.55,
+            -0.462
+          ],
+          "dNLL": 2.78,
+          "dNLL_ci95": [
+            2.082,
+            3.514
+          ],
+          "jac": 0.284
+        },
+        "fastgen": {
+          "rho": 0.539,
+          "rho_ci95": [
+            0.488,
+            0.587
+          ],
+          "dNLL": 3.26,
+          "dNLL_ci95": [
+            2.425,
+            4.088
+          ],
+          "jac": 0.49
+        },
+        "foresightkv": {
+          "rho": 0.259,
+          "rho_ci95": [
+            0.201,
+            0.318
+          ],
+          "dNLL": 2.691,
+          "dNLL_ci95": [
+            2.1,
+            3.272
+          ],
+          "jac": 0.382
+        },
+        "h2o": {
+          "rho": -0.509,
+          "rho_ci95": [
+            -0.55,
+            -0.462
+          ],
+          "dNLL": 3.047,
+          "dNLL_ci95": [
+            2.234,
+            3.874
+          ],
+          "jac": 0.402
+        },
+        "kvpop": {
+          "rho": 0.111,
+          "rho_ci95": [
+            0.018,
+            0.205
+          ],
+          "dNLL": 2.969,
+          "dNLL_ci95": [
+            2.182,
+            3.764
+          ],
+          "jac": 0.462
+        },
+        "kvzip": {
+          "rho": -0.166,
+          "rho_ci95": [
+            -0.2,
+            -0.133
+          ],
+          "dNLL": 4.826,
+          "dNLL_ci95": [
+            3.887,
+            5.85
+          ],
+          "jac": 0.145
+        },
+        "lukv": {
+          "rho": 0.443,
+          "rho_ci95": [
+            0.378,
+            0.509
+          ],
+          "dNLL": 1.784,
+          "dNLL_ci95": [
+            1.343,
+            2.239
+          ],
+          "jac": 0.388
+        },
+        "mmr_greedy": {
+          "rho": -0.472,
+          "rho_ci95": [
+            -0.511,
+            -0.429
+          ],
+          "dNLL": 4.341,
+          "dNLL_ci95": [
+            3.521,
+            5.248
+          ],
+          "jac": 0.104
+        },
+        "pyramidkv": {
+          "rho": -0.208,
+          "rho_ci95": [
+            -0.286,
+            -0.134
+          ],
+          "dNLL": 1.854,
+          "dNLL_ci95": [
+            1.415,
+            2.308
+          ],
+          "jac": 0.399
+        },
+        "quest": {
+          "rho": -0.128,
+          "rho_ci95": [
+            -0.235,
+            -0.01
+          ],
+          "dNLL": 2.601,
+          "dNLL_ci95": [
+            1.999,
+            3.248
+          ],
+          "jac": 0.212
+        },
+        "random": {
+          "rho": -0.001,
+          "rho_ci95": [
+            -0.017,
+            0.018
+          ],
+          "dNLL": 4.617,
+          "dNLL_ci95": [
+            3.943,
+            5.345
+          ],
+          "jac": 0.16
+        },
+        "rdkv": {
+          "rho": -0.509,
+          "rho_ci95": [
+            -0.55,
+            -0.462
+          ],
+          "dNLL": 4.229,
+          "dNLL_ci95": [
+            3.426,
+            5.099
+          ],
+          "jac": 0.102
+        },
+        "snapkv": {
+          "rho": -0.208,
+          "rho_ci95": [
+            -0.286,
+            -0.134
+          ],
+          "dNLL": 1.856,
+          "dNLL_ci95": [
+            1.416,
+            2.308
+          ],
+          "jac": 0.399
+        },
+        "sparq": {
+          "rho": -0.189,
+          "rho_ci95": [
+            -0.27,
+            -0.11
+          ],
+          "dNLL": 2.469,
+          "dNLL_ci95": [
+            1.691,
+            3.272
+          ],
+          "jac": 0.255
+        },
+        "specattn": {
+          "rho": -0.417,
+          "rho_ci95": [
+            -0.466,
+            -0.363
+          ],
+          "dNLL": 2.806,
+          "dNLL_ci95": [
+            2.176,
+            3.464
+          ],
+          "jac": 0.323
+        },
+        "streaming_llm": {
+          "rho": 0.537,
+          "rho_ci95": [
+            0.484,
+            0.581
+          ],
+          "dNLL": 3.0,
+          "dNLL_ci95": [
+            2.312,
+            3.722
+          ],
+          "jac": 0.65
+        }
+      },
+      "paired_holm": {
+        "paired_vs_last_k": {
+          "adakv": {
+            "mean_jaccard_diff": -0.13395833333333335,
+            "p": 5.24763873685503e-06,
+            "p_holm": 3.673347115798521e-05
+          },
+          "duet": {
+            "mean_jaccard_diff": -0.2515833333333333,
+            "p": 1.00179576409878e-07,
+            "p_holm": 1.402514069738292e-06
+          },
+          "duo_attention": {
+            "mean_jaccard_diff": -0.2655416666666667,
+            "p": 3.733990810343301e-08,
+            "p_holm": 5.600986215514952e-07
+          },
+          "fastgen": {
+            "mean_jaccard_diff": -0.06008333333333334,
+            "p": 0.020013288875644648,
+            "p_holm": 0.020013288875644648
+          },
+          "first_k": {
+            "mean_jaccard_diff": -0.46070833333333333,
+            "p": 2.093593135343828e-09,
+            "p_holm": 4.6059048977564216e-08
+          },
+          "foresightkv": {
+            "mean_jaccard_diff": -0.1679166666666667,
+            "p": 3.4131067725605725e-05,
+            "p_holm": 0.0001365242709024229
+          },
+          "full_kv": {
+            "mean_jaccard_diff": -0.34977083333333336,
+            "p": 2.8661492094187915e-09,
+            "p_holm": 5.3647682448970664e-08
+          },
+          "h2o": {
+            "mean_jaccard_diff": -0.1477291666666667,
+            "p": 0.0002605126931353566,
+            "p_holm": 0.0007815380794060697
+          },
+          "kivi": {
+            "mean_jaccard_diff": -0.27910416666666665,
+            "p": 1.303429039161923e-06,
+            "p_holm": 1.303429039161923e-05
+          },
+          "kvpop": {
+            "mean_jaccard_diff": -0.08812500000000001,
+            "p": 0.008257118920179959,
+            "p_holm": 0.016514237840359918
+          },
+          "kvquant": {
+            "mean_jaccard_diff": -0.42487500000000006,
+            "p": 1.6258144714033868e-09,
+            "p_holm": 3.901954731368129e-08
+          },
+          "kvzip": {
+            "mean_jaccard_diff": -0.40460416666666665,
+            "p": 2.5546515451890792e-09,
+            "p_holm": 5.3647682448970664e-08
+          },
+          "lukv": {
+            "mean_jaccard_diff": -0.16125,
+            "p": 4.342943973850641e-06,
+            "p_holm": 3.474355179080513e-05
+          },
+          "mmr_greedy": {
+            "mean_jaccard_diff": -0.4454166666666666,
+            "p": 2.5553033192632695e-09,
+            "p_holm": 5.3647682448970664e-08
+          },
+          "palu": {
+            "mean_jaccard_diff": -0.42487500000000006,
+            "p": 1.6258144714033868e-09,
+            "p_holm": 3.901954731368129e-08
+          },
+          "pyramidkv": {
+            "mean_jaccard_diff": -0.15100000000000002,
+            "p": 5.351349985531937e-06,
+            "p_holm": 3.673347115798521e-05
+          },
+          "quest": {
+            "mean_jaccard_diff": -0.33797916666666666,
+            "p": 4.097657900867701e-07,
+            "p_holm": 4.507423690954471e-06
+          },
+          "random": {
+            "mean_jaccard_diff": -0.3897916666666667,
+            "p": 2.905673670305933e-09,
+            "p_holm": 5.3647682448970664e-08
+          },
+          "rdkv": {
+            "mean_jaccard_diff": -0.44729166666666664,
+            "p": 2.5553033192632695e-09,
+            "p_holm": 5.3647682448970664e-08
+          },
+          "rocketkv": {
+            "mean_jaccard_diff": -0.11566666666666668,
+            "p": 1.476927356981631e-06,
+            "p_holm": 1.3292346212834679e-05
+          },
+          "snapkv": {
+            "mean_jaccard_diff": -0.15100000000000002,
+            "p": 5.351349985531937e-06,
+            "p_holm": 3.673347115798521e-05
+          },
+          "sparq": {
+            "mean_jaccard_diff": -0.2942708333333333,
+            "p": 2.8695646185759156e-09,
+            "p_holm": 5.3647682448970664e-08
+          },
+          "specattn": {
+            "mean_jaccard_diff": -0.22668750000000001,
+            "p": 1.00179576409878e-07,
+            "p_holm": 1.402514069738292e-06
+          },
+          "streaming_llm": {
+            "mean_jaccard_diff": 0.10070833333333333,
+            "p": 3.257557461936226e-07,
+            "p_holm": 3.909068954323471e-06
+          }
+        },
+        "paired_vs_random": {
+          "adakv": {
+            "mean_jaccard_diff": 0.25583333333333336,
+            "p": 2.9800424844616433e-08,
+            "p_holm": 5.066072223584794e-07
+          },
+          "duet": {
+            "mean_jaccard_diff": 0.13820833333333335,
+            "p": 2.8406254000472265e-06,
+            "p_holm": 1.9884377800330586e-05
+          },
+          "duo_attention": {
+            "mean_jaccard_diff": 0.12425000000000001,
+            "p": 1.0312027018259563e-07,
+            "p_holm": 1.0720831746676077e-06
+          },
+          "fastgen": {
+            "mean_jaccard_diff": 0.3297083333333333,
+            "p": 3.519186527427068e-09,
+            "p_holm": 7.038373054854136e-08
+          },
+          "first_k": {
+            "mean_jaccard_diff": -0.07091666666666667,
+            "p": 5.670823978919915e-07,
+            "p_holm": 4.536659183135932e-06
+          },
+          "foresightkv": {
+            "mean_jaccard_diff": 0.22187500000000004,
+            "p": 2.7218922944842123e-09,
+            "p_holm": 6.236516880826045e-08
+          },
+          "full_kv": {
+            "mean_jaccard_diff": 0.04002083333333334,
+            "p": 0.0012641740527879575,
+            "p_holm": 0.0037925221583638724
+          },
+          "h2o": {
+            "mean_jaccard_diff": 0.24206249999999999,
+            "p": 2.7115290786200196e-09,
+            "p_holm": 6.236516880826045e-08
+          },
+          "kivi": {
+            "mean_jaccard_diff": 0.11068750000000001,
+            "p": 2.593440263666872e-08,
+            "p_holm": 4.6681924746003695e-07
+          },
+          "kvpop": {
+            "mean_jaccard_diff": 0.3016666666666667,
+            "p": 4.0149290078089485e-09,
+            "p_holm": 7.628365114837002e-08
+          },
+          "kvquant": {
+            "mean_jaccard_diff": -0.035083333333333334,
+            "p": 0.0002643454316889626,
+            "p_holm": 0.001321727158444813
+          },
+          "kvzip": {
+            "mean_jaccard_diff": -0.0148125,
+            "p": 0.017651876602503246,
+            "p_holm": 0.03530375320500649
+          },
+          "last_k": {
+            "mean_jaccard_diff": 0.3897916666666667,
+            "p": 2.905673670305933e-09,
+            "p_holm": 6.236516880826045e-08
+          },
+          "lukv": {
+            "mean_jaccard_diff": 0.22854166666666667,
+            "p": 1.0267494689301794e-07,
+            "p_holm": 1.0720831746676077e-06
+          },
+          "mmr_greedy": {
+            "mean_jaccard_diff": -0.05562500000000001,
+            "p": 9.746210678796433e-08,
+            "p_holm": 1.0720831746676077e-06
+          },
+          "palu": {
+            "mean_jaccard_diff": -0.035083333333333334,
+            "p": 0.0002643454316889626,
+            "p_holm": 0.001321727158444813
+          },
+          "pyramidkv": {
+            "mean_jaccard_diff": 0.2387916666666667,
+            "p": 3.896764819430365e-08,
+            "p_holm": 5.471906405498426e-07
+          },
+          "quest": {
+            "mean_jaccard_diff": 0.051812500000000004,
+            "p": 0.30691183175377235,
+            "p_holm": 0.30691183175377235
+          },
+          "rdkv": {
+            "mean_jaccard_diff": -0.057499999999999996,
+            "p": 8.336127209656699e-08,
+            "p_holm": 1.000335265158804e-06
+          },
+          "rocketkv": {
+            "mean_jaccard_diff": 0.274125,
+            "p": 3.419941503436516e-08,
+            "p_holm": 5.471906405498426e-07
+          },
+          "snapkv": {
+            "mean_jaccard_diff": 0.2387916666666667,
+            "p": 3.896764819430365e-08,
+            "p_holm": 5.471906405498426e-07
+          },
+          "sparq": {
+            "mean_jaccard_diff": 0.09552083333333333,
+            "p": 6.948482704884957e-06,
+            "p_holm": 4.169089622930974e-05
+          },
+          "specattn": {
+            "mean_jaccard_diff": 0.16310416666666666,
+            "p": 3.500175646821019e-08,
+            "p_holm": 5.471906405498426e-07
+          },
+          "streaming_llm": {
+            "mean_jaccard_diff": 0.49049999999999994,
+            "p": 2.556607312224837e-09,
+            "p_holm": 6.135857549339609e-08
+          }
+        }
+      }
+    }
+  }
+}

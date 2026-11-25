@@ -1,0 +1,122 @@
+{
+ "idx": 28,
+ "category": "synth_niah",
+ "gold": "1771942",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": 0.0,
+   "delta_nll_stored": 0.0,
+   "rho_stored": null
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The The",
+   "delta_nll": 0.24378,
+   "delta_nll_stored": 0.24378,
+   "rho_stored": null
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "delta_nll": 3.604828,
+   "delta_nll_stored": 3.60483,
+   "rho_stored": -0.0752
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The train leaves the station at noon and arrives before dinner. Birds gather on the wires above the market when it starts to rain. Children often play chess in the",
+   "delta_nll": 0.042303,
+   "delta_nll_stored": 0.0423,
+   "rho_stored": 0.5886
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": -0.030318,
+   "delta_nll_stored": -0.03032,
+   "rho_stored": 0.047
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": -0.030318,
+   "delta_nll_stored": -0.03032,
+   "rho_stored": 0.047
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": -0.005449,
+   "delta_nll_stored": -0.00545,
+   "rho_stored": 0.0837
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": -0.041477,
+   "delta_nll_stored": -0.04148,
+   "rho_stored": 0.4785
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": -0.035023,
+   "delta_nll_stored": -0.03502,
+   "rho_stored": 0.4411
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A blue bicycle parked next to the old stone fountain downtown. The grass is green and is is is is is is is is is is is is is is is",
+   "delta_nll": 0.237575,
+   "delta_nll_stored": 0.23758,
+   "rho_stored": 0.0725
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": -0.036351,
+   "delta_nll_stored": -0.03635,
+   "rho_stored": -0.3667
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nWhat is the special magic number for Accra? Answer with the number only.\n\nWhat is the special magic number for Accra? Answer with the number only.",
+   "delta_nll": -0.005133,
+   "delta_nll_stored": -0.00513,
+   "rho_stored": -0.3667
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " blue bicycle is parked next to old stone fountain downtown. museum closes early Mondays except during the summer.\n\nWhat What What What What What What What What What What",
+   "delta_nll": 3.786482,
+   "delta_nll_stored": 3.78648,
+   "rho_stored": -0.2251
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+   "delta_nll": 4.181344,
+   "delta_nll_stored": 4.18134,
+   "rho_stored": -0.3571
+  }
+ }
+}

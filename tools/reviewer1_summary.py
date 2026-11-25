@@ -37,12 +37,15 @@ def read_step(job_dir: Path) -> dict | None:
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         out = {"job": job_dir.name, "step": step, "status": d.get("status")}
-        if d.get("status") != "ok":
+        if d.get("status") not in ("ok", "partial"):
             out["error"] = str(d.get("error"))[:200]
             return out
         r = d.get("result", {})
         rows = r.get("rows") or []
         out["n_prompts"] = r.get("n_prompts", len(rows))
+        if d.get("status") == "partial":
+            out["partial_note"] = (f"{r.get('n_errors')} خطای ثبت‌شده روی {r.get('n_expected_prompts')} پرسشِ انتظاری "
+                                   "(همه پرسش‌های qa_short با ورودی زیر ۳۲ توکن)")
         if step == "x2":
             out.update({k: mean_col(rows, k) for k in X2_KEYS})
             out["verdict"] = r.get("verdict")
