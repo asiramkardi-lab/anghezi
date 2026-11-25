@@ -2,7 +2,8 @@
 """مرور نظام‌مند پیشینه (پاسخ به بازبین ۲۴ نوامبر، نسخهٔ 4.2).
 
 پروتکل:
-  ۱) جست‌وجوی زنده در arXiv API با ۱۸ عبارت (عنوان/چکیده)، بازهٔ ۲۰۲۲-۲۰۲۶.
+  ۱) جست‌وجوی زنده با ۲۰ عبارت در سه منبع (arXiv API، OpenAlex،
+     Semantic Scholar Graph)، بازهٔ ۲۰۲۲-۲۰۲۶ (دورِ ششمِ بازبین، §۴.۲).
   ۲) حذف ناهمسان با کلیدِ نرمال‌شدهٔ عنوان.
   ۳) غربال ردیفِ نخست (عنوان) با قاعدهٔ واژگانیِ ثبت‌شده؛ سپس انتخاب دستیِ
      کورپوسِ اصلی از فهرستِ بذرِ (seed) تأییدشده — هر دو شمارش گزارش می‌شود.
@@ -19,6 +20,7 @@ import argparse
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -48,6 +50,9 @@ QUERIES = [
     'recency bias attention long context',
     'KV cache survey',
     'prompt compression evaluation',
+    # بازبین ۲۵ نوامبر (§۴.۲): معادل‌های بدون لفظ «KV» تا جست‌وجو واژگانِ هم‌معنا را جا نیندازد
+    '"token dropping" language model',
+    '"context pruning" large language model',
 ]
 YEAR_FROM = 2022
 PAGE = 100          # حداکثرِ مجازِ arXiv برای هر صفحه
@@ -60,6 +65,7 @@ S1_TERMS = [
     "token eviction", "token pruning", "token importance", "token attribution",
     "saliency", "attribution", "position bias", "long context", "context window",
     "prompt compression", "leave-one-out", "ablation", "shapley", "interpretability",
+    "token dropping", "context pruning",
 ]
 
 # کورپوسِ اصلی: بذرِ تأییدشده (شناسهٔ arXiv یا DOI/محلِ نشر + سال + نقش).
@@ -124,6 +130,40 @@ def primary(title: str) -> bool:
     return any(t in title for t in S1_TERMS)
 
 
+def openalex_search(q: str) -> tuple[int, list[dict]]:
+    """جست‌وجوی OpenAlex (عنوان+چکیده، بدونِ کلیدِ کاربری)."""
+    url = ("https://api.openalex.org/works?search=" + urllib.parse.quote(q)
+           + "&filter=from_publication_date:2022-01-01"
+           + f"&per-page={PAGE}&select=id,display_name,publication_year")
+    req = urllib.request.Request(url, headers={"User-Agent": "futurekl-systematic-review (research script)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.loads(r.read())
+    items = [dict(id=w["id"].rsplit("/", 1)[-1], title=norm_title(w.get("display_name") or ""),
+                  year=int(w.get("publication_year") or 0))
+             for w in data.get("results", []) if w.get("display_name")]
+    return int(data.get("meta", {}).get("count", len(items))), items
+
+
+def semantic_scholar_search(q: str) -> tuple[int, list[dict]]:
+    """جست‌وجوی Semantic Scholar Graph API (عمومی؛ با ۴۲۹ یک‌بار تلاشِ دوباره)."""
+    url = ("https://api.semanticscholar.org/graph/v1/paper/search?query=" + urllib.parse.quote(q)
+           + "&fields=title,year&limit=" + str(PAGE))
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url), timeout=60) as r:
+                data = json.loads(r.read())
+            items = [dict(id=p.get("paperId", ""), title=norm_title(p.get("title") or ""),
+                          year=int(p.get("year") or 0))
+                     for p in data.get("data", []) if p.get("title")]
+            return int(data.get("total", len(items))), items
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt == 1:
+                time.sleep(10)
+                continue
+            raise
+    return 0, []
+
+
 def arxiv_titles(ids: list[str]) -> dict[str, str]:
     """عنوانِ رسمیِ هر arXiv id (راستی‌آزمایی بذر)."""
     url = "https://export.arxiv.org/api/query?id_list=" + ",".join(ids) + f"&max_results={len(ids)}"
@@ -147,18 +187,27 @@ def main() -> int:
         prev = json.loads(OUT.read_text(encoding="utf-8"))
         per_query = prev.get("per_query", {})
         dedup = {it["title"]: it for it in prev.get("screened_records", [])}
+    SEARCHERS = (("arxiv", arxiv_search, SLEEP_S),
+                 ("openalex", openalex_search, 0.3),
+                 ("s2", semantic_scholar_search, 1.5))
     if not a.offline and not a.reuse_funnel:
-        for q in QUERIES:
-            try:
-                total, items = arxiv_search(q)
-            except Exception as exc:  # شبکه/نرخ — صادقانه ثبت می‌شود
-                per_query[q] = {"error": str(exc)[:120]}
-                continue
-            kept = [it for it in items if YEAR_FROM <= it["year"] <= 2026 and primary(it["title"])]
-            per_query[q] = {"totalResults": total, "fetched": len(items), "screen1_pass": len(kept)}
-            for it in kept:
-                dedup.setdefault(it["title"], it)
-            time.sleep(SLEEP_S)
+        for src, fn, nap in SEARCHERS:
+            for q in QUERIES:
+                key = f"{src}:{q}"
+                try:
+                    total, items = fn(q)
+                except Exception as exc:  # شبکه/نرخ — صادقانه ثبت می‌شود
+                    per_query[key] = {"source": src, "error": str(exc)[:120]}
+                    time.sleep(nap)
+                    continue
+                kept = [it for it in items if YEAR_FROM <= it["year"] <= 2026 and primary(it["title"])]
+                per_query[key] = {"source": src, "totalResults": total, "fetched": len(items),
+                                  "screen1_pass": len(kept)}
+                for it in kept:
+                    rec = dedup.setdefault(it["title"], {**it, "sources": []})
+                    if src not in rec["sources"]:
+                        rec["sources"].append(src)
+                time.sleep(nap)
 
     screen2 = sorted(dedup.values(), key=lambda x: x["year"], reverse=True)
     seeds_hit = 0
@@ -186,8 +235,9 @@ def main() -> int:
     out = dict(
         run_date=date.today().isoformat(),
         protocol=dict(
-            source="arXiv API (export.arxiv.org)",
-            note="مقالات ACL/EMNLP/NeurIPS/ICML/ICLR همه پیش‌چاپِ arXiv دارند؛ DBLP/ACL Anthology به‌صورت دستی مکمل شد (قید: خزندهٔ خودکار نبود).",
+            source="arXiv API + OpenAlex + Semantic Scholar Graph API",
+            sources=[s for s, _, _ in SEARCHERS],
+            note="از دورِ ششمِ بازبین، OpenAlex و Semantic Scholar به‌صورت خودکار مکمل شدند (کلیدواژه‌های هم‌معنای بدونِ لفظِ KV افزوده شد)؛ DBLP/ACL Anthology همچنان به‌عنوانِ بررسیِ دستِ دوم نگه داشته می‌شود.",
             queries=QUERIES, year_from=YEAR_FROM, year_to=2026, page=PAGE,
             screen1_terms=S1_TERMS,
         ),
@@ -195,6 +245,12 @@ def main() -> int:
         screened_records=sorted(dedup.values(), key=lambda x: (x["year"], x["title"]), reverse=True),
         funnel=dict(
             queries=len(QUERIES),
+            per_source_ok={src: sum(1 for v in per_query.values()
+                                    if v.get("source") == src and "error" not in v)
+                           for src, _, _ in SEARCHERS},
+            per_source_errors={src: sum(1 for v in per_query.values()
+                                        if v.get("source") == src and "error" in v)
+                               for src, _, _ in SEARCHERS},
             records_after_dedup=len(dedup),
             primary_corpus=len(SEED),
             seed_title_verified=seeds_hit if not a.offline else None,

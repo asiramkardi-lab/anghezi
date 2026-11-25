@@ -1,7 +1,7 @@
 {
-  "n_claims": 277,
-  "n_numeric": 241,
-  "n_text_checks": 36,
+  "n_claims": 282,
+  "n_numeric": 243,
+  "n_text_checks": 39,
   "n_fail": 0,
   "rows": [
     {
@@ -1043,9 +1043,9 @@
       "ok": true
     },
     {
-      "claim": "2.6 review queries = 18",
-      "raw": 18,
-      "thesis": 18,
+      "claim": "2.6 review queries = 20",
+      "raw": 20,
+      "thesis": 20,
       "ok": true
     },
     {
@@ -1073,9 +1073,21 @@
       "ok": true
     },
     {
-      "claim": "2.6 review screened records = 512",
-      "raw": 512,
-      "thesis": 512,
+      "claim": "2.6 review screened records = 1146",
+      "raw": 1146,
+      "thesis": 1146,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review arxiv queries ok = 20",
+      "raw": 20,
+      "thesis": 20,
+      "ok": true
+    },
+    {
+      "claim": "2.6 review s2 queries ok = 4",
+      "raw": 4,
+      "thesis": 4,
       "ok": true
     },
     {
@@ -1482,7 +1494,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=47 thesis_rows=37",
+      "raw": "audit=51 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -1573,6 +1585,24 @@
     {
       "claim": "task-accuracy result cited",
       "raw": "results/task_accuracy.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "three-source review count printed",
+      "raw": "1146",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "Semantic Scholar partial coverage disclosed",
+      "raw": "۴ از ۲۰",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "bundled Persian font cited",
+      "raw": "tools/assets/fonts",
       "thesis": "consistent",
       "ok": true
     },

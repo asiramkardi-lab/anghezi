@@ -12,9 +12,11 @@ Figures
   fig_surrogates.svg      section 7.4         surrogate rho vs the recency gate
   fig_validity_x8.svg     section 6.6         within-item tau vs the 0.20 gate
 
-Labels stay in Latin script on purpose: the thesis is Persian and right-to-left,
-but the toolchain here has no Arabic shaping font, so Persian glyphs would
-render as disconnected boxes.  Captions stay Persian and live in the markdown.
+Labels are Persian (round-6 review, 25 Nov): Vazirmatn is bundled under
+tools/assets/fonts and every Persian string goes through arabic-reshaper +
+bidi before drawing, so the SVG carries shaped, display-ordered text even on
+servers without Arabic fonts.  Numbers and method names stay Latin, matching
+the thesis style rules.
 
 A layout guard runs after every figure: text bboxes must not overlap each other
 and must stay inside the canvas.  That is the automated stand-in for "I looked
@@ -24,6 +26,7 @@ at the picture", which the authoring agent cannot do here.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -31,9 +34,30 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 from matplotlib.text import Text  # noqa: E402
+
+# --- Persian text: bundled font + shaping/bidi (round-6 review, section 5.2) -------
+_FONT_DIR = Path(__file__).resolve().parent / "assets" / "fonts"
+for _f in sorted(_FONT_DIR.glob("*.ttf")):
+    font_manager.fontManager.addfont(str(_f))
+
+try:
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+    _HAS_FA = True
+except ImportError:  # graceful fallback: Latin labels still render
+    _HAS_FA = False
+
+
+def fa(text: str) -> str:
+    """Persian/Arabic text -> shaped glyphs in bidi display order; other text unchanged.
+    Multi-line strings are processed line by line so \n survives."""
+    if not _HAS_FA or not re.search(r"[\u0600-\u06FF]", text):
+        return text
+    return "\n".join(get_display(arabic_reshaper.reshape(line)) for line in text.split("\n"))
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -49,14 +73,15 @@ IN_HOUSE = {"mmr_greedy"}
 # clips one of them fails the build.
 EXPECTED_TEXT = {
     "fig_matrix_rho": ["h2o", "streaming_llm", "mmr_greedy", "random",
-                       "near-judge gate 0.70", "reverse gate -0.50"],
-    "fig_position_share": ["0.889", "0.895", "0.789", "0.843", "0.90 gate", "10.9%"],
-    "fig_surrogates": ["0.955", "0.946", "0.934", "0.928", "recency baseline"],
-    "fig_validity_x8": ["0.215", "0.040", "0.025", "gate 0.20", "Gemma-3-4B"],
+                       "آستانهٔ نزدیک‌به‌داور 0.70", "آستانهٔ وارونه −0.50"],
+    "fig_position_share": ["0.889", "0.895", "0.789", "0.843", "آستانهٔ 0.90", "10.9"],
+    "fig_surrogates": ["0.955", "0.946", "0.934", "0.928", "مبنای تازگی"],
+    "fig_validity_x8": ["0.215", "0.040", "0.025", "آستانهٔ 0.20", "Gemma-3-4B"],
 }
 
 plt.rcParams.update(
     {
+        "font.family": ["Vazirmatn", "DejaVu Sans"],
         "font.size": 9,
         "axes.grid": True,
         "grid.alpha": 0.25,
@@ -136,9 +161,9 @@ def fig_matrix_rho():
     conf = load(RESULTS / "table_confidence.json")["G3_unified_matrix"]
     gemma = conf["google/gemma-3-4b-pt"]["methods"]
     models = [
-        ("google/gemma-3-4b-pt", "Gemma-3-4B (43 prompts)", "#1f77b4"),
-        ("Qwen/Qwen2.5-3B-Instruct", "Qwen2.5-3B (30 prompts)", "#ff7f0e"),
-        ("NousResearch/Hermes-3-Llama-3.1-8B", "Hermes-3-8B (40 prompts)", "#2ca02c"),
+        ("google/gemma-3-4b-pt", fa("Gemma-3-4B (43 پرسش)"), "#1f77b4"),
+        ("Qwen/Qwen2.5-3B-Instruct", fa("Qwen2.5-3B (30 پرسش)"), "#ff7f0e"),
+        ("NousResearch/Hermes-3-Llama-3.1-8B", fa("Hermes-3-8B (40 پرسش)"), "#2ca02c"),
     ]
     order = sorted(gemma, key=lambda m: gemma[m]["rho"])  # ascending: best method ends up on top
 
@@ -171,21 +196,21 @@ def fig_matrix_rho():
     ax.set_ylim(-0.7, len(order) - 0.15)
 
     ax.axvline(0.0, color="black", lw=0.9)
-    for gate, note in [(0.70, "near-judge gate 0.70"), (-0.50, "reverse gate -0.50")]:
+    for gate, note in [(0.70, "آستانهٔ نزدیک‌به‌داور 0.70"), (-0.50, "آستانهٔ وارونه −0.50")]:
         ax.axvline(gate, color="#d62728", lw=1.0, ls="--")
-        ax.text(gate, len(order) - 0.35, note, color="#d62728", fontsize=7.5,
+        ax.text(gate, len(order) - 0.35, fa(note), color="#d62728", fontsize=7.5,
                 ha="center", va="bottom")
 
-    ax.set_xlabel("Spearman rho with the Future-KL judge (unified run, seed 11)")
-    ax.set_title("Judge agreement per method, 95% bootstrap CI (3 models)", pad=26)
+    ax.set_xlabel(fa("همبستگی رتبه‌ای اسپیرمن با داور Future-KL (اجرای یکپارچه، دانهٔ 11)"))
+    ax.set_title(fa("هم‌خوانی داور به تفکیک روش، بازهٔ اطمینان بوت‌استرپ 95٪ (3 مدل)"), pad=26)
     ax.legend(
         handles=[
             Line2D([], [], color=c, marker="o", ms=5, lw=1.1, label=n)
             for _, n, c in models
         ]
         + [
-            Line2D([], [], color="#d62728", marker="s", ms=5, ls="", label="in-house (mmr_greedy)"),
-            Line2D([], [], color="#7f7f7f", marker="s", ms=5, ls="", label="trivial baseline (random)"),
+            Line2D([], [], color="#d62728", marker="s", ms=5, ls="", label=fa("درون‌تیمی (mmr_greedy)")),
+            Line2D([], [], color="#7f7f7f", marker="s", ms=5, ls="", label=fa("مبنای بدیهی (random)")),
         ],
         loc="lower right",
         fontsize=7.5,
@@ -204,7 +229,7 @@ def fig_position_share():
         return overall["r2_pos"], overall["content_share"]
 
     pos, content = overall_of(FULL / "x2" / "result.json")
-    runs = [("Gemma-3-4B\nm=24 (official)", pos, content)]
+    runs = [(fa("Gemma-3-4B\nm=24 (رسمی)"), pos, content)]
     for job, label in [
         ("x2_qwen_m32", "Qwen2.5-3B\nm=32"),
         ("x2_qwen_m100", "Qwen2.5-3B\nm=100"),
@@ -224,16 +249,16 @@ def fig_position_share():
     for y, (_label, stats, cont) in zip(ys, runs):
         ax.text(stats["hi"] + 0.012, y, f"{stats['mean']:.3f} [{stats['lo']:.3f}, {stats['hi']:.3f}]",
                 va="center", fontsize=7.5, zorder=5)
-        ax.text(0.02, y, f"content {cont['mean']:.1%}", va="center", fontsize=7, color="white", zorder=5)
+        ax.text(0.02, y, fa(f"محتوای {cont['mean']:.1%}"), va="center", fontsize=7, color="white", zorder=5)
 
     ax.axvline(0.90, color="#d62728", ls="--", lw=1.1)
-    ax.text(0.90, -0.72, "0.90 gate", color="#d62728", fontsize=7.5, ha="center", va="bottom")
+    ax.text(0.90, -0.72, fa("آستانهٔ 0.90"), color="#d62728", fontsize=7.5, ha="center", va="bottom")
     ax.set_yticks(list(ys))
     ax.set_yticklabels([label for label, _p, _c in runs], fontsize=7.5)
     ax.set_xlim(0.0, 1.20)
     ax.set_ylim(len(runs) - 0.5, -1.0)
-    ax.set_xlabel("R^2 of token position on the judge ranking (rank regression)")
-    ax.set_title("Position share does not shrink with a longer horizon", pad=16)
+    ax.set_xlabel(fa("R^2 جایگاه توکن بر رتبۀ داور (رگرسیونِ رتبه‌ای)"))
+    ax.set_title(fa("سهمِ جایگاه با بلند شدنِ افق کم نمی‌شود"), pad=16)
     fig.tight_layout()
     return fig, f"{len(runs)} configs, gate at 0.90, content share inside the bars"
 
@@ -241,11 +266,11 @@ def fig_position_share():
 def fig_surrogates():
     """Cheaper surrogates cannot beat the recency baseline (single-source refit)."""
     refit = load(RESULTS / "surrogate_neural_refit.json")
-    rows = [("recency\n(baseline)", refit["recency"]["spearman"], "#7f7f7f")]
+    rows = [(fa("تازگی\n(مبنا)"), refit["recency"]["spearman"], "#7f7f7f")]
     for key, label, color in [
-        ("gru", "GRU (bidir.)", "#1f77b4"),
+        ("gru", fa("GRU (دوسویه)"), "#1f77b4"),
         ("mlp", "MLP 2x48", "#1f77b4"),
-        ("transformer", "Transformer", "#1f77b4"),
+        ("transformer", fa("ترنسفورمر"), "#1f77b4"),
     ]:
         rows.append((label, refit["models"][key]["spearman"], color))
 
@@ -264,9 +289,9 @@ def fig_surrogates():
     ax.set_yticklabels([label for label, _, _ in rows], fontsize=8)
     ax.set_ylim(len(rows) - 0.5, -0.9)
     ax.set_xlim(0.88, 1.005)
-    ax.text(means[0], -0.82, "recency baseline", color="#555555", fontsize=7.5, ha="center", va="bottom")
-    ax.set_xlabel("Spearman rho with the judge (56 prompts, leave-one-prompt-out)")
-    ax.set_title("No learned surrogate beats recency (Holm p = 1.0)", pad=16)
+    ax.text(means[0], -0.82, fa("مبنای تازگی"), color="#555555", fontsize=7.5, ha="center", va="bottom")
+    ax.set_xlabel(fa("همبستگی اسپیرمن با داور (56 پرسش، اعتبارسنجیِ یک‌پرسش‌بیرون)"))
+    ax.set_title(fa("هیچ جانشینِ آموخته‌ای تازگی را نمی‌شکند (Holm p = 1.0)"), pad=16)
     fig.tight_layout()
     return fig, f"{len(rows)} estimators against the recency baseline"
 
@@ -295,23 +320,25 @@ def fig_validity_x8():
 
     axes[0].axvline(0.20, color="#d62728", ls="--", lw=1.1)
     axes[0].axvline(0.0, color="black", lw=0.8)
-    axes[0].text(0.20, -0.78, "gate 0.20", color="#d62728", fontsize=7, ha="center", va="bottom")
+    axes[0].text(0.20, -0.78, fa("آستانهٔ 0.20"), color="#d62728", fontsize=7, ha="center", va="bottom")
     axes[0].set_xlim(-0.06, 0.40)
+    axes[0].set_xticks([0.0, 0.1, 0.2, 0.3])
     axes[0].set_ylim(len(rows) - 0.5, -1.0)
     axes[0].set_yticks(ys)
     axes[0].set_yticklabels([label for _, label, _ in rows], fontsize=8)
-    axes[0].set_title("within-item Kendall tau", fontsize=8.5, pad=14)
+    axes[0].set_title(fa("کندالِ درون‌نمونه‌ای"), fontsize=8.5, pad=14)
     axes[0].set_xlabel("tau")
 
     axes[1].axvline(0.0, color="black", lw=0.8)
-    axes[1].set_xlim(-0.42, 0.12)
+    axes[1].set_xlim(-0.48, 0.12)
+    axes[1].set_xticks([-0.4, -0.2, 0.0])
     axes[1].set_ylim(len(rows) - 0.5, -1.0)
     axes[1].set_yticks(ys)
     axes[1].set_yticklabels([""] * len(rows))
-    axes[1].set_title("cross-method Spearman vs delta-NLL", fontsize=8.5, pad=14)
+    axes[1].set_title(fa("اسپیرمنِ روش‌ها با delta-NLL"), fontsize=8.5, pad=14)
     axes[1].set_xlabel("rho")
 
-    fig.suptitle("Criterion validity holds on one model of three", fontsize=9.5)
+    fig.suptitle(fa("اعتبارِ ملاک روی یک مدل از سه مدل برقرار است"), fontsize=9.5)
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.93))
     return fig, "3 models: tau gate 0.20 and cross-method rho"
 
@@ -342,7 +369,7 @@ def main() -> int:
         # glyph or a clipped label shows up here, not only on somebody's screen)
         drawn = svg_text(OUT / f"{stem}.svg")
         for expected in EXPECTED_TEXT[stem]:
-            if expected not in drawn:
+            if fa(expected) not in drawn:
                 problems.append(f"not drawn in svg: {expected!r}")
         if problems:
             bad += 1

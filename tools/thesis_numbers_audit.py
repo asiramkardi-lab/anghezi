@@ -247,12 +247,14 @@ CLAIMS = [
     ("6.13 qwen dup groups = 2", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].exact_duplicate_groups", 2, None),
     ("6.13 qwen effective = 14", FULL, "method_identity_audit.json", "[Qwen/Qwen2.5-3B-Instruct].n_effective_stored", 14, None),
     # --- 2.6 systematic review (results/systematic_review.json) ---
-    ("2.6 review queries = 18", FULL, "systematic_review.json", "funnel.queries", 18, None),
+    ("2.6 review queries = 20", FULL, "systematic_review.json", "funnel.queries", 20, None),
     ("2.6 review corpus = 21", FULL, "systematic_review.json", "funnel.primary_corpus", 21, None),
     ("2.6 review seeds verified = 14", FULL, "systematic_review.json", "funnel.seed_title_verified", 14, None),
     ("2.6 review seeds total = 14", FULL, "systematic_review.json", "funnel.seed_total_arxiv", 14, None),
     ("2.6 review corpus list = 21", FULL, "systematic_review.json", "corpus", 21, None),
-    ("2.6 review screened records = 512", FULL, "systematic_review.json", "screened_records", 512, None),
+    ("2.6 review screened records = 1146", FULL, "systematic_review.json", "screened_records", 1146, None),
+    ("2.6 review arxiv queries ok = 20", FULL, "systematic_review.json", "funnel.per_source_ok.arxiv", 20, None),
+    ("2.6 review s2 queries ok = 4", FULL, "systematic_review.json", "funnel.per_source_ok.s2", 4, None),
     # --- 6.5 recomputed on the unified matrix (v4.3) ---
     ("6.5 gemma fastgen rho = 0.554", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.fastgen.spearman.mean", 0.554, 0.001),
     ("6.5 gemma lukv rho = 0.554", FULL, "matrix", "per_model.google/gemma-3-4b-pt.methods.lukv.spearman.mean", 0.554, 0.001),
@@ -385,6 +387,9 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("کیتاگاوا", "Kitagawa decomposition mentioned"),
         ("ids[:, :384]", "old head-truncation code cited"),
         ("results/task_accuracy.json", "task-accuracy result cited"),
+        ("1146", "three-source review count printed"),
+        ("۴ از ۲۰", "Semantic Scholar partial coverage disclosed"),
+        ("tools/assets/fonts", "bundled Persian font cited"),
     ]:
         has(needle, label)
 
