@@ -30,13 +30,10 @@ def _decode_nll_masked(model, ids, y, keep, m, batch_tokens=24000, logits_only=T
     return torch.log_softmax(out.logits[:, :m].float(), -1)      # [1, m, V]
 
 
-@torch.no_grad()
-def nll_for_policy(model, ids, y, keep, m, m_eff):
-    """Mean per-step negative log-likelihood of the true continuation under the policy.
+def _nll_from_lp(lp, y, m_eff):
+    """Shared tail of both NLL paths: mean per-step NLL of the true continuation.
 
-    keep: 1D array of prompt positions retained. Returns (nll_scalar, per_step_nll [m-1]).
-    """
-    lp = _decode_nll_masked(model, ids, y, np.asarray(keep), m)[0]
+    lp: log-softmax [mm, V] over the rows predicting y_0..y_{mm-1}."""
     mm = lp.shape[0]                       # actual scored continuation length (may be < m)
     if mm < 2:
         # No scorable transition exists (generation stopped at EOS before the first
@@ -53,6 +50,45 @@ def nll_for_policy(model, ids, y, keep, m, m_eff):
     n_valid = max(1, int(m_eff))
     return float(per_step[: n_valid - 1].mean()) if n_valid > 1 else float(per_step.mean()), \
         per_step.cpu().numpy()
+
+
+@torch.no_grad()
+def nll_for_policy(model, ids, y, keep, m, m_eff):
+    """Mean per-step negative log-likelihood of the true continuation under the policy.
+
+    keep: 1D array of prompt positions retained. Returns (nll_scalar, per_step_nll [m-1]).
+    """
+    lp = _decode_nll_masked(model, ids, y, np.asarray(keep), m)[0]
+    return _nll_from_lp(lp, y, m_eff)
+
+
+@torch.no_grad()
+def nll_for_policy_native(model, ids, y, layer_keep, m, m_eff):
+    """Native per-layer ΔNLL: EVERY layer is masked with its OWN keep set (§2.3).
+
+    layer_keep: bool [L, N] per-decoder-layer prompt keep masks.  Unlike
+    ``nll_for_policy`` (one global consensus keep set for all layers) this runs
+    the model with per-layer 4-D masks via ``native_mask.per_layer_mask_context``:
+    causal AND (layer's keep OR its sliding band), continuation columns and the
+    diagonal always visible, cache/positions untouched.
+    Returns (nll_scalar, per_step_nll) exactly like ``nll_for_policy``.
+    """
+    from .native_mask import layer_types_and_window, per_layer_mask_context
+
+    dev = ids.device
+    N = ids.shape[1]
+    m = min(m, y.shape[1])
+    S = torch.cat([ids, y], 1)
+    T = S.shape[1]
+    pos = torch.arange(T, device=dev)[None]
+    layer_types, sw = layer_types_and_window(model)
+    dtype = next(model.parameters()).dtype
+    with per_layer_mask_context(model, [np.asarray(x) for x in layer_keep], T, N,
+                                layer_types, sw, dtype, dev):
+        out = fwd(model, keep=m + 1, input_ids=S, position_ids=pos,
+                  attention_mask=None, use_cache=False)
+    lp = torch.log_softmax(out.logits[:, :m].float(), -1)[0]
+    return _nll_from_lp(lp, y, m_eff)
 
 
 @torch.no_grad()

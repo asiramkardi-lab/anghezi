@@ -285,7 +285,8 @@ def global_importance_map(model, ids, attentions, method: str, N: int,
 def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: float,
                      sink_tokens: int = SINK, observation_window: int = 32,
                      max_layers: Optional[int] = None,
-                     overrides: Optional[dict] = None):
+                     overrides: Optional[dict] = None,
+                     export_layer_masks: bool = False):
     """Run each named kv method per-layer on REAL attention + real Q/K, aggregate
     the per-layer keep masks to a global union keep set, and measure TRUE dNLL.
 
@@ -328,6 +329,7 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
         sink_m = max(0, int(ov.get("sink", sink_tokens)))
         window_m = max(1, int(ov.get("window", observation_window)))
         per_layer_kept = []
+        per_layer_masks: List[np.ndarray] = []   # only filled when export_layer_masks
         votes = np.zeros(N, dtype=np.float64)   # how many layers wanted each token
         score_sum = np.zeros(N, dtype=np.float64)   # summed per-token importance
         score_cnt = 0                             # how many layers supplied scores
@@ -349,6 +351,10 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
                 mask = mask[:N]
             k_li = int(mask.sum())
             per_layer_kept.append(k_li)
+            if export_layer_masks:
+                if mask.shape[0] < N:
+                    mask = np.pad(mask, (0, N - mask.shape[0]), constant_values=False)
+                per_layer_masks.append(mask[:N])
             # Budget-weighted vote: with UNIFORM per-layer budgets k_li is a
             # constant and this equals the plain vote count, but it lets
             # per-layer-schedule methods (PyramidKV/AdaKV) differ from the
@@ -420,6 +426,8 @@ def score_kv_methods(model, ids, y, m, m_eff, names: List[str], N: int, frac: fl
             "per_layer_kept": per_layer_kept,
             "note": note,
         })
+        if export_layer_masks:
+            rows[-1]["layer_masks"] = [m.tolist() for m in per_layer_masks]
     return {"nll_ref": round(float(nll_ref), 6), "kq_source": kq_source,
             "n_layers": n_layers, "budget": budget, "methods": rows,
             "attn_receive_norm": [round(float(x), 4) for x in _minmax(attn_receive)]}

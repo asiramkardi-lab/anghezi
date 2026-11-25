@@ -1,8 +1,7 @@
 """PyramidKV.
 
 Cai et al., "PyramidKV: Dynamic KV Cache Compression based on Pyramids of
-Information Entropy", ICLR 2025. https://github.com/IsaacRe/PyramidKV
-(fork of Zefan-Cai/KVCache-Factory)
+Information Entropy", ICLR 2025. https://github.com/zefan-cai/pyramidkv
 
 OFFICIAL ALGORITHM (pyramidkv/pyramidkv_utils.py, PyramidKVCluster.update_kv):
   Scoring is SnapKV's (observation window -> sum over window queries ->
@@ -12,7 +11,7 @@ OFFICIAL ALGORITHM (pyramidkv/pyramidkv_utils.py, PyramidKVCluster.update_kv):
 
       min_num = (max_capacity_prompt - window) // beta
       max_num = (max_capacity_prompt - window) * 2 - min_num
-      steps   = (max_num - min_num) // num_hidden_layers
+      steps   = (max_num - min_num) // (num_hidden_layers - 1)
       layer_prefix_budget(l) = max_num - l * steps
 
   i.e. BUDGET GROWS WITH DEPTH: the early layers keep the fewest prefix
@@ -20,12 +19,13 @@ OFFICIAL ALGORITHM (pyramidkv/pyramidkv_utils.py, PyramidKVCluster.update_kv):
   naive centred interpolation, because the paper argues early layers must
   attend locally while information concentrates in deeper layers.
 
-HARNESS ADAPTATION: ``ctx.budget`` plays the role of the AVERAGE per-layer
-prefix budget.  With ``avg = ctx.budget - window`` we set
-``max_num = 2 * avg * beta / (beta + 1)``, ``min_num = max_num / beta``
-(the official min/max relationship re-centred so the per-layer mean equals
-the harness budget), then apply the official linear schedule exactly.
-Scoring and per-head selection are shared with SnapKV via
+HARNESS ADAPTATION: ``ctx.budget - window`` plays the role of the official
+``max_capacity_prompt - window_size`` span, whose schedule mean equals the
+span up to the ``// beta`` floor, so the per-layer mean matches the harness
+budget.  The schedule arithmetic itself (floor divisions, divisor
+``num_hidden_layers - 1``, official clamp formulas) is EXACT -- verified by
+``tests/test_official_parity.py`` against the official cluster at commit
+68cd9551.  Scoring and per-head selection are shared with SnapKV via
 ``observation_window_attention``.
 """
 
@@ -54,17 +54,22 @@ class PyramidKV(EvictionMethod):
         self.beta = beta
 
     def _layer_capacity(self, ctx: LayerContext, w: int) -> int:
-        """Official PyramidKVCluster budget schedule (see module docstring)."""
-        avg = max(ctx.budget - w, 0)                 # average prefix budget
-        n_layers = max(int(ctx.num_layers), 1)
-        # official: min_num = span // beta ; max_num = 2*span - min_num
-        # re-centred so mean over layers == avg:
-        max_num = 2.0 * avg * self.beta / (self.beta + 1.0)
-        min_num = max_num / self.beta
-        if max_num > ctx.seq_len - w:                # official clamp
-            max_num = float(ctx.seq_len - w)
-            min_num = 2.0 * max_num / (self.beta + 1.0)
-        steps = (max_num - min_num) / n_layers
+        """Official PyramidKVCluster budget schedule, EXACT official arithmetic
+        (pyramidkv_utils.py @ 68cd9551, verified 25 Nov round-6 by
+        ``tests/test_official_parity.py``): floor divisions, divisor
+        ``num_hidden_layers - 1`` and the official clamp formulas verbatim.
+        Harness mapping: ``ctx.budget - w`` plays the role of the official
+        ``max_capacity_prompt - window_size`` span (the schedule's mean prefix
+        budget equals this span up to the ``// beta`` floor)."""
+        span = max(int(ctx.budget) - int(w), 0)           # = max_capacity_prompt - window
+        beta = int(self.beta)
+        min_num = span // beta                            # official: // beta
+        max_num = span * 2 - min_num                      # official: *2 - min_num
+        n_layers = max(int(ctx.num_layers), 2)
+        if max_num >= ctx.seq_len - w:                    # official clamp
+            max_num = ctx.seq_len - w
+            min_num = span * 2 - max_num
+        steps = (max_num - min_num) // (n_layers - 1)     # official divisor
         l = min(int(ctx.layer_idx), n_layers - 1)
         return int(max_num - l * steps)
 

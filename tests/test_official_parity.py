@@ -211,3 +211,78 @@ def test_h2o_parity_official_global_statistics_block():
         cut = so[0] if len(so) else -np.inf
         if not (received_h[hi][excluded] >= cut - 1e-6).any():   # no boundary tie
             assert off_top == mine_heavy, f"head {hi}: heavy sets differ with no tie"
+
+
+# --------------------------------------------------------------------------- PyramidKV
+PKV_UTILS = _REFS_ROOT / "pyramidkv/pyramidkv/pyramidkv_utils.py"
+# sha256 of the official file pinned 25 Nov 2026 (commit 68cd9551):
+PKV_PINNED_SHA256 = "a8a1e8139a8c24a03df87ba0b8362296a613a7b7a38dd4a026087d7ac2b37ce4"
+
+needs_pkv = pytest.mark.skipif(
+    not PKV_UTILS.is_file(),
+    reason="set FUTUREKL_OFFICIAL_REFS to a clone of zefan-cai/pyramidkv (see tools/official_refs.md)",
+)
+
+
+def _load_pkv_official():
+    sys.path.insert(0, str(PKV_UTILS.parent.parent))
+    import pyramidkv.pyramidkv_utils as mod
+    return mod
+
+
+@needs_pkv
+@pytest.mark.parametrize("layer_idx", [0, 10, 31])
+def test_pyramidkv_parity_official_cluster(layer_idx):
+    assert hashlib.sha256(PKV_UTILS.read_bytes()).hexdigest() == PKV_PINNED_SHA256, \
+        "official PyramidKV file changed upstream; re-verify before trusting this test"
+    import torch
+    from app.kv_methods.base import LayerContext
+    from app.kv_methods.pyramidkv import PyramidKV
+    from app.kv_methods.snapkv import observation_window_attention
+
+    mod = _load_pkv_official()
+    torch.manual_seed(7)
+    rng = np.random.default_rng(7)
+    h, s, d, w, cap = 4, 1024, 32, 64, 256           # official defaults w=64, cap=256
+    k = rng.normal(0, 1, (h, s, d)).astype(np.float32)
+    q = rng.normal(0, 1, (h, s, d)).astype(np.float32)
+    q[:, -w:, :] *= 3.0                              # widen score margins vs fp32 ties
+    kt = torch.tensor(k[None]); qt = torch.tensor(q[None]); vt = torch.zeros_like(qt)
+
+    cluster = mod.PyramidKVCluster(num_hidden_layers=32, window_size=w,
+                                   max_capacity_prompt=cap, kernel_size=5,
+                                   pooling="avgpool", beta=20, num_layers=32,
+                                   layer_idx=layer_idx)
+    k_out, _ = cluster.update_kv(kt, qt, vt, None, 1)
+    n_pref = k_out.shape[2] - w                      # official prefix capacity this layer
+    off = []
+    for hi in range(h):
+        idx = []
+        for r in k_out[0, hi, :n_pref]:
+            hits = np.flatnonzero((k[hi, : s - w] == r.numpy()).all(axis=-1))
+            assert len(hits) == 1, "ambiguous row match (should not happen with random keys)"
+            idx.append(int(hits[0]))
+        off.append(set(idx))
+
+    # the harness budget maps to the official span: budget - window == cap - window
+    ctx = LayerContext(seq_len=s, num_heads=h, head_dim=d,
+                       keys=k.astype(np.float64), queries=q.astype(np.float64),
+                       attn=np.zeros((h, 1, 1), dtype=np.float32),
+                       budget=cap, observation_window=w,
+                       layer_idx=layer_idx, num_layers=32)
+    assert PyramidKV()._layer_capacity(ctx, w) == n_pref, \
+        "our per-layer budget schedule diverges from the official cluster"
+    res = PyramidKV(pool_kernel=5, pooling="avg").select_keep_mask(ctx)
+    head_scores, _w = observation_window_attention(ctx, 5, "avg")
+    for hi in range(h):
+        mine = set(int(x) for x in np.flatnonzero(res.per_head_keep_mask[hi]))
+        assert {i for i in mine if i >= s - w} == set(range(s - w, s)), "window verbatim"
+        mine_pref = sorted(i for i in mine if i < s - w)
+        assert len(mine_pref) == len(off[hi]) == n_pref
+        ms, os_ = np.sort(head_scores[hi][mine_pref]), np.sort(head_scores[hi][sorted(off[hi])])
+        assert np.allclose(ms, os_, rtol=0, atol=1e-9), \
+            f"head {hi}: pooled-score multiset differs from official"
+        excluded = np.setdiff1d(np.arange(s - w), mine_pref)
+        cut_amb = (head_scores[hi][excluded] >= ms[0] - 1e-6).any() if len(excluded) else False
+        if not cut_amb:
+            assert set(mine_pref) == off[hi], f"head {hi}: index sets differ with no tie"
