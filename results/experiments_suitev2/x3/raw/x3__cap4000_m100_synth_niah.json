@@ -1,0 +1,121 @@
+{
+ "mode": "sanity_suite",
+ "model_id": "google/gemma-3-4b-pt",
+ "category": "synth_niah",
+ "fraction": 0.2,
+ "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
+ "top": {
+  "mean": 0.26665,
+  "median": 0.28629,
+  "n_worse": 5
+ },
+ "random": {
+  "mean": 0.09876,
+  "median": 0.084,
+  "n_worse": 5
+ },
+ "bottom": {
+  "mean": 0.00698,
+  "median": 0.00869,
+  "n_worse": 3
+ },
+ "pairs": {
+  "top_vs_random": {
+   "mean_diff": 0.16788,
+   "wins": 5,
+   "n": 5,
+   "wilcoxon_p_greater": 0.03125
+  },
+  "random_vs_bottom": {
+   "mean_diff": 0.09178,
+   "wins": 4,
+   "n": 5,
+   "wilcoxon_p_greater": 0.0625
+  },
+  "top_vs_bottom": {
+   "mean_diff": 0.25966,
+   "wins": 5,
+   "n": 5,
+   "wilcoxon_p_greater": 0.03125
+  }
+ },
+ "verdict": "strong",
+ "verdict_legacy_1p5x": "strong",
+ "verdict_v2": "weak",
+ "per_category": {
+  "synth_niah": {
+   "n": 5,
+   "mean_top": 0.26665,
+   "mean_random": 0.09876,
+   "mean_bottom": 0.00698
+  }
+ },
+ "rows": [
+  {
+   "idx": 2,
+   "category": "synth_niah",
+   "error": "CUDA out of memory. Tried to allocate 2.67 GiB. GPU 0 has a total capacity of 23.52 GiB of which 2.08 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+  },
+  {
+   "idx": 10,
+   "category": "synth_niah",
+   "N": 1900,
+   "removed": 380,
+   "nll_ref": 0.13078,
+   "delta_top": 0.12386,
+   "delta_random": 0.07782,
+   "delta_bottom": 0.0162
+  },
+  {
+   "idx": 22,
+   "category": "synth_niah",
+   "N": 1888,
+   "removed": 378,
+   "nll_ref": 0.07171,
+   "delta_top": 0.28629,
+   "delta_random": 0.22895,
+   "delta_bottom": -0.0044
+  },
+  {
+   "idx": 26,
+   "category": "synth_niah",
+   "error": "CUDA out of memory. Tried to allocate 2.64 GiB. GPU 0 has a total capacity of 23.52 GiB of which 2.14 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+  },
+  {
+   "idx": 4,
+   "category": "synth_niah",
+   "N": 1904,
+   "removed": 381,
+   "nll_ref": 0.08797,
+   "delta_top": 0.0335,
+   "delta_random": 0.00881,
+   "delta_bottom": 0.01605
+  },
+  {
+   "idx": 42,
+   "category": "synth_niah",
+   "N": 989,
+   "removed": 198,
+   "nll_ref": 0.05401,
+   "delta_top": 0.42078,
+   "delta_random": 0.09424,
+   "delta_bottom": -0.00162
+  },
+  {
+   "idx": 18,
+   "category": "synth_niah",
+   "N": 985,
+   "removed": 197,
+   "nll_ref": 0.08529,
+   "delta_top": 0.46881,
+   "delta_random": 0.084,
+   "delta_bottom": 0.00869
+  },
+  {
+   "idx": 32,
+   "category": "synth_niah",
+   "error": "CUDA out of memory. Tried to allocate 2.63 GiB. GPU 0 has a total capacity of 23.52 GiB of which 2.10 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+  }
+ ],
+ "device": "cuda:0"
+}

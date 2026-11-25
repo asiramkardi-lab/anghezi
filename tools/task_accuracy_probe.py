@@ -122,6 +122,7 @@ def probe() -> int:
     RAWDIR.mkdir(parents=True, exist_ok=True)
 
     chosen = []
+    skipped_short = []
     for it in candidates:
         n_tok = len(tok(it["messages"][-1]["content"] + CUE, add_special_tokens=False).input_ids)
         if n_tok < CAP:
@@ -130,7 +131,7 @@ def probe() -> int:
         chosen.append(it)
         if len(chosen) >= N_PROMPTS:
             break
-    print(f"picked {len(chosen)} prompts (>= {CAP} tokens); skipped short: {skipped_short}")
+    print(f"picked {len(chosen)} prompts (>= {CAP} tokens); skipped short: {len(skipped_short)} {skipped_short[:10]}")
 
     for k, item in enumerate(chosen):
         idx = item["idx"]

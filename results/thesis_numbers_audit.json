@@ -1,7 +1,7 @@
 {
-  "n_claims": 219,
-  "n_numeric": 199,
-  "n_text_checks": 20,
+  "n_claims": 223,
+  "n_numeric": 202,
+  "n_text_checks": 21,
   "n_fail": 0,
   "rows": [
     {
@@ -1073,6 +1073,24 @@
       "ok": true
     },
     {
+      "claim": "5.3 v2 kv m100 cap4000 n_ok = 5",
+      "raw": 5,
+      "thesis": 5,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 niah m32 cap4000 n_ok = 5",
+      "raw": 5,
+      "thesis": 5,
+      "ok": true
+    },
+    {
+      "claim": "5.3 v2 niah m100 cap4000 n_ok = 5",
+      "raw": 5,
+      "thesis": 5,
+      "ok": true
+    },
+    {
       "claim": "7.4 refit recency rho = 0.955",
       "raw": 0.955,
       "thesis": 0.955,
@@ -1260,6 +1278,12 @@
     },
     {
       "claim": "style: no Persian digits joined by a Latin dot",
+      "raw": "clean",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "style: no Latin digit + dot + Persian digit mixes (e.g. 5.۳)",
       "raw": "clean",
       "thesis": "consistent",
       "ok": true

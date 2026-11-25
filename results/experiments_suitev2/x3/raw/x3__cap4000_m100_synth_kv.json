@@ -1,0 +1,121 @@
+{
+ "mode": "sanity_suite",
+ "model_id": "google/gemma-3-4b-pt",
+ "category": "synth_kv",
+ "fraction": 0.2,
+ "nll_metric": "kl-oracle canonical, per-token units, SINK protected",
+ "top": {
+  "mean": 1.08797,
+  "median": 0.79729,
+  "n_worse": 5
+ },
+ "random": {
+  "mean": 0.86524,
+  "median": 0.7644,
+  "n_worse": 5
+ },
+ "bottom": {
+  "mean": 0.04751,
+  "median": 0.00929,
+  "n_worse": 5
+ },
+ "pairs": {
+  "top_vs_random": {
+   "mean_diff": 0.22274,
+   "wins": 4,
+   "n": 5,
+   "wilcoxon_p_greater": 0.15625
+  },
+  "random_vs_bottom": {
+   "mean_diff": 0.81772,
+   "wins": 5,
+   "n": 5,
+   "wilcoxon_p_greater": 0.03125
+  },
+  "top_vs_bottom": {
+   "mean_diff": 1.04046,
+   "wins": 5,
+   "n": 5,
+   "wilcoxon_p_greater": 0.03125
+  }
+ },
+ "verdict": "weak",
+ "verdict_legacy_1p5x": "weak",
+ "verdict_v2": "weak",
+ "per_category": {
+  "synth_kv": {
+   "n": 5,
+   "mean_top": 1.08797,
+   "mean_random": 0.86524,
+   "mean_bottom": 0.04751
+  }
+ },
+ "rows": [
+  {
+   "idx": 3,
+   "category": "synth_kv",
+   "N": 1175,
+   "removed": 235,
+   "nll_ref": 0.08422,
+   "delta_top": 0.79729,
+   "delta_random": 1.12212,
+   "delta_bottom": 0.00929
+  },
+  {
+   "idx": 11,
+   "category": "synth_kv",
+   "error": "CUDA out of memory. Tried to allocate 2.50 GiB. GPU 0 has a total capacity of 23.52 GiB of which 2.01 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+  },
+  {
+   "idx": 23,
+   "category": "synth_kv",
+   "error": "CUDA out of memory. Tried to allocate 2.50 GiB. GPU 0 has a total capacity of 23.52 GiB of which 1.99 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+  },
+  {
+   "idx": 27,
+   "category": "synth_kv",
+   "N": 1162,
+   "removed": 232,
+   "nll_ref": 0.09771,
+   "delta_top": 0.79495,
+   "delta_random": 0.7644,
+   "delta_bottom": 0.0042
+  },
+  {
+   "idx": 5,
+   "category": "synth_kv",
+   "error": "CUDA out of memory. Tried to allocate 2.50 GiB. GPU 0 has a total capacity of 23.52 GiB of which 2.01 GiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 1.82 GiB memory in us"
+  },
+  {
+   "idx": 43,
+   "category": "synth_kv",
+   "N": 2337,
+   "removed": 467,
+   "nll_ref": 0.12087,
+   "delta_top": 2.07162,
+   "delta_random": 1.1989,
+   "delta_bottom": 0.01361
+  },
+  {
+   "idx": 19,
+   "category": "synth_kv",
+   "N": 2335,
+   "removed": 467,
+   "nll_ref": 0.24607,
+   "delta_top": 1.06105,
+   "delta_random": 0.5869,
+   "delta_bottom": 0.20547
+  },
+  {
+   "idx": 33,
+   "category": "synth_kv",
+   "N": 1170,
+   "removed": 234,
+   "nll_ref": 0.06516,
+   "delta_top": 0.71496,
+   "delta_random": 0.65387,
+   "delta_bottom": 0.005
+  }
+ ],
+ "device": "cuda:0"
+}

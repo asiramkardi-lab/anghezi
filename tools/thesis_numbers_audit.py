@@ -253,6 +253,10 @@ CLAIMS = [
     ("5.3 v2 niah cap1024 m100 random = 0.140", SUITEV2, "x3", "cells.cap1024|m100|synth_niah.mean_random", 0.140, 0.001),
     ("5.3 v2 verdict unchanged", SUITEV2, "x3", "verdict", "inconsistency_not_explained_by_cap", None),
     ("5.3 v2 n cells = 16", SUITEV2, "x3", "n_cells", 16, None),
+    # نکتة بند 5.3: سه سلولِ سقف 4000 با ۵ نمونۀ سالم (پس از بازسازیِ ۲۵ نوامبر هم همان سه پرسش OOM گرفتند)
+    ("5.3 v2 kv m100 cap4000 n_ok = 5", SUITEV2, "x3", "cells.cap4000|m100|synth_kv.n_ok", 5, None),
+    ("5.3 v2 niah m32 cap4000 n_ok = 5", SUITEV2, "x3", "cells.cap4000|m32|synth_niah.n_ok", 5, None),
+    ("5.3 v2 niah m100 cap4000 n_ok = 5", SUITEV2, "x3", "cells.cap4000|m100|synth_niah.n_ok", 5, None),
     # --- 7.4 neural refit on the official 56-text suite (بند ۴۵، v4.3) ---
     ("7.4 refit recency rho = 0.955", FULL, "surrogate_neural_refit.json", "recency.spearman.mean", 0.955, 0.001),
     ("7.4 refit recency recall = 0.885", FULL, "surrogate_neural_refit.json", "recency.recall_at_k", 0.885, 0.001),
@@ -328,6 +332,7 @@ def text_checks() -> list[tuple[str, bool, str]]:
     # بررسی‌هایِ نگارشی (بازبین ۲۵ نوامبر، بخشِ ۴٫۲): یکدستیِ ارقام و رسم‌الخط
     style = [
         (r"[۰-۹]\.[۰-۹]", "no Persian digits joined by a Latin dot"),
+        (r"[0-9]\.[۰-۹]", "no Latin digit + dot + Persian digit mixes (e.g. 5.۳)"),
         (r"[0-9]٫[0-9]", "no Latin digits joined by a Persian decimal comma"),
         (r"(?:شکل|جدول)\s+[۰-۹]+(?:[٫.][۰-۹]+)+", "figure/table refs keep Latin numerals"),
         (r"نسخهٔ?\s*[۰-۹]+٫[۰-۹]+", "version tags keep Latin numerals"),
