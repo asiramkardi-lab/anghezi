@@ -1,7 +1,7 @@
 {
-  "n_claims": 457,
-  "n_numeric": 406,
-  "n_text_checks": 51,
+  "n_claims": 469,
+  "n_numeric": 417,
+  "n_text_checks": 52,
   "n_fail": 0,
   "rows": [
     {
@@ -2441,6 +2441,72 @@
       "ok": true
     },
     {
+      "claim": "probe48 n_ok = 46",
+      "raw": 46,
+      "thesis": 46,
+      "ok": true
+    },
+    {
+      "claim": "probe48 remove~pos = +0.932",
+      "raw": 0.9320932676151233,
+      "thesis": 0.932,
+      "ok": true
+    },
+    {
+      "claim": "probe48 neutral~remove = +0.125",
+      "raw": 0.12495153193666501,
+      "thesis": 0.125,
+      "ok": true
+    },
+    {
+      "claim": "probe48 zero~remove = +0.188",
+      "raw": 0.18767592496130459,
+      "thesis": 0.188,
+      "ok": true
+    },
+    {
+      "claim": "probe48 evict~remove = +0.084",
+      "raw": 0.08354988140682582,
+      "thesis": 0.084,
+      "ok": true
+    },
+    {
+      "claim": "probe48 evict~pos = +0.067",
+      "raw": 0.06658489959219495,
+      "thesis": 0.067,
+      "ok": true
+    },
+    {
+      "claim": "probe48 neutral~zero = +0.708",
+      "raw": 0.708321458520464,
+      "thesis": 0.708,
+      "ok": true
+    },
+    {
+      "claim": "probe48 neutral~evict = +0.531",
+      "raw": 0.531324510256891,
+      "thesis": 0.531,
+      "ok": true
+    },
+    {
+      "claim": "probe48 zero~evict = +0.540",
+      "raw": 0.5400999758355423,
+      "thesis": 0.54,
+      "ok": true
+    },
+    {
+      "claim": "probe48 evict~remove lo = +0.011",
+      "raw": 0.010591201668587987,
+      "thesis": 0.011,
+      "ok": true
+    },
+    {
+      "claim": "probe48 neutral~evict hi = +0.581",
+      "raw": 0.5813775331564357,
+      "thesis": 0.581,
+      "ok": true
+    },
+    {
       "claim": "F3 count: 6 strong printed",
       "raw": "6 قوی",
       "thesis": "consistent",
@@ -2472,7 +2538,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=58 thesis_rows=37",
+      "raw": "audit=59 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -2653,6 +2719,12 @@
     {
       "claim": "refreshed identity recount cited",
       "raw": "results/method_identity_refresh.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "48-prompt probe result appended to 6.17",
+      "raw": "نتیجۀ اجرایِ ۴۶پرسشی",
       "thesis": "consistent",
       "ok": true
     },

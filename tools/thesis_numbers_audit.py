@@ -457,6 +457,22 @@ CLAIMS += [
      "models.[NousResearch/Hermes-3-Llama-3.1-8B].effective_independent_methods", 11, 0),
 ]
 
+# --- گامِ دهم (۲۶ نوامبر): کاوشِ خنثیِ ۴۶پرسشی (6.17، pass11) ---
+_NP48 = "neutral_probe48.json"
+CLAIMS += [
+    ("probe48 n_ok = 46", FULL, _NP48, "n_prompts_ok", 46, 0),
+    ("probe48 remove~pos = +0.932", FULL, _NP48, "summary.rho_remove_vs_pos.mean", 0.932, 0.001),
+    ("probe48 neutral~remove = +0.125", FULL, _NP48, "summary.rho_neutral_vs_remove.mean", 0.125, 0.001),
+    ("probe48 zero~remove = +0.188", FULL, _NP48, "summary.rho_zero_vs_remove.mean", 0.188, 0.001),
+    ("probe48 evict~remove = +0.084", FULL, _NP48, "summary.rho_evict_vs_remove.mean", 0.084, 0.001),
+    ("probe48 evict~pos = +0.067", FULL, _NP48, "summary.rho_evict_vs_pos.mean", 0.067, 0.001),
+    ("probe48 neutral~zero = +0.708", FULL, _NP48, "summary.rho_neutral_vs_zero.mean", 0.708, 0.001),
+    ("probe48 neutral~evict = +0.531", FULL, _NP48, "summary.rho_neutral_vs_evict.mean", 0.531, 0.001),
+    ("probe48 zero~evict = +0.540", FULL, _NP48, "summary.rho_zero_vs_evict.mean", 0.540, 0.001),
+    ("probe48 evict~remove lo = +0.011", FULL, _NP48, "summary.rho_evict_vs_remove.lo", 0.011, 0.001),
+    ("probe48 neutral~evict hi = +0.581", FULL, _NP48, "summary.rho_neutral_vs_evict.hi", 0.581, 0.001),
+]
+
 
 THESIS = ROOT / "رساله_نهایی.md"
 AUDIT_LOG = ROOT / "DOCS_AUDIT.md"
@@ -533,6 +549,7 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("نگرانی برجا است", "6.17 revised verdict (concern open) printed"),
         ("results/inverted_group_recount.json", "inverted-group recount cited"),
         ("results/method_identity_refresh.json", "refreshed identity recount cited"),
+        ("نتیجۀ اجرایِ ۴۶پرسشی", "48-prompt probe result appended to 6.17"),
     ]:
         has(needle, label)
 
