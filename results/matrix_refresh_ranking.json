@@ -1,0 +1,287 @@
+{
+  "source": "results/matrix_refresh_compare.json",
+  "models": [
+    "gemma-3-4b-pt",
+    "Qwen2.5-3B-Instruct",
+    "Hermes-3-Llama-3.1-8B"
+  ],
+  "note": "rho_bar of refreshed (parity-fixed) matrix vs remove judge; rounded to 3 dp; mean over models where scored; rank by mean.",
+  "n_rows": 25,
+  "rows": [
+    {
+      "method": "streaming_llm",
+      "rho": {
+        "gemma-3-4b-pt": 0.646,
+        "Qwen2.5-3B-Instruct": 0.555,
+        "Hermes-3-Llama-3.1-8B": 0.537
+      },
+      "n_models": 3,
+      "mean": 0.579,
+      "rank": 1
+    },
+    {
+      "method": "lukv",
+      "rho": {
+        "gemma-3-4b-pt": 0.554,
+        "Qwen2.5-3B-Instruct": 0.426,
+        "Hermes-3-Llama-3.1-8B": 0.443
+      },
+      "n_models": 3,
+      "mean": 0.474,
+      "rank": 2
+    },
+    {
+      "method": "foresightkv",
+      "rho": {
+        "gemma-3-4b-pt": 0.271,
+        "Qwen2.5-3B-Instruct": 0.303,
+        "Hermes-3-Llama-3.1-8B": 0.26
+      },
+      "n_models": 3,
+      "mean": 0.278,
+      "rank": 3
+    },
+    {
+      "method": "kvpop",
+      "rho": {
+        "gemma-3-4b-pt": 0.196,
+        "Qwen2.5-3B-Instruct": 0.043,
+        "Hermes-3-Llama-3.1-8B": 0.111
+      },
+      "n_models": 3,
+      "mean": 0.117,
+      "rank": 4
+    },
+    {
+      "method": "rocketkv",
+      "rho": {
+        "gemma-3-4b-pt": 0.045,
+        "Qwen2.5-3B-Instruct": null,
+        "Hermes-3-Llama-3.1-8B": null
+      },
+      "n_models": 1,
+      "mean": 0.045,
+      "rank": 5
+    },
+    {
+      "method": "sparq",
+      "rho": {
+        "gemma-3-4b-pt": 0.454,
+        "Qwen2.5-3B-Instruct": -0.171,
+        "Hermes-3-Llama-3.1-8B": -0.189
+      },
+      "n_models": 3,
+      "mean": 0.031,
+      "rank": 6
+    },
+    {
+      "method": "quest",
+      "rho": {
+        "gemma-3-4b-pt": 0.359,
+        "Qwen2.5-3B-Instruct": -0.179,
+        "Hermes-3-Llama-3.1-8B": -0.128
+      },
+      "n_models": 3,
+      "mean": 0.017,
+      "rank": 7
+    },
+    {
+      "method": "palu",
+      "rho": {
+        "gemma-3-4b-pt": 0.011,
+        "Qwen2.5-3B-Instruct": null,
+        "Hermes-3-Llama-3.1-8B": null
+      },
+      "n_models": 1,
+      "mean": 0.011,
+      "rank": 8
+    },
+    {
+      "method": "random",
+      "rho": {
+        "gemma-3-4b-pt": -0.006,
+        "Qwen2.5-3B-Instruct": -0.007,
+        "Hermes-3-Llama-3.1-8B": -0.001
+      },
+      "n_models": 3,
+      "mean": -0.005,
+      "rank": 9
+    },
+    {
+      "method": "kvquant",
+      "rho": {
+        "gemma-3-4b-pt": -0.011,
+        "Qwen2.5-3B-Instruct": null,
+        "Hermes-3-Llama-3.1-8B": null
+      },
+      "n_models": 1,
+      "mean": -0.011,
+      "rank": 10
+    },
+    {
+      "method": "adakv",
+      "rho": {
+        "gemma-3-4b-pt": -0.079,
+        "Qwen2.5-3B-Instruct": -0.228,
+        "Hermes-3-Llama-3.1-8B": -0.202
+      },
+      "n_models": 3,
+      "mean": -0.17,
+      "rank": 11
+    },
+    {
+      "method": "pyramidkv",
+      "rho": {
+        "gemma-3-4b-pt": -0.086,
+        "Qwen2.5-3B-Instruct": -0.235,
+        "Hermes-3-Llama-3.1-8B": -0.208
+      },
+      "n_models": 3,
+      "mean": -0.176,
+      "rank": 12
+    },
+    {
+      "method": "snapkv",
+      "rho": {
+        "gemma-3-4b-pt": -0.086,
+        "Qwen2.5-3B-Instruct": -0.235,
+        "Hermes-3-Llama-3.1-8B": -0.208
+      },
+      "n_models": 3,
+      "mean": -0.176,
+      "rank": 13
+    },
+    {
+      "method": "kvzip",
+      "rho": {
+        "gemma-3-4b-pt": -0.571,
+        "Qwen2.5-3B-Instruct": -0.061,
+        "Hermes-3-Llama-3.1-8B": -0.166
+      },
+      "n_models": 3,
+      "mean": -0.266,
+      "rank": 14
+    },
+    {
+      "method": "duet",
+      "rho": {
+        "gemma-3-4b-pt": -0.465,
+        "Qwen2.5-3B-Instruct": -0.316,
+        "Hermes-3-Llama-3.1-8B": -0.24
+      },
+      "n_models": 3,
+      "mean": -0.34,
+      "rank": 15
+    },
+    {
+      "method": "specattn",
+      "rho": {
+        "gemma-3-4b-pt": -0.539,
+        "Qwen2.5-3B-Instruct": -0.481,
+        "Hermes-3-Llama-3.1-8B": -0.417
+      },
+      "n_models": 3,
+      "mean": -0.479,
+      "rank": 16
+    },
+    {
+      "method": "mmr_greedy",
+      "rho": {
+        "gemma-3-4b-pt": -0.603,
+        "Qwen2.5-3B-Instruct": -0.44,
+        "Hermes-3-Llama-3.1-8B": -0.472
+      },
+      "n_models": 3,
+      "mean": -0.505,
+      "rank": 17
+    },
+    {
+      "method": "duo_attention",
+      "rho": {
+        "gemma-3-4b-pt": -0.633,
+        "Qwen2.5-3B-Instruct": -0.476,
+        "Hermes-3-Llama-3.1-8B": -0.509
+      },
+      "n_models": 3,
+      "mean": -0.539,
+      "rank": 18
+    },
+    {
+      "method": "fastgen",
+      "rho": {
+        "gemma-3-4b-pt": -0.633,
+        "Qwen2.5-3B-Instruct": -0.476,
+        "Hermes-3-Llama-3.1-8B": -0.509
+      },
+      "n_models": 3,
+      "mean": -0.539,
+      "rank": 19
+    },
+    {
+      "method": "h2o",
+      "rho": {
+        "gemma-3-4b-pt": -0.633,
+        "Qwen2.5-3B-Instruct": -0.476,
+        "Hermes-3-Llama-3.1-8B": -0.509
+      },
+      "n_models": 3,
+      "mean": -0.539,
+      "rank": 20
+    },
+    {
+      "method": "rdkv",
+      "rho": {
+        "gemma-3-4b-pt": -0.633,
+        "Qwen2.5-3B-Instruct": -0.476,
+        "Hermes-3-Llama-3.1-8B": -0.509
+      },
+      "n_models": 3,
+      "mean": -0.539,
+      "rank": 21
+    },
+    {
+      "method": "kivi",
+      "rho": {
+        "gemma-3-4b-pt": -0.633,
+        "Qwen2.5-3B-Instruct": null,
+        "Hermes-3-Llama-3.1-8B": null
+      },
+      "n_models": 1,
+      "mean": -0.633,
+      "rank": 22
+    },
+    {
+      "method": "first_k",
+      "rho": {
+        "gemma-3-4b-pt": null,
+        "Qwen2.5-3B-Instruct": null,
+        "Hermes-3-Llama-3.1-8B": null
+      },
+      "n_models": 0,
+      "mean": null,
+      "rank": 23
+    },
+    {
+      "method": "full_kv",
+      "rho": {
+        "gemma-3-4b-pt": null,
+        "Qwen2.5-3B-Instruct": null,
+        "Hermes-3-Llama-3.1-8B": null
+      },
+      "n_models": 0,
+      "mean": null,
+      "rank": 24
+    },
+    {
+      "method": "last_k",
+      "rho": {
+        "gemma-3-4b-pt": null,
+        "Qwen2.5-3B-Instruct": null,
+        "Hermes-3-Llama-3.1-8B": null
+      },
+      "n_models": 0,
+      "mean": null,
+      "rank": 25
+    }
+  ]
+}

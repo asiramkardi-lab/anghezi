@@ -1,7 +1,7 @@
 {
-  "n_claims": 359,
-  "n_numeric": 312,
-  "n_text_checks": 47,
+  "n_claims": 441,
+  "n_numeric": 393,
+  "n_text_checks": 48,
   "n_fail": 0,
   "rows": [
     {
@@ -1877,6 +1877,492 @@
       "ok": true
     },
     {
+      "claim": "ranking table n rows = 25",
+      "raw": 25,
+      "thesis": 25,
+      "ok": true
+    },
+    {
+      "claim": "rank01 streaming_llm gemma- rho = +0.646",
+      "raw": 0.646,
+      "thesis": 0.646,
+      "ok": true
+    },
+    {
+      "claim": "rank01 streaming_llm Qwen2. rho = +0.555",
+      "raw": 0.555,
+      "thesis": 0.555,
+      "ok": true
+    },
+    {
+      "claim": "rank01 streaming_llm Hermes rho = +0.537",
+      "raw": 0.537,
+      "thesis": 0.537,
+      "ok": true
+    },
+    {
+      "claim": "rank01 streaming_llm mean = +0.579",
+      "raw": 0.579,
+      "thesis": 0.579,
+      "ok": true
+    },
+    {
+      "claim": "rank02 lukv gemma- rho = +0.554",
+      "raw": 0.554,
+      "thesis": 0.554,
+      "ok": true
+    },
+    {
+      "claim": "rank02 lukv Qwen2. rho = +0.426",
+      "raw": 0.426,
+      "thesis": 0.426,
+      "ok": true
+    },
+    {
+      "claim": "rank02 lukv Hermes rho = +0.443",
+      "raw": 0.443,
+      "thesis": 0.443,
+      "ok": true
+    },
+    {
+      "claim": "rank02 lukv mean = +0.474",
+      "raw": 0.474,
+      "thesis": 0.474,
+      "ok": true
+    },
+    {
+      "claim": "rank03 foresightkv gemma- rho = +0.271",
+      "raw": 0.271,
+      "thesis": 0.271,
+      "ok": true
+    },
+    {
+      "claim": "rank03 foresightkv Qwen2. rho = +0.303",
+      "raw": 0.303,
+      "thesis": 0.303,
+      "ok": true
+    },
+    {
+      "claim": "rank03 foresightkv Hermes rho = +0.260",
+      "raw": 0.26,
+      "thesis": 0.26,
+      "ok": true
+    },
+    {
+      "claim": "rank03 foresightkv mean = +0.278",
+      "raw": 0.278,
+      "thesis": 0.278,
+      "ok": true
+    },
+    {
+      "claim": "rank04 kvpop gemma- rho = +0.196",
+      "raw": 0.196,
+      "thesis": 0.196,
+      "ok": true
+    },
+    {
+      "claim": "rank04 kvpop Qwen2. rho = +0.043",
+      "raw": 0.043,
+      "thesis": 0.043,
+      "ok": true
+    },
+    {
+      "claim": "rank04 kvpop Hermes rho = +0.111",
+      "raw": 0.111,
+      "thesis": 0.111,
+      "ok": true
+    },
+    {
+      "claim": "rank04 kvpop mean = +0.117",
+      "raw": 0.117,
+      "thesis": 0.117,
+      "ok": true
+    },
+    {
+      "claim": "rank05 rocketkv gemma- rho = +0.045",
+      "raw": 0.045,
+      "thesis": 0.045,
+      "ok": true
+    },
+    {
+      "claim": "rank05 rocketkv mean = +0.045",
+      "raw": 0.045,
+      "thesis": 0.045,
+      "ok": true
+    },
+    {
+      "claim": "rank06 sparq gemma- rho = +0.454",
+      "raw": 0.454,
+      "thesis": 0.454,
+      "ok": true
+    },
+    {
+      "claim": "rank06 sparq Qwen2. rho = -0.171",
+      "raw": -0.171,
+      "thesis": -0.171,
+      "ok": true
+    },
+    {
+      "claim": "rank06 sparq Hermes rho = -0.189",
+      "raw": -0.189,
+      "thesis": -0.189,
+      "ok": true
+    },
+    {
+      "claim": "rank06 sparq mean = +0.031",
+      "raw": 0.031,
+      "thesis": 0.031,
+      "ok": true
+    },
+    {
+      "claim": "rank07 quest gemma- rho = +0.359",
+      "raw": 0.359,
+      "thesis": 0.359,
+      "ok": true
+    },
+    {
+      "claim": "rank07 quest Qwen2. rho = -0.179",
+      "raw": -0.179,
+      "thesis": -0.179,
+      "ok": true
+    },
+    {
+      "claim": "rank07 quest Hermes rho = -0.128",
+      "raw": -0.128,
+      "thesis": -0.128,
+      "ok": true
+    },
+    {
+      "claim": "rank07 quest mean = +0.017",
+      "raw": 0.017,
+      "thesis": 0.017,
+      "ok": true
+    },
+    {
+      "claim": "rank08 palu gemma- rho = +0.011",
+      "raw": 0.011,
+      "thesis": 0.011,
+      "ok": true
+    },
+    {
+      "claim": "rank08 palu mean = +0.011",
+      "raw": 0.011,
+      "thesis": 0.011,
+      "ok": true
+    },
+    {
+      "claim": "rank09 random gemma- rho = -0.006",
+      "raw": -0.006,
+      "thesis": -0.006,
+      "ok": true
+    },
+    {
+      "claim": "rank09 random Qwen2. rho = -0.007",
+      "raw": -0.007,
+      "thesis": -0.007,
+      "ok": true
+    },
+    {
+      "claim": "rank09 random Hermes rho = -0.001",
+      "raw": -0.001,
+      "thesis": -0.001,
+      "ok": true
+    },
+    {
+      "claim": "rank09 random mean = -0.005",
+      "raw": -0.005,
+      "thesis": -0.005,
+      "ok": true
+    },
+    {
+      "claim": "rank10 kvquant gemma- rho = -0.011",
+      "raw": -0.011,
+      "thesis": -0.011,
+      "ok": true
+    },
+    {
+      "claim": "rank10 kvquant mean = -0.011",
+      "raw": -0.011,
+      "thesis": -0.011,
+      "ok": true
+    },
+    {
+      "claim": "rank11 adakv gemma- rho = -0.079",
+      "raw": -0.079,
+      "thesis": -0.079,
+      "ok": true
+    },
+    {
+      "claim": "rank11 adakv Qwen2. rho = -0.228",
+      "raw": -0.228,
+      "thesis": -0.228,
+      "ok": true
+    },
+    {
+      "claim": "rank11 adakv Hermes rho = -0.202",
+      "raw": -0.202,
+      "thesis": -0.202,
+      "ok": true
+    },
+    {
+      "claim": "rank11 adakv mean = -0.170",
+      "raw": -0.17,
+      "thesis": -0.17,
+      "ok": true
+    },
+    {
+      "claim": "rank12 pyramidkv gemma- rho = -0.086",
+      "raw": -0.086,
+      "thesis": -0.086,
+      "ok": true
+    },
+    {
+      "claim": "rank12 pyramidkv Qwen2. rho = -0.235",
+      "raw": -0.235,
+      "thesis": -0.235,
+      "ok": true
+    },
+    {
+      "claim": "rank12 pyramidkv Hermes rho = -0.208",
+      "raw": -0.208,
+      "thesis": -0.208,
+      "ok": true
+    },
+    {
+      "claim": "rank12 pyramidkv mean = -0.176",
+      "raw": -0.176,
+      "thesis": -0.176,
+      "ok": true
+    },
+    {
+      "claim": "rank13 snapkv gemma- rho = -0.086",
+      "raw": -0.086,
+      "thesis": -0.086,
+      "ok": true
+    },
+    {
+      "claim": "rank13 snapkv Qwen2. rho = -0.235",
+      "raw": -0.235,
+      "thesis": -0.235,
+      "ok": true
+    },
+    {
+      "claim": "rank13 snapkv Hermes rho = -0.208",
+      "raw": -0.208,
+      "thesis": -0.208,
+      "ok": true
+    },
+    {
+      "claim": "rank13 snapkv mean = -0.176",
+      "raw": -0.176,
+      "thesis": -0.176,
+      "ok": true
+    },
+    {
+      "claim": "rank14 kvzip gemma- rho = -0.571",
+      "raw": -0.571,
+      "thesis": -0.571,
+      "ok": true
+    },
+    {
+      "claim": "rank14 kvzip Qwen2. rho = -0.061",
+      "raw": -0.061,
+      "thesis": -0.061,
+      "ok": true
+    },
+    {
+      "claim": "rank14 kvzip Hermes rho = -0.166",
+      "raw": -0.166,
+      "thesis": -0.166,
+      "ok": true
+    },
+    {
+      "claim": "rank14 kvzip mean = -0.266",
+      "raw": -0.266,
+      "thesis": -0.266,
+      "ok": true
+    },
+    {
+      "claim": "rank15 duet gemma- rho = -0.465",
+      "raw": -0.465,
+      "thesis": -0.465,
+      "ok": true
+    },
+    {
+      "claim": "rank15 duet Qwen2. rho = -0.316",
+      "raw": -0.316,
+      "thesis": -0.316,
+      "ok": true
+    },
+    {
+      "claim": "rank15 duet Hermes rho = -0.240",
+      "raw": -0.24,
+      "thesis": -0.24,
+      "ok": true
+    },
+    {
+      "claim": "rank15 duet mean = -0.340",
+      "raw": -0.34,
+      "thesis": -0.34,
+      "ok": true
+    },
+    {
+      "claim": "rank16 specattn gemma- rho = -0.539",
+      "raw": -0.539,
+      "thesis": -0.539,
+      "ok": true
+    },
+    {
+      "claim": "rank16 specattn Qwen2. rho = -0.481",
+      "raw": -0.481,
+      "thesis": -0.481,
+      "ok": true
+    },
+    {
+      "claim": "rank16 specattn Hermes rho = -0.417",
+      "raw": -0.417,
+      "thesis": -0.417,
+      "ok": true
+    },
+    {
+      "claim": "rank16 specattn mean = -0.479",
+      "raw": -0.479,
+      "thesis": -0.479,
+      "ok": true
+    },
+    {
+      "claim": "rank17 mmr_greedy gemma- rho = -0.603",
+      "raw": -0.603,
+      "thesis": -0.603,
+      "ok": true
+    },
+    {
+      "claim": "rank17 mmr_greedy Qwen2. rho = -0.440",
+      "raw": -0.44,
+      "thesis": -0.44,
+      "ok": true
+    },
+    {
+      "claim": "rank17 mmr_greedy Hermes rho = -0.472",
+      "raw": -0.472,
+      "thesis": -0.472,
+      "ok": true
+    },
+    {
+      "claim": "rank17 mmr_greedy mean = -0.505",
+      "raw": -0.505,
+      "thesis": -0.505,
+      "ok": true
+    },
+    {
+      "claim": "rank18 duo_attention gemma- rho = -0.633",
+      "raw": -0.633,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
+      "claim": "rank18 duo_attention Qwen2. rho = -0.476",
+      "raw": -0.476,
+      "thesis": -0.476,
+      "ok": true
+    },
+    {
+      "claim": "rank18 duo_attention Hermes rho = -0.509",
+      "raw": -0.509,
+      "thesis": -0.509,
+      "ok": true
+    },
+    {
+      "claim": "rank18 duo_attention mean = -0.539",
+      "raw": -0.539,
+      "thesis": -0.539,
+      "ok": true
+    },
+    {
+      "claim": "rank19 fastgen gemma- rho = -0.633",
+      "raw": -0.633,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
+      "claim": "rank19 fastgen Qwen2. rho = -0.476",
+      "raw": -0.476,
+      "thesis": -0.476,
+      "ok": true
+    },
+    {
+      "claim": "rank19 fastgen Hermes rho = -0.509",
+      "raw": -0.509,
+      "thesis": -0.509,
+      "ok": true
+    },
+    {
+      "claim": "rank19 fastgen mean = -0.539",
+      "raw": -0.539,
+      "thesis": -0.539,
+      "ok": true
+    },
+    {
+      "claim": "rank20 h2o gemma- rho = -0.633",
+      "raw": -0.633,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
+      "claim": "rank20 h2o Qwen2. rho = -0.476",
+      "raw": -0.476,
+      "thesis": -0.476,
+      "ok": true
+    },
+    {
+      "claim": "rank20 h2o Hermes rho = -0.509",
+      "raw": -0.509,
+      "thesis": -0.509,
+      "ok": true
+    },
+    {
+      "claim": "rank20 h2o mean = -0.539",
+      "raw": -0.539,
+      "thesis": -0.539,
+      "ok": true
+    },
+    {
+      "claim": "rank21 rdkv gemma- rho = -0.633",
+      "raw": -0.633,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
+      "claim": "rank21 rdkv Qwen2. rho = -0.476",
+      "raw": -0.476,
+      "thesis": -0.476,
+      "ok": true
+    },
+    {
+      "claim": "rank21 rdkv Hermes rho = -0.509",
+      "raw": -0.509,
+      "thesis": -0.509,
+      "ok": true
+    },
+    {
+      "claim": "rank21 rdkv mean = -0.539",
+      "raw": -0.539,
+      "thesis": -0.539,
+      "ok": true
+    },
+    {
+      "claim": "rank22 kivi gemma- rho = -0.633",
+      "raw": -0.633,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
+      "claim": "rank22 kivi mean = -0.633",
+      "raw": -0.633,
+      "thesis": -0.633,
+      "ok": true
+    },
+    {
       "claim": "F3 count: 6 strong printed",
       "raw": "6 قوی",
       "thesis": "consistent",
@@ -1908,7 +2394,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=54 thesis_rows=37",
+      "raw": "audit=55 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -2065,6 +2551,12 @@
     {
       "claim": "matrix-refresh (3.1 package) comparison cited",
       "raw": "results/matrix_refresh_compare.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "final 3-model ranking table cited",
+      "raw": "results/matrix_refresh_ranking.json",
       "thesis": "consistent",
       "ok": true
     },
