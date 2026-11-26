@@ -446,6 +446,17 @@ CLAIMS += [
      "models.[Hermes-3-Llama-3.1-8B].n_inverted", 0, 0),
 ]
 
+# --- دورِ نهمِ بازبین (۲۶ نوامبر): استقلالِ بازآراشده (هم‌رفتاریِ رتبه‌ایِ fastgen~h2o) ---
+_IDREF = "method_identity_refresh.json"
+CLAIMS += [
+    ("refresh identity effective gemma = 11", FULL, _IDREF,
+     "models.[google/gemma-3-4b-pt].effective_independent_methods", 11, 0),
+    ("refresh identity effective qwen = 11", FULL, _IDREF,
+     "models.[Qwen/Qwen2.5-3B-Instruct].effective_independent_methods", 11, 0),
+    ("refresh identity effective hermes = 11", FULL, _IDREF,
+     "models.[NousResearch/Hermes-3-Llama-3.1-8B].effective_independent_methods", 11, 0),
+]
+
 
 THESIS = ROOT / "رساله_نهایی.md"
 AUDIT_LOG = ROOT / "DOCS_AUDIT.md"
@@ -521,6 +532,7 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("results/matrix_refresh_ranking.json", "final 3-model ranking table cited"),
         ("نگرانی برجا است", "6.17 revised verdict (concern open) printed"),
         ("results/inverted_group_recount.json", "inverted-group recount cited"),
+        ("results/method_identity_refresh.json", "refreshed identity recount cited"),
     ]:
         has(needle, label)
 
