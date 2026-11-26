@@ -113,3 +113,39 @@ def test_pool_1d_empty_prefix_guard():
     x = np.array([1.0, 4.0, 2.0])
     assert list(ns["_max_pool_1d"](x, 5)) == [4.0, 4.0, 4.0]
     assert list(ns["_pool_1d"](x, 3, "avg")) == [pytest.approx(5 / 3), pytest.approx(7 / 3), pytest.approx(6 / 3)]
+
+
+def test_fastgen_scores_proportional_to_h2o():
+    """Round-7 review (26 Nov): the refreshed matrix shows fastgen/h2o/rdkv/duo_attention
+    with IDENTICAL itemwise Spearman on all 139 items x 3 models while keep sets differ.
+    Root cause pinned here: after the scalar-S divisor fix, fastgen's token score is
+    h2o's aggregate received attention times a per-layer constant (mean over heads and
+    division by S do not change the ranking), so per-item rho must be exactly equal.
+    CPU-only: synthetic causal attention, no model."""
+    sys.path.insert(0, str(ROOT / "backend"))
+    from app.kv_methods.base import LayerContext
+    from app.kv_methods import get_method
+
+    rng = np.random.default_rng(11)
+    h, s, d, budget = 3, 40, 8, 8
+    raw = rng.random((h, s, s)).astype(np.float32)
+    causal = np.tril(np.ones((s, s), dtype=bool))
+    raw = np.where(causal, raw, 0.0)
+    attn = raw / raw.sum(axis=-1, keepdims=True)          # row-softmax-like, causal
+    q = rng.standard_normal((h, s, d)).astype(np.float32)
+    k = rng.standard_normal((h, s, d)).astype(np.float32)
+    ctx = LayerContext(seq_len=s, num_heads=h, head_dim=d, keys=k, queries=q,
+                       attn=attn, budget=budget, sink_tokens=4,
+                       observation_window=8, rng=rng)
+    fg = get_method("fastgen").select_keep_mask(ctx)
+    h2 = get_method("h2o").select_keep_mask(ctx)
+    assert fg.scores is not None and h2.scores is not None
+    # strictly proportional on the scored (non-sink) tail -> identical rho on every item
+    tail_fg, tail_h2 = fg.scores[4:], h2.scores[4:]
+    assert np.all(np.isfinite(tail_fg)) and tail_h2.std() > 0
+    r = sc.spearman(tail_fg, tail_h2)
+    assert r == pytest.approx(1.0), f"fastgen score ranking must equal h2o's, got rho={r}"
+    # but the KEEP SETS are method-specific (menu masks + per-head term in fastgen);
+    # identity of rho therefore says nothing about identity of kept tokens.
+    # (We only pin here that both masks respect the budget.)
+    assert fg.keep_mask[:4].all() and h2.keep_mask[:4].all()

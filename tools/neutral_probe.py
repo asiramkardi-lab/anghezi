@@ -40,12 +40,16 @@ def boot_ci(xs: np.ndarray, reps: int = 2000, seed: int = 11) -> dict:
 
 
 def main() -> int:
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=16)
     ap.add_argument("--cap", type=int, default=384)
     ap.add_argument("--m", type=int, default=24)
     ap.add_argument("--model", default="google/gemma-3-4b-pt")
+    ap.add_argument("--out", default=str(OUT), help="output JSON (keep the pinned "
+                    "results/neutral_probe.json untouched; use a new file for re-runs)")
     a = ap.parse_args()
+    OUT = Path(a.out)
 
     import torch
     from app import config
@@ -85,6 +89,9 @@ def main() -> int:
                 rec[f"rho_{nm}_vs_remove"] = float(spearmanr(imp[nm], imp["remove"]).statistic)
                 rec[f"rho_{nm}_vs_pos"] = float(spearmanr(imp[nm], pos).statistic)
             rec["rho_neutral_vs_zero"] = float(spearmanr(imp["neutral"], imp["zero"]).statistic)
+            # دورِ هفتمِ بازبین (۲۶ نوامبر): زوج‌هایِ مستقیمِ مداخله‌هایِ مصنوعی با evict
+            rec["rho_neutral_vs_evict"] = float(spearmanr(imp["neutral"], imp["evict"]).statistic)
+            rec["rho_zero_vs_evict"] = float(spearmanr(imp["zero"], imp["evict"]).statistic)
             per_prompt.append(rec)
             print(f"[{k+1}/{len(prompts)}] idx={pr['idx']} N={N} "
                   f"rho(neutral,remove)={rec['rho_neutral_vs_remove']:.3f} "

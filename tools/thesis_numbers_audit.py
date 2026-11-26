@@ -417,6 +417,16 @@ for _r in _RANK_SRC["rows"]:
         CLAIMS.append((f"rank{_r['rank']:02d} {_r['method']} mean = {_r['mean']:+.3f}", FULL,
                        "matrix_refresh_ranking.json", f"rows.[{_i}].mean", _r["mean"], 0.0005))
 
+# --- دورِ هفتمِ بازبین (۲۶ نوامبر): اعدادِ افشایِ جدولِ رتبه در بند 6.15 ---
+CLAIMS += [
+    ("refresh h2o dnll gemma post = 1.077", FULL, "matrix_refresh_compare.json",
+     "models.gemma-3-4b-pt.per_method.h2o.dnll_new", 1.077, 0.001),
+    ("refresh fastgen jaccard gemma = 0.075", FULL, "matrix_refresh_compare.json",
+     "models.gemma-3-4b-pt.per_method.fastgen.jaccard_new", 0.075, 0.001),
+    ("refresh h2o jaccard gemma = 0.437", FULL, "matrix_refresh_compare.json",
+     "models.gemma-3-4b-pt.per_method.h2o.jaccard_new", 0.437, 0.001),
+]
+
 
 THESIS = ROOT / "رساله_نهایی.md"
 AUDIT_LOG = ROOT / "DOCS_AUDIT.md"
@@ -490,6 +500,7 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("results/neutral_probe_by_category.json", "6.17 per-category breakdown cited"),
         ("results/matrix_refresh_compare.json", "matrix-refresh (3.1 package) comparison cited"),
         ("results/matrix_refresh_ranking.json", "final 3-model ranking table cited"),
+        ("نگرانی برجا است", "6.17 revised verdict (concern open) printed"),
     ]:
         has(needle, label)
 

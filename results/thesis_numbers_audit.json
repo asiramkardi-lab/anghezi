@@ -1,7 +1,7 @@
 {
-  "n_claims": 441,
-  "n_numeric": 393,
-  "n_text_checks": 48,
+  "n_claims": 445,
+  "n_numeric": 396,
+  "n_text_checks": 49,
   "n_fail": 0,
   "rows": [
     {
@@ -2363,6 +2363,24 @@
       "ok": true
     },
     {
+      "claim": "refresh h2o dnll gemma post = 1.077",
+      "raw": 1.076612,
+      "thesis": 1.077,
+      "ok": true
+    },
+    {
+      "claim": "refresh fastgen jaccard gemma = 0.075",
+      "raw": 0.0754,
+      "thesis": 0.075,
+      "ok": true
+    },
+    {
+      "claim": "refresh h2o jaccard gemma = 0.437",
+      "raw": 0.4369,
+      "thesis": 0.437,
+      "ok": true
+    },
+    {
       "claim": "F3 count: 6 strong printed",
       "raw": "6 قوی",
       "thesis": "consistent",
@@ -2394,7 +2412,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=55 thesis_rows=37",
+      "raw": "audit=56 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -2557,6 +2575,12 @@
     {
       "claim": "final 3-model ranking table cited",
       "raw": "results/matrix_refresh_ranking.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "6.17 revised verdict (concern open) printed",
+      "raw": "نگرانی برجا است",
       "thesis": "consistent",
       "ok": true
     },
