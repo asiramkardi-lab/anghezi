@@ -1,7 +1,7 @@
 {
-  "n_claims": 445,
-  "n_numeric": 396,
-  "n_text_checks": 49,
+  "n_claims": 453,
+  "n_numeric": 403,
+  "n_text_checks": 50,
   "n_fail": 0,
   "rows": [
     {
@@ -2381,6 +2381,48 @@
       "ok": true
     },
     {
+      "claim": "recount gemma n_published = 7",
+      "raw": 7,
+      "thesis": 7,
+      "ok": true
+    },
+    {
+      "claim": "recount gemma fastgen rho = -0.6327",
+      "raw": -0.6327,
+      "thesis": -0.6327,
+      "ok": true
+    },
+    {
+      "claim": "recount gemma fastgen recall@k = 0.0195",
+      "raw": 0.0195,
+      "thesis": 0.0195,
+      "ok": true
+    },
+    {
+      "claim": "recount gemma duet rho = -0.4651",
+      "raw": -0.4651,
+      "thesis": -0.4651,
+      "ok": true
+    },
+    {
+      "claim": "recount gemma duet recall@k = 0.0701",
+      "raw": 0.0701,
+      "thesis": 0.0701,
+      "ok": true
+    },
+    {
+      "claim": "recount qwen n_inverted = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
+      "claim": "recount hermes n_inverted = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
       "claim": "F3 count: 6 strong printed",
       "raw": "6 قوی",
       "thesis": "consistent",
@@ -2412,7 +2454,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=56 thesis_rows=37",
+      "raw": "audit=57 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -2581,6 +2623,12 @@
     {
       "claim": "6.17 revised verdict (concern open) printed",
       "raw": "نگرانی برجا است",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "inverted-group recount cited",
+      "raw": "results/inverted_group_recount.json",
       "thesis": "consistent",
       "ok": true
     },

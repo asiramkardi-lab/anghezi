@@ -427,6 +427,25 @@ CLAIMS += [
      "models.gemma-3-4b-pt.per_method.h2o.jaccard_new", 0.437, 0.001),
 ]
 
+# --- دورِ هشتمِ بازبین (۲۶ نوامبر): بشمارشِ گروه وارونه با کدِ رفع‌شده ---
+_RECOUNT = "inverted_group_recount.json"
+CLAIMS += [
+    ("recount gemma n_published = 7", FULL, _RECOUNT,
+     "models.gemma-3-4b-pt.n_published", 7, 0),
+    ("recount gemma fastgen rho = -0.6327", FULL, _RECOUNT,
+     "models.gemma-3-4b-pt.focus.fastgen.rho", -0.6327, 0.0001),
+    ("recount gemma fastgen recall@k = 0.0195", FULL, _RECOUNT,
+     "models.gemma-3-4b-pt.focus.fastgen.recall_at_k", 0.0195, 0.0001),
+    ("recount gemma duet rho = -0.4651", FULL, _RECOUNT,
+     "models.gemma-3-4b-pt.focus.duet.rho", -0.4651, 0.0001),
+    ("recount gemma duet recall@k = 0.0701", FULL, _RECOUNT,
+     "models.gemma-3-4b-pt.focus.duet.recall_at_k", 0.0701, 0.0001),
+    ("recount qwen n_inverted = 0", FULL, _RECOUNT,
+     "models.[Qwen2.5-3B-Instruct].n_inverted", 0, 0),
+    ("recount hermes n_inverted = 0", FULL, _RECOUNT,
+     "models.[Hermes-3-Llama-3.1-8B].n_inverted", 0, 0),
+]
+
 
 THESIS = ROOT / "رساله_نهایی.md"
 AUDIT_LOG = ROOT / "DOCS_AUDIT.md"
@@ -501,6 +520,7 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("results/matrix_refresh_compare.json", "matrix-refresh (3.1 package) comparison cited"),
         ("results/matrix_refresh_ranking.json", "final 3-model ranking table cited"),
         ("نگرانی برجا است", "6.17 revised verdict (concern open) printed"),
+        ("results/inverted_group_recount.json", "inverted-group recount cited"),
     ]:
         has(needle, label)
 

@@ -1,0 +1,92 @@
+{
+  "source": "results/experiments_matrixrefresh/matrix/raw/",
+  "note": "inverted = rho <= -0.5 AND recall_at_k < 0.04 (criterion of 6.3); seed-11 refreshed matrix, short split, cap 384",
+  "models": {
+    "Hermes-3-Llama-3.1-8B": {
+      "n_valid_items": 48,
+      "inverted": [],
+      "n_inverted": 0,
+      "n_published": 0,
+      "n_in_house": [],
+      "focus": {
+        "duet": {
+          "rho": -0.2399,
+          "recall_at_k": 0.103
+        },
+        "mmr_greedy": {
+          "rho": -0.4723,
+          "recall_at_k": 0.0449
+        },
+        "fastgen": {
+          "rho": -0.5091,
+          "recall_at_k": 0.0432
+        },
+        "h2o": {
+          "rho": -0.5091,
+          "recall_at_k": 0.0432
+        }
+      }
+    },
+    "Qwen2.5-3B-Instruct": {
+      "n_valid_items": 48,
+      "inverted": [],
+      "n_inverted": 0,
+      "n_published": 0,
+      "n_in_house": [],
+      "focus": {
+        "duet": {
+          "rho": -0.3155,
+          "recall_at_k": 0.0888
+        },
+        "mmr_greedy": {
+          "rho": -0.4401,
+          "recall_at_k": 0.0636
+        },
+        "fastgen": {
+          "rho": -0.4758,
+          "recall_at_k": 0.0582
+        },
+        "h2o": {
+          "rho": -0.4758,
+          "recall_at_k": 0.0582
+        }
+      }
+    },
+    "gemma-3-4b-pt": {
+      "n_valid_items": 43,
+      "inverted": [
+        "duo_attention",
+        "fastgen",
+        "h2o",
+        "kivi",
+        "kvzip",
+        "mmr_greedy",
+        "rdkv",
+        "specattn"
+      ],
+      "n_inverted": 8,
+      "n_published": 7,
+      "n_in_house": [
+        "mmr_greedy"
+      ],
+      "focus": {
+        "duet": {
+          "rho": -0.4651,
+          "recall_at_k": 0.0701
+        },
+        "mmr_greedy": {
+          "rho": -0.6025,
+          "recall_at_k": 0.0199
+        },
+        "fastgen": {
+          "rho": -0.6327,
+          "recall_at_k": 0.0195
+        },
+        "h2o": {
+          "rho": -0.6327,
+          "recall_at_k": 0.0195
+        }
+      }
+    }
+  }
+}
