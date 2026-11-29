@@ -161,6 +161,19 @@ def evidence_token_idx(text: str, offsets: List[Tuple[int, int]], evidence: Opti
 # --------------------------------------------------------------------------- forward path
 @torch.no_grad()
 def fwd(model, keep: Optional[int] = None, **kw):
+    # ----- packed-sequence guard (review round-11) ------------------------------------------
+    # transformers >= ~4.5x (verified active on our own 5.20.2, tools/packed_gap_test.py:
+    # max |gap - guarded| = 17.8 on gemma-3-4b-pt) reads ANY jump in position_ids as the
+    # start of a new packed sequence when no attention_mask is given and no cache is
+    # present (masking_utils.find_packed_sequence_indices): tokens after the jump can then
+    # no longer attend to tokens before it and the context is silently cut in two.
+    # run_remove keeps the ORIGINAL positions, so removing one token creates exactly such
+    # a jump.  An explicit all-ones attention_mask switches the inference off.  For
+    # contiguous positions the ones-mask is a no-op, so every other scheme is unaffected.
+    if kw.get("position_ids") is not None and kw.get("attention_mask") is None:
+        ref = kw.get("input_ids") if kw.get("input_ids") is not None else kw.get("inputs_embeds")
+        if ref is not None:
+            kw["attention_mask"] = torch.ones(ref.shape[:2], dtype=torch.long, device=ref.device)
     if keep is not None:
         try:
             out = model(logits_to_keep=keep, **kw)
