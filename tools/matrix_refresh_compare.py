@@ -11,15 +11,18 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parent.parent
-OFFICIAL = ROOT / "results" / "experiments_full_20261120" / "matrix" / "raw"
-REFRESH = ROOT / "results" / "experiments_matrixrefresh" / "matrix" / "raw"
-OUT = ROOT / "results" / "matrix_refresh_compare.json"
+# منابع/مقصد با متغیرهایِ محیطی جای‌گزین‌پذیرند (پیش‌فرض = مسیرهایِ رسمیِ pass10؛ دورِ یازدهم
+# برایِ تولیدِ نسخهٔ نگهبان‌دارِ این مقایسه بدونِ دست‌زدن به فایل‌هایِ پین‌شده).
+OFFICIAL = Path(os.environ.get("FUTUREKL_CMP_A") or ROOT / "results" / "experiments_full_20261120" / "matrix" / "raw")
+REFRESH = Path(os.environ.get("FUTUREKL_CMP_B") or ROOT / "results" / "experiments_matrixrefresh" / "matrix" / "raw")
+OUT = Path(os.environ.get("FUTUREKL_CMP_OUT") or ROOT / "results" / "matrix_refresh_compare.json")
 
 # روش‌هایی که کدشان در ۲۵ نوامبر رفع شد (سطر ۳۹ DOCS_AUDIT / بند 6.13)
 AFFECTED = ["fastgen", "pyramidkv", "adakv", "rocketkv", "snapkv"]

@@ -15,13 +15,14 @@ Writes results/method_identity_refresh.json.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "results" / "experiments_matrixrefresh" / "matrix" / "raw"
+RAW = Path(os.environ.get("FUTUREKL_MRAW") or ROOT / "results" / "experiments_matrixrefresh" / "matrix" / "raw")
 METRICS = ("spearman", "delta_nll", "jaccard")
 
 
@@ -82,7 +83,7 @@ def main() -> int:
         out["models"][model] = o
         print(f"{model.split('/')[-1]}: dup groups {groups}; co-movement pairs "
               f"{[(c['a'], c['b'], c['same_dnll_items']) for c in co]}")
-    dst = ROOT / "results" / "method_identity_refresh.json"
+    dst = Path(os.environ.get("FUTUREKL_IDREF_OUT") or ROOT / "results" / "method_identity_refresh.json")
     dst.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {dst.relative_to(ROOT)}")
     return 0

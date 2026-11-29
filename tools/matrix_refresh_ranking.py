@@ -11,11 +11,12 @@ rank ordered by that mean. Deterministic; no GPU, no new measurement.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "results" / "matrix_refresh_compare.json"
-OUT = ROOT / "results" / "matrix_refresh_ranking.json"
+SRC = Path(os.environ.get("FUTUREKL_RANK_SRC") or ROOT / "results" / "matrix_refresh_compare.json")
+OUT = Path(os.environ.get("FUTUREKL_RANK_OUT") or ROOT / "results" / "matrix_refresh_ranking.json")
 
 MODELS = ["gemma-3-4b-pt", "Qwen2.5-3B-Instruct", "Hermes-3-Llama-3.1-8B"]
 
