@@ -1,0 +1,95 @@
+{
+ "idx": 10,
+ "category": "synth_niah",
+ "gold": "5173271",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "cue": "\nAnswer:",
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.0
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only\nAnswer: with the number only\nAnswer: with the number only\nAnswer: with the number only\nAnswer: with the number only",
+   "delta_nll": 3.264748
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 3.965154
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer:",
+   "delta_nll": 2.661577
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 51.\nAnswer: 51.\nAnswer: 51.\nAnswer: 51.\nAnswer: 51.",
+   "delta_nll": 3.295247
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 51.\nAnswer: 51.\nAnswer: 51.\nAnswer: 51.\nAnswer: 51.",
+   "delta_nll": 3.295247
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 5555555555555555555555555555555",
+   "delta_nll": 2.872984
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 51.\n\nEnjoy walking the river before the sun goes down. The train leaves the station at noon and arrives before dinner.\n\nWhat is the special",
+   "delta_nll": 2.57211
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer:",
+   "delta_nll": 3.689585
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 2.467945
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 2.543385
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 2.601827
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 1.663122
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 1.599231
+  }
+ }
+}

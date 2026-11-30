@@ -1,0 +1,95 @@
+{
+ "idx": 2,
+ "category": "synth_niah",
+ "gold": "6787737",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "cue": "\nAnswer:",
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.0
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only\nAnswer: with the number only\nAnswer: with the number only\nAnswer: with the number only\nAnswer: with the number only",
+   "delta_nll": 0.160361
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 3.954479
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": -0.037563
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": -0.029718
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": -0.029718
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": -0.065304
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": -0.048055
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer:",
+   "delta_nll": -0.060747
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.207768
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer:",
+   "delta_nll": -0.083018
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": -0.014188
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A blue bicycle parked next to a blue fountain downtown. A blue bicycle parked next to a blue fountain downtown. A blue bicycle parked next to a blue fountain downtown",
+   "delta_nll": 3.594878
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " A blue bicycle parked on a quiet afternoon. A blue bicycle parked on a quiet afternoon. A blue bicycle parked on a quiet afternoon. A blue bicycle parked on",
+   "delta_nll": 3.795223
+  }
+ }
+}

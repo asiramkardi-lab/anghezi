@@ -1,0 +1,95 @@
+{
+ "idx": 0,
+ "category": "synth_niah",
+ "gold": "9876272",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "cue": "\nAnswer:",
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.0
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only\nAnswer: with the number only\nAnswer: with the number only\nAnswer: with the number only\nAnswer: with the number only",
+   "delta_nll": 0.265379
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 2.050132
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.281345
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9",
+   "delta_nll": 0.089286
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9",
+   "delta_nll": 0.089286
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9",
+   "delta_nll": 0.367584
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.154735
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 1.199263
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer:",
+   "delta_nll": 1.634844
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.746754
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 1.519514
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer:\n\nAnswer",
+   "delta_nll": 1.636239
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " Coffee beans roasted ground before. Coffee beans roasted ground before. Coffee beans roasted ground before. Coffee beans roasted ground before. Coffee beans roasted ground before. Coffee beans",
+   "delta_nll": 1.156219
+  }
+ }
+}

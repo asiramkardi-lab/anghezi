@@ -1,0 +1,95 @@
+{
+ "idx": 14,
+ "category": "synth_niah",
+ "gold": "9036098",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "cue": "\nAnswer:",
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.0
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.362808
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:",
+   "delta_nll": 3.80695
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer:",
+   "delta_nll": -0.00362
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9",
+   "delta_nll": 2.234138
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9",
+   "delta_nll": 2.234138
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9",
+   "delta_nll": 2.067726
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9\nAnswer: 9",
+   "delta_nll": 2.564471
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer: with the number only.\nAnswer:",
+   "delta_nll": 2.459026
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 3.88221
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 3.511593
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 3.791835
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The museum closes early Mondays except during summer. Coffee beans roasted on Fridays. The bakery sells fresh bread every single day. The children gather on the wires above the",
+   "delta_nll": 3.240518
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " The museum closes at noon on Monday except for coffee beans roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted roasted",
+   "delta_nll": 3.485901
+  }
+ }
+}

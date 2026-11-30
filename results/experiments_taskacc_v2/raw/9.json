@@ -1,0 +1,95 @@
+{
+ "idx": 9,
+ "category": "synth_kv",
+ "gold": "f7671b4b0c66",
+ "N": 384,
+ "m_eff": 24,
+ "frac_used": 0.2,
+ "cue": "\nAnswer:",
+ "methods": {
+  "full_kv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer",
+   "delta_nll": 0.0
+  },
+  "last_k": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the value only\nAnswer: with the value only\nAnswer: with the value only\nAnswer: with the value only\nAnswer: with the value only",
+   "delta_nll": 0.736746
+  },
+  "random": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "\n",
+   "delta_nll": 7.267458
+  },
+  "streaming_llm": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer:",
+   "delta_nll": -0.069024
+  },
+  "snapkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer:",
+   "delta_nll": -0.000868
+  },
+  "pyramidkv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer:",
+   "delta_nll": -0.000868
+  },
+  "adakv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " 786086a993d5\n\nExtract the value for the key \"d4acc91874ec\". Answer",
+   "delta_nll": -0.032658
+  },
+  "lukv": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer: with the value only.\nAnswer:",
+   "delta_nll": -0.007081
+  },
+  "fastgen": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the value only.\n\nAnswer: with the value only.\n\nAnswer: with the value only.\n\nAnswer: with the value only.\n\nAnswer:",
+   "delta_nll": -0.077339
+  },
+  "quest": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " with the value only.\n\nAnswer: with the value only.\n\nAnswer: with the value only.\n\nAnswer: with the value only.\n\nAnswer:",
+   "delta_nll": 0.011662
+  },
+  "h2o": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " d4acc91874ec.\nAnswer: d4acc91874ec.\nAnswer: d4acc918",
+   "delta_nll": -0.022539
+  },
+  "duo_attention": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "d4acc91874ec.\nAnswer:d4acc91874ec.\nAnswer:d4acc918",
+   "delta_nll": -0.053012
+  },
+  "kvzip": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": "Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:Answer:",
+   "delta_nll": 6.068545
+  },
+  "mmr_greedy": {
+   "hit": 0,
+   "f1": 0.0,
+   "gen": " \"fcc\", \"077\", \"077\", \"077\", \"077\", \"077\", \"07",
+   "delta_nll": 5.167002
+  }
+ }
+}
