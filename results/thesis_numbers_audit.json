@@ -1,7 +1,7 @@
 {
-  "n_claims": 559,
-  "n_numeric": 504,
-  "n_text_checks": 55,
+  "n_claims": 610,
+  "n_numeric": 552,
+  "n_text_checks": 58,
   "n_fail": 0,
   "rows": [
     {
@@ -3029,6 +3029,294 @@
       "ok": true
     },
     {
+      "claim": "gcount gemma n_items = 44",
+      "raw": 44,
+      "thesis": 44,
+      "ok": true
+    },
+    {
+      "claim": "gcount qwen n_items = 48",
+      "raw": 48,
+      "thesis": 48,
+      "ok": true
+    },
+    {
+      "claim": "gcount hermes n_items = 48",
+      "raw": 48,
+      "thesis": 48,
+      "ok": true
+    },
+    {
+      "claim": "gcount gemma last_k jac = 0.259",
+      "raw": 0.2593,
+      "thesis": 0.259,
+      "ok": true
+    },
+    {
+      "claim": "gcount gemma last_k dnll = 1.168",
+      "raw": 1.168,
+      "thesis": 1.168,
+      "ok": true
+    },
+    {
+      "claim": "gcount gemma beats jac = 4",
+      "raw": 4,
+      "thesis": 4,
+      "ok": true
+    },
+    {
+      "claim": "gcount gemma beats dnll = 7",
+      "raw": 7,
+      "thesis": 7,
+      "ok": true
+    },
+    {
+      "claim": "gcount qwen last_k jac = 0.234",
+      "raw": 0.2344,
+      "thesis": 0.234,
+      "ok": true
+    },
+    {
+      "claim": "gcount qwen last_k dnll = 2.557",
+      "raw": 2.5573,
+      "thesis": 2.557,
+      "ok": true
+    },
+    {
+      "claim": "gcount qwen beats jac = 4",
+      "raw": 4,
+      "thesis": 4,
+      "ok": true
+    },
+    {
+      "claim": "gcount qwen beats dnll = 8",
+      "raw": 8,
+      "thesis": 8,
+      "ok": true
+    },
+    {
+      "claim": "gcount hermes last_k jac = 0.265",
+      "raw": 0.2654,
+      "thesis": 0.265,
+      "ok": true
+    },
+    {
+      "claim": "gcount hermes last_k dnll = 2.913",
+      "raw": 2.9129,
+      "thesis": 2.913,
+      "ok": true
+    },
+    {
+      "claim": "gcount hermes beats jac = 6",
+      "raw": 6,
+      "thesis": 6,
+      "ok": true
+    },
+    {
+      "claim": "gcount hermes beats dnll = 9",
+      "raw": 9,
+      "thesis": 9,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma sparq = 0.335 [0.283, 0.386]",
+      "raw": 0.33487272727272727,
+      "thesis": 0.335,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma sparq lo = 0.283",
+      "raw": 0.28265903409090914,
+      "thesis": 0.283,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma sparq hi = 0.386",
+      "raw": 0.3858857386363636,
+      "thesis": 0.386,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma lukv = 0.260 [0.216, 0.303]",
+      "raw": 0.2599380952380952,
+      "thesis": 0.26,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma lukv lo = 0.216",
+      "raw": 0.21566886904761906,
+      "thesis": 0.216,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma lukv hi = 0.303",
+      "raw": 0.3034621428571429,
+      "thesis": 0.303,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma quest = 0.215 [0.160, 0.267]",
+      "raw": 0.21466590909090913,
+      "thesis": 0.215,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma quest lo = 0.160",
+      "raw": 0.16034727272727273,
+      "thesis": 0.16,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 gemma quest hi = 0.267",
+      "raw": 0.2674083522727273,
+      "thesis": 0.267,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen lukv = 0.292 [0.236, 0.347]",
+      "raw": 0.29245000000000004,
+      "thesis": 0.292,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen lukv lo = 0.236",
+      "raw": 0.23578572916666665,
+      "thesis": 0.236,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen lukv hi = 0.347",
+      "raw": 0.34683671875,
+      "thesis": 0.347,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen h2o = 0.215 [0.158, 0.271]",
+      "raw": 0.2147416666666667,
+      "thesis": 0.215,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen h2o lo = 0.158",
+      "raw": 0.1584415625,
+      "thesis": 0.158,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen h2o hi = 0.271",
+      "raw": 0.27133984375,
+      "thesis": 0.271,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen quest = 0.199 [0.152, 0.246]",
+      "raw": 0.19905833333333334,
+      "thesis": 0.199,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen quest lo = 0.152",
+      "raw": 0.15154734375,
+      "thesis": 0.152,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 qwen quest hi = 0.246",
+      "raw": 0.2462901041666667,
+      "thesis": 0.246,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes lukv = 0.326 [0.261, 0.388]",
+      "raw": 0.3256326086956522,
+      "thesis": 0.326,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes lukv lo = 0.261",
+      "raw": 0.26107782608695657,
+      "thesis": 0.261,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes lukv hi = 0.388",
+      "raw": 0.38822684782608696,
+      "thesis": 0.388,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes quest = 0.188 [0.137, 0.239]",
+      "raw": 0.18833958333333334,
+      "thesis": 0.188,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes quest lo = 0.137",
+      "raw": 0.13731260416666669,
+      "thesis": 0.137,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes quest hi = 0.239",
+      "raw": 0.23944239583333332,
+      "thesis": 0.239,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes h2o = 0.178 [0.116, 0.241]",
+      "raw": 0.17777500000000002,
+      "thesis": 0.178,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes h2o lo = 0.116",
+      "raw": 0.11633380208333335,
+      "thesis": 0.116,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 hermes h2o hi = 0.241",
+      "raw": 0.24089963541666665,
+      "thesis": 0.241,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 streaming gemma = 0.174",
+      "raw": 0.17425,
+      "thesis": 0.174,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 streaming qwen = 0.091",
+      "raw": 0.09130833333333332,
+      "thesis": 0.091,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 streaming hermes = 0.147",
+      "raw": 0.1471875,
+      "thesis": 0.147,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 mmr gemma = 0.141",
+      "raw": 0.14106136363636365,
+      "thesis": 0.141,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 mmr qwen = 0.226",
+      "raw": 0.22595833333333334,
+      "thesis": 0.226,
+      "ok": true
+    },
+    {
+      "claim": "g6.5 mmr hermes = 0.199",
+      "raw": 0.19871666666666665,
+      "thesis": 0.199,
+      "ok": true
+    },
+    {
       "claim": "F3 count: 6 strong printed",
       "raw": "6 قوی",
       "thesis": "consistent",
@@ -3060,7 +3348,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=63 thesis_rows=37",
+      "raw": "audit=64 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -3265,6 +3553,24 @@
     {
       "claim": "guarded artifact cited: results/experiments_guarded_20261129",
       "raw": "results/experiments_guarded_20261129",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "guarded artifact cited: results/guarded_lastk_counts_g.json",
+      "raw": "results/guarded_lastk_counts_g.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "guarded artifact cited: results/inverted_group_recount_g.json",
+      "raw": "results/inverted_group_recount_g.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "guarded artifact cited: results/matrix_refresh_ranking_g.json",
+      "raw": "results/matrix_refresh_ranking_g.json",
       "thesis": "consistent",
       "ok": true
     },

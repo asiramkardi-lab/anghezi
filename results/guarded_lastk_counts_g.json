@@ -1,0 +1,142 @@
+{
+  "source": "results/experiments_guarded_20261129/matrix/result.json",
+  "guard": "f043b4a",
+  "models": {
+    "google/gemma-3-4b-pt": {
+      "n_items": 44,
+      "last_k": {
+        "jaccard": 0.2593,
+        "delta_nll": 1.168
+      },
+      "published_better_than_last_k": {
+        "jaccard": [
+          "adakv",
+          "duet",
+          "duo_attention",
+          "foresightkv",
+          "h2o",
+          "kivi",
+          "kvpop",
+          "kvquant",
+          "lukv",
+          "pyramidkv",
+          "quest",
+          "rocketkv",
+          "snapkv",
+          "sparq",
+          "specattn",
+          "streaming_llm"
+        ],
+        "delta_nll": [
+          "adakv",
+          "duet",
+          "duo_attention",
+          "foresightkv",
+          "h2o",
+          "kvpop",
+          "lukv",
+          "pyramidkv",
+          "quest",
+          "rocketkv",
+          "snapkv",
+          "specattn",
+          "streaming_llm"
+        ]
+      },
+      "last_k_beats_published": {
+        "jaccard": 4,
+        "delta_nll": 7
+      },
+      "missing_methods": []
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "n_items": 48,
+      "last_k": {
+        "jaccard": 0.2344,
+        "delta_nll": 2.5573
+      },
+      "published_better_than_last_k": {
+        "jaccard": [
+          "adakv",
+          "duet",
+          "duo_attention",
+          "fastgen",
+          "foresightkv",
+          "h2o",
+          "kvpop",
+          "lukv",
+          "pyramidkv",
+          "quest",
+          "rdkv",
+          "rocketkv",
+          "snapkv",
+          "sparq",
+          "specattn",
+          "streaming_llm"
+        ],
+        "delta_nll": [
+          "adakv",
+          "duet",
+          "duo_attention",
+          "foresightkv",
+          "h2o",
+          "lukv",
+          "pyramidkv",
+          "rocketkv",
+          "snapkv",
+          "sparq",
+          "specattn",
+          "streaming_llm"
+        ]
+      },
+      "last_k_beats_published": {
+        "jaccard": 4,
+        "delta_nll": 8
+      },
+      "missing_methods": []
+    },
+    "NousResearch/Hermes-3-Llama-3.1-8B": {
+      "n_items": 48,
+      "last_k": {
+        "jaccard": 0.2654,
+        "delta_nll": 2.9129
+      },
+      "published_better_than_last_k": {
+        "jaccard": [
+          "adakv",
+          "duet",
+          "duo_attention",
+          "foresightkv",
+          "h2o",
+          "kvpop",
+          "lukv",
+          "pyramidkv",
+          "quest",
+          "rocketkv",
+          "snapkv",
+          "sparq",
+          "specattn",
+          "streaming_llm"
+        ],
+        "delta_nll": [
+          "adakv",
+          "duet",
+          "duo_attention",
+          "foresightkv",
+          "lukv",
+          "pyramidkv",
+          "quest",
+          "rocketkv",
+          "snapkv",
+          "sparq",
+          "specattn"
+        ]
+      },
+      "last_k_beats_published": {
+        "jaccard": 6,
+        "delta_nll": 9
+      },
+      "missing_methods": []
+    }
+  }
+}

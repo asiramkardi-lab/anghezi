@@ -584,9 +584,66 @@ CLAIMS += [
     ("grecount hermes inverted = 0", FULL, _GRC, "models.[Hermes-3-Llama-3.1-8B].n_inverted", 0, 0),
 ]
 
+# شمارشِ محافظت‌شدهٔ last_k در برابرِ ۲۰ روشِ منتشرشده (بند 6.4) + جدولِ رتبۀ 6.5
+_GLK = "guarded_lastk_counts_g.json"
+_GM = "matrix"  # results/experiments_guarded_20261129/matrix/result.json
+_GEMMA, _QWEN, _HERM = "[google/gemma-3-4b-pt]", "[Qwen/Qwen2.5-3B-Instruct]", "[NousResearch/Hermes-3-Llama-3.1-8B]"
+CLAIMS += [
+    ("gcount gemma n_items = 44", FULL, _GLK, f"models.{_GEMMA}.n_items", 44, 0),
+    ("gcount qwen n_items = 48", FULL, _GLK, f"models.{_QWEN}.n_items", 48, 0),
+    ("gcount hermes n_items = 48", FULL, _GLK, f"models.{_HERM}.n_items", 48, 0),
+    ("gcount gemma last_k jac = 0.259", FULL, _GLK, f"models.{_GEMMA}.last_k.jaccard", 0.259, 0.001),
+    ("gcount gemma last_k dnll = 1.168", FULL, _GLK, f"models.{_GEMMA}.last_k.delta_nll", 1.168, 0.001),
+    ("gcount gemma beats jac = 4", FULL, _GLK, f"models.{_GEMMA}.last_k_beats_published.jaccard", 4, 0),
+    ("gcount gemma beats dnll = 7", FULL, _GLK, f"models.{_GEMMA}.last_k_beats_published.delta_nll", 7, 0),
+    ("gcount qwen last_k jac = 0.234", FULL, _GLK, f"models.{_QWEN}.last_k.jaccard", 0.234, 0.001),
+    ("gcount qwen last_k dnll = 2.557", FULL, _GLK, f"models.{_QWEN}.last_k.delta_nll", 2.557, 0.001),
+    ("gcount qwen beats jac = 4", FULL, _GLK, f"models.{_QWEN}.last_k_beats_published.jaccard", 4, 0),
+    ("gcount qwen beats dnll = 8", FULL, _GLK, f"models.{_QWEN}.last_k_beats_published.delta_nll", 8, 0),
+    ("gcount hermes last_k jac = 0.265", FULL, _GLK, f"models.{_HERM}.last_k.jaccard", 0.265, 0.001),
+    ("gcount hermes last_k dnll = 2.913", FULL, _GLK, f"models.{_HERM}.last_k.delta_nll", 2.913, 0.001),
+    ("gcount hermes beats jac = 6", FULL, _GLK, f"models.{_HERM}.last_k_beats_published.jaccard", 6, 0),
+    ("gcount hermes beats dnll = 9", FULL, _GLK, f"models.{_HERM}.last_k_beats_published.delta_nll", 9, 0),
+    # جدول 6.5 (بخش کوتاهِ محافظت‌شده): سه ردیفِ نخستِ سه مدل + سقوط streaming_llm
+    ("g6.5 gemma sparq = 0.335 [0.283, 0.386]", G, _GM, f"per_model.{_GEMMA}.methods.sparq.spearman.mean", 0.335, 0.001),
+    ("g6.5 gemma sparq lo = 0.283", G, _GM, f"per_model.{_GEMMA}.methods.sparq.spearman.lo", 0.283, 0.001),
+    ("g6.5 gemma sparq hi = 0.386", G, _GM, f"per_model.{_GEMMA}.methods.sparq.spearman.hi", 0.386, 0.001),
+    ("g6.5 gemma lukv = 0.260 [0.216, 0.303]", G, _GM, f"per_model.{_GEMMA}.methods.lukv.spearman.mean", 0.260, 0.001),
+    ("g6.5 gemma lukv lo = 0.216", G, _GM, f"per_model.{_GEMMA}.methods.lukv.spearman.lo", 0.216, 0.001),
+    ("g6.5 gemma lukv hi = 0.303", G, _GM, f"per_model.{_GEMMA}.methods.lukv.spearman.hi", 0.303, 0.001),
+    ("g6.5 gemma quest = 0.215 [0.160, 0.267]", G, _GM, f"per_model.{_GEMMA}.methods.quest.spearman.mean", 0.215, 0.001),
+    ("g6.5 gemma quest lo = 0.160", G, _GM, f"per_model.{_GEMMA}.methods.quest.spearman.lo", 0.160, 0.001),
+    ("g6.5 gemma quest hi = 0.267", G, _GM, f"per_model.{_GEMMA}.methods.quest.spearman.hi", 0.267, 0.001),
+    ("g6.5 qwen lukv = 0.292 [0.236, 0.347]", G, _GM, f"per_model.{_QWEN}.methods.lukv.spearman.mean", 0.292, 0.001),
+    ("g6.5 qwen lukv lo = 0.236", G, _GM, f"per_model.{_QWEN}.methods.lukv.spearman.lo", 0.236, 0.001),
+    ("g6.5 qwen lukv hi = 0.347", G, _GM, f"per_model.{_QWEN}.methods.lukv.spearman.hi", 0.347, 0.001),
+    ("g6.5 qwen h2o = 0.215 [0.158, 0.271]", G, _GM, f"per_model.{_QWEN}.methods.h2o.spearman.mean", 0.215, 0.001),
+    ("g6.5 qwen h2o lo = 0.158", G, _GM, f"per_model.{_QWEN}.methods.h2o.spearman.lo", 0.158, 0.001),
+    ("g6.5 qwen h2o hi = 0.271", G, _GM, f"per_model.{_QWEN}.methods.h2o.spearman.hi", 0.271, 0.001),
+    ("g6.5 qwen quest = 0.199 [0.152, 0.246]", G, _GM, f"per_model.{_QWEN}.methods.quest.spearman.mean", 0.199, 0.001),
+    ("g6.5 qwen quest lo = 0.152", G, _GM, f"per_model.{_QWEN}.methods.quest.spearman.lo", 0.152, 0.001),
+    ("g6.5 qwen quest hi = 0.246", G, _GM, f"per_model.{_QWEN}.methods.quest.spearman.hi", 0.246, 0.001),
+    ("g6.5 hermes lukv = 0.326 [0.261, 0.388]", G, _GM, f"per_model.{_HERM}.methods.lukv.spearman.mean", 0.326, 0.001),
+    ("g6.5 hermes lukv lo = 0.261", G, _GM, f"per_model.{_HERM}.methods.lukv.spearman.lo", 0.261, 0.001),
+    ("g6.5 hermes lukv hi = 0.388", G, _GM, f"per_model.{_HERM}.methods.lukv.spearman.hi", 0.388, 0.001),
+    ("g6.5 hermes quest = 0.188 [0.137, 0.239]", G, _GM, f"per_model.{_HERM}.methods.quest.spearman.mean", 0.188, 0.001),
+    ("g6.5 hermes quest lo = 0.137", G, _GM, f"per_model.{_HERM}.methods.quest.spearman.lo", 0.137, 0.001),
+    ("g6.5 hermes quest hi = 0.239", G, _GM, f"per_model.{_HERM}.methods.quest.spearman.hi", 0.239, 0.001),
+    ("g6.5 hermes h2o = 0.178 [0.116, 0.241]", G, _GM, f"per_model.{_HERM}.methods.h2o.spearman.mean", 0.178, 0.001),
+    ("g6.5 hermes h2o lo = 0.116", G, _GM, f"per_model.{_HERM}.methods.h2o.spearman.lo", 0.116, 0.001),
+    ("g6.5 hermes h2o hi = 0.241", G, _GM, f"per_model.{_HERM}.methods.h2o.spearman.hi", 0.241, 0.001),
+    ("g6.5 streaming gemma = 0.174", G, _GM, f"per_model.{_GEMMA}.methods.streaming_llm.spearman.mean", 0.174, 0.001),
+    ("g6.5 streaming qwen = 0.091", G, _GM, f"per_model.{_QWEN}.methods.streaming_llm.spearman.mean", 0.091, 0.001),
+    ("g6.5 streaming hermes = 0.147", G, _GM, f"per_model.{_HERM}.methods.streaming_llm.spearman.mean", 0.147, 0.001),
+    ("g6.5 mmr gemma = 0.141", G, _GM, f"per_model.{_GEMMA}.methods.mmr_greedy.spearman.mean", 0.141, 0.001),
+    ("g6.5 mmr qwen = 0.226", G, _GM, f"per_model.{_QWEN}.methods.mmr_greedy.spearman.mean", 0.226, 0.001),
+    ("g6.5 mmr hermes = 0.199", G, _GM, f"per_model.{_HERM}.methods.mmr_greedy.spearman.mean", 0.199, 0.001),
+]
+
 # ارجاعِ متنِ رساله به فرآورده‌هایِ محافظت‌شده باید در سند بماند
 _GUARD_CITED = ["results/evict_matrix_compare_g.json", "results/neutral_probe48_g.json",
-                "results/experiments_guarded_20261129"]
+                "results/experiments_guarded_20261129", "results/guarded_lastk_counts_g.json",
+                "results/inverted_group_recount_g.json", "results/matrix_refresh_ranking_g.json"]
 
 
 THESIS = ROOT / "رساله_نهایی.md"
