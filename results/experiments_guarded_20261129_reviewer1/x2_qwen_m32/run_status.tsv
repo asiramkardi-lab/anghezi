@@ -1,0 +1,2 @@
+step	status	rc	attempts	seconds	log
+x2	ok	0	1	1046	/home/arahnema/sources/dr/futurekl/results/experiments_guarded_20261129_reviewer1/x2_qwen_m32/logs/x2.log

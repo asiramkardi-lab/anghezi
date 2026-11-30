@@ -2538,7 +2538,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=60 thesis_rows=37",
+      "raw": "audit=61 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },

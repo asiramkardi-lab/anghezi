@@ -1,0 +1,2 @@
+step	status	rc	attempts	seconds	log
+surrogate	ok	0	1	3197	/home/arahnema/sources/dr/futurekl/results/experiments_guarded_20261129_reviewer1/sur_qwen_m64/logs/surrogate.log
