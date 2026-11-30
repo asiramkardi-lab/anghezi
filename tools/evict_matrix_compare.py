@@ -15,6 +15,7 @@ results/evict_matrix_compare.json
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -26,9 +27,12 @@ sys.path.insert(0, str(ROOT))
 
 from experiments.matrix_stats import NO_SCORE, analyze_matrix  # noqa: E402
 
-OFFICIAL = ROOT / "results/experiments_full_20261120/matrix/raw/matrix__gemma-3-4b-pt.json"
-EVICT = ROOT / "results/experiments_evictmatrix/evict_matrix/raw/evict_matrix__gemma-3-4b-pt.json"
-OUT = ROOT / "results/evict_matrix_compare.json"
+# پوششِ محیطی (دورِ یازدهم): بازتولید با خامِ محافظت‌شده.
+OFFICIAL = Path(os.environ.get("FUTUREKL_EVICT_REMOVE")
+                or ROOT / "results/experiments_full_20261120/matrix/raw/matrix__gemma-3-4b-pt.json")
+EVICT = Path(os.environ.get("FUTUREKL_EVICT_EVICT")
+             or ROOT / "results/experiments_evictmatrix/evict_matrix/raw/evict_matrix__gemma-3-4b-pt.json")
+OUT = Path(os.environ.get("FUTUREKL_EVICT_OUT") or ROOT / "results/evict_matrix_compare.json")
 MID = "google/gemma-3-4b-pt"
 
 
