@@ -34,6 +34,7 @@ run() {  # run <name> <model> <m-or-'-'> <step>
 }
 
 run x2_qwen_m32   "Qwen/Qwen2.5-3B-Instruct"    ""    x2
+run x2_qwen_m64   "Qwen/Qwen2.5-3B-Instruct"    "64"  x2
 run x2_gemma_m100 "google/gemma-3-4b-pt"        "100" x2
 run x2_qwen_m100  "Qwen/Qwen2.5-3B-Instruct"    "100" x2
 run sur_qwen_m64  "Qwen/Qwen2.5-3B-Instruct"    ""    surrogate
