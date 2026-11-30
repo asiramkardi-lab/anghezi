@@ -1,0 +1,138 @@
+{
+ "name": "x6",
+ "status": "partial",
+ "error": null,
+ "synthetic": false,
+ "fingerprint": {
+  "time": "2026-11-29T20:08:25",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-48-generic-x86_64-with-glibc2.39",
+  "numpy": "2.5.4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.20.2",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_mem_gb": 23.5,
+  "git_commit": "791992b",
+  "FUTUREKL_USE_CACHE": null,
+  "FUTUREKL_ORACLE_USE_CACHE_ARG": null,
+  "FUTUREKL_TRUNCATE_SIDE": "left",
+  "FUTUREKL_MODEL": null,
+  "FUTUREKL_DTYPE": null,
+  "FUTUREKL_BATCH": null,
+  "FUTUREKL_BATCH_TOKENS": null,
+  "FUTUREKL_SUITE_PATH": null,
+  "FUTUREKL_FAKE": null
+ },
+ "result": {
+  "n_prompts": 10,
+  "overall": {
+   "rho_remove__evict": {
+    "mean": 0.8821523119374147,
+    "lo": 0.8218881695932755,
+    "hi": 0.9383844910797299,
+    "n": 9
+   },
+   "jac_remove__evict": {
+    "mean": 0.7220850833065289,
+    "lo": 0.6066695804037286,
+    "hi": 0.8192886509149421,
+    "n": 10
+   },
+   "rho_remove_no_step0__evict": {
+    "mean": 0.888474686969297,
+    "lo": 0.8261929603245952,
+    "hi": 0.9473049754765169,
+    "n": 9
+   },
+   "jac_remove_no_step0__evict": {
+    "mean": 0.818855046989378,
+    "lo": 0.7139264943855408,
+    "hi": 0.908645669273999,
+    "n": 10
+   },
+   "rho_remove__zero": {
+    "mean": 0.5480529634329628,
+    "lo": 0.41310370940554486,
+    "hi": 0.67551259809285,
+    "n": 9
+   },
+   "jac_remove__zero": {
+    "mean": 0.43015330700299703,
+    "lo": 0.3584434615856243,
+    "hi": 0.49737848287724806,
+    "n": 10
+   },
+   "rho_evict__zero": {
+    "mean": 0.5460826671754115,
+    "lo": 0.40969301959735643,
+    "hi": 0.6745876577009954,
+    "n": 9
+   },
+   "jac_evict__zero": {
+    "mean": 0.4954803197036246,
+    "lo": 0.38583031125134964,
+    "hi": 0.6286715943905998,
+    "n": 10
+   },
+   "rho_remove__pos": {
+    "mean": 0.1339594512355702,
+    "lo": -0.09725685851254623,
+    "hi": 0.35570092345119103,
+    "n": 10
+   },
+   "rho_remove_no_step0__pos": {
+    "mean": 0.18442521997111416,
+    "lo": -0.04605395298980352,
+    "hi": 0.40653854112000853,
+    "n": 9
+   },
+   "rho_evict__pos": {
+    "mean": 0.22057441264113542,
+    "lo": 0.005815690008509672,
+    "hi": 0.42671428518774496,
+    "n": 9
+   },
+   "rho_zero__pos": {
+    "mean": 0.3083457315392907,
+    "lo": 0.013379115882630672,
+    "hi": 0.5320355503521608,
+    "n": 9
+   }
+  },
+  "sanity": {
+   "evict": {
+    "n": 10,
+    "top": 1.9514099106192588,
+    "random": 0.5106036245822907,
+    "bottom": 0.06409957706928253,
+    "p_top_gt_random": 0.001953125,
+    "p_random_gt_bottom": 0.00390625,
+    "verdict": "strong"
+   },
+   "remove": {
+    "n": 10,
+    "top": 1.935151444375515,
+    "random": 0.5106036245822907,
+    "bottom": 0.039261586219072345,
+    "p_top_gt_random": 0.001953125,
+    "p_random_gt_bottom": 0.001953125,
+    "verdict": "strong"
+   },
+   "zero": {
+    "n": 10,
+    "top": 1.8476269826292993,
+    "random": 0.5106036245822907,
+    "bottom": 0.0346450362354517,
+    "p_top_gt_random": 0.001953125,
+    "p_random_gt_bottom": 0.001953125,
+    "verdict": "strong"
+   }
+  },
+  "verdict": "sanity_holds_under_evict",
+  "n_errors": 2,
+  "n_expected_prompts": 12
+ }
+}

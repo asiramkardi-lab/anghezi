@@ -1,0 +1,6652 @@
+{
+ "model_id": "Qwen/Qwen2.5-3B-Instruct",
+ "scheme": "remove (canonical)",
+ "metric": "kl",
+ "truncate_side": "left",
+ "use_cache_mode": "false",
+ "n_items_ok": 48,
+ "frac": 0.2,
+ "m_requested": 24,
+ "seed": 11,
+ "category": "",
+ "methods": [
+  {
+   "method": "lukv",
+   "source": "Tang et al. 2026, ICML -- github.com/baidu-baige/LU-KV (kvpress LU_press; online concave solver, see docstring)",
+   "spearman": 0.2925,
+   "kendall": 0.2093,
+   "recall_at_k": 0.368,
+   "n": 48,
+   "delta_nll_mean": 1.950188,
+   "jaccard_oracle": 0.2959
+  },
+  {
+   "method": "mmr_greedy",
+   "source": "research/idea7.md (redundancy-aware greedy, lambda-penalised)",
+   "spearman": 0.226,
+   "kendall": 0.1565,
+   "recall_at_k": 0.3493,
+   "n": 48,
+   "delta_nll_mean": 3.358266,
+   "jaccard_oracle": 0.2666
+  },
+  {
+   "method": "duo_attention",
+   "source": "Xiao et al. 2025, ICLR -- github.com/mit-han-lab/duo-attention",
+   "spearman": 0.2147,
+   "kendall": 0.1499,
+   "recall_at_k": 0.3445,
+   "n": 48,
+   "delta_nll_mean": 2.088948,
+   "jaccard_oracle": 0.3106
+  },
+  {
+   "method": "fastgen",
+   "source": "Ge et al. 2024, ICLR (arXiv:2310.01801) -- official menu/loss from AnswerDotAI/cold-compress KVCacheHybrid + fastgen.yaml (repo machilusZ/FastGen is README-only); special/punc -> sink (no token ids in harness), budget trim documented",
+   "spearman": 0.2147,
+   "kendall": 0.1499,
+   "recall_at_k": 0.3445,
+   "n": 48,
+   "delta_nll_mean": 3.396027,
+   "jaccard_oracle": 0.2583
+  },
+  {
+   "method": "h2o",
+   "source": "Zhang et al. 2023, NeurIPS -- github.com/FMInference/H2O",
+   "spearman": 0.2147,
+   "kendall": 0.1499,
+   "recall_at_k": 0.3445,
+   "n": 48,
+   "delta_nll_mean": 2.417894,
+   "jaccard_oracle": 0.3261
+  },
+  {
+   "method": "rdkv",
+   "source": "Zhang et al. 2026, arXiv:2605.08317 -- 'RDKV: Rate-Distortion Bit Allocation for Joint Eviction and Quantization of the KV Cache'",
+   "spearman": 0.2147,
+   "kendall": 0.1499,
+   "recall_at_k": 0.3445,
+   "n": 48,
+   "delta_nll_mean": 3.261417,
+   "jaccard_oracle": 0.2618
+  },
+  {
+   "method": "quest",
+   "source": "Tang et al. 2024, ICML -- github.com/mit-han-lab/quest",
+   "spearman": 0.1991,
+   "kendall": 0.1545,
+   "recall_at_k": 0.3371,
+   "n": 48,
+   "delta_nll_mean": 3.265351,
+   "jaccard_oracle": 0.2536
+  },
+  {
+   "method": "duet",
+   "source": "Wang et al. 2025, arXiv:2502.00507 -- github.com/wangjiakeprime/DUET (unreachable 2026-10-31; paper-description approximation)",
+   "spearman": 0.1857,
+   "kendall": 0.1368,
+   "recall_at_k": 0.3101,
+   "n": 48,
+   "delta_nll_mean": 1.936444,
+   "jaccard_oracle": 0.2652
+  },
+  {
+   "method": "sparq",
+   "source": "Ribar et al. 2024, ICML -- github.com/graphcore-research/sparq-gpt-fast",
+   "spearman": 0.1263,
+   "kendall": 0.1029,
+   "recall_at_k": 0.3084,
+   "n": 48,
+   "delta_nll_mean": 2.372042,
+   "jaccard_oracle": 0.2561
+  },
+  {
+   "method": "foresightkv",
+   "source": "Dong et al. 2026 (ICML), arXiv 2602.03203 -- supervised_training/train.py",
+   "spearman": 0.1062,
+   "kendall": 0.0744,
+   "recall_at_k": 0.2671,
+   "n": 48,
+   "delta_nll_mean": 2.497865,
+   "jaccard_oracle": 0.3026
+  },
+  {
+   "method": "specattn",
+   "source": "Liu et al. 2025, arXiv:2510.27641 -- SpecAttn (official repos empty/removed 2026-10-31; implemented from the paper's Sec. 3)",
+   "spearman": 0.1018,
+   "kendall": 0.0746,
+   "recall_at_k": 0.3219,
+   "n": 48,
+   "delta_nll_mean": 2.240802,
+   "jaccard_oracle": 0.3043
+  },
+  {
+   "method": "streaming_llm",
+   "source": "Xiao et al., 'Efficient Streaming Language Models with Attention Sinks', ICLR 2024",
+   "spearman": 0.0913,
+   "kendall": 0.0747,
+   "recall_at_k": 0.301,
+   "n": 48,
+   "delta_nll_mean": 2.152666,
+   "jaccard_oracle": 0.2457
+  },
+  {
+   "method": "pyramidkv",
+   "source": "Cai et al. 2025, ICLR -- github.com/IsaacRe/PyramidKV",
+   "spearman": 0.0416,
+   "kendall": 0.031,
+   "recall_at_k": 0.2825,
+   "n": 48,
+   "delta_nll_mean": 1.899642,
+   "jaccard_oracle": 0.2959
+  },
+  {
+   "method": "snapkv",
+   "source": "Li et al. 2024, NeurIPS -- github.com/FasterDecoding/SnapKV",
+   "spearman": 0.0416,
+   "kendall": 0.031,
+   "recall_at_k": 0.2825,
+   "n": 48,
+   "delta_nll_mean": 1.899642,
+   "jaccard_oracle": 0.2959
+  },
+  {
+   "method": "adakv",
+   "source": "Feng et al. 2025, NeurIPS -- github.com/FFY0/AdaKV",
+   "spearman": 0.0198,
+   "kendall": 0.0161,
+   "recall_at_k": 0.2647,
+   "n": 48,
+   "delta_nll_mean": 2.006486,
+   "jaccard_oracle": 0.2827
+  },
+  {
+   "method": "random",
+   "source": "n/a (baseline)",
+   "spearman": 0.0093,
+   "kendall": 0.006,
+   "recall_at_k": 0.2385,
+   "n": 48,
+   "delta_nll_mean": 3.529318,
+   "jaccard_oracle": 0.1846
+  },
+  {
+   "method": "kvzip",
+   "source": "Kim et al. 2025, NeurIPS Oral -- github.com/snu-mllab/KVzip",
+   "spearman": 0.0066,
+   "kendall": 0.003,
+   "recall_at_k": 0.1989,
+   "n": 48,
+   "delta_nll_mean": 3.735952,
+   "jaccard_oracle": 0.1851
+  },
+  {
+   "method": "kvpop",
+   "source": "Hauzenberger et al., arXiv 2607.05061 (Eq. 2/3/5/20, full-text verified); gamma_h is learned officially -- harness default 0.99 documented",
+   "spearman": -0.0297,
+   "kendall": -0.0164,
+   "recall_at_k": 0.2406,
+   "n": 48,
+   "delta_nll_mean": 2.584903,
+   "jaccard_oracle": 0.293
+  },
+  {
+   "method": "first_k",
+   "source": "n/a (baseline)",
+   "spearman": null,
+   "kendall": null,
+   "recall_at_k": null,
+   "n": 48,
+   "delta_nll_mean": 3.393703,
+   "jaccard_oracle": 0.1894
+  },
+  {
+   "method": "full_kv",
+   "source": "n/a (reference)",
+   "spearman": null,
+   "kendall": null,
+   "recall_at_k": null,
+   "n": 48,
+   "delta_nll_mean": 0.0,
+   "jaccard_oracle": 0.2006
+  },
+  {
+   "method": "kivi",
+   "source": "Liu et al. 2024, ICML -- github.com/jy-yuan/KIVI (APPROXIMATE eviction proxy -- KIVI is a quantizer, see docstring)",
+   "spearman": null,
+   "kendall": null,
+   "recall_at_k": null,
+   "n": 48,
+   "delta_nll_mean": 3.082956,
+   "jaccard_oracle": 0.1894
+  },
+  {
+   "method": "kvquant",
+   "source": "Hooper et al. 2024, NeurIPS -- github.com/squeezeailab/kvquant (final sparse-mask formula exact from SimQuant.quantize; interim trim and post-RoPE columns documented -- KVQuant is a quantizer)",
+   "spearman": null,
+   "kendall": null,
+   "recall_at_k": null,
+   "n": 48,
+   "delta_nll_mean": 3.540928,
+   "jaccard_oracle": 0.1218
+  },
+  {
+   "method": "last_k",
+   "source": "n/a (baseline)",
+   "spearman": null,
+   "kendall": null,
+   "recall_at_k": null,
+   "n": 48,
+   "delta_nll_mean": 2.557295,
+   "jaccard_oracle": 0.2344
+  },
+  {
+   "method": "palu",
+   "source": "Chang et al. 2025, ICLR -- github.com/shadowpa0327/palu (APPROXIMATE eviction proxy -- PALU is a low-rank dimension compressor, see docstring)",
+   "spearman": null,
+   "kendall": null,
+   "recall_at_k": null,
+   "n": 48,
+   "delta_nll_mean": 3.540928,
+   "jaccard_oracle": 0.1218
+  },
+  {
+   "method": "rocketkv",
+   "source": "Behnam et al. 2025, ICML -- github.com/NVlabs/RocketKV",
+   "spearman": null,
+   "kendall": null,
+   "recall_at_k": null,
+   "n": 48,
+   "delta_nll_mean": 2.074258,
+   "jaccard_oracle": 0.2628
+  }
+ ],
+ "items": [
+  {
+   "idx": 46,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 4,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0011,
+     "delta_nll": 1.07437,
+     "jaccard": 0.351
+    },
+    "duet": {
+     "spearman": -0.0127,
+     "delta_nll": 1.95247,
+     "jaccard": 0.305
+    },
+    "duo_attention": {
+     "spearman": 0.1911,
+     "delta_nll": 1.96919,
+     "jaccard": 0.481
+    },
+    "fastgen": {
+     "spearman": 0.1911,
+     "delta_nll": 4.8263,
+     "jaccard": 0.232
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.67166,
+     "jaccard": 0.092
+    },
+    "foresightkv": {
+     "spearman": 0.0539,
+     "delta_nll": 2.12991,
+     "jaccard": 0.413
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.1911,
+     "delta_nll": 1.76152,
+     "jaccard": 0.495
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 7.73913,
+     "jaccard": 0.194
+    },
+    "kvpop": {
+     "spearman": -0.0803,
+     "delta_nll": 1.90579,
+     "jaccard": 0.426
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 4.33885,
+     "jaccard": 0.085
+    },
+    "kvzip": {
+     "spearman": 0.1355,
+     "delta_nll": 7.21264,
+     "jaccard": 0.149
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 0.55594,
+     "jaccard": 0.328
+    },
+    "lukv": {
+     "spearman": 0.4033,
+     "delta_nll": 1.4711,
+     "jaccard": 0.339
+    },
+    "mmr_greedy": {
+     "spearman": 0.2183,
+     "delta_nll": 5.33901,
+     "jaccard": 0.262
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 4.33885,
+     "jaccard": 0.085
+    },
+    "pyramidkv": {
+     "spearman": -0.0072,
+     "delta_nll": 1.35979,
+     "jaccard": 0.328
+    },
+    "quest": {
+     "spearman": 0.1912,
+     "delta_nll": 8.25153,
+     "jaccard": 0.203
+    },
+    "random": {
+     "spearman": -0.0571,
+     "delta_nll": 4.38034,
+     "jaccard": 0.116
+    },
+    "rdkv": {
+     "spearman": 0.1911,
+     "delta_nll": 4.20739,
+     "jaccard": 0.283
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.39318,
+     "jaccard": 0.363
+    },
+    "snapkv": {
+     "spearman": -0.0072,
+     "delta_nll": 1.35979,
+     "jaccard": 0.328
+    },
+    "sparq": {
+     "spearman": 0.415,
+     "delta_nll": 1.34431,
+     "jaccard": 0.363
+    },
+    "specattn": {
+     "spearman": 0.0005,
+     "delta_nll": 2.02841,
+     "jaccard": 0.467
+    },
+    "streaming_llm": {
+     "spearman": 0.3488,
+     "delta_nll": 0.11009,
+     "jaccard": 0.339
+    }
+   }
+  },
+  {
+   "idx": 60,
+   "category": "math_cot",
+   "N": 75,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1301,
+     "delta_nll": 2.36962,
+     "jaccard": 0.25
+    },
+    "duet": {
+     "spearman": -0.0515,
+     "delta_nll": 2.34891,
+     "jaccard": 0.25
+    },
+    "duo_attention": {
+     "spearman": 0.1577,
+     "delta_nll": 2.27798,
+     "jaccard": 0.25
+    },
+    "fastgen": {
+     "spearman": 0.1577,
+     "delta_nll": 2.10196,
+     "jaccard": 0.304
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.30201,
+     "jaccard": 0.154
+    },
+    "foresightkv": {
+     "spearman": 0.122,
+     "delta_nll": 2.46174,
+     "jaccard": 0.364
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.2
+    },
+    "h2o": {
+     "spearman": 0.1577,
+     "delta_nll": 4.72934,
+     "jaccard": 0.2
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.46174,
+     "jaccard": 0.364
+    },
+    "kvpop": {
+     "spearman": 0.1627,
+     "delta_nll": 4.45277,
+     "jaccard": 0.25
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.30201,
+     "jaccard": 0.154
+    },
+    "kvzip": {
+     "spearman": -0.0619,
+     "delta_nll": 2.63758,
+     "jaccard": 0.2
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.46174,
+     "jaccard": 0.364
+    },
+    "lukv": {
+     "spearman": 0.2141,
+     "delta_nll": 2.34891,
+     "jaccard": 0.25
+    },
+    "mmr_greedy": {
+     "spearman": 0.1604,
+     "delta_nll": 2.08946,
+     "jaccard": 0.304
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.30201,
+     "jaccard": 0.154
+    },
+    "pyramidkv": {
+     "spearman": 0.1549,
+     "delta_nll": 2.34891,
+     "jaccard": 0.25
+    },
+    "quest": {
+     "spearman": 0.1225,
+     "delta_nll": 2.96216,
+     "jaccard": 0.304
+    },
+    "random": {
+     "spearman": -0.1288,
+     "delta_nll": 2.54581,
+     "jaccard": 0.2
+    },
+    "rdkv": {
+     "spearman": 0.1577,
+     "delta_nll": 2.10196,
+     "jaccard": 0.304
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 2.36962,
+     "jaccard": 0.25
+    },
+    "snapkv": {
+     "spearman": 0.1549,
+     "delta_nll": 2.34891,
+     "jaccard": 0.25
+    },
+    "sparq": {
+     "spearman": -0.3077,
+     "delta_nll": 3.30201,
+     "jaccard": 0.154
+    },
+    "specattn": {
+     "spearman": 0.1474,
+     "delta_nll": 2.05202,
+     "jaccard": 0.25
+    },
+    "streaming_llm": {
+     "spearman": 0.1519,
+     "delta_nll": 2.62882,
+     "jaccard": 0.304
+    }
+   }
+  },
+  {
+   "idx": 20,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 5,
+   "methods": {
+    "adakv": {
+     "spearman": -0.1296,
+     "delta_nll": 0.37778,
+     "jaccard": 0.363
+    },
+    "duet": {
+     "spearman": 0.041,
+     "delta_nll": 0.57678,
+     "jaccard": 0.328
+    },
+    "duo_attention": {
+     "spearman": 0.164,
+     "delta_nll": 1.63469,
+     "jaccard": 0.4
+    },
+    "fastgen": {
+     "spearman": 0.164,
+     "delta_nll": 6.32507,
+     "jaccard": 0.194
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 6.38064,
+     "jaccard": 0.124
+    },
+    "foresightkv": {
+     "spearman": 0.1022,
+     "delta_nll": 0.50464,
+     "jaccard": 0.351
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.164,
+     "delta_nll": 0.99389,
+     "jaccard": 0.4
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 6.31336,
+     "jaccard": 0.203
+    },
+    "kvpop": {
+     "spearman": -0.0324,
+     "delta_nll": 0.58353,
+     "jaccard": 0.339
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 7.48135,
+     "jaccard": 0.085
+    },
+    "kvzip": {
+     "spearman": 0.0427,
+     "delta_nll": 3.13126,
+     "jaccard": 0.149
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 4.10416,
+     "jaccard": 0.283
+    },
+    "lukv": {
+     "spearman": 0.2562,
+     "delta_nll": 0.49002,
+     "jaccard": 0.387
+    },
+    "mmr_greedy": {
+     "spearman": 0.1608,
+     "delta_nll": 6.77637,
+     "jaccard": 0.213
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 7.48135,
+     "jaccard": 0.085
+    },
+    "pyramidkv": {
+     "spearman": -0.1047,
+     "delta_nll": 0.51564,
+     "jaccard": 0.387
+    },
+    "quest": {
+     "spearman": 0.1652,
+     "delta_nll": 5.97659,
+     "jaccard": 0.242
+    },
+    "random": {
+     "spearman": 0.0368,
+     "delta_nll": 7.23116,
+     "jaccard": 0.194
+    },
+    "rdkv": {
+     "spearman": 0.164,
+     "delta_nll": 5.7823,
+     "jaccard": 0.222
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.56752,
+     "jaccard": 0.328
+    },
+    "snapkv": {
+     "spearman": -0.1047,
+     "delta_nll": 0.51564,
+     "jaccard": 0.387
+    },
+    "sparq": {
+     "spearman": 0.3244,
+     "delta_nll": 0.42047,
+     "jaccard": 0.387
+    },
+    "specattn": {
+     "spearman": 0.0678,
+     "delta_nll": 0.40589,
+     "jaccard": 0.439
+    },
+    "streaming_llm": {
+     "spearman": 0.1349,
+     "delta_nll": 0.87538,
+     "jaccard": 0.305
+    }
+   }
+  },
+  {
+   "idx": 72,
+   "category": "mcq",
+   "N": 270,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.0641,
+     "delta_nll": 0.58165,
+     "jaccard": 0.174
+    },
+    "duet": {
+     "spearman": 0.4801,
+     "delta_nll": 0.4054,
+     "jaccard": 0.149
+    },
+    "duo_attention": {
+     "spearman": 0.4984,
+     "delta_nll": 0.9451,
+     "jaccard": 0.286
+    },
+    "fastgen": {
+     "spearman": 0.4984,
+     "delta_nll": 0.92236,
+     "jaccard": 0.421
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 0.9653,
+     "jaccard": 0.367
+    },
+    "foresightkv": {
+     "spearman": 0.0235,
+     "delta_nll": 0.71355,
+     "jaccard": 0.2
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.2
+    },
+    "h2o": {
+     "spearman": 0.4984,
+     "delta_nll": 0.63594,
+     "jaccard": 0.286
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 0.74836,
+     "jaccard": 0.069
+    },
+    "kvpop": {
+     "spearman": -0.2045,
+     "delta_nll": 0.81471,
+     "jaccard": 0.091
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 1.86892,
+     "jaccard": 0.038
+    },
+    "kvzip": {
+     "spearman": -0.0729,
+     "delta_nll": 1.68207,
+     "jaccard": 0.213
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 0.33129,
+     "jaccard": 0.069
+    },
+    "lukv": {
+     "spearman": -0.1227,
+     "delta_nll": 0.56802,
+     "jaccard": 0.149
+    },
+    "mmr_greedy": {
+     "spearman": 0.4728,
+     "delta_nll": 0.74768,
+     "jaccard": 0.479
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 1.86892,
+     "jaccard": 0.038
+    },
+    "pyramidkv": {
+     "spearman": -0.0115,
+     "delta_nll": 0.97023,
+     "jaccard": 0.2
+    },
+    "quest": {
+     "spearman": 0.3974,
+     "delta_nll": 0.88296,
+     "jaccard": 0.367
+    },
+    "random": {
+     "spearman": -0.0027,
+     "delta_nll": 2.0572,
+     "jaccard": 0.149
+    },
+    "rdkv": {
+     "spearman": 0.4984,
+     "delta_nll": 0.70456,
+     "jaccard": 0.44
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.72514,
+     "jaccard": 0.08
+    },
+    "snapkv": {
+     "spearman": -0.0115,
+     "delta_nll": 0.97023,
+     "jaccard": 0.2
+    },
+    "sparq": {
+     "spearman": -0.0043,
+     "delta_nll": 1.70218,
+     "jaccard": 0.187
+    },
+    "specattn": {
+     "spearman": 0.4502,
+     "delta_nll": 0.39788,
+     "jaccard": 0.241
+    },
+    "streaming_llm": {
+     "spearman": -0.2297,
+     "delta_nll": 0.52493,
+     "jaccard": 0.08
+    }
+   }
+  },
+  {
+   "idx": 36,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 8,
+   "methods": {
+    "adakv": {
+     "spearman": -0.065,
+     "delta_nll": 1.13722,
+     "jaccard": 0.363
+    },
+    "duet": {
+     "spearman": 0.1479,
+     "delta_nll": 3.48614,
+     "jaccard": 0.242
+    },
+    "duo_attention": {
+     "spearman": 0.2326,
+     "delta_nll": 2.18522,
+     "jaccard": 0.294
+    },
+    "fastgen": {
+     "spearman": 0.2326,
+     "delta_nll": 4.09056,
+     "jaccard": 0.167
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 4.3779,
+     "jaccard": 0.069
+    },
+    "foresightkv": {
+     "spearman": 0.1592,
+     "delta_nll": 3.6279,
+     "jaccard": 0.339
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.2326,
+     "delta_nll": 1.97142,
+     "jaccard": 0.273
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 1.41446,
+     "jaccard": 0.316
+    },
+    "kvpop": {
+     "spearman": -0.0647,
+     "delta_nll": 4.66357,
+     "jaccard": 0.351
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.07517,
+     "jaccard": 0.222
+    },
+    "kvzip": {
+     "spearman": 0.1416,
+     "delta_nll": 3.12383,
+     "jaccard": 0.132
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.55595,
+     "jaccard": 0.194
+    },
+    "lukv": {
+     "spearman": 0.1628,
+     "delta_nll": 0.30812,
+     "jaccard": 0.4
+    },
+    "mmr_greedy": {
+     "spearman": 0.2411,
+     "delta_nll": 4.47193,
+     "jaccard": 0.158
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.07517,
+     "jaccard": 0.222
+    },
+    "pyramidkv": {
+     "spearman": -0.0631,
+     "delta_nll": 0.93958,
+     "jaccard": 0.387
+    },
+    "quest": {
+     "spearman": 0.1787,
+     "delta_nll": 3.10509,
+     "jaccard": 0.167
+    },
+    "random": {
+     "spearman": -0.0091,
+     "delta_nll": 3.47045,
+     "jaccard": 0.116
+    },
+    "rdkv": {
+     "spearman": 0.2326,
+     "delta_nll": 3.76125,
+     "jaccard": 0.167
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.92495,
+     "jaccard": 0.273
+    },
+    "snapkv": {
+     "spearman": -0.0631,
+     "delta_nll": 0.93958,
+     "jaccard": 0.387
+    },
+    "sparq": {
+     "spearman": 0.1972,
+     "delta_nll": 3.77325,
+     "jaccard": 0.232
+    },
+    "specattn": {
+     "spearman": 0.1724,
+     "delta_nll": 3.08129,
+     "jaccard": 0.294
+    },
+    "streaming_llm": {
+     "spearman": -0.0719,
+     "delta_nll": 2.13337,
+     "jaccard": 0.203
+    }
+   }
+  },
+  {
+   "idx": 50,
+   "category": "qa_short",
+   "N": 50,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.6224,
+     "delta_nll": 3.0049,
+     "jaccard": 0.25
+    },
+    "duet": {
+     "spearman": 0.4789,
+     "delta_nll": 2.59539,
+     "jaccard": 0.25
+    },
+    "duo_attention": {
+     "spearman": -0.245,
+     "delta_nll": 2.59539,
+     "jaccard": 0.25
+    },
+    "fastgen": {
+     "spearman": -0.245,
+     "delta_nll": 2.85489,
+     "jaccard": 0.25
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.75494,
+     "jaccard": 0.25
+    },
+    "foresightkv": {
+     "spearman": 0.647,
+     "delta_nll": 2.29424,
+     "jaccard": 0.429
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.2
+    },
+    "h2o": {
+     "spearman": -0.245,
+     "delta_nll": 4.16286,
+     "jaccard": 0.25
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.29424,
+     "jaccard": 0.429
+    },
+    "kvpop": {
+     "spearman": -0.341,
+     "delta_nll": 4.08918,
+     "jaccard": 0.25
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.99455,
+     "jaccard": 0.25
+    },
+    "kvzip": {
+     "spearman": -0.2051,
+     "delta_nll": 3.00614,
+     "jaccard": 0.25
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.29424,
+     "jaccard": 0.429
+    },
+    "lukv": {
+     "spearman": 0.6264,
+     "delta_nll": 2.59539,
+     "jaccard": 0.25
+    },
+    "mmr_greedy": {
+     "spearman": -0.2424,
+     "delta_nll": 2.69591,
+     "jaccard": 0.25
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.99455,
+     "jaccard": 0.25
+    },
+    "pyramidkv": {
+     "spearman": -0.6274,
+     "delta_nll": 2.59539,
+     "jaccard": 0.25
+    },
+    "quest": {
+     "spearman": 0.1911,
+     "delta_nll": 3.19605,
+     "jaccard": 0.25
+    },
+    "random": {
+     "spearman": 0.0179,
+     "delta_nll": 2.72996,
+     "jaccard": 0.333
+    },
+    "rdkv": {
+     "spearman": -0.245,
+     "delta_nll": 2.83777,
+     "jaccard": 0.25
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.0049,
+     "jaccard": 0.25
+    },
+    "snapkv": {
+     "spearman": -0.6274,
+     "delta_nll": 2.59539,
+     "jaccard": 0.25
+    },
+    "sparq": {
+     "spearman": -0.3209,
+     "delta_nll": 2.75494,
+     "jaccard": 0.25
+    },
+    "specattn": {
+     "spearman": -0.2487,
+     "delta_nll": 2.8602,
+     "jaccard": 0.25
+    },
+    "streaming_llm": {
+     "spearman": 0.0194,
+     "delta_nll": 4.77517,
+     "jaccard": 0.25
+    }
+   }
+  },
+  {
+   "idx": 51,
+   "category": "qa_short",
+   "N": 45,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.3572,
+     "delta_nll": 2.42771,
+     "jaccard": 0.385
+    },
+    "duet": {
+     "spearman": 0.2498,
+     "delta_nll": 2.42355,
+     "jaccard": 0.385
+    },
+    "duo_attention": {
+     "spearman": -0.0513,
+     "delta_nll": 2.42355,
+     "jaccard": 0.385
+    },
+    "fastgen": {
+     "spearman": -0.0513,
+     "delta_nll": 2.27432,
+     "jaccard": 0.385
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.70439,
+     "jaccard": 0.286
+    },
+    "foresightkv": {
+     "spearman": 0.6806,
+     "delta_nll": 2.84738,
+     "jaccard": 0.286
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.2
+    },
+    "h2o": {
+     "spearman": -0.0513,
+     "delta_nll": 3.57418,
+     "jaccard": 0.286
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.84738,
+     "jaccard": 0.286
+    },
+    "kvpop": {
+     "spearman": 0.0554,
+     "delta_nll": 3.68824,
+     "jaccard": 0.286
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.49549,
+     "jaccard": 0.286
+    },
+    "kvzip": {
+     "spearman": -0.0066,
+     "delta_nll": 3.64698,
+     "jaccard": 0.286
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.84738,
+     "jaccard": 0.286
+    },
+    "lukv": {
+     "spearman": 0.3775,
+     "delta_nll": 2.42355,
+     "jaccard": 0.385
+    },
+    "mmr_greedy": {
+     "spearman": -0.0578,
+     "delta_nll": 2.62784,
+     "jaccard": 0.385
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.49549,
+     "jaccard": 0.286
+    },
+    "pyramidkv": {
+     "spearman": -0.3621,
+     "delta_nll": 2.42355,
+     "jaccard": 0.385
+    },
+    "quest": {
+     "spearman": 0.4202,
+     "delta_nll": 1.76527,
+     "jaccard": 0.636
+    },
+    "random": {
+     "spearman": 0.0254,
+     "delta_nll": 2.83414,
+     "jaccard": 0.5
+    },
+    "rdkv": {
+     "spearman": -0.0513,
+     "delta_nll": 2.27432,
+     "jaccard": 0.385
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 2.42771,
+     "jaccard": 0.385
+    },
+    "snapkv": {
+     "spearman": -0.3621,
+     "delta_nll": 2.42355,
+     "jaccard": 0.385
+    },
+    "sparq": {
+     "spearman": -0.2205,
+     "delta_nll": 3.70439,
+     "jaccard": 0.286
+    },
+    "specattn": {
+     "spearman": -0.149,
+     "delta_nll": 3.26296,
+     "jaccard": 0.286
+    },
+    "streaming_llm": {
+     "spearman": -0.0189,
+     "delta_nll": 3.8211,
+     "jaccard": 0.286
+    }
+   }
+  },
+  {
+   "idx": 16,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0316,
+     "delta_nll": 1.0764,
+     "jaccard": 0.387
+    },
+    "duet": {
+     "spearman": 0.1587,
+     "delta_nll": 1.52953,
+     "jaccard": 0.283
+    },
+    "duo_attention": {
+     "spearman": 0.2586,
+     "delta_nll": 0.88482,
+     "jaccard": 0.375
+    },
+    "fastgen": {
+     "spearman": 0.2586,
+     "delta_nll": 3.21806,
+     "jaccard": 0.185
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.32285,
+     "jaccard": 0.124
+    },
+    "foresightkv": {
+     "spearman": 0.089,
+     "delta_nll": 0.41028,
+     "jaccard": 0.4
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.2586,
+     "delta_nll": 1.09582,
+     "jaccard": 0.363
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.05503,
+     "jaccard": 0.158
+    },
+    "kvpop": {
+     "spearman": -0.1523,
+     "delta_nll": 1.47338,
+     "jaccard": 0.375
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.3421,
+     "jaccard": 0.085
+    },
+    "kvzip": {
+     "spearman": 0.1233,
+     "delta_nll": 3.29508,
+     "jaccard": 0.132
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.77786,
+     "jaccard": 0.273
+    },
+    "lukv": {
+     "spearman": 0.3825,
+     "delta_nll": 0.75421,
+     "jaccard": 0.387
+    },
+    "mmr_greedy": {
+     "spearman": 0.2612,
+     "delta_nll": 3.39916,
+     "jaccard": 0.185
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.3421,
+     "jaccard": 0.085
+    },
+    "pyramidkv": {
+     "spearman": 0.005,
+     "delta_nll": 0.58421,
+     "jaccard": 0.387
+    },
+    "quest": {
+     "spearman": 0.275,
+     "delta_nll": 4.96188,
+     "jaccard": 0.213
+    },
+    "random": {
+     "spearman": 0.1201,
+     "delta_nll": 3.00017,
+     "jaccard": 0.158
+    },
+    "rdkv": {
+     "spearman": 0.2586,
+     "delta_nll": 3.05126,
+     "jaccard": 0.203
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.20551,
+     "jaccard": 0.305
+    },
+    "snapkv": {
+     "spearman": 0.005,
+     "delta_nll": 0.58421,
+     "jaccard": 0.387
+    },
+    "sparq": {
+     "spearman": 0.3133,
+     "delta_nll": 1.70972,
+     "jaccard": 0.316
+    },
+    "specattn": {
+     "spearman": 0.1092,
+     "delta_nll": 1.0601,
+     "jaccard": 0.387
+    },
+    "streaming_llm": {
+     "spearman": 0.2035,
+     "delta_nll": 1.28993,
+     "jaccard": 0.294
+    }
+   }
+  },
+  {
+   "idx": 82,
+   "category": "multi_turn",
+   "N": 276,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.2215,
+     "delta_nll": 1.0512,
+     "jaccard": 0.25
+    },
+    "duet": {
+     "spearman": 0.2503,
+     "delta_nll": 0.70442,
+     "jaccard": 0.325
+    },
+    "duo_attention": {
+     "spearman": 0.2191,
+     "delta_nll": 1.53346,
+     "jaccard": 0.31
+    },
+    "fastgen": {
+     "spearman": 0.2191,
+     "delta_nll": 1.96425,
+     "jaccard": 0.264
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.02279,
+     "jaccard": 0.41
+    },
+    "foresightkv": {
+     "spearman": -0.1302,
+     "delta_nll": 1.60506,
+     "jaccard": 0.25
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.199
+    },
+    "h2o": {
+     "spearman": 0.2191,
+     "delta_nll": 1.67619,
+     "jaccard": 0.325
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.45267,
+     "jaccard": 0.134
+    },
+    "kvpop": {
+     "spearman": -0.2244,
+     "delta_nll": 1.66261,
+     "jaccard": 0.196
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.36919,
+     "jaccard": 0.058
+    },
+    "kvzip": {
+     "spearman": 0.1502,
+     "delta_nll": 3.0109,
+     "jaccard": 0.146
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.7492,
+     "jaccard": 0.158
+    },
+    "lukv": {
+     "spearman": 0.4584,
+     "delta_nll": 2.23154,
+     "jaccard": 0.31
+    },
+    "mmr_greedy": {
+     "spearman": 0.2652,
+     "delta_nll": 1.96606,
+     "jaccard": 0.25
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.36919,
+     "jaccard": 0.058
+    },
+    "pyramidkv": {
+     "spearman": 0.1978,
+     "delta_nll": 1.05658,
+     "jaccard": 0.31
+    },
+    "quest": {
+     "spearman": 0.4912,
+     "delta_nll": 1.50307,
+     "jaccard": 0.447
+    },
+    "random": {
+     "spearman": -0.099,
+     "delta_nll": 2.3717,
+     "jaccard": 0.122
+    },
+    "rdkv": {
+     "spearman": 0.2191,
+     "delta_nll": 1.93571,
+     "jaccard": 0.25
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.10601,
+     "jaccard": 0.294
+    },
+    "snapkv": {
+     "spearman": 0.1978,
+     "delta_nll": 1.05658,
+     "jaccard": 0.31
+    },
+    "sparq": {
+     "spearman": 0.1453,
+     "delta_nll": 2.39224,
+     "jaccard": 0.196
+    },
+    "specattn": {
+     "spearman": 0.0178,
+     "delta_nll": 1.56375,
+     "jaccard": 0.264
+    },
+    "streaming_llm": {
+     "spearman": 0.1273,
+     "delta_nll": 1.77194,
+     "jaccard": 0.183
+    }
+   }
+  },
+  {
+   "idx": 86,
+   "category": "multi_turn",
+   "N": 99,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1864,
+     "delta_nll": 3.21719,
+     "jaccard": 0.25
+    },
+    "duet": {
+     "spearman": 0.1381,
+     "delta_nll": 2.80995,
+     "jaccard": 0.176
+    },
+    "duo_attention": {
+     "spearman": 0.2437,
+     "delta_nll": 2.81874,
+     "jaccard": 0.176
+    },
+    "fastgen": {
+     "spearman": 0.2437,
+     "delta_nll": 2.26349,
+     "jaccard": 0.29
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.55511,
+     "jaccard": 0.176
+    },
+    "foresightkv": {
+     "spearman": 0.1377,
+     "delta_nll": 3.21719,
+     "jaccard": 0.25
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.202
+    },
+    "h2o": {
+     "spearman": 0.2437,
+     "delta_nll": 2.93418,
+     "jaccard": 0.29
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.73186,
+     "jaccard": 0.333
+    },
+    "kvpop": {
+     "spearman": 0.2952,
+     "delta_nll": 2.36665,
+     "jaccard": 0.333
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.55511,
+     "jaccard": 0.176
+    },
+    "kvzip": {
+     "spearman": 0.2288,
+     "delta_nll": 2.53618,
+     "jaccard": 0.379
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.21719,
+     "jaccard": 0.25
+    },
+    "lukv": {
+     "spearman": 0.189,
+     "delta_nll": 2.80995,
+     "jaccard": 0.176
+    },
+    "mmr_greedy": {
+     "spearman": 0.251,
+     "delta_nll": 2.84112,
+     "jaccard": 0.212
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.55511,
+     "jaccard": 0.176
+    },
+    "pyramidkv": {
+     "spearman": 0.2486,
+     "delta_nll": 2.80995,
+     "jaccard": 0.176
+    },
+    "quest": {
+     "spearman": 0.0426,
+     "delta_nll": 3.21414,
+     "jaccard": 0.25
+    },
+    "random": {
+     "spearman": 0.1145,
+     "delta_nll": 2.66455,
+     "jaccard": 0.25
+    },
+    "rdkv": {
+     "spearman": 0.2437,
+     "delta_nll": 3.25557,
+     "jaccard": 0.25
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.21719,
+     "jaccard": 0.25
+    },
+    "snapkv": {
+     "spearman": 0.2486,
+     "delta_nll": 2.80995,
+     "jaccard": 0.176
+    },
+    "sparq": {
+     "spearman": -0.0656,
+     "delta_nll": 3.55511,
+     "jaccard": 0.176
+    },
+    "specattn": {
+     "spearman": 0.2335,
+     "delta_nll": 3.07501,
+     "jaccard": 0.212
+    },
+    "streaming_llm": {
+     "spearman": 0.0595,
+     "delta_nll": 2.73186,
+     "jaccard": 0.333
+    }
+   }
+  },
+  {
+   "idx": 28,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 3,
+   "methods": {
+    "adakv": {
+     "spearman": -0.1428,
+     "delta_nll": 3.19503,
+     "jaccard": 0.232
+    },
+    "duet": {
+     "spearman": 0.2969,
+     "delta_nll": -0.24651,
+     "jaccard": 0.363
+    },
+    "duo_attention": {
+     "spearman": 0.2718,
+     "delta_nll": 0.21252,
+     "jaccard": 0.375
+    },
+    "fastgen": {
+     "spearman": 0.2718,
+     "delta_nll": 9.81975,
+     "jaccard": 0.232
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 10.87072,
+     "jaccard": 0.294
+    },
+    "foresightkv": {
+     "spearman": -0.0537,
+     "delta_nll": 3.50544,
+     "jaccard": 0.273
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.2718,
+     "delta_nll": 1.83662,
+     "jaccard": 0.351
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 9.12655,
+     "jaccard": 0.149
+    },
+    "kvpop": {
+     "spearman": -0.2171,
+     "delta_nll": 1.92713,
+     "jaccard": 0.252
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 10.9092,
+     "jaccard": 0.062
+    },
+    "kvzip": {
+     "spearman": -0.0668,
+     "delta_nll": 14.99915,
+     "jaccard": 0.062
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 8.41224,
+     "jaccard": 0.213
+    },
+    "lukv": {
+     "spearman": 0.1471,
+     "delta_nll": 1.94233,
+     "jaccard": 0.232
+    },
+    "mmr_greedy": {
+     "spearman": 0.2789,
+     "delta_nll": 10.7233,
+     "jaccard": 0.232
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 10.9092,
+     "jaccard": 0.062
+    },
+    "pyramidkv": {
+     "spearman": -0.1174,
+     "delta_nll": 2.80084,
+     "jaccard": 0.232
+    },
+    "quest": {
+     "spearman": 0.4147,
+     "delta_nll": 6.32703,
+     "jaccard": 0.387
+    },
+    "random": {
+     "spearman": 0.0438,
+     "delta_nll": 8.75595,
+     "jaccard": 0.116
+    },
+    "rdkv": {
+     "spearman": 0.2718,
+     "delta_nll": 9.45053,
+     "jaccard": 0.242
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.13594,
+     "jaccard": 0.242
+    },
+    "snapkv": {
+     "spearman": -0.1174,
+     "delta_nll": 2.80084,
+     "jaccard": 0.232
+    },
+    "sparq": {
+     "spearman": 0.2988,
+     "delta_nll": -0.10842,
+     "jaccard": 0.305
+    },
+    "specattn": {
+     "spearman": 0.0449,
+     "delta_nll": 0.09794,
+     "jaccard": 0.339
+    },
+    "streaming_llm": {
+     "spearman": 0.1219,
+     "delta_nll": 0.12389,
+     "jaccard": 0.213
+    }
+   }
+  },
+  {
+   "idx": 56,
+   "category": "qa_short",
+   "N": 45,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.3918,
+     "delta_nll": 1.5888,
+     "jaccard": 0.385
+    },
+    "duet": {
+     "spearman": 0.3122,
+     "delta_nll": 2.23975,
+     "jaccard": 0.286
+    },
+    "duo_attention": {
+     "spearman": -0.1816,
+     "delta_nll": 2.23975,
+     "jaccard": 0.286
+    },
+    "fastgen": {
+     "spearman": -0.1816,
+     "delta_nll": 2.56819,
+     "jaccard": 0.286
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.5608,
+     "jaccard": 0.286
+    },
+    "foresightkv": {
+     "spearman": 0.6854,
+     "delta_nll": 2.22524,
+     "jaccard": 0.5
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.2
+    },
+    "h2o": {
+     "spearman": -0.1816,
+     "delta_nll": 3.78643,
+     "jaccard": 0.385
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.22524,
+     "jaccard": 0.5
+    },
+    "kvpop": {
+     "spearman": 0.0998,
+     "delta_nll": 3.27637,
+     "jaccard": 0.385
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.03882,
+     "jaccard": 0.286
+    },
+    "kvzip": {
+     "spearman": -0.2711,
+     "delta_nll": 3.13717,
+     "jaccard": 0.286
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.22524,
+     "jaccard": 0.5
+    },
+    "lukv": {
+     "spearman": 0.3747,
+     "delta_nll": 2.23975,
+     "jaccard": 0.286
+    },
+    "mmr_greedy": {
+     "spearman": -0.1386,
+     "delta_nll": 2.40285,
+     "jaccard": 0.286
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.03882,
+     "jaccard": 0.286
+    },
+    "pyramidkv": {
+     "spearman": -0.3944,
+     "delta_nll": 2.23975,
+     "jaccard": 0.286
+    },
+    "quest": {
+     "spearman": 0.4517,
+     "delta_nll": 2.14839,
+     "jaccard": 0.286
+    },
+    "random": {
+     "spearman": -0.0071,
+     "delta_nll": 2.53745,
+     "jaccard": 0.385
+    },
+    "rdkv": {
+     "spearman": -0.1816,
+     "delta_nll": 2.40285,
+     "jaccard": 0.286
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.5888,
+     "jaccard": 0.385
+    },
+    "snapkv": {
+     "spearman": -0.3944,
+     "delta_nll": 2.23975,
+     "jaccard": 0.286
+    },
+    "sparq": {
+     "spearman": -0.3087,
+     "delta_nll": 3.5608,
+     "jaccard": 0.286
+    },
+    "specattn": {
+     "spearman": -0.1387,
+     "delta_nll": 2.49799,
+     "jaccard": 0.286
+    },
+    "streaming_llm": {
+     "spearman": 0.0567,
+     "delta_nll": 3.91722,
+     "jaccard": 0.385
+    }
+   }
+  },
+  {
+   "idx": 39,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 11,
+   "methods": {
+    "adakv": {
+     "spearman": 0.0514,
+     "delta_nll": 3.72136,
+     "jaccard": 0.185
+    },
+    "duet": {
+     "spearman": -0.0121,
+     "delta_nll": 3.83812,
+     "jaccard": 0.194
+    },
+    "duo_attention": {
+     "spearman": 0.1691,
+     "delta_nll": 4.18489,
+     "jaccard": 0.242
+    },
+    "fastgen": {
+     "spearman": 0.1691,
+     "delta_nll": 4.65783,
+     "jaccard": 0.203
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 4.01323,
+     "jaccard": 0.048
+    },
+    "foresightkv": {
+     "spearman": 0.218,
+     "delta_nll": 4.27149,
+     "jaccard": 0.4
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.1691,
+     "delta_nll": 4.89596,
+     "jaccard": 0.242
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.38232,
+     "jaccard": 0.242
+    },
+    "kvpop": {
+     "spearman": 0.2366,
+     "delta_nll": 3.49153,
+     "jaccard": 0.481
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.66347,
+     "jaccard": 0.194
+    },
+    "kvzip": {
+     "spearman": -0.1262,
+     "delta_nll": 3.70006,
+     "jaccard": 0.185
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.38691,
+     "jaccard": 0.176
+    },
+    "lukv": {
+     "spearman": 0.4478,
+     "delta_nll": 5.17919,
+     "jaccard": 0.328
+    },
+    "mmr_greedy": {
+     "spearman": 0.1893,
+     "delta_nll": 4.04507,
+     "jaccard": 0.213
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.66347,
+     "jaccard": 0.194
+    },
+    "pyramidkv": {
+     "spearman": 0.1469,
+     "delta_nll": 3.39773,
+     "jaccard": 0.328
+    },
+    "quest": {
+     "spearman": -0.0189,
+     "delta_nll": 4.24209,
+     "jaccard": 0.1
+    },
+    "random": {
+     "spearman": -0.0023,
+     "delta_nll": 4.15969,
+     "jaccard": 0.132
+    },
+    "rdkv": {
+     "spearman": 0.1691,
+     "delta_nll": 4.04333,
+     "jaccard": 0.203
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.77492,
+     "jaccard": 0.262
+    },
+    "snapkv": {
+     "spearman": 0.1469,
+     "delta_nll": 3.39773,
+     "jaccard": 0.328
+    },
+    "sparq": {
+     "spearman": 0.151,
+     "delta_nll": 4.12984,
+     "jaccard": 0.167
+    },
+    "specattn": {
+     "spearman": 0.0415,
+     "delta_nll": 4.41708,
+     "jaccard": 0.252
+    },
+    "streaming_llm": {
+     "spearman": 0.1016,
+     "delta_nll": 3.64334,
+     "jaccard": 0.185
+    }
+   }
+  },
+  {
+   "idx": 61,
+   "category": "math_cot",
+   "N": 79,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1411,
+     "delta_nll": 1.76501,
+     "jaccard": 0.185
+    },
+    "duet": {
+     "spearman": 0.0608,
+     "delta_nll": 1.66751,
+     "jaccard": 0.231
+    },
+    "duo_attention": {
+     "spearman": 0.0502,
+     "delta_nll": 1.13864,
+     "jaccard": 0.185
+    },
+    "fastgen": {
+     "spearman": 0.0502,
+     "delta_nll": 1.39285,
+     "jaccard": 0.231
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.4126,
+     "jaccard": 0.143
+    },
+    "foresightkv": {
+     "spearman": 0.189,
+     "delta_nll": 2.12686,
+     "jaccard": 0.28
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.203
+    },
+    "h2o": {
+     "spearman": 0.0502,
+     "delta_nll": 2.38143,
+     "jaccard": 0.231
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.12686,
+     "jaccard": 0.28
+    },
+    "kvpop": {
+     "spearman": 0.0735,
+     "delta_nll": 2.12555,
+     "jaccard": 0.231
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.4126,
+     "jaccard": 0.143
+    },
+    "kvzip": {
+     "spearman": 0.125,
+     "delta_nll": 2.08175,
+     "jaccard": 0.231
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.12686,
+     "jaccard": 0.28
+    },
+    "lukv": {
+     "spearman": 0.2585,
+     "delta_nll": 1.66751,
+     "jaccard": 0.231
+    },
+    "mmr_greedy": {
+     "spearman": 0.0771,
+     "delta_nll": 1.3496,
+     "jaccard": 0.28
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.4126,
+     "jaccard": 0.143
+    },
+    "pyramidkv": {
+     "spearman": 0.0919,
+     "delta_nll": 1.66751,
+     "jaccard": 0.231
+    },
+    "quest": {
+     "spearman": 0.3077,
+     "delta_nll": 1.2524,
+     "jaccard": 0.333
+    },
+    "random": {
+     "spearman": -0.131,
+     "delta_nll": 1.33024,
+     "jaccard": 0.231
+    },
+    "rdkv": {
+     "spearman": 0.0502,
+     "delta_nll": 1.4606,
+     "jaccard": 0.185
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.76501,
+     "jaccard": 0.185
+    },
+    "snapkv": {
+     "spearman": 0.0919,
+     "delta_nll": 1.66751,
+     "jaccard": 0.231
+    },
+    "sparq": {
+     "spearman": -0.289,
+     "delta_nll": 2.4126,
+     "jaccard": 0.143
+    },
+    "specattn": {
+     "spearman": 0.0283,
+     "delta_nll": 1.3763,
+     "jaccard": 0.143
+    },
+    "streaming_llm": {
+     "spearman": 0.2789,
+     "delta_nll": 3.62049,
+     "jaccard": 0.333
+    }
+   }
+  },
+  {
+   "idx": 49,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 13,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0132,
+     "delta_nll": 2.2105,
+     "jaccard": 0.273
+    },
+    "duet": {
+     "spearman": 0.1744,
+     "delta_nll": 2.2174,
+     "jaccard": 0.242
+    },
+    "duo_attention": {
+     "spearman": 0.2228,
+     "delta_nll": 2.16496,
+     "jaccard": 0.294
+    },
+    "fastgen": {
+     "spearman": 0.2228,
+     "delta_nll": 3.34098,
+     "jaccard": 0.252
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.3563,
+     "jaccard": 0.108
+    },
+    "foresightkv": {
+     "spearman": 0.0947,
+     "delta_nll": 2.73736,
+     "jaccard": 0.328
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.2228,
+     "delta_nll": 2.16936,
+     "jaccard": 0.316
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.64732,
+     "jaccard": 0.108
+    },
+    "kvpop": {
+     "spearman": -0.0433,
+     "delta_nll": 2.52791,
+     "jaccard": 0.273
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.32499,
+     "jaccard": 0.069
+    },
+    "kvzip": {
+     "spearman": -0.2448,
+     "delta_nll": 2.40811,
+     "jaccard": 0.124
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.38434,
+     "jaccard": 0.176
+    },
+    "lukv": {
+     "spearman": 0.2223,
+     "delta_nll": 2.10243,
+     "jaccard": 0.262
+    },
+    "mmr_greedy": {
+     "spearman": 0.2111,
+     "delta_nll": 2.6719,
+     "jaccard": 0.294
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.32499,
+     "jaccard": 0.069
+    },
+    "pyramidkv": {
+     "spearman": 0.017,
+     "delta_nll": 2.10243,
+     "jaccard": 0.262
+    },
+    "quest": {
+     "spearman": 0.0645,
+     "delta_nll": 3.14622,
+     "jaccard": 0.158
+    },
+    "random": {
+     "spearman": 0.0121,
+     "delta_nll": 3.56521,
+     "jaccard": 0.116
+    },
+    "rdkv": {
+     "spearman": 0.2228,
+     "delta_nll": 2.78206,
+     "jaccard": 0.273
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 2.50522,
+     "jaccard": 0.232
+    },
+    "snapkv": {
+     "spearman": 0.017,
+     "delta_nll": 2.10243,
+     "jaccard": 0.262
+    },
+    "sparq": {
+     "spearman": 0.2474,
+     "delta_nll": 2.28291,
+     "jaccard": 0.316
+    },
+    "specattn": {
+     "spearman": 0.1064,
+     "delta_nll": 2.30786,
+     "jaccard": 0.363
+    },
+    "streaming_llm": {
+     "spearman": 0.0952,
+     "delta_nll": 2.40976,
+     "jaccard": 0.194
+    }
+   }
+  },
+  {
+   "idx": 6,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 8,
+   "methods": {
+    "adakv": {
+     "spearman": 0.0327,
+     "delta_nll": 5.82059,
+     "jaccard": 0.262
+    },
+    "duet": {
+     "spearman": -0.0867,
+     "delta_nll": 3.77801,
+     "jaccard": 0.194
+    },
+    "duo_attention": {
+     "spearman": 0.0483,
+     "delta_nll": 4.10618,
+     "jaccard": 0.294
+    },
+    "fastgen": {
+     "spearman": 0.0483,
+     "delta_nll": 5.54731,
+     "jaccard": 0.176
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 5.29868,
+     "jaccard": 0.1
+    },
+    "foresightkv": {
+     "spearman": 0.1994,
+     "delta_nll": 4.88883,
+     "jaccard": 0.351
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.0483,
+     "delta_nll": 3.85524,
+     "jaccard": 0.294
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.15411,
+     "jaccard": 0.203
+    },
+    "kvpop": {
+     "spearman": -0.0461,
+     "delta_nll": 4.237,
+     "jaccard": 0.232
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 5.44024,
+     "jaccard": 0.124
+    },
+    "kvzip": {
+     "spearman": 0.0859,
+     "delta_nll": 5.00372,
+     "jaccard": 0.149
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 4.06804,
+     "jaccard": 0.176
+    },
+    "lukv": {
+     "spearman": 0.2345,
+     "delta_nll": 5.82699,
+     "jaccard": 0.262
+    },
+    "mmr_greedy": {
+     "spearman": 0.0308,
+     "delta_nll": 5.37753,
+     "jaccard": 0.167
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 5.44024,
+     "jaccard": 0.124
+    },
+    "pyramidkv": {
+     "spearman": 0.0798,
+     "delta_nll": 6.25156,
+     "jaccard": 0.252
+    },
+    "quest": {
+     "spearman": 0.0988,
+     "delta_nll": 6.58287,
+     "jaccard": 0.194
+    },
+    "random": {
+     "spearman": 0.0497,
+     "delta_nll": 4.99916,
+     "jaccard": 0.132
+    },
+    "rdkv": {
+     "spearman": 0.0483,
+     "delta_nll": 5.61152,
+     "jaccard": 0.167
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.90414,
+     "jaccard": 0.194
+    },
+    "snapkv": {
+     "spearman": 0.0798,
+     "delta_nll": 6.25156,
+     "jaccard": 0.252
+    },
+    "sparq": {
+     "spearman": 0.1058,
+     "delta_nll": 4.40654,
+     "jaccard": 0.242
+    },
+    "specattn": {
+     "spearman": 0.0744,
+     "delta_nll": 4.74044,
+     "jaccard": 0.339
+    },
+    "streaming_llm": {
+     "spearman": 0.0277,
+     "delta_nll": 3.89827,
+     "jaccard": 0.185
+    }
+   }
+  },
+  {
+   "idx": 22,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.1036,
+     "delta_nll": -0.00915,
+     "jaccard": 0.439
+    },
+    "duet": {
+     "spearman": -0.015,
+     "delta_nll": 1.11048,
+     "jaccard": 0.294
+    },
+    "duo_attention": {
+     "spearman": 0.1024,
+     "delta_nll": 0.8788,
+     "jaccard": 0.328
+    },
+    "fastgen": {
+     "spearman": 0.1024,
+     "delta_nll": 3.49365,
+     "jaccard": 0.158
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.51757,
+     "jaccard": 0.116
+    },
+    "foresightkv": {
+     "spearman": 0.0038,
+     "delta_nll": 0.62071,
+     "jaccard": 0.339
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.1024,
+     "delta_nll": 1.08813,
+     "jaccard": 0.351
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.10357,
+     "jaccard": 0.149
+    },
+    "kvpop": {
+     "spearman": -0.0633,
+     "delta_nll": 0.31053,
+     "jaccard": 0.439
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.52458,
+     "jaccard": 0.048
+    },
+    "kvzip": {
+     "spearman": 0.1206,
+     "delta_nll": 4.03211,
+     "jaccard": 0.185
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.67602,
+     "jaccard": 0.316
+    },
+    "lukv": {
+     "spearman": 0.2573,
+     "delta_nll": 0.4033,
+     "jaccard": 0.375
+    },
+    "mmr_greedy": {
+     "spearman": 0.1176,
+     "delta_nll": 3.57596,
+     "jaccard": 0.158
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.52458,
+     "jaccard": 0.048
+    },
+    "pyramidkv": {
+     "spearman": -0.102,
+     "delta_nll": 0.33805,
+     "jaccard": 0.387
+    },
+    "quest": {
+     "spearman": 0.2308,
+     "delta_nll": 3.7215,
+     "jaccard": 0.213
+    },
+    "random": {
+     "spearman": 0.0466,
+     "delta_nll": 3.42374,
+     "jaccard": 0.132
+    },
+    "rdkv": {
+     "spearman": 0.1024,
+     "delta_nll": 3.8114,
+     "jaccard": 0.158
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.8007,
+     "jaccard": 0.328
+    },
+    "snapkv": {
+     "spearman": -0.102,
+     "delta_nll": 0.33805,
+     "jaccard": 0.387
+    },
+    "sparq": {
+     "spearman": 0.2516,
+     "delta_nll": 1.02889,
+     "jaccard": 0.273
+    },
+    "specattn": {
+     "spearman": -0.0696,
+     "delta_nll": 1.27944,
+     "jaccard": 0.328
+    },
+    "streaming_llm": {
+     "spearman": 0.2865,
+     "delta_nll": 1.31879,
+     "jaccard": 0.328
+    }
+   }
+  },
+  {
+   "idx": 84,
+   "category": "multi_turn",
+   "N": 325,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.3216,
+     "delta_nll": 0.26865,
+     "jaccard": 0.204
+    },
+    "duet": {
+     "spearman": 0.3351,
+     "delta_nll": 0.45292,
+     "jaccard": 0.193
+    },
+    "duo_attention": {
+     "spearman": 0.2747,
+     "delta_nll": 0.42447,
+     "jaccard": 0.275
+    },
+    "fastgen": {
+     "spearman": 0.2747,
+     "delta_nll": 1.41578,
+     "jaccard": 0.262
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.50661,
+     "jaccard": 0.354
+    },
+    "foresightkv": {
+     "spearman": -0.4281,
+     "delta_nll": 0.87588,
+     "jaccard": 0.092
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.2
+    },
+    "h2o": {
+     "spearman": 0.2747,
+     "delta_nll": 0.43899,
+     "jaccard": 0.262
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 0.68551,
+     "jaccard": 0.102
+    },
+    "kvpop": {
+     "spearman": -0.0241,
+     "delta_nll": 0.60834,
+     "jaccard": 0.171
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 1.63532,
+     "jaccard": 0.057
+    },
+    "kvzip": {
+     "spearman": 0.1397,
+     "delta_nll": 1.40857,
+     "jaccard": 0.313
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 0.89263,
+     "jaccard": 0.15
+    },
+    "lukv": {
+     "spearman": 0.2614,
+     "delta_nll": 0.54209,
+     "jaccard": 0.215
+    },
+    "mmr_greedy": {
+     "spearman": 0.3068,
+     "delta_nll": 1.30902,
+     "jaccard": 0.327
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 1.63532,
+     "jaccard": 0.057
+    },
+    "pyramidkv": {
+     "spearman": 0.3338,
+     "delta_nll": 0.1997,
+     "jaccard": 0.215
+    },
+    "quest": {
+     "spearman": 0.4938,
+     "delta_nll": 1.76326,
+     "jaccard": 0.383
+    },
+    "random": {
+     "spearman": -0.0117,
+     "delta_nll": 2.76904,
+     "jaccard": 0.182
+    },
+    "rdkv": {
+     "spearman": 0.2747,
+     "delta_nll": 1.43064,
+     "jaccard": 0.3
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.30688,
+     "jaccard": 0.226
+    },
+    "snapkv": {
+     "spearman": 0.3338,
+     "delta_nll": 0.1997,
+     "jaccard": 0.215
+    },
+    "sparq": {
+     "spearman": 0.1411,
+     "delta_nll": 3.07694,
+     "jaccard": 0.262
+    },
+    "specattn": {
+     "spearman": 0.1271,
+     "delta_nll": 1.20153,
+     "jaccard": 0.193
+    },
+    "streaming_llm": {
+     "spearman": 0.0285,
+     "delta_nll": 0.35615,
+     "jaccard": 0.171
+    }
+   }
+  },
+  {
+   "idx": 21,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 12,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1766,
+     "delta_nll": 2.00277,
+     "jaccard": 0.252
+    },
+    "duet": {
+     "spearman": 0.1787,
+     "delta_nll": 3.13841,
+     "jaccard": 0.252
+    },
+    "duo_attention": {
+     "spearman": 0.3939,
+     "delta_nll": 2.87086,
+     "jaccard": 0.339
+    },
+    "fastgen": {
+     "spearman": 0.3939,
+     "delta_nll": 3.22656,
+     "jaccard": 0.387
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.1144,
+     "jaccard": 0.273
+    },
+    "foresightkv": {
+     "spearman": -0.0178,
+     "delta_nll": 4.89488,
+     "jaccard": 0.316
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.3939,
+     "delta_nll": 2.41187,
+     "jaccard": 0.351
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.30119,
+     "jaccard": 0.108
+    },
+    "kvpop": {
+     "spearman": 0.005,
+     "delta_nll": 3.43609,
+     "jaccard": 0.283
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.58368,
+     "jaccard": 0.092
+    },
+    "kvzip": {
+     "spearman": -0.3257,
+     "delta_nll": 3.39382,
+     "jaccard": 0.108
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.19965,
+     "jaccard": 0.158
+    },
+    "lukv": {
+     "spearman": 0.4489,
+     "delta_nll": 2.75897,
+     "jaccard": 0.262
+    },
+    "mmr_greedy": {
+     "spearman": 0.407,
+     "delta_nll": 3.22398,
+     "jaccard": 0.426
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.58368,
+     "jaccard": 0.092
+    },
+    "pyramidkv": {
+     "spearman": 0.239,
+     "delta_nll": 2.22251,
+     "jaccard": 0.262
+    },
+    "quest": {
+     "spearman": 0.2962,
+     "delta_nll": -0.28597,
+     "jaccard": 0.294
+    },
+    "random": {
+     "spearman": 0.0612,
+     "delta_nll": 3.15444,
+     "jaccard": 0.149
+    },
+    "rdkv": {
+     "spearman": 0.3939,
+     "delta_nll": 3.08595,
+     "jaccard": 0.4
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.40227,
+     "jaccard": 0.242
+    },
+    "snapkv": {
+     "spearman": 0.239,
+     "delta_nll": 2.22251,
+     "jaccard": 0.262
+    },
+    "sparq": {
+     "spearman": 0.2986,
+     "delta_nll": 1.65308,
+     "jaccard": 0.283
+    },
+    "specattn": {
+     "spearman": 0.2317,
+     "delta_nll": 3.12434,
+     "jaccard": 0.387
+    },
+    "streaming_llm": {
+     "spearman": 0.0795,
+     "delta_nll": 2.40947,
+     "jaccard": 0.158
+    }
+   }
+  },
+  {
+   "idx": 75,
+   "category": "qa_multidoc",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0122,
+     "delta_nll": 0.00056,
+     "jaccard": 0.467
+    },
+    "duet": {
+     "spearman": 0.0015,
+     "delta_nll": -0.01121,
+     "jaccard": 0.363
+    },
+    "duo_attention": {
+     "spearman": 0.1005,
+     "delta_nll": 0.11456,
+     "jaccard": 0.453
+    },
+    "fastgen": {
+     "spearman": 0.1005,
+     "delta_nll": 3.91236,
+     "jaccard": 0.194
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.57956,
+     "jaccard": 0.141
+    },
+    "foresightkv": {
+     "spearman": 0.0097,
+     "delta_nll": 0.02654,
+     "jaccard": 0.413
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.1005,
+     "delta_nll": -0.00815,
+     "jaccard": 0.453
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.87725,
+     "jaccard": 0.167
+    },
+    "kvpop": {
+     "spearman": -0.1283,
+     "delta_nll": -0.04006,
+     "jaccard": 0.467
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.4237,
+     "jaccard": 0.055
+    },
+    "kvzip": {
+     "spearman": 0.1703,
+     "delta_nll": 2.95498,
+     "jaccard": 0.222
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.21093,
+     "jaccard": 0.351
+    },
+    "lukv": {
+     "spearman": 0.4434,
+     "delta_nll": 0.23274,
+     "jaccard": 0.495
+    },
+    "mmr_greedy": {
+     "spearman": 0.1075,
+     "delta_nll": 4.11693,
+     "jaccard": 0.185
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.4237,
+     "jaccard": 0.055
+    },
+    "pyramidkv": {
+     "spearman": 0.0131,
+     "delta_nll": 0.06862,
+     "jaccard": 0.481
+    },
+    "quest": {
+     "spearman": 0.1144,
+     "delta_nll": 2.5358,
+     "jaccard": 0.213
+    },
+    "random": {
+     "spearman": -0.0182,
+     "delta_nll": 3.86794,
+     "jaccard": 0.141
+    },
+    "rdkv": {
+     "spearman": 0.1005,
+     "delta_nll": 3.74286,
+     "jaccard": 0.185
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": -0.075,
+     "jaccard": 0.387
+    },
+    "snapkv": {
+     "spearman": 0.0131,
+     "delta_nll": 0.06862,
+     "jaccard": 0.481
+    },
+    "sparq": {
+     "spearman": 0.358,
+     "delta_nll": -0.03913,
+     "jaccard": 0.387
+    },
+    "specattn": {
+     "spearman": -0.077,
+     "delta_nll": 0.04559,
+     "jaccard": 0.387
+    },
+    "streaming_llm": {
+     "spearman": 0.3403,
+     "delta_nll": -0.02134,
+     "jaccard": 0.363
+    }
+   }
+  },
+  {
+   "idx": 88,
+   "category": "multi_turn",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.0706,
+     "delta_nll": 0.59497,
+     "jaccard": 0.185
+    },
+    "duet": {
+     "spearman": 0.2753,
+     "delta_nll": 0.46688,
+     "jaccard": 0.273
+    },
+    "duo_attention": {
+     "spearman": 0.2318,
+     "delta_nll": 0.95257,
+     "jaccard": 0.273
+    },
+    "fastgen": {
+     "spearman": 0.2318,
+     "delta_nll": 1.65078,
+     "jaccard": 0.222
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.59797,
+     "jaccard": 0.316
+    },
+    "foresightkv": {
+     "spearman": -0.294,
+     "delta_nll": 0.67435,
+     "jaccard": 0.185
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.2318,
+     "delta_nll": 0.29357,
+     "jaccard": 0.294
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 1.41051,
+     "jaccard": 0.116
+    },
+    "kvpop": {
+     "spearman": -0.1764,
+     "delta_nll": 1.17806,
+     "jaccard": 0.203
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 1.66775,
+     "jaccard": 0.092
+    },
+    "kvzip": {
+     "spearman": 0.0474,
+     "delta_nll": 1.82508,
+     "jaccard": 0.149
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.01345,
+     "jaccard": 0.149
+    },
+    "lukv": {
+     "spearman": 0.2692,
+     "delta_nll": 1.17793,
+     "jaccard": 0.203
+    },
+    "mmr_greedy": {
+     "spearman": 0.2358,
+     "delta_nll": 1.63627,
+     "jaccard": 0.232
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 1.66775,
+     "jaccard": 0.092
+    },
+    "pyramidkv": {
+     "spearman": 0.0881,
+     "delta_nll": 1.13426,
+     "jaccard": 0.213
+    },
+    "quest": {
+     "spearman": 0.3865,
+     "delta_nll": 1.28859,
+     "jaccard": 0.294
+    },
+    "random": {
+     "spearman": 0.056,
+     "delta_nll": 2.50809,
+     "jaccard": 0.124
+    },
+    "rdkv": {
+     "spearman": 0.2318,
+     "delta_nll": 1.45618,
+     "jaccard": 0.242
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.8004,
+     "jaccard": 0.167
+    },
+    "snapkv": {
+     "spearman": 0.0881,
+     "delta_nll": 1.13426,
+     "jaccard": 0.213
+    },
+    "sparq": {
+     "spearman": 0.335,
+     "delta_nll": 0.73953,
+     "jaccard": 0.262
+    },
+    "specattn": {
+     "spearman": 0.0229,
+     "delta_nll": 0.89587,
+     "jaccard": 0.222
+    },
+    "streaming_llm": {
+     "spearman": 0.0508,
+     "delta_nll": 0.63277,
+     "jaccard": 0.167
+    }
+   }
+  },
+  {
+   "idx": 38,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 4,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0091,
+     "delta_nll": 0.83871,
+     "jaccard": 0.467
+    },
+    "duet": {
+     "spearman": -0.0252,
+     "delta_nll": 1.15752,
+     "jaccard": 0.387
+    },
+    "duo_attention": {
+     "spearman": 0.0572,
+     "delta_nll": 1.54072,
+     "jaccard": 0.413
+    },
+    "fastgen": {
+     "spearman": 0.0572,
+     "delta_nll": 7.57904,
+     "jaccard": 0.167
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 5.67751,
+     "jaccard": 0.1
+    },
+    "foresightkv": {
+     "spearman": -0.0252,
+     "delta_nll": 1.39124,
+     "jaccard": 0.413
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.0572,
+     "delta_nll": 1.53733,
+     "jaccard": 0.453
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.56892,
+     "jaccard": 0.185
+    },
+    "kvpop": {
+     "spearman": -0.0988,
+     "delta_nll": 1.46845,
+     "jaccard": 0.453
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 8.31095,
+     "jaccard": 0.069
+    },
+    "kvzip": {
+     "spearman": 0.0045,
+     "delta_nll": 8.02075,
+     "jaccard": 0.116
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.3227,
+     "jaccard": 0.426
+    },
+    "lukv": {
+     "spearman": 0.4558,
+     "delta_nll": 1.08651,
+     "jaccard": 0.426
+    },
+    "mmr_greedy": {
+     "spearman": 0.0833,
+     "delta_nll": 8.06622,
+     "jaccard": 0.185
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 8.31095,
+     "jaccard": 0.069
+    },
+    "pyramidkv": {
+     "spearman": 0.0224,
+     "delta_nll": 1.11458,
+     "jaccard": 0.426
+    },
+    "quest": {
+     "spearman": 0.157,
+     "delta_nll": 6.38131,
+     "jaccard": 0.194
+    },
+    "random": {
+     "spearman": 0.0185,
+     "delta_nll": 7.70101,
+     "jaccard": 0.124
+    },
+    "rdkv": {
+     "spearman": 0.0572,
+     "delta_nll": 5.16374,
+     "jaccard": 0.185
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.09502,
+     "jaccard": 0.453
+    },
+    "snapkv": {
+     "spearman": 0.0224,
+     "delta_nll": 1.11458,
+     "jaccard": 0.426
+    },
+    "sparq": {
+     "spearman": 0.3134,
+     "delta_nll": 1.31804,
+     "jaccard": 0.305
+    },
+    "specattn": {
+     "spearman": -0.1419,
+     "delta_nll": 1.8559,
+     "jaccard": 0.413
+    },
+    "streaming_llm": {
+     "spearman": 0.4267,
+     "delta_nll": 0.91611,
+     "jaccard": 0.467
+    }
+   }
+  },
+  {
+   "idx": 29,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 13,
+   "methods": {
+    "adakv": {
+     "spearman": 0.0908,
+     "delta_nll": -0.16719,
+     "jaccard": 0.375
+    },
+    "duet": {
+     "spearman": 0.2179,
+     "delta_nll": 0.04258,
+     "jaccard": 0.305
+    },
+    "duo_attention": {
+     "spearman": 0.4538,
+     "delta_nll": 0.00136,
+     "jaccard": 0.439
+    },
+    "fastgen": {
+     "spearman": 0.4538,
+     "delta_nll": 0.59403,
+     "jaccard": 0.375
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 0.30483,
+     "jaccard": 0.158
+    },
+    "foresightkv": {
+     "spearman": 0.1637,
+     "delta_nll": 0.67245,
+     "jaccard": 0.439
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.4538,
+     "delta_nll": 0.42709,
+     "jaccard": 0.413
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 0.62305,
+     "jaccard": 0.167
+    },
+    "kvpop": {
+     "spearman": 0.0805,
+     "delta_nll": 0.47816,
+     "jaccard": 0.375
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 0.03829,
+     "jaccard": 0.1
+    },
+    "kvzip": {
+     "spearman": -0.2678,
+     "delta_nll": 0.19407,
+     "jaccard": 0.167
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 0.35315,
+     "jaccard": 0.262
+    },
+    "lukv": {
+     "spearman": 0.5235,
+     "delta_nll": 0.19227,
+     "jaccard": 0.375
+    },
+    "mmr_greedy": {
+     "spearman": 0.472,
+     "delta_nll": 0.87799,
+     "jaccard": 0.387
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 0.03829,
+     "jaccard": 0.1
+    },
+    "pyramidkv": {
+     "spearman": 0.1841,
+     "delta_nll": -0.18121,
+     "jaccard": 0.387
+    },
+    "quest": {
+     "spearman": 0.1946,
+     "delta_nll": 0.44668,
+     "jaccard": 0.222
+    },
+    "random": {
+     "spearman": -0.0118,
+     "delta_nll": 0.04189,
+     "jaccard": 0.141
+    },
+    "rdkv": {
+     "spearman": 0.4538,
+     "delta_nll": 0.2633,
+     "jaccard": 0.375
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": -0.24998,
+     "jaccard": 0.339
+    },
+    "snapkv": {
+     "spearman": 0.1841,
+     "delta_nll": -0.18121,
+     "jaccard": 0.387
+    },
+    "sparq": {
+     "spearman": 0.2145,
+     "delta_nll": 0.327,
+     "jaccard": 0.294
+    },
+    "specattn": {
+     "spearman": 0.2315,
+     "delta_nll": 0.78221,
+     "jaccard": 0.481
+    },
+    "streaming_llm": {
+     "spearman": 0.2051,
+     "delta_nll": 0.01159,
+     "jaccard": 0.273
+    }
+   }
+  },
+  {
+   "idx": 2,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 3,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0695,
+     "delta_nll": 1.69587,
+     "jaccard": 0.339
+    },
+    "duet": {
+     "spearman": -0.0447,
+     "delta_nll": 2.13339,
+     "jaccard": 0.273
+    },
+    "duo_attention": {
+     "spearman": 0.0846,
+     "delta_nll": 0.33513,
+     "jaccard": 0.339
+    },
+    "fastgen": {
+     "spearman": 0.0846,
+     "delta_nll": 9.80158,
+     "jaccard": 0.149
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 9.55895,
+     "jaccard": 0.069
+    },
+    "foresightkv": {
+     "spearman": 0.1391,
+     "delta_nll": 2.63118,
+     "jaccard": 0.413
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.0846,
+     "delta_nll": 2.00558,
+     "jaccard": 0.375
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.71193,
+     "jaccard": 0.185
+    },
+    "kvpop": {
+     "spearman": -0.0854,
+     "delta_nll": 3.20465,
+     "jaccard": 0.439
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 11.69989,
+     "jaccard": 0.069
+    },
+    "kvzip": {
+     "spearman": 0.089,
+     "delta_nll": 8.054,
+     "jaccard": 0.167
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.15774,
+     "jaccard": 0.339
+    },
+    "lukv": {
+     "spearman": 0.292,
+     "delta_nll": 2.70446,
+     "jaccard": 0.339
+    },
+    "mmr_greedy": {
+     "spearman": 0.1174,
+     "delta_nll": 9.67921,
+     "jaccard": 0.185
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 11.69989,
+     "jaccard": 0.069
+    },
+    "pyramidkv": {
+     "spearman": -0.0697,
+     "delta_nll": 2.89479,
+     "jaccard": 0.351
+    },
+    "quest": {
+     "spearman": 0.0027,
+     "delta_nll": 8.03772,
+     "jaccard": 0.149
+    },
+    "random": {
+     "spearman": -0.0803,
+     "delta_nll": 10.89015,
+     "jaccard": 0.167
+    },
+    "rdkv": {
+     "spearman": 0.0846,
+     "delta_nll": 10.91217,
+     "jaccard": 0.176
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.25548,
+     "jaccard": 0.363
+    },
+    "snapkv": {
+     "spearman": -0.0697,
+     "delta_nll": 2.89479,
+     "jaccard": 0.351
+    },
+    "sparq": {
+     "spearman": 0.2995,
+     "delta_nll": 3.14436,
+     "jaccard": 0.283
+    },
+    "specattn": {
+     "spearman": -0.1012,
+     "delta_nll": 3.4853,
+     "jaccard": 0.328
+    },
+    "streaming_llm": {
+     "spearman": 0.234,
+     "delta_nll": 2.42465,
+     "jaccard": 0.351
+    }
+   }
+  },
+  {
+   "idx": 11,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 12,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1202,
+     "delta_nll": 1.95252,
+     "jaccard": 0.316
+    },
+    "duet": {
+     "spearman": 0.048,
+     "delta_nll": 3.10345,
+     "jaccard": 0.242
+    },
+    "duo_attention": {
+     "spearman": 0.1806,
+     "delta_nll": 3.6854,
+     "jaccard": 0.294
+    },
+    "fastgen": {
+     "spearman": 0.1806,
+     "delta_nll": 4.09841,
+     "jaccard": 0.252
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.09068,
+     "jaccard": 0.085
+    },
+    "foresightkv": {
+     "spearman": 0.0612,
+     "delta_nll": 3.40903,
+     "jaccard": 0.328
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.1806,
+     "delta_nll": 2.62976,
+     "jaccard": 0.351
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.14363,
+     "jaccard": 0.132
+    },
+    "kvpop": {
+     "spearman": 0.0914,
+     "delta_nll": 3.11025,
+     "jaccard": 0.363
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.32891,
+     "jaccard": 0.092
+    },
+    "kvzip": {
+     "spearman": -0.1777,
+     "delta_nll": 3.1806,
+     "jaccard": 0.124
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.76508,
+     "jaccard": 0.305
+    },
+    "lukv": {
+     "spearman": 0.4266,
+     "delta_nll": 0.50234,
+     "jaccard": 0.363
+    },
+    "mmr_greedy": {
+     "spearman": 0.2064,
+     "delta_nll": 3.49271,
+     "jaccard": 0.252
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.32891,
+     "jaccard": 0.092
+    },
+    "pyramidkv": {
+     "spearman": 0.1609,
+     "delta_nll": 0.46285,
+     "jaccard": 0.363
+    },
+    "quest": {
+     "spearman": 0.0373,
+     "delta_nll": 3.50329,
+     "jaccard": 0.116
+    },
+    "random": {
+     "spearman": 0.1179,
+     "delta_nll": 3.92604,
+     "jaccard": 0.167
+    },
+    "rdkv": {
+     "spearman": 0.1806,
+     "delta_nll": 3.56848,
+     "jaccard": 0.222
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 2.57579,
+     "jaccard": 0.351
+    },
+    "snapkv": {
+     "spearman": 0.1609,
+     "delta_nll": 0.46285,
+     "jaccard": 0.363
+    },
+    "sparq": {
+     "spearman": 0.1445,
+     "delta_nll": 3.10105,
+     "jaccard": 0.194
+    },
+    "specattn": {
+     "spearman": 0.0015,
+     "delta_nll": 3.25485,
+     "jaccard": 0.363
+    },
+    "streaming_llm": {
+     "spearman": 0.3028,
+     "delta_nll": -0.04877,
+     "jaccard": 0.351
+    }
+   }
+  },
+  {
+   "idx": 9,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 11,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1365,
+     "delta_nll": 0.23594,
+     "jaccard": 0.294
+    },
+    "duet": {
+     "spearman": 0.2866,
+     "delta_nll": -0.66112,
+     "jaccard": 0.413
+    },
+    "duo_attention": {
+     "spearman": 0.5165,
+     "delta_nll": 0.85843,
+     "jaccard": 0.439
+    },
+    "fastgen": {
+     "spearman": 0.5165,
+     "delta_nll": 1.98345,
+     "jaccard": 0.363
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.77359,
+     "jaccard": 0.232
+    },
+    "foresightkv": {
+     "spearman": 0.1091,
+     "delta_nll": 1.11991,
+     "jaccard": 0.351
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.5165,
+     "delta_nll": 0.9781,
+     "jaccard": 0.413
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 1.65656,
+     "jaccard": 0.132
+    },
+    "kvpop": {
+     "spearman": 0.0554,
+     "delta_nll": 1.18187,
+     "jaccard": 0.328
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 1.20487,
+     "jaccard": 0.062
+    },
+    "kvzip": {
+     "spearman": -0.2526,
+     "delta_nll": 1.34069,
+     "jaccard": 0.167
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 0.56442,
+     "jaccard": 0.222
+    },
+    "lukv": {
+     "spearman": 0.444,
+     "delta_nll": 0.38555,
+     "jaccard": 0.294
+    },
+    "mmr_greedy": {
+     "spearman": 0.5262,
+     "delta_nll": 2.1574,
+     "jaccard": 0.351
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 1.20487,
+     "jaccard": 0.062
+    },
+    "pyramidkv": {
+     "spearman": 0.1565,
+     "delta_nll": 0.27563,
+     "jaccard": 0.294
+    },
+    "quest": {
+     "spearman": 0.2576,
+     "delta_nll": 1.46785,
+     "jaccard": 0.242
+    },
+    "random": {
+     "spearman": -0.0114,
+     "delta_nll": 1.48732,
+     "jaccard": 0.1
+    },
+    "rdkv": {
+     "spearman": 0.5165,
+     "delta_nll": 1.82669,
+     "jaccard": 0.305
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.17786,
+     "jaccard": 0.294
+    },
+    "snapkv": {
+     "spearman": 0.1565,
+     "delta_nll": 0.27563,
+     "jaccard": 0.294
+    },
+    "sparq": {
+     "spearman": 0.223,
+     "delta_nll": 0.00854,
+     "jaccard": 0.273
+    },
+    "specattn": {
+     "spearman": 0.2772,
+     "delta_nll": 0.83343,
+     "jaccard": 0.453
+    },
+    "streaming_llm": {
+     "spearman": 0.1153,
+     "delta_nll": 0.19856,
+     "jaccard": 0.232
+    }
+   }
+  },
+  {
+   "idx": 52,
+   "category": "qa_short",
+   "N": 58,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.392,
+     "delta_nll": 2.83878,
+     "jaccard": 0.2
+    },
+    "duet": {
+     "spearman": 0.4427,
+     "delta_nll": 1.92454,
+     "jaccard": 0.333
+    },
+    "duo_attention": {
+     "spearman": -0.0016,
+     "delta_nll": 2.84126,
+     "jaccard": 0.333
+    },
+    "fastgen": {
+     "spearman": -0.0016,
+     "delta_nll": 2.37291,
+     "jaccard": 0.333
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.42461,
+     "jaccard": 0.2
+    },
+    "foresightkv": {
+     "spearman": 0.6308,
+     "delta_nll": 1.69457,
+     "jaccard": 0.263
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.207
+    },
+    "h2o": {
+     "spearman": -0.0016,
+     "delta_nll": 3.27519,
+     "jaccard": 0.263
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 1.69457,
+     "jaccard": 0.263
+    },
+    "kvpop": {
+     "spearman": -0.3811,
+     "delta_nll": 3.30588,
+     "jaccard": 0.263
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.42461,
+     "jaccard": 0.2
+    },
+    "kvzip": {
+     "spearman": -0.0884,
+     "delta_nll": 3.01303,
+     "jaccard": 0.2
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.69457,
+     "jaccard": 0.263
+    },
+    "lukv": {
+     "spearman": 0.6166,
+     "delta_nll": 1.92454,
+     "jaccard": 0.333
+    },
+    "mmr_greedy": {
+     "spearman": 0.0326,
+     "delta_nll": 2.08915,
+     "jaccard": 0.333
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.42461,
+     "jaccard": 0.2
+    },
+    "pyramidkv": {
+     "spearman": -0.3872,
+     "delta_nll": 1.92454,
+     "jaccard": 0.333
+    },
+    "quest": {
+     "spearman": -0.0185,
+     "delta_nll": 1.70671,
+     "jaccard": 0.2
+    },
+    "random": {
+     "spearman": -0.0213,
+     "delta_nll": 1.92807,
+     "jaccard": 0.263
+    },
+    "rdkv": {
+     "spearman": -0.0016,
+     "delta_nll": 2.08915,
+     "jaccard": 0.333
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 2.83878,
+     "jaccard": 0.2
+    },
+    "snapkv": {
+     "spearman": -0.3872,
+     "delta_nll": 1.92454,
+     "jaccard": 0.333
+    },
+    "sparq": {
+     "spearman": -0.2642,
+     "delta_nll": 2.42461,
+     "jaccard": 0.2
+    },
+    "specattn": {
+     "spearman": 0.014,
+     "delta_nll": 2.41508,
+     "jaccard": 0.2
+    },
+    "streaming_llm": {
+     "spearman": -0.0134,
+     "delta_nll": 2.48612,
+     "jaccard": 0.263
+    }
+   }
+  },
+  {
+   "idx": 47,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 13,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1312,
+     "delta_nll": 2.00223,
+     "jaccard": 0.328
+    },
+    "duet": {
+     "spearman": 0.2223,
+     "delta_nll": 3.55801,
+     "jaccard": 0.213
+    },
+    "duo_attention": {
+     "spearman": 0.4029,
+     "delta_nll": 2.91978,
+     "jaccard": 0.387
+    },
+    "fastgen": {
+     "spearman": 0.4029,
+     "delta_nll": 3.06956,
+     "jaccard": 0.387
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.26676,
+     "jaccard": 0.203
+    },
+    "foresightkv": {
+     "spearman": -0.018,
+     "delta_nll": 3.91964,
+     "jaccard": 0.351
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.4029,
+     "delta_nll": 2.44567,
+     "jaccard": 0.351
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.6782,
+     "jaccard": 0.141
+    },
+    "kvpop": {
+     "spearman": -0.0632,
+     "delta_nll": 2.81252,
+     "jaccard": 0.351
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.57746,
+     "jaccard": 0.1
+    },
+    "kvzip": {
+     "spearman": -0.2115,
+     "delta_nll": 2.45704,
+     "jaccard": 0.141
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.1961,
+     "jaccard": 0.213
+    },
+    "lukv": {
+     "spearman": 0.4627,
+     "delta_nll": 2.06913,
+     "jaccard": 0.339
+    },
+    "mmr_greedy": {
+     "spearman": 0.4217,
+     "delta_nll": 3.18788,
+     "jaccard": 0.4
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.57746,
+     "jaccard": 0.1
+    },
+    "pyramidkv": {
+     "spearman": 0.2008,
+     "delta_nll": 1.98374,
+     "jaccard": 0.328
+    },
+    "quest": {
+     "spearman": 0.2961,
+     "delta_nll": -0.4699,
+     "jaccard": 0.273
+    },
+    "random": {
+     "spearman": 0.0508,
+     "delta_nll": 3.05964,
+     "jaccard": 0.176
+    },
+    "rdkv": {
+     "spearman": 0.4029,
+     "delta_nll": 2.32278,
+     "jaccard": 0.387
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.42211,
+     "jaccard": 0.273
+    },
+    "snapkv": {
+     "spearman": 0.2008,
+     "delta_nll": 1.98374,
+     "jaccard": 0.328
+    },
+    "sparq": {
+     "spearman": 0.3214,
+     "delta_nll": -0.31527,
+     "jaccard": 0.328
+    },
+    "specattn": {
+     "spearman": 0.157,
+     "delta_nll": 2.47316,
+     "jaccard": 0.375
+    },
+    "streaming_llm": {
+     "spearman": 0.1709,
+     "delta_nll": 2.75953,
+     "jaccard": 0.222
+    }
+   }
+  },
+  {
+   "idx": 42,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 8,
+   "methods": {
+    "adakv": {
+     "spearman": 0.0631,
+     "delta_nll": 3.58583,
+     "jaccard": 0.351
+    },
+    "duet": {
+     "spearman": 0.1282,
+     "delta_nll": 4.19577,
+     "jaccard": 0.232
+    },
+    "duo_attention": {
+     "spearman": 0.247,
+     "delta_nll": 5.03722,
+     "jaccard": 0.339
+    },
+    "fastgen": {
+     "spearman": 0.247,
+     "delta_nll": 5.11004,
+     "jaccard": 0.158
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 5.67109,
+     "jaccard": 0.108
+    },
+    "foresightkv": {
+     "spearman": 0.157,
+     "delta_nll": 4.64612,
+     "jaccard": 0.328
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.247,
+     "delta_nll": 4.53911,
+     "jaccard": 0.316
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.63339,
+     "jaccard": 0.141
+    },
+    "kvpop": {
+     "spearman": -0.1081,
+     "delta_nll": 4.87316,
+     "jaccard": 0.232
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 4.94152,
+     "jaccard": 0.041
+    },
+    "kvzip": {
+     "spearman": 0.099,
+     "delta_nll": 5.02408,
+     "jaccard": 0.149
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 4.34131,
+     "jaccard": 0.203
+    },
+    "lukv": {
+     "spearman": 0.334,
+     "delta_nll": 4.96006,
+     "jaccard": 0.339
+    },
+    "mmr_greedy": {
+     "spearman": 0.2445,
+     "delta_nll": 4.93445,
+     "jaccard": 0.167
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 4.94152,
+     "jaccard": 0.041
+    },
+    "pyramidkv": {
+     "spearman": 0.1033,
+     "delta_nll": 4.83168,
+     "jaccard": 0.328
+    },
+    "quest": {
+     "spearman": 0.1559,
+     "delta_nll": 7.40416,
+     "jaccard": 0.203
+    },
+    "random": {
+     "spearman": 0.058,
+     "delta_nll": 3.81788,
+     "jaccard": 0.176
+    },
+    "rdkv": {
+     "spearman": 0.247,
+     "delta_nll": 4.24994,
+     "jaccard": 0.185
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 4.82581,
+     "jaccard": 0.222
+    },
+    "snapkv": {
+     "spearman": 0.1033,
+     "delta_nll": 4.83168,
+     "jaccard": 0.328
+    },
+    "sparq": {
+     "spearman": 0.238,
+     "delta_nll": 4.07564,
+     "jaccard": 0.252
+    },
+    "specattn": {
+     "spearman": 0.1356,
+     "delta_nll": 5.24984,
+     "jaccard": 0.351
+    },
+    "streaming_llm": {
+     "spearman": 0.1567,
+     "delta_nll": 4.57911,
+     "jaccard": 0.213
+    }
+   }
+  },
+  {
+   "idx": 30,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 8,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0126,
+     "delta_nll": 4.06026,
+     "jaccard": 0.316
+    },
+    "duet": {
+     "spearman": 0.0711,
+     "delta_nll": 5.63706,
+     "jaccard": 0.185
+    },
+    "duo_attention": {
+     "spearman": 0.0809,
+     "delta_nll": 4.51832,
+     "jaccard": 0.222
+    },
+    "fastgen": {
+     "spearman": 0.0809,
+     "delta_nll": 4.90326,
+     "jaccard": 0.149
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 5.23785,
+     "jaccard": 0.085
+    },
+    "foresightkv": {
+     "spearman": 0.1031,
+     "delta_nll": 6.63244,
+     "jaccard": 0.316
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.0809,
+     "delta_nll": 4.63469,
+     "jaccard": 0.222
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.05058,
+     "jaccard": 0.213
+    },
+    "kvpop": {
+     "spearman": -0.2159,
+     "delta_nll": 5.83537,
+     "jaccard": 0.203
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.81696,
+     "jaccard": 0.132
+    },
+    "kvzip": {
+     "spearman": 0.1677,
+     "delta_nll": 3.89035,
+     "jaccard": 0.232
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 6.87621,
+     "jaccard": 0.158
+    },
+    "lukv": {
+     "spearman": 0.2761,
+     "delta_nll": 4.97304,
+     "jaccard": 0.273
+    },
+    "mmr_greedy": {
+     "spearman": 0.0992,
+     "delta_nll": 3.88464,
+     "jaccard": 0.149
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.81696,
+     "jaccard": 0.132
+    },
+    "pyramidkv": {
+     "spearman": 0.0194,
+     "delta_nll": 4.78443,
+     "jaccard": 0.262
+    },
+    "quest": {
+     "spearman": 0.116,
+     "delta_nll": 6.24236,
+     "jaccard": 0.167
+    },
+    "random": {
+     "spearman": -0.0083,
+     "delta_nll": 4.57894,
+     "jaccard": 0.149
+    },
+    "rdkv": {
+     "spearman": 0.0809,
+     "delta_nll": 4.86895,
+     "jaccard": 0.149
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 5.62226,
+     "jaccard": 0.167
+    },
+    "snapkv": {
+     "spearman": 0.0194,
+     "delta_nll": 4.78443,
+     "jaccard": 0.262
+    },
+    "sparq": {
+     "spearman": 0.1945,
+     "delta_nll": 5.61461,
+     "jaccard": 0.213
+    },
+    "specattn": {
+     "spearman": -0.0278,
+     "delta_nll": 5.14832,
+     "jaccard": 0.252
+    },
+    "streaming_llm": {
+     "spearman": 0.1437,
+     "delta_nll": 4.70562,
+     "jaccard": 0.167
+    }
+   }
+  },
+  {
+   "idx": 41,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 13,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1236,
+     "delta_nll": -0.21163,
+     "jaccard": 0.339
+    },
+    "duet": {
+     "spearman": 0.2696,
+     "delta_nll": 0.00884,
+     "jaccard": 0.232
+    },
+    "duo_attention": {
+     "spearman": 0.4993,
+     "delta_nll": -0.23934,
+     "jaccard": 0.426
+    },
+    "fastgen": {
+     "spearman": 0.4993,
+     "delta_nll": -0.22173,
+     "jaccard": 0.4
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 0.18246,
+     "jaccard": 0.176
+    },
+    "foresightkv": {
+     "spearman": 0.0967,
+     "delta_nll": -0.10685,
+     "jaccard": 0.453
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.4993,
+     "delta_nll": -0.23326,
+     "jaccard": 0.426
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 0.25782,
+     "jaccard": 0.132
+    },
+    "kvpop": {
+     "spearman": 0.0167,
+     "delta_nll": 0.42086,
+     "jaccard": 0.351
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": -0.35847,
+     "jaccard": 0.1
+    },
+    "kvzip": {
+     "spearman": -0.3197,
+     "delta_nll": -0.41956,
+     "jaccard": 0.141
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 0.54478,
+     "jaccard": 0.185
+    },
+    "lukv": {
+     "spearman": 0.5422,
+     "delta_nll": -0.37406,
+     "jaccard": 0.339
+    },
+    "mmr_greedy": {
+     "spearman": 0.5074,
+     "delta_nll": 0.14392,
+     "jaccard": 0.453
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": -0.35847,
+     "jaccard": 0.1
+    },
+    "pyramidkv": {
+     "spearman": 0.1899,
+     "delta_nll": -0.37406,
+     "jaccard": 0.339
+    },
+    "quest": {
+     "spearman": 0.2893,
+     "delta_nll": -0.35403,
+     "jaccard": 0.232
+    },
+    "random": {
+     "spearman": 0.0793,
+     "delta_nll": -0.39501,
+     "jaccard": 0.149
+    },
+    "rdkv": {
+     "spearman": 0.4993,
+     "delta_nll": -0.12911,
+     "jaccard": 0.426
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.06118,
+     "jaccard": 0.232
+    },
+    "snapkv": {
+     "spearman": 0.1899,
+     "delta_nll": -0.37406,
+     "jaccard": 0.339
+    },
+    "sparq": {
+     "spearman": 0.4069,
+     "delta_nll": -0.24921,
+     "jaccard": 0.328
+    },
+    "specattn": {
+     "spearman": 0.2859,
+     "delta_nll": 0.04865,
+     "jaccard": 0.495
+    },
+    "streaming_llm": {
+     "spearman": 0.199,
+     "delta_nll": 0.27888,
+     "jaccard": 0.203
+    }
+   }
+  },
+  {
+   "idx": 74,
+   "category": "qa_multidoc",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.1292,
+     "delta_nll": 0.22669,
+     "jaccard": 0.4
+    },
+    "duet": {
+     "spearman": 0.1518,
+     "delta_nll": 0.58022,
+     "jaccard": 0.351
+    },
+    "duo_attention": {
+     "spearman": 0.0549,
+     "delta_nll": 0.43015,
+     "jaccard": 0.375
+    },
+    "fastgen": {
+     "spearman": 0.0549,
+     "delta_nll": 2.91066,
+     "jaccard": 0.176
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.55062,
+     "jaccard": 0.141
+    },
+    "foresightkv": {
+     "spearman": 0.1285,
+     "delta_nll": 0.23092,
+     "jaccard": 0.387
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.0549,
+     "delta_nll": 0.3293,
+     "jaccard": 0.387
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.04201,
+     "jaccard": 0.158
+    },
+    "kvpop": {
+     "spearman": -0.3235,
+     "delta_nll": 0.54771,
+     "jaccard": 0.305
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 4.00649,
+     "jaccard": 0.055
+    },
+    "kvzip": {
+     "spearman": 0.1219,
+     "delta_nll": 4.45732,
+     "jaccard": 0.203
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.29135,
+     "jaccard": 0.273
+    },
+    "lukv": {
+     "spearman": 0.2406,
+     "delta_nll": 0.09835,
+     "jaccard": 0.467
+    },
+    "mmr_greedy": {
+     "spearman": 0.0129,
+     "delta_nll": 3.27709,
+     "jaccard": 0.158
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 4.00649,
+     "jaccard": 0.055
+    },
+    "pyramidkv": {
+     "spearman": -0.1318,
+     "delta_nll": 0.09835,
+     "jaccard": 0.467
+    },
+    "quest": {
+     "spearman": 0.2396,
+     "delta_nll": 3.14439,
+     "jaccard": 0.242
+    },
+    "random": {
+     "spearman": 0.0644,
+     "delta_nll": 3.55319,
+     "jaccard": 0.124
+    },
+    "rdkv": {
+     "spearman": 0.0549,
+     "delta_nll": 3.29796,
+     "jaccard": 0.149
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.52248,
+     "jaccard": 0.305
+    },
+    "snapkv": {
+     "spearman": -0.1318,
+     "delta_nll": 0.09835,
+     "jaccard": 0.467
+    },
+    "sparq": {
+     "spearman": 0.3611,
+     "delta_nll": 0.46246,
+     "jaccard": 0.363
+    },
+    "specattn": {
+     "spearman": -0.0649,
+     "delta_nll": 0.49427,
+     "jaccard": 0.363
+    },
+    "streaming_llm": {
+     "spearman": 0.1323,
+     "delta_nll": 0.53898,
+     "jaccard": 0.305
+    }
+   }
+  },
+  {
+   "idx": 54,
+   "category": "qa_short",
+   "N": 51,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.6446,
+     "delta_nll": 4.62646,
+     "jaccard": 0.25
+    },
+    "duet": {
+     "spearman": 0.4423,
+     "delta_nll": 4.43964,
+     "jaccard": 0.25
+    },
+    "duo_attention": {
+     "spearman": -0.2316,
+     "delta_nll": 4.51615,
+     "jaccard": 0.25
+    },
+    "fastgen": {
+     "spearman": -0.2316,
+     "delta_nll": 5.40911,
+     "jaccard": 0.25
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 4.94759,
+     "jaccard": 0.25
+    },
+    "foresightkv": {
+     "spearman": 0.5578,
+     "delta_nll": 5.95393,
+     "jaccard": 0.25
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.196
+    },
+    "h2o": {
+     "spearman": -0.2316,
+     "delta_nll": 7.07093,
+     "jaccard": 0.25
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 5.95393,
+     "jaccard": 0.25
+    },
+    "kvpop": {
+     "spearman": -0.5229,
+     "delta_nll": 6.85178,
+     "jaccard": 0.25
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 4.52401,
+     "jaccard": 0.25
+    },
+    "kvzip": {
+     "spearman": -0.2508,
+     "delta_nll": 5.83095,
+     "jaccard": 0.333
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 5.95393,
+     "jaccard": 0.25
+    },
+    "lukv": {
+     "spearman": 0.7131,
+     "delta_nll": 4.43964,
+     "jaccard": 0.25
+    },
+    "mmr_greedy": {
+     "spearman": -0.2387,
+     "delta_nll": 6.09848,
+     "jaccard": 0.25
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 4.52401,
+     "jaccard": 0.25
+    },
+    "pyramidkv": {
+     "spearman": -0.6466,
+     "delta_nll": 4.43964,
+     "jaccard": 0.25
+    },
+    "quest": {
+     "spearman": -0.0352,
+     "delta_nll": 6.58741,
+     "jaccard": 0.25
+    },
+    "random": {
+     "spearman": 0.0622,
+     "delta_nll": 4.66573,
+     "jaccard": 0.333
+    },
+    "rdkv": {
+     "spearman": -0.2316,
+     "delta_nll": 6.09848,
+     "jaccard": 0.25
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 4.62646,
+     "jaccard": 0.25
+    },
+    "snapkv": {
+     "spearman": -0.6466,
+     "delta_nll": 4.43964,
+     "jaccard": 0.25
+    },
+    "sparq": {
+     "spearman": -0.2726,
+     "delta_nll": 4.94759,
+     "jaccard": 0.25
+    },
+    "specattn": {
+     "spearman": -0.1968,
+     "delta_nll": 4.34793,
+     "jaccard": 0.429
+    },
+    "streaming_llm": {
+     "spearman": -0.0517,
+     "delta_nll": 7.50543,
+     "jaccard": 0.25
+    }
+   }
+  },
+  {
+   "idx": 69,
+   "category": "mcq",
+   "N": 214,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1696,
+     "delta_nll": 1.62868,
+     "jaccard": 0.089
+    },
+    "duet": {
+     "spearman": 0.6292,
+     "delta_nll": 0.87042,
+     "jaccard": 0.089
+    },
+    "duo_attention": {
+     "spearman": 0.6481,
+     "delta_nll": 1.27415,
+     "jaccard": 0.162
+    },
+    "fastgen": {
+     "spearman": 0.6481,
+     "delta_nll": 1.51861,
+     "jaccard": 0.246
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.49947,
+     "jaccard": 0.246
+    },
+    "foresightkv": {
+     "spearman": 0.0862,
+     "delta_nll": 1.33837,
+     "jaccard": 0.117
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.6481,
+     "delta_nll": 1.11231,
+     "jaccard": 0.229
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 1.73345,
+     "jaccard": 0.162
+    },
+    "kvpop": {
+     "spearman": 0.1292,
+     "delta_nll": 1.19386,
+     "jaccard": 0.089
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 1.87258,
+     "jaccard": 0.194
+    },
+    "kvzip": {
+     "spearman": 0.0319,
+     "delta_nll": 2.18047,
+     "jaccard": 0.147
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.3226,
+     "jaccard": 0.062
+    },
+    "lukv": {
+     "spearman": -0.2685,
+     "delta_nll": 1.28927,
+     "jaccard": 0.103
+    },
+    "mmr_greedy": {
+     "spearman": 0.6149,
+     "delta_nll": 1.66993,
+     "jaccard": 0.246
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 1.87258,
+     "jaccard": 0.194
+    },
+    "pyramidkv": {
+     "spearman": 0.1928,
+     "delta_nll": 1.18781,
+     "jaccard": 0.103
+    },
+    "quest": {
+     "spearman": 0.2324,
+     "delta_nll": 1.19234,
+     "jaccard": 0.246
+    },
+    "random": {
+     "spearman": -0.0378,
+     "delta_nll": 1.64825,
+     "jaccard": 0.178
+    },
+    "rdkv": {
+     "spearman": 0.6481,
+     "delta_nll": 1.60735,
+     "jaccard": 0.229
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.66961,
+     "jaccard": 0.103
+    },
+    "snapkv": {
+     "spearman": 0.1928,
+     "delta_nll": 1.18781,
+     "jaccard": 0.103
+    },
+    "sparq": {
+     "spearman": 0.2647,
+     "delta_nll": 1.49947,
+     "jaccard": 0.246
+    },
+    "specattn": {
+     "spearman": 0.6567,
+     "delta_nll": 1.36624,
+     "jaccard": 0.132
+    },
+    "streaming_llm": {
+     "spearman": -0.4255,
+     "delta_nll": 1.2784,
+     "jaccard": 0.075
+    }
+   }
+  },
+  {
+   "idx": 18,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 8,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0281,
+     "delta_nll": 5.33552,
+     "jaccard": 0.213
+    },
+    "duet": {
+     "spearman": -0.1038,
+     "delta_nll": 5.52651,
+     "jaccard": 0.213
+    },
+    "duo_attention": {
+     "spearman": -0.0277,
+     "delta_nll": 4.26505,
+     "jaccard": 0.328
+    },
+    "fastgen": {
+     "spearman": -0.0277,
+     "delta_nll": 5.64543,
+     "jaccard": 0.203
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 5.69799,
+     "jaccard": 0.077
+    },
+    "foresightkv": {
+     "spearman": 0.1947,
+     "delta_nll": 7.49441,
+     "jaccard": 0.387
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": -0.0277,
+     "delta_nll": 3.81148,
+     "jaccard": 0.328
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.90778,
+     "jaccard": 0.222
+    },
+    "kvpop": {
+     "spearman": -0.0808,
+     "delta_nll": 5.2659,
+     "jaccard": 0.232
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 5.36516,
+     "jaccard": 0.132
+    },
+    "kvzip": {
+     "spearman": 0.1018,
+     "delta_nll": 4.6307,
+     "jaccard": 0.124
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 6.04135,
+     "jaccard": 0.185
+    },
+    "lukv": {
+     "spearman": 0.2333,
+     "delta_nll": 3.89694,
+     "jaccard": 0.242
+    },
+    "mmr_greedy": {
+     "spearman": -0.0191,
+     "delta_nll": 4.92979,
+     "jaccard": 0.194
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 5.36516,
+     "jaccard": 0.132
+    },
+    "pyramidkv": {
+     "spearman": -0.0179,
+     "delta_nll": 3.78303,
+     "jaccard": 0.242
+    },
+    "quest": {
+     "spearman": 0.0269,
+     "delta_nll": 5.79937,
+     "jaccard": 0.158
+    },
+    "random": {
+     "spearman": 0.0566,
+     "delta_nll": 4.70034,
+     "jaccard": 0.132
+    },
+    "rdkv": {
+     "spearman": -0.0277,
+     "delta_nll": 5.08256,
+     "jaccard": 0.185
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 5.68136,
+     "jaccard": 0.194
+    },
+    "snapkv": {
+     "spearman": -0.0179,
+     "delta_nll": 3.78303,
+     "jaccard": 0.242
+    },
+    "sparq": {
+     "spearman": 0.2053,
+     "delta_nll": 5.06695,
+     "jaccard": 0.222
+    },
+    "specattn": {
+     "spearman": -0.1092,
+     "delta_nll": 4.95085,
+     "jaccard": 0.339
+    },
+    "streaming_llm": {
+     "spearman": 0.1545,
+     "delta_nll": 6.02507,
+     "jaccard": 0.194
+    }
+   }
+  },
+  {
+   "idx": 68,
+   "category": "mcq",
+   "N": 294,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1139,
+     "delta_nll": 1.99993,
+     "jaccard": 0.157
+    },
+    "duet": {
+     "spearman": 0.5141,
+     "delta_nll": 2.16837,
+     "jaccard": 0.18
+    },
+    "duo_attention": {
+     "spearman": 0.482,
+     "delta_nll": 1.6953,
+     "jaccard": 0.269
+    },
+    "fastgen": {
+     "spearman": 0.482,
+     "delta_nll": 1.96206,
+     "jaccard": 0.372
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.04572,
+     "jaccard": 0.255
+    },
+    "foresightkv": {
+     "spearman": 0.0502,
+     "delta_nll": 1.89211,
+     "jaccard": 0.192
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.482,
+     "delta_nll": 1.97442,
+     "jaccard": 0.255
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 0.73677,
+     "jaccard": 0.083
+    },
+    "kvpop": {
+     "spearman": -0.0199,
+     "delta_nll": 1.5723,
+     "jaccard": 0.135
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 0.97014,
+     "jaccard": 0.073
+    },
+    "kvzip": {
+     "spearman": 0.0007,
+     "delta_nll": 3.06787,
+     "jaccard": 0.093
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.21265,
+     "jaccard": 0.103
+    },
+    "lukv": {
+     "spearman": 0.0747,
+     "delta_nll": 1.87945,
+     "jaccard": 0.18
+    },
+    "mmr_greedy": {
+     "spearman": 0.4971,
+     "delta_nll": 1.91214,
+     "jaccard": 0.356
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 0.97014,
+     "jaccard": 0.073
+    },
+    "pyramidkv": {
+     "spearman": 0.1132,
+     "delta_nll": 1.88942,
+     "jaccard": 0.168
+    },
+    "quest": {
+     "spearman": 0.2278,
+     "delta_nll": 2.92471,
+     "jaccard": 0.216
+    },
+    "random": {
+     "spearman": -0.0764,
+     "delta_nll": 2.52191,
+     "jaccard": 0.168
+    },
+    "rdkv": {
+     "spearman": 0.482,
+     "delta_nll": 2.24317,
+     "jaccard": 0.388
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.5536,
+     "jaccard": 0.124
+    },
+    "snapkv": {
+     "spearman": 0.1132,
+     "delta_nll": 1.88942,
+     "jaccard": 0.168
+    },
+    "sparq": {
+     "spearman": -0.0557,
+     "delta_nll": 1.76097,
+     "jaccard": 0.135
+    },
+    "specattn": {
+     "spearman": 0.4139,
+     "delta_nll": 1.78695,
+     "jaccard": 0.269
+    },
+    "streaming_llm": {
+     "spearman": -0.1599,
+     "delta_nll": 1.21272,
+     "jaccard": 0.103
+    }
+   }
+  },
+  {
+   "idx": 26,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0099,
+     "delta_nll": 0.71341,
+     "jaccard": 0.387
+    },
+    "duet": {
+     "spearman": 0.1466,
+     "delta_nll": 0.36168,
+     "jaccard": 0.467
+    },
+    "duo_attention": {
+     "spearman": 0.2374,
+     "delta_nll": 2.03315,
+     "jaccard": 0.467
+    },
+    "fastgen": {
+     "spearman": 0.2374,
+     "delta_nll": 3.18302,
+     "jaccard": 0.232
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.26727,
+     "jaccard": 0.283
+    },
+    "foresightkv": {
+     "spearman": -0.1255,
+     "delta_nll": 2.13647,
+     "jaccard": 0.294
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.2374,
+     "delta_nll": 1.77197,
+     "jaccard": 0.467
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.97051,
+     "jaccard": 0.141
+    },
+    "kvpop": {
+     "spearman": -0.1655,
+     "delta_nll": 2.11094,
+     "jaccard": 0.351
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.70453,
+     "jaccard": 0.048
+    },
+    "kvzip": {
+     "spearman": 0.0891,
+     "delta_nll": 4.04488,
+     "jaccard": 0.158
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.68331,
+     "jaccard": 0.294
+    },
+    "lukv": {
+     "spearman": 0.3546,
+     "delta_nll": 0.59774,
+     "jaccard": 0.351
+    },
+    "mmr_greedy": {
+     "spearman": 0.2537,
+     "delta_nll": 3.2432,
+     "jaccard": 0.252
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.70453,
+     "jaccard": 0.048
+    },
+    "pyramidkv": {
+     "spearman": 0.0181,
+     "delta_nll": 0.49252,
+     "jaccard": 0.351
+    },
+    "quest": {
+     "spearman": 0.4514,
+     "delta_nll": 1.9506,
+     "jaccard": 0.4
+    },
+    "random": {
+     "spearman": 0.0693,
+     "delta_nll": 3.69352,
+     "jaccard": 0.149
+    },
+    "rdkv": {
+     "spearman": 0.2374,
+     "delta_nll": 3.26169,
+     "jaccard": 0.232
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.45014,
+     "jaccard": 0.4
+    },
+    "snapkv": {
+     "spearman": 0.0181,
+     "delta_nll": 0.49252,
+     "jaccard": 0.351
+    },
+    "sparq": {
+     "spearman": 0.3901,
+     "delta_nll": 2.08644,
+     "jaccard": 0.387
+    },
+    "specattn": {
+     "spearman": 0.078,
+     "delta_nll": 1.76791,
+     "jaccard": 0.413
+    },
+    "streaming_llm": {
+     "spearman": 0.1984,
+     "delta_nll": 1.88269,
+     "jaccard": 0.305
+    }
+   }
+  },
+  {
+   "idx": 89,
+   "category": "multi_turn",
+   "N": 74,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1567,
+     "delta_nll": 1.02338,
+     "jaccard": 0.304
+    },
+    "duet": {
+     "spearman": 0.3469,
+     "delta_nll": 1.31817,
+     "jaccard": 0.364
+    },
+    "duo_attention": {
+     "spearman": 0.2516,
+     "delta_nll": 1.31082,
+     "jaccard": 0.304
+    },
+    "fastgen": {
+     "spearman": 0.2516,
+     "delta_nll": 2.90449,
+     "jaccard": 0.25
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.99881,
+     "jaccard": 0.154
+    },
+    "foresightkv": {
+     "spearman": 0.2596,
+     "delta_nll": 3.29586,
+     "jaccard": 0.2
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.203
+    },
+    "h2o": {
+     "spearman": 0.2516,
+     "delta_nll": 6.50879,
+     "jaccard": 0.25
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.29586,
+     "jaccard": 0.2
+    },
+    "kvpop": {
+     "spearman": 0.053,
+     "delta_nll": 4.1983,
+     "jaccard": 0.304
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.99881,
+     "jaccard": 0.154
+    },
+    "kvzip": {
+     "spearman": 0.1229,
+     "delta_nll": 3.1356,
+     "jaccard": 0.25
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.29586,
+     "jaccard": 0.2
+    },
+    "lukv": {
+     "spearman": 0.1301,
+     "delta_nll": 1.31817,
+     "jaccard": 0.364
+    },
+    "mmr_greedy": {
+     "spearman": 0.2722,
+     "delta_nll": 2.90449,
+     "jaccard": 0.25
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.99881,
+     "jaccard": 0.154
+    },
+    "pyramidkv": {
+     "spearman": 0.1352,
+     "delta_nll": 1.31817,
+     "jaccard": 0.364
+    },
+    "quest": {
+     "spearman": -0.0336,
+     "delta_nll": 2.93696,
+     "jaccard": 0.304
+    },
+    "random": {
+     "spearman": -0.07,
+     "delta_nll": 3.70016,
+     "jaccard": 0.25
+    },
+    "rdkv": {
+     "spearman": 0.2516,
+     "delta_nll": 3.56375,
+     "jaccard": 0.304
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.02338,
+     "jaccard": 0.304
+    },
+    "snapkv": {
+     "spearman": 0.1352,
+     "delta_nll": 1.31817,
+     "jaccard": 0.364
+    },
+    "sparq": {
+     "spearman": -0.203,
+     "delta_nll": 3.99881,
+     "jaccard": 0.154
+    },
+    "specattn": {
+     "spearman": 0.2541,
+     "delta_nll": 1.65798,
+     "jaccard": 0.154
+    },
+    "streaming_llm": {
+     "spearman": -0.0826,
+     "delta_nll": 3.09834,
+     "jaccard": 0.304
+    }
+   }
+  },
+  {
+   "idx": 19,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 11,
+   "methods": {
+    "adakv": {
+     "spearman": 0.1639,
+     "delta_nll": 4.10762,
+     "jaccard": 0.351
+    },
+    "duet": {
+     "spearman": 0.0346,
+     "delta_nll": 4.14762,
+     "jaccard": 0.242
+    },
+    "duo_attention": {
+     "spearman": 0.2039,
+     "delta_nll": 3.14441,
+     "jaccard": 0.328
+    },
+    "fastgen": {
+     "spearman": 0.2039,
+     "delta_nll": 4.27084,
+     "jaccard": 0.316
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.53999,
+     "jaccard": 0.124
+    },
+    "foresightkv": {
+     "spearman": -0.0056,
+     "delta_nll": 4.47463,
+     "jaccard": 0.316
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.2039,
+     "delta_nll": 2.82896,
+     "jaccard": 0.4
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.71764,
+     "jaccard": 0.124
+    },
+    "kvpop": {
+     "spearman": 0.1831,
+     "delta_nll": 3.99335,
+     "jaccard": 0.439
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.42226,
+     "jaccard": 0.077
+    },
+    "kvzip": {
+     "spearman": -0.2497,
+     "delta_nll": 4.18436,
+     "jaccard": 0.149
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.68708,
+     "jaccard": 0.339
+    },
+    "lukv": {
+     "spearman": 0.4446,
+     "delta_nll": 3.39462,
+     "jaccard": 0.375
+    },
+    "mmr_greedy": {
+     "spearman": 0.2354,
+     "delta_nll": 3.54114,
+     "jaccard": 0.316
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.42226,
+     "jaccard": 0.077
+    },
+    "pyramidkv": {
+     "spearman": 0.2326,
+     "delta_nll": 3.45766,
+     "jaccard": 0.375
+    },
+    "quest": {
+     "spearman": 0.0941,
+     "delta_nll": 3.7483,
+     "jaccard": 0.194
+    },
+    "random": {
+     "spearman": 0.0377,
+     "delta_nll": 4.09739,
+     "jaccard": 0.149
+    },
+    "rdkv": {
+     "spearman": 0.2039,
+     "delta_nll": 3.59727,
+     "jaccard": 0.294
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 2.5392,
+     "jaccard": 0.351
+    },
+    "snapkv": {
+     "spearman": 0.2326,
+     "delta_nll": 3.45766,
+     "jaccard": 0.375
+    },
+    "sparq": {
+     "spearman": 0.113,
+     "delta_nll": 3.86838,
+     "jaccard": 0.232
+    },
+    "specattn": {
+     "spearman": 0.0085,
+     "delta_nll": 3.72526,
+     "jaccard": 0.375
+    },
+    "streaming_llm": {
+     "spearman": 0.3368,
+     "delta_nll": 0.17312,
+     "jaccard": 0.375
+    }
+   }
+  },
+  {
+   "idx": 59,
+   "category": "math_cot",
+   "N": 88,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.2626,
+     "delta_nll": 3.39021,
+     "jaccard": 0.161
+    },
+    "duet": {
+     "spearman": 0.3068,
+     "delta_nll": 3.5091,
+     "jaccard": 0.125
+    },
+    "duo_attention": {
+     "spearman": 0.281,
+     "delta_nll": 2.84849,
+     "jaccard": 0.161
+    },
+    "fastgen": {
+     "spearman": 0.281,
+     "delta_nll": 3.04016,
+     "jaccard": 0.286
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.7037,
+     "jaccard": 0.2
+    },
+    "foresightkv": {
+     "spearman": 0.065,
+     "delta_nll": 2.09297,
+     "jaccard": 0.241
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.205
+    },
+    "h2o": {
+     "spearman": 0.281,
+     "delta_nll": 2.65496,
+     "jaccard": 0.385
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.57799,
+     "jaccard": 0.241
+    },
+    "kvpop": {
+     "spearman": 0.3761,
+     "delta_nll": 2.44649,
+     "jaccard": 0.333
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.91827,
+     "jaccard": 0.2
+    },
+    "kvzip": {
+     "spearman": 0.2624,
+     "delta_nll": 3.79672,
+     "jaccard": 0.241
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.09297,
+     "jaccard": 0.241
+    },
+    "lukv": {
+     "spearman": 0.0064,
+     "delta_nll": 3.5091,
+     "jaccard": 0.125
+    },
+    "mmr_greedy": {
+     "spearman": 0.2997,
+     "delta_nll": 2.46723,
+     "jaccard": 0.286
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.91827,
+     "jaccard": 0.2
+    },
+    "pyramidkv": {
+     "spearman": 0.2706,
+     "delta_nll": 3.5091,
+     "jaccard": 0.125
+    },
+    "quest": {
+     "spearman": -0.0297,
+     "delta_nll": 3.52031,
+     "jaccard": 0.241
+    },
+    "random": {
+     "spearman": 0.039,
+     "delta_nll": 2.57388,
+     "jaccard": 0.241
+    },
+    "rdkv": {
+     "spearman": 0.281,
+     "delta_nll": 2.45452,
+     "jaccard": 0.286
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.39021,
+     "jaccard": 0.161
+    },
+    "snapkv": {
+     "spearman": 0.2706,
+     "delta_nll": 3.5091,
+     "jaccard": 0.125
+    },
+    "sparq": {
+     "spearman": -0.166,
+     "delta_nll": 2.7037,
+     "jaccard": 0.2
+    },
+    "specattn": {
+     "spearman": 0.1711,
+     "delta_nll": 3.0723,
+     "jaccard": 0.125
+    },
+    "streaming_llm": {
+     "spearman": 0.1779,
+     "delta_nll": 2.57799,
+     "jaccard": 0.241
+    }
+   }
+  },
+  {
+   "idx": 78,
+   "category": "qa_multidoc",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.1041,
+     "delta_nll": 0.79573,
+     "jaccard": 0.363
+    },
+    "duet": {
+     "spearman": 0.1688,
+     "delta_nll": 1.30671,
+     "jaccard": 0.305
+    },
+    "duo_attention": {
+     "spearman": 0.1733,
+     "delta_nll": 1.34646,
+     "jaccard": 0.305
+    },
+    "fastgen": {
+     "spearman": 0.1733,
+     "delta_nll": 3.40053,
+     "jaccard": 0.132
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.94105,
+     "jaccard": 0.077
+    },
+    "foresightkv": {
+     "spearman": -0.0697,
+     "delta_nll": 1.24875,
+     "jaccard": 0.305
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.1733,
+     "delta_nll": 1.1782,
+     "jaccard": 0.316
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 1.52281,
+     "jaccard": 0.185
+    },
+    "kvpop": {
+     "spearman": -0.1667,
+     "delta_nll": 1.12517,
+     "jaccard": 0.387
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 1.80692,
+     "jaccard": 0.108
+    },
+    "kvzip": {
+     "spearman": 0.2677,
+     "delta_nll": 3.35827,
+     "jaccard": 0.185
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 2.0712,
+     "jaccard": 0.252
+    },
+    "lukv": {
+     "spearman": 0.2858,
+     "delta_nll": 0.87172,
+     "jaccard": 0.375
+    },
+    "mmr_greedy": {
+     "spearman": 0.2152,
+     "delta_nll": 3.2423,
+     "jaccard": 0.141
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 1.80692,
+     "jaccard": 0.108
+    },
+    "pyramidkv": {
+     "spearman": -0.0657,
+     "delta_nll": 1.19608,
+     "jaccard": 0.375
+    },
+    "quest": {
+     "spearman": 0.1519,
+     "delta_nll": 4.68616,
+     "jaccard": 0.116
+    },
+    "random": {
+     "spearman": 0.018,
+     "delta_nll": 3.81494,
+     "jaccard": 0.141
+    },
+    "rdkv": {
+     "spearman": 0.1733,
+     "delta_nll": 3.70712,
+     "jaccard": 0.141
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.32389,
+     "jaccard": 0.328
+    },
+    "snapkv": {
+     "spearman": -0.0657,
+     "delta_nll": 1.19608,
+     "jaccard": 0.375
+    },
+    "sparq": {
+     "spearman": 0.3038,
+     "delta_nll": 1.21081,
+     "jaccard": 0.316
+    },
+    "specattn": {
+     "spearman": -0.0248,
+     "delta_nll": 1.20827,
+     "jaccard": 0.328
+    },
+    "streaming_llm": {
+     "spearman": 0.1255,
+     "delta_nll": 1.54661,
+     "jaccard": 0.273
+    }
+   }
+  },
+  {
+   "idx": 77,
+   "category": "qa_multidoc",
+   "N": 384,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0277,
+     "delta_nll": 1.51947,
+     "jaccard": 0.453
+    },
+    "duet": {
+     "spearman": 0.0335,
+     "delta_nll": 1.26979,
+     "jaccard": 0.351
+    },
+    "duo_attention": {
+     "spearman": 0.0789,
+     "delta_nll": 2.10561,
+     "jaccard": 0.387
+    },
+    "fastgen": {
+     "spearman": 0.0789,
+     "delta_nll": 2.46155,
+     "jaccard": 0.149
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.11645,
+     "jaccard": 0.077
+    },
+    "foresightkv": {
+     "spearman": 0.0765,
+     "delta_nll": 1.05056,
+     "jaccard": 0.413
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.0789,
+     "delta_nll": 1.49421,
+     "jaccard": 0.481
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.62432,
+     "jaccard": 0.141
+    },
+    "kvpop": {
+     "spearman": -0.1415,
+     "delta_nll": 1.31396,
+     "jaccard": 0.413
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.449,
+     "jaccard": 0.048
+    },
+    "kvzip": {
+     "spearman": 0.1138,
+     "delta_nll": 2.91665,
+     "jaccard": 0.194
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.93531,
+     "jaccard": 0.375
+    },
+    "lukv": {
+     "spearman": 0.4366,
+     "delta_nll": 0.68655,
+     "jaccard": 0.556
+    },
+    "mmr_greedy": {
+     "spearman": 0.0991,
+     "delta_nll": 2.4325,
+     "jaccard": 0.141
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.449,
+     "jaccard": 0.048
+    },
+    "pyramidkv": {
+     "spearman": 0.0109,
+     "delta_nll": 0.84101,
+     "jaccard": 0.54
+    },
+    "quest": {
+     "spearman": 0.1214,
+     "delta_nll": 2.36457,
+     "jaccard": 0.185
+    },
+    "random": {
+     "spearman": -0.0951,
+     "delta_nll": 2.72958,
+     "jaccard": 0.141
+    },
+    "rdkv": {
+     "spearman": 0.0789,
+     "delta_nll": 2.31472,
+     "jaccard": 0.158
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 1.13124,
+     "jaccard": 0.467
+    },
+    "snapkv": {
+     "spearman": 0.0109,
+     "delta_nll": 0.84101,
+     "jaccard": 0.54
+    },
+    "sparq": {
+     "spearman": 0.4204,
+     "delta_nll": 0.77558,
+     "jaccard": 0.4
+    },
+    "specattn": {
+     "spearman": -0.0746,
+     "delta_nll": 1.47896,
+     "jaccard": 0.426
+    },
+    "streaming_llm": {
+     "spearman": 0.3091,
+     "delta_nll": 1.42507,
+     "jaccard": 0.413
+    }
+   }
+  },
+  {
+   "idx": 83,
+   "category": "multi_turn",
+   "N": 361,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.2411,
+     "delta_nll": 0.52041,
+     "jaccard": 0.171
+    },
+    "duet": {
+     "spearman": 0.3337,
+     "delta_nll": 0.42885,
+     "jaccard": 0.274
+    },
+    "duo_attention": {
+     "spearman": 0.2644,
+     "delta_nll": 0.64343,
+     "jaccard": 0.297
+    },
+    "fastgen": {
+     "spearman": 0.2644,
+     "delta_nll": 1.05709,
+     "jaccard": 0.297
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.20202,
+     "jaccard": 0.5
+    },
+    "foresightkv": {
+     "spearman": -0.3878,
+     "delta_nll": 0.62004,
+     "jaccard": 0.091
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.199
+    },
+    "h2o": {
+     "spearman": 0.2644,
+     "delta_nll": 0.68754,
+     "jaccard": 0.274
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 1.16392,
+     "jaccard": 0.091
+    },
+    "kvpop": {
+     "spearman": -0.2069,
+     "delta_nll": 0.66017,
+     "jaccard": 0.091
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 1.45019,
+     "jaccard": 0.059
+    },
+    "kvzip": {
+     "spearman": 0.113,
+     "delta_nll": 2.77961,
+     "jaccard": 0.252
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.64292,
+     "jaccard": 0.091
+    },
+    "lukv": {
+     "spearman": 0.2054,
+     "delta_nll": 0.45404,
+     "jaccard": 0.19
+    },
+    "mmr_greedy": {
+     "spearman": 0.297,
+     "delta_nll": 1.21807,
+     "jaccard": 0.321
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 1.45019,
+     "jaccard": 0.059
+    },
+    "pyramidkv": {
+     "spearman": 0.2528,
+     "delta_nll": 0.55278,
+     "jaccard": 0.19
+    },
+    "quest": {
+     "spearman": 0.5465,
+     "delta_nll": 0.71892,
+     "jaccard": 0.565
+    },
+    "random": {
+     "spearman": 0.0206,
+     "delta_nll": 3.56828,
+     "jaccard": 0.143
+    },
+    "rdkv": {
+     "spearman": 0.2644,
+     "delta_nll": 1.20971,
+     "jaccard": 0.297
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.95217,
+     "jaccard": 0.171
+    },
+    "snapkv": {
+     "spearman": 0.2528,
+     "delta_nll": 0.55278,
+     "jaccard": 0.19
+    },
+    "sparq": {
+     "spearman": 0.1781,
+     "delta_nll": 1.73725,
+     "jaccard": 0.252
+    },
+    "specattn": {
+     "spearman": 0.1192,
+     "delta_nll": 0.55133,
+     "jaccard": 0.22
+    },
+    "streaming_llm": {
+     "spearman": -0.05,
+     "delta_nll": 0.39564,
+     "jaccard": 0.108
+    }
+   }
+  },
+  {
+   "idx": 70,
+   "category": "mcq",
+   "N": 201,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.3029,
+     "delta_nll": 2.9728,
+     "jaccard": 0.096
+    },
+    "duet": {
+     "spearman": 0.3303,
+     "delta_nll": 2.59898,
+     "jaccard": 0.159
+    },
+    "duo_attention": {
+     "spearman": 0.5105,
+     "delta_nll": 2.36471,
+     "jaccard": 0.176
+    },
+    "fastgen": {
+     "spearman": 0.5105,
+     "delta_nll": 1.77737,
+     "jaccard": 0.379
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 2.55987,
+     "jaccard": 0.333
+    },
+    "foresightkv": {
+     "spearman": -0.1237,
+     "delta_nll": 2.56818,
+     "jaccard": 0.127
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.199
+    },
+    "h2o": {
+     "spearman": 0.5105,
+     "delta_nll": 2.49865,
+     "jaccard": 0.25
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.26734,
+     "jaccard": 0.143
+    },
+    "kvpop": {
+     "spearman": 0.3258,
+     "delta_nll": 2.7547,
+     "jaccard": 0.127
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 2.65144,
+     "jaccard": 0.27
+    },
+    "kvzip": {
+     "spearman": 0.2141,
+     "delta_nll": 4.36102,
+     "jaccard": 0.194
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.17109,
+     "jaccard": 0.081
+    },
+    "lukv": {
+     "spearman": 0.065,
+     "delta_nll": 2.47119,
+     "jaccard": 0.111
+    },
+    "mmr_greedy": {
+     "spearman": 0.5279,
+     "delta_nll": 1.64183,
+     "jaccard": 0.356
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 2.65144,
+     "jaccard": 0.27
+    },
+    "pyramidkv": {
+     "spearman": 0.3509,
+     "delta_nll": 2.47119,
+     "jaccard": 0.111
+    },
+    "quest": {
+     "spearman": 0.3485,
+     "delta_nll": 3.71038,
+     "jaccard": 0.27
+    },
+    "random": {
+     "spearman": 0.075,
+     "delta_nll": 3.53756,
+     "jaccard": 0.212
+    },
+    "rdkv": {
+     "spearman": 0.5105,
+     "delta_nll": 1.40674,
+     "jaccard": 0.404
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 2.71557,
+     "jaccard": 0.127
+    },
+    "snapkv": {
+     "spearman": 0.3509,
+     "delta_nll": 2.47119,
+     "jaccard": 0.111
+    },
+    "sparq": {
+     "spearman": 0.4259,
+     "delta_nll": 2.55987,
+     "jaccard": 0.333
+    },
+    "specattn": {
+     "spearman": 0.4033,
+     "delta_nll": 2.487,
+     "jaccard": 0.143
+    },
+    "streaming_llm": {
+     "spearman": -0.2277,
+     "delta_nll": 2.71114,
+     "jaccard": 0.096
+    }
+   }
+  },
+  {
+   "idx": 66,
+   "category": "mcq",
+   "N": 88,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.454,
+     "delta_nll": 4.20582,
+     "jaccard": 0.125
+    },
+    "duet": {
+     "spearman": 0.1863,
+     "delta_nll": 3.05328,
+     "jaccard": 0.125
+    },
+    "duo_attention": {
+     "spearman": 0.5417,
+     "delta_nll": 3.70685,
+     "jaccard": 0.125
+    },
+    "fastgen": {
+     "spearman": 0.5417,
+     "delta_nll": 3.62327,
+     "jaccard": 0.333
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 5.52171,
+     "jaccard": 0.125
+    },
+    "foresightkv": {
+     "spearman": 0.0041,
+     "delta_nll": 4.08002,
+     "jaccard": 0.125
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.205
+    },
+    "h2o": {
+     "spearman": 0.5417,
+     "delta_nll": 4.00297,
+     "jaccard": 0.286
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.50032,
+     "jaccard": 0.125
+    },
+    "kvpop": {
+     "spearman": 0.5241,
+     "delta_nll": 4.94842,
+     "jaccard": 0.241
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 6.0176,
+     "jaccard": 0.125
+    },
+    "kvzip": {
+     "spearman": 0.3388,
+     "delta_nll": 5.90581,
+     "jaccard": 0.2
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 4.08002,
+     "jaccard": 0.125
+    },
+    "lukv": {
+     "spearman": -0.164,
+     "delta_nll": 3.05328,
+     "jaccard": 0.125
+    },
+    "mmr_greedy": {
+     "spearman": 0.5504,
+     "delta_nll": 2.56743,
+     "jaccard": 0.385
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 6.0176,
+     "jaccard": 0.125
+    },
+    "pyramidkv": {
+     "spearman": 0.4603,
+     "delta_nll": 3.05328,
+     "jaccard": 0.125
+    },
+    "quest": {
+     "spearman": -0.2382,
+     "delta_nll": 5.82489,
+     "jaccard": 0.125
+    },
+    "random": {
+     "spearman": 0.1081,
+     "delta_nll": 3.68059,
+     "jaccard": 0.333
+    },
+    "rdkv": {
+     "spearman": 0.5417,
+     "delta_nll": 3.55117,
+     "jaccard": 0.333
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 4.20582,
+     "jaccard": 0.125
+    },
+    "snapkv": {
+     "spearman": 0.4603,
+     "delta_nll": 3.05328,
+     "jaccard": 0.125
+    },
+    "sparq": {
+     "spearman": -0.2226,
+     "delta_nll": 5.52171,
+     "jaccard": 0.125
+    },
+    "specattn": {
+     "spearman": 0.4624,
+     "delta_nll": 3.29724,
+     "jaccard": 0.125
+    },
+    "streaming_llm": {
+     "spearman": -0.1568,
+     "delta_nll": 5.1801,
+     "jaccard": 0.161
+    }
+   }
+  },
+  {
+   "idx": 8,
+   "category": "synth_niah",
+   "N": 384,
+   "m": 8,
+   "methods": {
+    "adakv": {
+     "spearman": -0.0955,
+     "delta_nll": 4.74924,
+     "jaccard": 0.252
+    },
+    "duet": {
+     "spearman": 0.1382,
+     "delta_nll": -0.0,
+     "jaccard": 0.351
+    },
+    "duo_attention": {
+     "spearman": 0.092,
+     "delta_nll": 4.24566,
+     "jaccard": 0.273
+    },
+    "fastgen": {
+     "spearman": 0.092,
+     "delta_nll": 4.39465,
+     "jaccard": 0.185
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.13494,
+     "jaccard": 0.273
+    },
+    "foresightkv": {
+     "spearman": -0.0501,
+     "delta_nll": 4.41688,
+     "jaccard": 0.203
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.092,
+     "delta_nll": 4.46875,
+     "jaccard": 0.262
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 4.46509,
+     "jaccard": 0.194
+    },
+    "kvpop": {
+     "spearman": -0.0881,
+     "delta_nll": 4.29811,
+     "jaccard": 0.194
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 5.99289,
+     "jaccard": 0.108
+    },
+    "kvzip": {
+     "spearman": 0.1086,
+     "delta_nll": 5.58989,
+     "jaccard": 0.158
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.78071,
+     "jaccard": 0.203
+    },
+    "lukv": {
+     "spearman": 0.0703,
+     "delta_nll": 4.45179,
+     "jaccard": 0.283
+    },
+    "mmr_greedy": {
+     "spearman": 0.0973,
+     "delta_nll": 3.72189,
+     "jaccard": 0.194
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 5.99289,
+     "jaccard": 0.108
+    },
+    "pyramidkv": {
+     "spearman": -0.0663,
+     "delta_nll": 4.36495,
+     "jaccard": 0.283
+    },
+    "quest": {
+     "spearman": 0.3527,
+     "delta_nll": 0.2326,
+     "jaccard": 0.339
+    },
+    "random": {
+     "spearman": -0.0018,
+     "delta_nll": 4.78463,
+     "jaccard": 0.124
+    },
+    "rdkv": {
+     "spearman": 0.092,
+     "delta_nll": 4.60431,
+     "jaccard": 0.185
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 5.40763,
+     "jaccard": 0.273
+    },
+    "snapkv": {
+     "spearman": -0.0663,
+     "delta_nll": 4.36495,
+     "jaccard": 0.283
+    },
+    "sparq": {
+     "spearman": 0.1163,
+     "delta_nll": 4.47712,
+     "jaccard": 0.194
+    },
+    "specattn": {
+     "spearman": 0.0172,
+     "delta_nll": 4.74501,
+     "jaccard": 0.242
+    },
+    "streaming_llm": {
+     "spearman": 0.0321,
+     "delta_nll": 4.06942,
+     "jaccard": 0.203
+    }
+   }
+  },
+  {
+   "idx": 3,
+   "category": "synth_kv",
+   "N": 384,
+   "m": 12,
+   "methods": {
+    "adakv": {
+     "spearman": 0.166,
+     "delta_nll": 1.00667,
+     "jaccard": 0.203
+    },
+    "duet": {
+     "spearman": 0.2266,
+     "delta_nll": 0.82039,
+     "jaccard": 0.194
+    },
+    "duo_attention": {
+     "spearman": 0.5053,
+     "delta_nll": 0.64319,
+     "jaccard": 0.283
+    },
+    "fastgen": {
+     "spearman": 0.5053,
+     "delta_nll": 1.52824,
+     "jaccard": 0.262
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 1.60734,
+     "jaccard": 0.149
+    },
+    "foresightkv": {
+     "spearman": 0.2171,
+     "delta_nll": 1.33169,
+     "jaccard": 0.283
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.201
+    },
+    "h2o": {
+     "spearman": 0.5053,
+     "delta_nll": 0.72048,
+     "jaccard": 0.252
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 2.38229,
+     "jaccard": 0.149
+    },
+    "kvpop": {
+     "spearman": 0.1732,
+     "delta_nll": 0.73504,
+     "jaccard": 0.262
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 0.89329,
+     "jaccard": 0.141
+    },
+    "kvzip": {
+     "spearman": -0.2307,
+     "delta_nll": 2.0575,
+     "jaccard": 0.167
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 1.17798,
+     "jaccard": 0.141
+    },
+    "lukv": {
+     "spearman": 0.4527,
+     "delta_nll": 0.73404,
+     "jaccard": 0.203
+    },
+    "mmr_greedy": {
+     "spearman": 0.5097,
+     "delta_nll": 1.43004,
+     "jaccard": 0.294
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 0.89329,
+     "jaccard": 0.141
+    },
+    "pyramidkv": {
+     "spearman": 0.2178,
+     "delta_nll": 0.81879,
+     "jaccard": 0.213
+    },
+    "quest": {
+     "spearman": 0.0613,
+     "delta_nll": 1.22115,
+     "jaccard": 0.149
+    },
+    "random": {
+     "spearman": -0.0426,
+     "delta_nll": 1.31143,
+     "jaccard": 0.149
+    },
+    "rdkv": {
+     "spearman": 0.5053,
+     "delta_nll": 1.24768,
+     "jaccard": 0.294
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 0.71549,
+     "jaccard": 0.232
+    },
+    "snapkv": {
+     "spearman": 0.2178,
+     "delta_nll": 0.81879,
+     "jaccard": 0.213
+    },
+    "sparq": {
+     "spearman": 0.1758,
+     "delta_nll": 0.44046,
+     "jaccard": 0.158
+    },
+    "specattn": {
+     "spearman": 0.3481,
+     "delta_nll": 0.90263,
+     "jaccard": 0.305
+    },
+    "streaming_llm": {
+     "spearman": 0.1201,
+     "delta_nll": 0.10664,
+     "jaccard": 0.149
+    }
+   }
+  },
+  {
+   "idx": 73,
+   "category": "mcq",
+   "N": 66,
+   "m": 24,
+   "methods": {
+    "adakv": {
+     "spearman": 0.2486,
+     "delta_nll": 3.18082,
+     "jaccard": 0.182
+    },
+    "duet": {
+     "spearman": 0.0071,
+     "delta_nll": 1.96526,
+     "jaccard": 0.3
+    },
+    "duo_attention": {
+     "spearman": 0.3679,
+     "delta_nll": 3.64133,
+     "jaccard": 0.238
+    },
+    "fastgen": {
+     "spearman": 0.3679,
+     "delta_nll": 2.76437,
+     "jaccard": 0.3
+    },
+    "first_k": {
+     "spearman": null,
+     "delta_nll": 3.48885,
+     "jaccard": 0.182
+    },
+    "foresightkv": {
+     "spearman": 0.3098,
+     "delta_nll": 3.00253,
+     "jaccard": 0.182
+    },
+    "full_kv": {
+     "spearman": null,
+     "delta_nll": 0.0,
+     "jaccard": 0.197
+    },
+    "h2o": {
+     "spearman": 0.3679,
+     "delta_nll": 4.02093,
+     "jaccard": 0.3
+    },
+    "kivi": {
+     "spearman": null,
+     "delta_nll": 3.00253,
+     "jaccard": 0.182
+    },
+    "kvpop": {
+     "spearman": 0.1058,
+     "delta_nll": 4.5891,
+     "jaccard": 0.238
+    },
+    "kvquant": {
+     "spearman": null,
+     "delta_nll": 3.48885,
+     "jaccard": 0.182
+    },
+    "kvzip": {
+     "spearman": -0.0109,
+     "delta_nll": 4.04583,
+     "jaccard": 0.182
+    },
+    "last_k": {
+     "spearman": null,
+     "delta_nll": 3.00253,
+     "jaccard": 0.182
+    },
+    "lukv": {
+     "spearman": 0.0708,
+     "delta_nll": 1.96526,
+     "jaccard": 0.3
+    },
+    "mmr_greedy": {
+     "spearman": 0.3567,
+     "delta_nll": 2.99871,
+     "jaccard": 0.3
+    },
+    "palu": {
+     "spearman": null,
+     "delta_nll": 3.48885,
+     "jaccard": 0.182
+    },
+    "pyramidkv": {
+     "spearman": 0.2625,
+     "delta_nll": 1.96526,
+     "jaccard": 0.3
+    },
+    "quest": {
+     "spearman": 0.2337,
+     "delta_nll": 3.26675,
+     "jaccard": 0.238
+    },
+    "random": {
+     "spearman": -0.0901,
+     "delta_nll": 3.43354,
+     "jaccard": 0.3
+    },
+    "rdkv": {
+     "spearman": 0.3679,
+     "delta_nll": 2.97377,
+     "jaccard": 0.3
+    },
+    "rocketkv": {
+     "spearman": null,
+     "delta_nll": 3.18082,
+     "jaccard": 0.182
+    },
+    "snapkv": {
+     "spearman": 0.2625,
+     "delta_nll": 1.96526,
+     "jaccard": 0.3
+    },
+    "sparq": {
+     "spearman": -0.1318,
+     "delta_nll": 3.48885,
+     "jaccard": 0.182
+    },
+    "specattn": {
+     "spearman": 0.4015,
+     "delta_nll": 2.39977,
+     "jaccard": 0.182
+    },
+    "streaming_llm": {
+     "spearman": -0.1829,
+     "delta_nll": 2.31779,
+     "jaccard": 0.238
+    }
+   }
+  }
+ ],
+ "runtime_s": 2501.0,
+ "note": "official published algorithms from app/kv_methods (see each file's OFFICIAL ALGORITHM docstring); oracle = canonical single-token removal future-KL"
+}

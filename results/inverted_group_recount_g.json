@@ -1,0 +1,81 @@
+{
+  "source": "/home/arahnema/sources/dr/futurekl/results/experiments_guarded_20261129/matrix/raw",
+  "note": "inverted = rho <= -0.5 AND recall_at_k < 0.04 (criterion of 6.3); seed-11 refreshed matrix, short split, cap 384",
+  "models": {
+    "Hermes-3-Llama-3.1-8B": {
+      "n_valid_items": 48,
+      "inverted": [],
+      "n_inverted": 0,
+      "n_published": 0,
+      "n_in_house": [],
+      "focus": {
+        "mmr_greedy": {
+          "rho": 0.1987,
+          "recall_at_k": 0.3002
+        },
+        "fastgen": {
+          "rho": 0.1778,
+          "recall_at_k": 0.2962
+        },
+        "h2o": {
+          "rho": 0.1778,
+          "recall_at_k": 0.2962
+        },
+        "duet": {
+          "rho": 0.0276,
+          "recall_at_k": 0.2072
+        }
+      }
+    },
+    "Qwen2.5-3B-Instruct": {
+      "n_valid_items": 48,
+      "inverted": [],
+      "n_inverted": 0,
+      "n_published": 0,
+      "n_in_house": [],
+      "focus": {
+        "mmr_greedy": {
+          "rho": 0.226,
+          "recall_at_k": 0.3493
+        },
+        "fastgen": {
+          "rho": 0.2147,
+          "recall_at_k": 0.3445
+        },
+        "h2o": {
+          "rho": 0.2147,
+          "recall_at_k": 0.3445
+        },
+        "duet": {
+          "rho": 0.1857,
+          "recall_at_k": 0.3101
+        }
+      }
+    },
+    "gemma-3-4b-pt": {
+      "n_valid_items": 44,
+      "inverted": [],
+      "n_inverted": 0,
+      "n_published": 0,
+      "n_in_house": [],
+      "focus": {
+        "mmr_greedy": {
+          "rho": 0.1411,
+          "recall_at_k": 0.2852
+        },
+        "fastgen": {
+          "rho": 0.1253,
+          "recall_at_k": 0.2861
+        },
+        "h2o": {
+          "rho": 0.1253,
+          "recall_at_k": 0.2861
+        },
+        "duet": {
+          "rho": 0.1138,
+          "recall_at_k": 0.2812
+        }
+      }
+    }
+  }
+}

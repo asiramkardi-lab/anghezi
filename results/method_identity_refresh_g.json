@@ -1,0 +1,176 @@
+{
+  "source": "results/experiments_guarded_20261129/matrix/raw",
+  "models": {
+    "NousResearch/Hermes-3-Llama-3.1-8B": {
+      "n_all": 25,
+      "effective_independent_methods": 11,
+      "exact_duplicate_groups": [
+        [
+          "pyramidkv",
+          "snapkv"
+        ],
+        [
+          "kvquant",
+          "palu"
+        ]
+      ],
+      "perfect_comovement_pairs_on_rho": [
+        {
+          "a": "duo_attention",
+          "b": "fastgen",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "duo_attention",
+          "b": "h2o",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "duo_attention",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "fastgen",
+          "b": "h2o",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "fastgen",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "h2o",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "pyramidkv",
+          "b": "snapkv",
+          "same_dnll_items": true,
+          "n_items": 46
+        }
+      ]
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "n_all": 25,
+      "effective_independent_methods": 7,
+      "exact_duplicate_groups": [
+        [
+          "pyramidkv",
+          "snapkv"
+        ],
+        [
+          "kvquant",
+          "palu"
+        ]
+      ],
+      "perfect_comovement_pairs_on_rho": [
+        {
+          "a": "duo_attention",
+          "b": "fastgen",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "duo_attention",
+          "b": "h2o",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "duo_attention",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "fastgen",
+          "b": "h2o",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "fastgen",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "h2o",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 48
+        },
+        {
+          "a": "pyramidkv",
+          "b": "snapkv",
+          "same_dnll_items": true,
+          "n_items": 48
+        }
+      ]
+    },
+    "google/gemma-3-4b-pt": {
+      "n_all": 25,
+      "effective_independent_methods": 6,
+      "exact_duplicate_groups": [
+        [
+          "pyramidkv",
+          "snapkv"
+        ]
+      ],
+      "perfect_comovement_pairs_on_rho": [
+        {
+          "a": "duo_attention",
+          "b": "fastgen",
+          "same_dnll_items": false,
+          "n_items": 44
+        },
+        {
+          "a": "duo_attention",
+          "b": "h2o",
+          "same_dnll_items": false,
+          "n_items": 44
+        },
+        {
+          "a": "duo_attention",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 44
+        },
+        {
+          "a": "fastgen",
+          "b": "h2o",
+          "same_dnll_items": false,
+          "n_items": 44
+        },
+        {
+          "a": "fastgen",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 44
+        },
+        {
+          "a": "h2o",
+          "b": "rdkv",
+          "same_dnll_items": false,
+          "n_items": 44
+        },
+        {
+          "a": "pyramidkv",
+          "b": "snapkv",
+          "same_dnll_items": true,
+          "n_items": 42
+        }
+      ]
+    }
+  },
+  "note": "co-movement = per-item Spearman == 1 on all shared metrics; score-proportional methods (6.15 note پ) must show it even with different keeps"
+}
