@@ -1,7 +1,7 @@
 {
-  "n_claims": 469,
-  "n_numeric": 417,
-  "n_text_checks": 52,
+  "n_claims": 559,
+  "n_numeric": 504,
+  "n_text_checks": 55,
   "n_fail": 0,
   "rows": [
     {
@@ -2507,6 +2507,528 @@
       "ok": true
     },
     {
+      "claim": "gX1 batch1 rho = 0.854",
+      "raw": 0.8542402589474708,
+      "thesis": 0.854,
+      "ok": true
+    },
+    {
+      "claim": "gX1 sdpa rho = 0.820",
+      "raw": 0.8200558411479376,
+      "thesis": 0.82,
+      "ok": true
+    },
+    {
+      "claim": "gX1 verdict noise_material",
+      "raw": "noise_material",
+      "thesis": "noise_material",
+      "ok": true
+    },
+    {
+      "claim": "gX2 verdict content_matters",
+      "raw": "content_matters",
+      "thesis": "content_matters",
+      "ok": true
+    },
+    {
+      "claim": "gX2 n_prompts = 27",
+      "raw": 27,
+      "thesis": 27,
+      "ok": true
+    },
+    {
+      "claim": "gX2 r2_pos = 0.090",
+      "raw": 0.09041299246427739,
+      "thesis": 0.09,
+      "ok": true
+    },
+    {
+      "claim": "gX2 r2_pos lo = 0.045",
+      "raw": 0.04472222001734541,
+      "thesis": 0.045,
+      "ok": true
+    },
+    {
+      "claim": "gX2 r2_pos hi = 0.147",
+      "raw": 0.14733020620836698,
+      "thesis": 0.147,
+      "ok": true
+    },
+    {
+      "claim": "gX2 content = 0.513",
+      "raw": 0.5128650960323183,
+      "thesis": 0.513,
+      "ok": true
+    },
+    {
+      "claim": "gX2 rho imp~pos = +0.068",
+      "raw": 0.06792380005052598,
+      "thesis": 0.068,
+      "ok": true
+    },
+    {
+      "claim": "gX2 rho imp~pos lo = -0.038",
+      "raw": -0.03835498221294025,
+      "thesis": -0.038,
+      "ok": true
+    },
+    {
+      "claim": "gX2 rho imp~pos hi = +0.180",
+      "raw": 0.17958628278273575,
+      "thesis": 0.18,
+      "ok": true
+    },
+    {
+      "claim": "gX2 r2_both = 0.487",
+      "raw": 0.4871349039676816,
+      "thesis": 0.487,
+      "ok": true
+    },
+    {
+      "claim": "gX2 r2_both lo = 0.421",
+      "raw": 0.4213735449439054,
+      "thesis": 0.421,
+      "ok": true
+    },
+    {
+      "claim": "gX2 r2_both hi = 0.558",
+      "raw": 0.5580242993236723,
+      "thesis": 0.558,
+      "ok": true
+    },
+    {
+      "claim": "gX2 h2o~imp = +0.149",
+      "raw": 0.14876021235850398,
+      "thesis": 0.149,
+      "ok": true
+    },
+    {
+      "claim": "gX6 remove~evict = 0.882",
+      "raw": 0.8821523119374147,
+      "thesis": 0.882,
+      "ok": true
+    },
+    {
+      "claim": "gX6 remove~pos = 0.134",
+      "raw": 0.1339594512355702,
+      "thesis": 0.134,
+      "ok": true
+    },
+    {
+      "claim": "gX6 verdict",
+      "raw": "sanity_holds_under_evict",
+      "thesis": "sanity_holds_under_evict",
+      "ok": true
+    },
+    {
+      "claim": "gX9 verdict moderate",
+      "raw": "moderate",
+      "thesis": "moderate",
+      "ok": true
+    },
+    {
+      "claim": "gX9 rho_all = 0.688",
+      "raw": 0.6879661509897074,
+      "thesis": 0.688,
+      "ok": true
+    },
+    {
+      "claim": "gX9 rho_nontrivial = 0.657",
+      "raw": 0.65698695989395,
+      "thesis": 0.657,
+      "ok": true
+    },
+    {
+      "claim": "gX9 lo = 0.551",
+      "raw": 0.5510154100164305,
+      "thesis": 0.551,
+      "ok": true
+    },
+    {
+      "claim": "gX9 hi = 0.751",
+      "raw": 0.7506695302853467,
+      "thesis": 0.751,
+      "ok": true
+    },
+    {
+      "claim": "gdiv reverse_kl = 0.975",
+      "raw": 0.975,
+      "thesis": 0.975,
+      "ok": true
+    },
+    {
+      "claim": "gdiv jsd = 1.000",
+      "raw": 1.0,
+      "thesis": 1.0,
+      "ok": true
+    },
+    {
+      "claim": "gdiv verdict",
+      "raw": "robust_to_divergence",
+      "thesis": "robust_to_divergence",
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 n = 27",
+      "raw": 27,
+      "thesis": 27,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 r2_pos = 0.107",
+      "raw": 0.10661931266349213,
+      "thesis": 0.107,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 r2_pos lo = 0.054",
+      "raw": 0.05448812821147269,
+      "thesis": 0.054,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 r2_pos hi = 0.169",
+      "raw": 0.16870594101097539,
+      "thesis": 0.169,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 content = 0.488",
+      "raw": 0.4883100813319878,
+      "thesis": 0.488,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 rho = +0.161",
+      "raw": 0.1612061285312586,
+      "thesis": 0.161,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 rho lo = +0.052",
+      "raw": 0.05234851746271844,
+      "thesis": 0.052,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 gemma m100 rho hi = +0.266",
+      "raw": 0.26622979543667824,
+      "thesis": 0.266,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m32 n = 30",
+      "raw": 30,
+      "thesis": 30,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m32 r2_pos = 0.094",
+      "raw": 0.09409008942029873,
+      "thesis": 0.094,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m32 r2_pos lo = 0.055",
+      "raw": 0.0546842796973034,
+      "thesis": 0.055,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m32 r2_pos hi = 0.138",
+      "raw": 0.13790923465010574,
+      "thesis": 0.138,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m32 content = 0.557",
+      "raw": 0.556767329386205,
+      "thesis": 0.557,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m32 rho = +0.027",
+      "raw": 0.02711045426665141,
+      "thesis": 0.027,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m64 n = 30",
+      "raw": 30,
+      "thesis": 30,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m64 r2_pos = 0.111",
+      "raw": 0.1108715039277816,
+      "thesis": 0.111,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m64 r2_pos lo = 0.067",
+      "raw": 0.0667172445449552,
+      "thesis": 0.067,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m64 r2_pos hi = 0.159",
+      "raw": 0.15901443944854612,
+      "thesis": 0.159,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m64 content = 0.529",
+      "raw": 0.5293340836137499,
+      "thesis": 0.529,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m64 rho = +0.032",
+      "raw": 0.031565157221642735,
+      "thesis": 0.032,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m100 n = 30",
+      "raw": 30,
+      "thesis": 30,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m100 r2_pos = 0.115",
+      "raw": 0.1154899524643171,
+      "thesis": 0.115,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m100 r2_pos lo = 0.070",
+      "raw": 0.07013059869751008,
+      "thesis": 0.07,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m100 r2_pos hi = 0.165",
+      "raw": 0.16525487930359703,
+      "thesis": 0.165,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m100 content = 0.515",
+      "raw": 0.5152960107310428,
+      "thesis": 0.515,
+      "ok": true
+    },
+    {
+      "claim": "g6.11 qwen m100 rho = +0.020",
+      "raw": 0.02030568935742046,
+      "thesis": 0.02,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 common items = 43",
+      "raw": 43,
+      "thesis": 43,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 cross-method rho = 0.980",
+      "raw": 0.9795454545454545,
+      "thesis": 0.98,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 cross-method ci lo = 0.910",
+      "raw": 0.9103292624521075,
+      "thesis": 0.91,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 cross-method ci hi = 0.999",
+      "raw": 0.998849252013809,
+      "thesis": 0.999,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 kendall tau = 0.911",
+      "raw": 0.9107142857142858,
+      "thesis": 0.911,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 g scored methods = 22",
+      "raw": 22,
+      "thesis": 22,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 g strong remove = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 g sign flips = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 g last_k claims kept = 24",
+      "raw": 24,
+      "thesis": 24,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 g streaming rho remove = 0.169",
+      "raw": 0.1692674418604651,
+      "thesis": 0.169,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 g h2o rho remove = 0.124",
+      "raw": 0.12381162790697675,
+      "thesis": 0.124,
+      "ok": true
+    },
+    {
+      "claim": "g6.16 g random rho remove = 0.014",
+      "raw": 0.014437209302325579,
+      "thesis": 0.014,
+      "ok": true
+    },
+    {
+      "claim": "gprobe n_ok = 46",
+      "raw": 46,
+      "thesis": 46,
+      "ok": true
+    },
+    {
+      "claim": "gprobe remove~pos = +0.050",
+      "raw": 0.05033797085928045,
+      "thesis": 0.05,
+      "ok": true
+    },
+    {
+      "claim": "gprobe remove~pos lo = -0.019",
+      "raw": -0.019161138144611,
+      "thesis": -0.019,
+      "ok": true
+    },
+    {
+      "claim": "gprobe remove~pos hi = +0.127",
+      "raw": 0.12722208176009564,
+      "thesis": 0.127,
+      "ok": true
+    },
+    {
+      "claim": "gprobe neutral~remove = +0.523",
+      "raw": 0.5232266466368781,
+      "thesis": 0.523,
+      "ok": true
+    },
+    {
+      "claim": "gprobe zero~remove = +0.528",
+      "raw": 0.5279629076296399,
+      "thesis": 0.528,
+      "ok": true
+    },
+    {
+      "claim": "gprobe evict~remove = +0.883",
+      "raw": 0.8829070751556801,
+      "thesis": 0.883,
+      "ok": true
+    },
+    {
+      "claim": "gprobe evict~remove lo = +0.847",
+      "raw": 0.8466529936983394,
+      "thesis": 0.847,
+      "ok": true
+    },
+    {
+      "claim": "gprobe evict~remove hi = +0.917",
+      "raw": 0.9169010992679991,
+      "thesis": 0.917,
+      "ok": true
+    },
+    {
+      "claim": "gprobe evict~pos = +0.067",
+      "raw": 0.06658489959219495,
+      "thesis": 0.067,
+      "ok": true
+    },
+    {
+      "claim": "gprobe neutral~pos = +0.112",
+      "raw": 0.11219279109839958,
+      "thesis": 0.112,
+      "ok": true
+    },
+    {
+      "claim": "gprobe neutral~zero = +0.708",
+      "raw": 0.708321458520464,
+      "thesis": 0.708,
+      "ok": true
+    },
+    {
+      "claim": "grank n_rows = 25",
+      "raw": 25,
+      "thesis": 25,
+      "ok": true
+    },
+    {
+      "claim": "grank lukv mean = 0.293",
+      "raw": 0.293,
+      "thesis": 0.293,
+      "ok": true
+    },
+    {
+      "claim": "grank quest mean = 0.204",
+      "raw": 0.204,
+      "thesis": 0.204,
+      "ok": true
+    },
+    {
+      "claim": "grank sparq mean = 0.201",
+      "raw": 0.201,
+      "thesis": 0.201,
+      "ok": true
+    },
+    {
+      "claim": "grank mmr_greedy mean = 0.188",
+      "raw": 0.188,
+      "thesis": 0.188,
+      "ok": true
+    },
+    {
+      "claim": "grank streaming_llm mean = 0.136",
+      "raw": 0.136,
+      "thesis": 0.136,
+      "ok": true
+    },
+    {
+      "claim": "grank random mean = 0.020",
+      "raw": 0.02,
+      "thesis": 0.02,
+      "ok": true
+    },
+    {
+      "claim": "grecount gemma inverted = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
+      "claim": "grecount qwen inverted = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
+      "claim": "grecount hermes inverted = 0",
+      "raw": 0,
+      "thesis": 0,
+      "ok": true
+    },
+    {
       "claim": "F3 count: 6 strong printed",
       "raw": "6 قوی",
       "thesis": "consistent",
@@ -2538,7 +3060,7 @@
     },
     {
       "claim": "DOCS_AUDIT.md holds every item",
-      "raw": "audit=62 thesis_rows=37",
+      "raw": "audit=63 thesis_rows=37",
       "thesis": "consistent",
       "ok": true
     },
@@ -2725,6 +3247,24 @@
     {
       "claim": "48-prompt probe result appended to 6.17",
       "raw": "نتیجۀ اجرایِ ۴۶پرسشی",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "guarded artifact cited: results/evict_matrix_compare_g.json",
+      "raw": "results/evict_matrix_compare_g.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "guarded artifact cited: results/neutral_probe48_g.json",
+      "raw": "results/neutral_probe48_g.json",
+      "thesis": "consistent",
+      "ok": true
+    },
+    {
+      "claim": "guarded artifact cited: results/experiments_guarded_20261129",
+      "raw": "results/experiments_guarded_20261129",
       "thesis": "consistent",
       "ok": true
     },

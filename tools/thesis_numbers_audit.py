@@ -474,6 +474,121 @@ CLAIMS += [
 ]
 
 
+# --- گامِ یازدهم (۳۰ نوامبر ۲۰۲۶): پین‌هایِ محافظت‌شده (نگهبانِ ماسک، f043b4a) ---
+# این بلوک عددهایِ رسمیِ v4.5 (چکیده، 6.11، 6.16، 6.17، 9.2، کارنامۀ 10.4) را به
+# فرآورده‌هایِ بازپخش‌شده گره می‌زند. پین‌هایِ کهنیِ بالاتر به‌عنوانِ دفترچۀ
+# تاریخچه مانده‌اند: همان عددها در متن با برچسبِ «کهنی/بازنشسته» چاپ‌شدۀ‌اند.
+G = ROOT / "results" / "experiments_guarded_20261129"
+G1 = ROOT / "results" / "experiments_guarded_20261129_reviewer1"
+_GNP = "neutral_probe48_g.json"
+_GEV = "evict_matrix_compare_g.json"
+_GRK = "matrix_refresh_ranking_g.json"
+_GRC = "inverted_group_recount_g.json"
+CLAIMS += [
+    # X1ِ محافظت‌شده (کارنامۀ 10.4: batch1 0.854 / sdpa 0.820، noise_material بی‌تغییر)
+    ("gX1 batch1 rho = 0.854", G, "x1", "comparisons.batch1.spearman.mean", 0.854, 0.001),
+    ("gX1 sdpa rho = 0.820", G, "x1", "comparisons.sdpa.spearman.mean", 0.82, 0.001),
+    ("gX1 verdict noise_material", G, "x1", "verdict", "noise_material", None),
+    # X2ِ محافظت‌شده (پیکربندیِ مرجع Gemma m24 — بند 6.11 و چکیده)
+    ("gX2 verdict content_matters", G, "x2", "verdict", "content_matters", None),
+    ("gX2 n_prompts = 27", G, "x2", "n_prompts", 27, None),
+    ("gX2 r2_pos = 0.090", G, "x2", "overall.r2_pos.mean", 0.09, 0.001),
+    ("gX2 r2_pos lo = 0.045", G, "x2", "overall.r2_pos.lo", 0.045, 0.001),
+    ("gX2 r2_pos hi = 0.147", G, "x2", "overall.r2_pos.hi", 0.147, 0.001),
+    ("gX2 content = 0.513", G, "x2", "overall.content_share.mean", 0.513, 0.001),
+    ("gX2 rho imp~pos = +0.068", G, "x2", "overall.rho_imp_pos.mean", 0.068, 0.001),
+    ("gX2 rho imp~pos lo = -0.038", G, "x2", "overall.rho_imp_pos.lo", -0.038, 0.001),
+    ("gX2 rho imp~pos hi = +0.180", G, "x2", "overall.rho_imp_pos.hi", 0.18, 0.001),
+    ("gX2 r2_both = 0.487", G, "x2", "overall.r2_both.mean", 0.487, 0.001),
+    ("gX2 r2_both lo = 0.421", G, "x2", "overall.r2_both.lo", 0.421, 0.001),
+    ("gX2 r2_both hi = 0.558", G, "x2", "overall.r2_both.hi", 0.558, 0.001),
+    ("gX2 h2o~imp = +0.149", G, "x2", "overall.rho_h2o_imp.mean", 0.149, 0.001),
+    # X6ِ محافظت‌شده (کارنامه: remove~evict 0.882، حکم بی‌تغییر)
+    ("gX6 remove~evict = 0.882", G, "x6", "overall.rho_remove__evict.mean", 0.882, 0.001),
+    ("gX6 remove~pos = 0.134", G, "x6", "overall.rho_remove__pos.mean", 0.134, 0.001),
+    ("gX6 verdict", G, "x6", "verdict", "sanity_holds_under_evict", None),
+    # X9ِ محافظت‌شده (کارنامه: stable ← moderate)
+    ("gX9 verdict moderate", G, "x9", "verdict", "moderate", None),
+    ("gX9 rho_all = 0.688", G, "x9", "rho_all.mean", 0.688, 0.001),
+    ("gX9 rho_nontrivial = 0.657", G, "x9", "rho_nontrivial.mean", 0.657, 0.001),
+    ("gX9 lo = 0.551", G, "x9", "rho_nontrivial.lo", 0.551, 0.001),
+    ("gX9 hi = 0.751", G, "x9", "rho_nontrivial.hi", 0.751, 0.001),
+    # divِ محافظت‌شده (حکم بی‌تغییر)
+    ("gdiv reverse_kl = 0.975", G, "div", "ranking_agreement_vs_kl.reverse_kl", 0.975, 0.001),
+    ("gdiv jsd = 1.000", G, "div", "ranking_agreement_vs_kl.jsd", 1.0, 0.0005),
+    ("gdiv verdict", G, "div", "verdict", "robust_to_divergence", None),
+    # 6.11ِ محافظت‌شده — ردیف‌هایِ pass13 (Gemma m100، Qwen m32/m64/m100)
+    ("g6.11 gemma m100 n = 27", G1, "x2_gemma_m100/x2", "n_prompts", 27, None),
+    ("g6.11 gemma m100 r2_pos = 0.107", G1, "x2_gemma_m100/x2", "overall.r2_pos.mean", 0.107, 0.001),
+    ("g6.11 gemma m100 r2_pos lo = 0.054", G1, "x2_gemma_m100/x2", "overall.r2_pos.lo", 0.054, 0.001),
+    ("g6.11 gemma m100 r2_pos hi = 0.169", G1, "x2_gemma_m100/x2", "overall.r2_pos.hi", 0.169, 0.001),
+    ("g6.11 gemma m100 content = 0.488", G1, "x2_gemma_m100/x2", "overall.content_share.mean", 0.488, 0.001),
+    ("g6.11 gemma m100 rho = +0.161", G1, "x2_gemma_m100/x2", "overall.rho_imp_pos.mean", 0.161, 0.001),
+    ("g6.11 gemma m100 rho lo = +0.052", G1, "x2_gemma_m100/x2", "overall.rho_imp_pos.lo", 0.052, 0.001),
+    ("g6.11 gemma m100 rho hi = +0.266", G1, "x2_gemma_m100/x2", "overall.rho_imp_pos.hi", 0.266, 0.001),
+    ("g6.11 qwen m32 n = 30", G1, "x2_qwen_m32/x2", "n_prompts", 30, None),
+    ("g6.11 qwen m32 r2_pos = 0.094", G1, "x2_qwen_m32/x2", "overall.r2_pos.mean", 0.094, 0.001),
+    ("g6.11 qwen m32 r2_pos lo = 0.055", G1, "x2_qwen_m32/x2", "overall.r2_pos.lo", 0.055, 0.001),
+    ("g6.11 qwen m32 r2_pos hi = 0.138", G1, "x2_qwen_m32/x2", "overall.r2_pos.hi", 0.138, 0.001),
+    ("g6.11 qwen m32 content = 0.557", G1, "x2_qwen_m32/x2", "overall.content_share.mean", 0.557, 0.001),
+    ("g6.11 qwen m32 rho = +0.027", G1, "x2_qwen_m32/x2", "overall.rho_imp_pos.mean", 0.027, 0.001),
+    ("g6.11 qwen m64 n = 30", G1, "x2_qwen_m64/x2", "n_prompts", 30, None),
+    ("g6.11 qwen m64 r2_pos = 0.111", G1, "x2_qwen_m64/x2", "overall.r2_pos.mean", 0.111, 0.001),
+    ("g6.11 qwen m64 r2_pos lo = 0.067", G1, "x2_qwen_m64/x2", "overall.r2_pos.lo", 0.067, 0.001),
+    ("g6.11 qwen m64 r2_pos hi = 0.159", G1, "x2_qwen_m64/x2", "overall.r2_pos.hi", 0.159, 0.001),
+    ("g6.11 qwen m64 content = 0.529", G1, "x2_qwen_m64/x2", "overall.content_share.mean", 0.529, 0.001),
+    ("g6.11 qwen m64 rho = +0.032", G1, "x2_qwen_m64/x2", "overall.rho_imp_pos.mean", 0.032, 0.001),
+    ("g6.11 qwen m100 n = 30", G1, "x2_qwen_m100/x2", "n_prompts", 30, None),
+    ("g6.11 qwen m100 r2_pos = 0.115", G1, "x2_qwen_m100/x2", "overall.r2_pos.mean", 0.115, 0.001),
+    ("g6.11 qwen m100 r2_pos lo = 0.070", G1, "x2_qwen_m100/x2", "overall.r2_pos.lo", 0.07, 0.001),
+    ("g6.11 qwen m100 r2_pos hi = 0.165", G1, "x2_qwen_m100/x2", "overall.r2_pos.hi", 0.165, 0.001),
+    ("g6.11 qwen m100 content = 0.515", G1, "x2_qwen_m100/x2", "overall.content_share.mean", 0.515, 0.001),
+    ("g6.11 qwen m100 rho = +0.020", G1, "x2_qwen_m100/x2", "overall.rho_imp_pos.mean", 0.02, 0.001),
+    # 6.16ِ محافظت‌شده (بند 1017: ρ 0.980 [0.910,0.999]، τ 0.911، صفر واژگونی، ۲۴/۲۴)
+    ("g6.16 common items = 43", FULL, _GEV, "protocol.n_common_items", 43, None),
+    ("g6.16 cross-method rho = 0.980", FULL, _GEV, "cross_method.spearman", 0.98, 0.001),
+    ("g6.16 cross-method ci lo = 0.910", FULL, _GEV, "cross_method.spearman_ci95_by_method_bootstrap[0]", 0.91, 0.001),
+    ("g6.16 cross-method ci hi = 0.999", FULL, _GEV, "cross_method.spearman_ci95_by_method_bootstrap[1]", 0.999, 0.001),
+    ("g6.16 kendall tau = 0.911", FULL, _GEV, "cross_method.kendall_tau", 0.911, 0.001),
+    ("g6.16 g scored methods = 22", FULL, _GEV, "counts.n_methods_scored", 22, None),
+    ("g6.16 g strong remove = 0", FULL, _GEV, "counts.n_strong_remove", 0, None),
+    ("g6.16 g sign flips = 0", FULL, _GEV, "counts.n_sign_flips", 0, None),
+    ("g6.16 g last_k claims kept = 24", FULL, _GEV, "counts.claims_kept", 24, None),
+    ("g6.16 g streaming rho remove = 0.169", FULL, _GEV, "per_method.streaming_llm.rho_remove", 0.169, 0.001),
+    ("g6.16 g h2o rho remove = 0.124", FULL, _GEV, "per_method.h2o.rho_remove", 0.124, 0.001),
+    ("g6.16 g random rho remove = 0.014", FULL, _GEV, "per_method.random.rho_remove", 0.014, 0.001),
+    # 6.17ِ محافظت‌شده (جدولِ ۷ردیفۀ 46پرسشی)
+    ("gprobe n_ok = 46", FULL, _GNP, "n_prompts_ok", 46, 0),
+    ("gprobe remove~pos = +0.050", FULL, _GNP, "summary.rho_remove_vs_pos.mean", 0.05, 0.001),
+    ("gprobe remove~pos lo = -0.019", FULL, _GNP, "summary.rho_remove_vs_pos.lo", -0.019, 0.001),
+    ("gprobe remove~pos hi = +0.127", FULL, _GNP, "summary.rho_remove_vs_pos.hi", 0.127, 0.001),
+    ("gprobe neutral~remove = +0.523", FULL, _GNP, "summary.rho_neutral_vs_remove.mean", 0.523, 0.001),
+    ("gprobe zero~remove = +0.528", FULL, _GNP, "summary.rho_zero_vs_remove.mean", 0.528, 0.001),
+    ("gprobe evict~remove = +0.883", FULL, _GNP, "summary.rho_evict_vs_remove.mean", 0.883, 0.001),
+    ("gprobe evict~remove lo = +0.847", FULL, _GNP, "summary.rho_evict_vs_remove.lo", 0.847, 0.001),
+    ("gprobe evict~remove hi = +0.917", FULL, _GNP, "summary.rho_evict_vs_remove.hi", 0.917, 0.001),
+    ("gprobe evict~pos = +0.067", FULL, _GNP, "summary.rho_evict_vs_pos.mean", 0.067, 0.001),
+    ("gprobe neutral~pos = +0.112", FULL, _GNP, "summary.rho_neutral_vs_pos.mean", 0.112, 0.001),
+    ("gprobe neutral~zero = +0.708", FULL, _GNP, "summary.rho_neutral_vs_zero.mean", 0.708, 0.001),
+    # رتبۀ نهاییِ سه‌مدلۀ محافظت‌شده (چکیده و بند «قابل دفاع»: صدر lukv 0.293)
+    ("grank n_rows = 25", FULL, _GRK, "n_rows", 25, None),
+    ("grank lukv mean = 0.293", FULL, _GRK, "rows.[0].mean", 0.293, 0.001),
+    ("grank quest mean = 0.204", FULL, _GRK, "rows.[1].mean", 0.204, 0.001),
+    ("grank sparq mean = 0.201", FULL, _GRK, "rows.[2].mean", 0.201, 0.001),
+    ("grank mmr_greedy mean = 0.188", FULL, _GRK, "rows.[3].mean", 0.188, 0.001),
+    ("grank streaming_llm mean = 0.136", FULL, _GRK, "rows.[8].mean", 0.136, 0.001),
+    ("grank random mean = 0.020", FULL, _GRK, "rows.[18].mean", 0.02, 0.001),
+    # بشمارشِ محافظت‌شدهٔ گروهِ وارونه (چکیده: صفر در هر سه مدل)
+    ("grecount gemma inverted = 0", FULL, _GRC, "models.gemma-3-4b-pt.n_inverted", 0, 0),
+    ("grecount qwen inverted = 0", FULL, _GRC, "models.[Qwen2.5-3B-Instruct].n_inverted", 0, 0),
+    ("grecount hermes inverted = 0", FULL, _GRC, "models.[Hermes-3-Llama-3.1-8B].n_inverted", 0, 0),
+]
+
+# ارجاعِ متنِ رساله به فرآورده‌هایِ محافظت‌شده باید در سند بماند
+_GUARD_CITED = ["results/evict_matrix_compare_g.json", "results/neutral_probe48_g.json",
+                "results/experiments_guarded_20261129"]
+
+
 THESIS = ROOT / "رساله_نهایی.md"
 AUDIT_LOG = ROOT / "DOCS_AUDIT.md"
 
@@ -552,6 +667,10 @@ def text_checks() -> list[tuple[str, bool, str]]:
         ("نتیجۀ اجرایِ ۴۶پرسشی", "48-prompt probe result appended to 6.17"),
     ]:
         has(needle, label)
+
+    # گامِ یازدهم: استنادِ سند به فرآورده‌هایِ محافظت‌شده باید سرِ جایش بماند
+    for needle in _GUARD_CITED:
+        has(needle, f"guarded artifact cited: {needle}")
 
     # شکل‌هایِ برداری (دورِ پنجم): لینکِ هر شکل باید به فایلی موجود برود و
     # فایلِ سازنده‌اش هم در مخزن باشد؛ وگرنه شکلِ شکسته در سند می‌ماند.
