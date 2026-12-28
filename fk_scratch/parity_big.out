@@ -1,0 +1,38 @@
+
+=== parity logits: google/gemma-3-1b-pt ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:00<00:00, 13.69it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 12.12it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 662.88it/s]
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 3678.59it/s]
+  n_layers: 26 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: google/gemma-3-1b-pt ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 826.33it/s]
+Traceback (most recent call last):
+  File "/home/arahnema/sources/dr/fk_scratch/fk/parity_test.py", line 104, in <module>
+    main()
+  File "/home/arahnema/sources/dr/fk_scratch/fk/parity_test.py", line 98, in main
+    test_positions(m)
+  File "/home/arahnema/sources/dr/fk_scratch/fk/parity_test.py", line 54, in test_positions
+    model, cfg = load_model(repo_id, dtype=dtype)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/fk_scratch/fk/models_scratch.py", line 933, in load_model
+    model, cfg = MODELS[kind](model_dir, dtype=dtype)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/fk_scratch/fk/models_scratch.py", line 835, in load_gemma3
+    model = Gemma3Model(cfg, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/fk_scratch/fk/models_scratch.py", line 681, in __init__
+    self.tok_emb = nn.Embedding(cfg["vocab_size"], cfg["emb_dim"], dtype=dt)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 169, in __init__
+    self.reset_parameters()
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 180, in reset_parameters
+    init.normal_(self.weight)
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/init.py", line 298, in normal_
+    return _no_grad_normal_(tensor, mean, std, generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/init.py", line 83, in _no_grad_normal_
+    return tensor.normal_(mean, std, generator=generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

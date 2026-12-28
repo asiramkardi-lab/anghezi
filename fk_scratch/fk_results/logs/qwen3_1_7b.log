@@ -1,0 +1,17 @@
+nohup: ignoring input
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 663.45it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 820.28it/s]
+[qwen3_1_7b] model=Qwen/Qwen3-1.7B dtype=torch.bfloat16 items=12 max_tokens=384 m=24 frac=0.2
+[qwen3_1_7b] item 46 (synth_niah) N=384 m=24 runtime=52.19s  [1/12]  total=52s
+[qwen3_1_7b] item 60 (math_cot) N=54 m=24 runtime=6.77s  [2/12]  total=59s
+[qwen3_1_7b] item 20 (synth_niah) N=384 m=24 runtime=51.49s  [3/12]  total=110s
+[qwen3_1_7b] item 72 (mcq) N=249 m=24 runtime=22.88s  [4/12]  total=133s
+[qwen3_1_7b] item 36 (synth_niah) N=384 m=24 runtime=37.02s  [5/12]  total=170s
+[qwen3_1_7b] item 50 (qa_short) N=29 m=24 runtime=3.25s  [6/12]  total=174s
+[qwen3_1_7b] item 51 (qa_short) N=24 m=24 runtime=3.0s  [7/12]  total=177s
+[qwen3_1_7b] item 16 (synth_niah) N=384 m=24 runtime=37.19s  [8/12]  total=214s
+[qwen3_1_7b] item 82 (multi_turn) N=255 m=24 runtime=15.16s  [9/12]  total=229s
+[qwen3_1_7b] item 86 (multi_turn) N=78 m=24 runtime=4.77s  [10/12]  total=234s
+[qwen3_1_7b] item 28 (synth_niah) N=384 m=24 runtime=37.08s  [11/12]  total=271s
+[qwen3_1_7b] item 56 (qa_short) N=24 m=24 runtime=2.9s  [12/12]  total=274s
+[qwen3_1_7b] DONE in 274s

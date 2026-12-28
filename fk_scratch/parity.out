@@ -1,0 +1,19 @@
+
+=== parity logits: Qwen/Qwen3-0.6B ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 828.50it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 882.70it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3504.47it/s]
+  n_layers: 28 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: Qwen/Qwen3-0.6B ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 362.85it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 800.26it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 230/311 [00:00<00:00, 2272.17it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2827.34it/s]
+  gap-position max|diff|: 0.0
+
+=== cache generation parity: Qwen/Qwen3-0.6B ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 764.94it/s]
+  cache==nocache tokens: True seq: [271, 32313, 11, 1077, 594, 1490, 13, 576]
+
+ALL PARITY CHECKS DONE

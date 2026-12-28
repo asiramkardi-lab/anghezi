@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 671.10it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 744.25it/s]
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 3091.15it/s]
+repo=google/gemma-3-270m N=14 m=6 m_eff=6 y=[[568, 568, 568, 568, 568, 568]]
+old diffs shape (14, 6) new (14, 6)
+remove_gap: old-HF vs new-scratch  max|diff|=9.537e-07  mean=2.787e-08
+  imp spearman=1.000000
+  old imp[:4] [5.1628 4.3079 2.2556 1.8202]
+  new imp[:4] [5.1628 4.3079 2.2556 1.8202]
+gap vs compact: imp spearman=0.6176 max|d|=6.134 sum ratio=1.006
+CROSSCHECK DONE

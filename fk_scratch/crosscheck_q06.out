@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 773.20it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1086.38it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 292/311 [00:00<00:00, 2917.51it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2991.03it/s]
+repo=Qwen/Qwen3-0.6B N=14 m=6 m_eff=6 y=[[576, 6722, 315, 1532, 16911, 374]]
+old diffs shape (14, 6) new (14, 6)
+remove_gap: old-HF vs new-scratch  max|diff|=5.960e-08  mean=1.143e-08
+  imp spearman=1.000000
+  old imp[:4] [1.3466 3.282  1.6065 1.7716]
+  new imp[:4] [1.3466 3.282  1.6065 1.7716]
+gap vs compact: imp spearman=0.9824 max|d|=0.421 sum ratio=1.049
+CROSSCHECK DONE

@@ -1,0 +1,19 @@
+
+=== parity logits: Qwen/Qwen3-1.7B ===
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 799.32it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1069.07it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  98%|█████████▊| 304/311 [00:00<00:00, 3029.84it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3057.97it/s]
+  n_layers: 28 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: Qwen/Qwen3-1.7B ===
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 873.65it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 802.56it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 301/311 [00:00<00:00, 2990.69it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3032.17it/s]
+  gap-position max|diff|: 0.0
+
+=== cache generation parity: Qwen/Qwen3-1.7B ===
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 820.63it/s]
+  cache==nocache tokens: True seq: [271, 2132, 4977, 1075, 498, 3003, 3897, 264]
+
+ALL PARITY CHECKS DONE

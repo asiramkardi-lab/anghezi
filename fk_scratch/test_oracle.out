@@ -1,0 +1,20 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 657.40it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 571.75it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1353.96it/s]
+N=14 m=6 m_eff=6 y=[[576, 6722, 315, 1532, 16911, 374]]
+1) p_ref vs manual max|diff|: 0.0
+2) remove_gap: max|batch-slow| = 1.019e-01  imp[0:4]=[1.331954, 3.175831, 1.504677, 1.798184]
+2) remove_compact: max|batch-slow| = 1.019e-01  imp[0:4]=[1.294796, 3.561683, 1.565207, 2.223876]
+3) evict: max|batch-slow| = 2.901e-01 row0 max=0.0e+00
+4) zero: max|batch-slow| = 1.274e+00
+4) neutral: max|batch-slow| = 2.699e-01
+Traceback (most recent call last):
+  File "/home/arahnema/sources/dr/fk_scratch/fk/test_oracle.py", line 198, in <module>
+    main()
+  File "/home/arahnema/sources/dr/fk_scratch/fk/test_oracle.py", line 175, in main
+    " diffs after m_eff zero:", bool(np.abs(r.diffs[:, m_eff:]).max() == 0), flush=True)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zero-size array to reduction operation maximum which has no identity

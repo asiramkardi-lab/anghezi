@@ -1,0 +1,14 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 553.53it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 984.50it/s]
+item_16.json: N=384 dNLL=0.02002 KL=0.05455
+item_20.json: N=384 dNLL=0.02054 KL=0.11936
+item_28.json: N=384 dNLL=0.02352 KL=0.01406
+item_36.json: N=384 dNLL=0.0862 KL=0.091
+item_46.json: N=384 dNLL=0.03585 KL=0.04721
+item_50.json: N=29 dNLL=2.43085 KL=2.49955
+item_51.json: N=24 dNLL=5.43911 KL=5.15227
+item_56.json: N=24 dNLL=4.43508 KL=4.54678
+item_60.json: N=54 dNLL=3.57875 KL=3.60397
+item_72.json: N=249 dNLL=0.79886 KL=0.83244
+item_82.json: N=255 dNLL=0.68254 KL=0.64941
+item_86.json: N=78 dNLL=1.96399 KL=1.91045

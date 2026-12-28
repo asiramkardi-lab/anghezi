@@ -1,0 +1,33 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 991.14it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1261.71it/s]
+/home/arahnema/sources/dr/fk_scratch/fk/kv_methods/palu.py:116: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  k_t = torch.from_numpy(np.ascontiguousarray(k_g)).to(dev)
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 3977.00it/s]
+repo=google/gemma-3-270m N=96 frac=0.2 old kq_source=real
+method           score_rho keep_jacc old_kept new_kept
+adakv                  1.0    1.0000       19       19
+duet                   1.0    1.0000       19       19
+duo_attention          1.0    1.0000       19       19
+fastgen                1.0    1.0000       19       19
+first_k               None    1.0000       19       19
+foresightkv            1.0    1.0000       19       19
+full_kv               None    1.0000       96       96
+h2o                    1.0    1.0000       19       19
+kivi                   1.0    1.0000       19       19
+kvpop                  1.0    1.0000       19       19
+kvquant                1.0    1.0000       19       19
+kvzip                  1.0    1.0000       19       19
+last_k                None    1.0000       19       19
+lukv                   1.0    1.0000       19       19
+mmr_greedy             1.0    1.0000       19       19
+palu                0.7973    0.4615       19       19
+pyramidkv              1.0    1.0000       19       19
+quest               0.9984    1.0000       19       19
+random                 1.0    1.0000       19       19
+rdkv                   1.0    1.0000       19       19
+rocketkv               1.0    1.0000       19       19
+snapkv                 1.0    1.0000       19       19
+sparq               0.9985    1.0000       19       19
+specattn               1.0    1.0000       19       19
+streaming_llm          1.0    1.0000       19       19
+mean score rho=0.9906 n=22

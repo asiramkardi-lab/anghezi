@@ -1,0 +1,12 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 582.86it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 804.14it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 808.42it/s]
+N=14 m=6 m_eff=6 y=[[576, 6722, 315, 1532, 16911, 374]]
+1) p_ref vs manual max|diff|: 0.0
+2) remove_gap: max|batch(1)-slow| = 7.812e-06  imp[0:4]=[1.346577, 3.281986, 1.60651, 1.771553]
+   (bf16 batch=8 noise vs batch=1: 1.019e-01)
+2) remove_compact: max|batch(1)-slow| = 7.812e-06  imp[0:4]=[1.345394, 3.630405, 1.612476, 2.192236]
+   (bf16 batch=8 noise vs batch=1: 1.019e-01)
+3) min imp: 0.16283675841987133  >=0: True  diffs after m_eff zero: True
+4) bf16 batch=1 vs slow: 7.812e-06
+ORACLE TESTS DONE

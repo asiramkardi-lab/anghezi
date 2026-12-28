@@ -1,0 +1,36 @@
+
+=== parity logits: Qwen/Qwen3-0.6B ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 656.88it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 779.81it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 288/311 [00:00<00:00, 2875.94it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2911.68it/s]
+  n_layers: 28 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: Qwen/Qwen3-0.6B ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1023.63it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 840.34it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|█████████▉| 310/311 [00:00<00:00, 3096.89it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3086.78it/s]
+  gap-position max|diff|: 0.0
+
+=== cache generation parity: Qwen/Qwen3-0.6B ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 779.74it/s]
+  cache==nocache tokens: True seq: [271, 32313, 11, 1077, 594, 1490, 13, 576]
+
+=== parity logits: google/gemma-3-270m ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 660.49it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 814.08it/s]
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 3583.03it/s]
+  n_layers: 18 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: google/gemma-3-270m ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 752.58it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 923.79it/s]
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 3388.87it/s]
+  gap-position max|diff|: 0.0
+
+=== cache generation parity: google/gemma-3-270m ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 694.00it/s]
+  cache==nocache tokens: True seq: [108, 108, 108, 108, 108, 108, 108, 108]
+
+ALL PARITY CHECKS DONE

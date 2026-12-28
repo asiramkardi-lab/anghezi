@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 652.51it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1046.67it/s]
+item_16.json: N=384 dNLL=0.06976 KL=0.19101
+item_20.json: N=384 dNLL=0.02324 KL=0.11231
+item_28.json: N=384 dNLL=0.15944 KL=0.17504
+item_36.json: N=384 dNLL=0.01643 KL=0.2566
+item_46.json: N=384 dNLL=0.10229 KL=0.20203
+item_60.json: N=46 dNLL=4.18421 KL=3.69253
+item_72.json: N=242 dNLL=2.06159 KL=1.96848
+item_82.json: N=244 dNLL=-0.00995 KL=0.31239
+item_86.json: N=70 dNLL=0.27774 KL=0.28149

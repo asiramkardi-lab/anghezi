@@ -1,0 +1,19 @@
+
+=== parity logits: google/gemma-3-1b-pt ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 581.93it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 745.57it/s]
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 3398.29it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 3390.71it/s]
+  n_layers: 26 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: google/gemma-3-1b-pt ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 819.74it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 771.42it/s]
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 3769.99it/s]
+  gap-position max|diff|: 0.0
+
+=== cache generation parity: google/gemma-3-1b-pt ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 802.46it/s]
+  cache==nocache tokens: True seq: [236878, 237264, 3279, 40252, 158673, 47010, 247048, 236878]
+
+ALL PARITY CHECKS DONE

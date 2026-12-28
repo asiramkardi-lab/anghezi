@@ -1,0 +1,17 @@
+nohup: ignoring input
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 601.35it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 745.51it/s]
+[gemma3_270m] model=google/gemma-3-270m dtype=torch.bfloat16 items=12 max_tokens=384 m=24 frac=0.2
+[gemma3_270m] item 46 (synth_niah) N=384 m=24 runtime=19.85s  [1/12]  total=20s
+[gemma3_270m] item 60 (math_cot) N=46 m=24 runtime=4.69s  [2/12]  total=25s
+[gemma3_270m] item 20 (synth_niah) N=384 m=24 runtime=15.59s  [3/12]  total=40s
+[gemma3_270m] item 72 (mcq) N=242 m=24 runtime=9.29s  [4/12]  total=49s
+[gemma3_270m] item 36 (synth_niah) N=384 m=24 runtime=10.02s  [5/12]  total=59s
+[gemma3_270m] item 50 (qa_short) N=20 m=None runtime=Nones  [6/12]  total=59s
+[gemma3_270m] item 51 (qa_short) N=17 m=None runtime=Nones  [7/12]  total=59s
+[gemma3_270m] item 16 (synth_niah) N=384 m=24 runtime=16.89s  [8/12]  total=76s
+[gemma3_270m] item 82 (multi_turn) N=244 m=24 runtime=10.64s  [9/12]  total=87s
+[gemma3_270m] item 86 (multi_turn) N=70 m=24 runtime=4.75s  [10/12]  total=92s
+[gemma3_270m] item 28 (synth_niah) N=384 m=24 runtime=19.57s  [11/12]  total=111s
+[gemma3_270m] item 56 (qa_short) N=16 m=None runtime=Nones  [12/12]  total=111s
+[gemma3_270m] DONE in 111s

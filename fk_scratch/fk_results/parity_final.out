@@ -1,0 +1,59 @@
+
+=== parity logits: Qwen/Qwen3-1.7B ===
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 630.04it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 814.15it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3300.75it/s]
+  n_layers: 28 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: Qwen/Qwen3-1.7B ===
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1260.12it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 816.05it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3466.13it/s]
+  gap-position max|diff|: 0.0
+
+=== cache generation parity: Qwen/Qwen3-1.7B ===
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 914.36it/s]
+  cache==nocache tokens: True seq: [271, 2132, 4977, 1075, 498, 3003, 3897, 264]
+
+=== parity logits: google/gemma-3-1b-pt ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 732.39it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 897.08it/s]
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  89%|████████▊ | 301/340 [00:00<00:00, 2988.32it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 2961.40it/s]
+  n_layers: 26 max|diff|: 0.0 mean|diff|: 0.0
+  argmax equal: 99 %
+
+=== position_ids parity: google/gemma-3-1b-pt ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 849.48it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 795.13it/s]
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  94%|█████████▎| 318/340 [00:00<00:00, 3176.85it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 3189.16it/s]
+[W1228 14:38:34.922885030 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 15073280, total: 25250627584).
+[W1228 14:38:34.923100031 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 15073280, total: 25250627584).
+Traceback (most recent call last):
+  File "/home/arahnema/sources/dr/fk_scratch/fk/parity_test.py", line 104, in <module>
+    main()
+  File "/home/arahnema/sources/dr/fk_scratch/fk/parity_test.py", line 98, in main
+    test_positions(m)
+  File "/home/arahnema/sources/dr/fk_scratch/fk/parity_test.py", line 56, in test_positions
+    hf = hf_reference(repo_id, dtype=dtype).to(DEV)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3710, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/arahnema/sources/dr/futurekl/backend/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 14.38 MiB is free. Process 2417512 has 1.82 GiB memory in use. Process 2422697 has 2.18 GiB memory in use. Process 2517582 has 1.18 GiB memory in use. Process 316187 has 2.95 GiB memory in use. Including non-PyTorch memory, this process has 15.35 GiB memory in use. Of the allocated memory 14.82 GiB is allocated by PyTorch, and 70.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
